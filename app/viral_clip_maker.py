@@ -299,7 +299,7 @@ def run_viral_clip_pipeline(clip_url, title_hint, category_hint, style, keys, wo
 
     # 4. Build floating PNG cutout badges + SFX cues
     popup_files = []
-    sfx_events = [(0.08, "sfx", ("whoosh", 0.42))]
+    sfx_events = [("whoosh", 0.08, 0.42)]
     for pi, pop in enumerate(popups[:3]):
         try:
             tpct = max(0.18, min(0.82, float(pop.get("time_pct") or (0.25 + pi * 0.25))))
@@ -309,7 +309,7 @@ def run_viral_clip_pipeline(clip_url, title_hint, category_hint, style, keys, wo
             pos_x = "W-w-36" if (pi % 2 == 0) else "36"
             pos_y = "240"
             popup_files.append((png_p, t_start, t_end, pos_x, pos_y))
-            sfx_events.append((t_start, "sfx", ("ding", 0.40)))
+            sfx_events.append(("ding", t_start, 0.40))
         except Exception as _pe:
             log(f"   (popup {pi} skip: {_pe})", show=False)
 
