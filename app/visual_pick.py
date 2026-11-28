@@ -314,10 +314,10 @@ def gather(i, parts_q, keys, main="", film="", existing=()):
                 if c.get("kind") != "video": return
                 reused = True
         seen.add(u); c = dict(c, _q=q, _src=prov, _reused=reused); out.append(c)
-    pkey = (keys or {}).get("PIXABAY"); xkey = (keys or {}).get("PEXELS")
+    pkey = (keys or {}).get("PIXABAY"); xkey = None  # v5.4: Pexels API closed
     sx = (keys or {}).get("SEARXNG"); smk = (keys or {}).get("SMITHSONIAN")
     allq = list(dict.fromkeys(q for qs in parts_q for q in qs))
-    brave = bool(sources.BRAVE_KEYS)
+    brave = False  # v5.4: Brave requires international card — disabled
     try:
         import youtube_sources as _ys
     except Exception:
@@ -332,7 +332,7 @@ def gather(i, parts_q, keys, main="", film="", existing=()):
     def run(jobs):
         res = []
         if not jobs: return res
-        with ThreadPoolExecutor(max_workers=6) as ex:
+        with ThreadPoolExecutor(max_workers=4) as ex:
             futs = [(prov, q, ex.submit(fn)) for prov, q, fn in jobs]
             for prov, q, f in futs:
                 try: res.append((prov, q, f.result(timeout=90) or []))
@@ -350,7 +350,8 @@ def gather(i, parts_q, keys, main="", film="", existing=()):
         if brave: jobs.append(("brave video", q, lambda q=q: sources.brave_videos(q, n=10)))
         if sx and pv: jobs.append(("searxng video", q, lambda q=q: pv.searxng(q, sx, "videos", 8)))
     _ytk = (keys or {}).get("YOUTUBE") or (keys or {}).get("YOUTUBEAPI") or (keys or {}).get("YOUTUBEAPIKEY")
-    if _ys and _ytk and not _ys.quota_out():          # v5.3: YouTube CREATIVE COMMONS – asli chalti video, credit ke saath
+    if _ys and _ytk and not _ys.quota_out() and getattr(_ys, "_cc_calls", 0) < 5:  # v5.4: max 5 YT CC/video (quota safe!)
+        _ys._cc_calls = getattr(_ys, "_cc_calls", 0) + 1
         for q in allq[:1]:
             jobs.append(("youtube cc", q, lambda q=q: [
                 dict(kind="video", yt=x["video_id"], thumb=x.get("thumbnail"), title=x.get("title", ""),
@@ -398,7 +399,7 @@ def gather(i, parts_q, keys, main="", film="", existing=()):
     if good < 8:                                      # kam mila -> baaki queries se bhi stock
         stock = []
         for q in allq[2:4]:
-            if pkey: stock.append(("pixabay video", q, lambda q=q: sources.pixabay_videos(q, pkey)[:5]))
+            if False and pkey: stock.append(("pixabay video", q, lambda q=q: sources.pixabay_videos(q, pkey)[:5]))  # v5.4.1: already searched above — no double Pixabay load
             if xkey: stock.append(("pexels video", q, lambda q=q: sources.pexels_videos(q, xkey)[:5]))
         res += run(stock)
     rows = [(prov, q, c) for prov, q, cs in res for c in cs]

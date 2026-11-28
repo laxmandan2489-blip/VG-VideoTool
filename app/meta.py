@@ -166,18 +166,35 @@ def _gemini_pick(key, ims, text, topic=""):
 
 
 def _compose(im, tw, th, side, focus=None):
-    """Pro look: subject pe centre crop + tez rang + kinare andhere + text ki taraf dark gradient."""
-    from PIL import Image, ImageEnhance
-    r = max(tw / im.width, th / im.height) * 1.08
-    x = im.resize((int(im.width * r) + 1, int(im.height * r) + 1), Image.LANCZOS)
-    if focus:
-        fx_, fy_ = focus
-        l = int(min(max(0, fx_ * x.width - tw * (0.62 if side == "left" else 0.5)), x.width - tw))
-        t = int(min(max(0, fy_ * x.height - th * (0.58 if side != "left" else 0.5)), x.height - th))
+    """v5.4.2 Smart Cinema Frame-Fit: agar photo ka shape Cover/Thumbnail se 30%+ alag ho (jaise 16:9 in 9:16 Cover),
+    to blurred cinema backdrop ke upar POORI photo bina kate fit hoti hai (zero 70% face/edge chop!)."""
+    from PIL import Image, ImageEnhance, ImageFilter
+    ar_in = im.width / max(1, im.height)
+    ar_out = tw / max(1, th)
+    if abs(ar_in - ar_out) / max(0.01, ar_out) > 0.30:
+        r_bg = max(tw / im.width, th / im.height) * 1.04
+        bg = im.resize((int(im.width * r_bg) + 1, int(im.height * r_bg) + 1), Image.LANCZOS)
+        bl = (bg.width - tw) // 2; bt = (bg.height - th) // 2
+        bg = bg.crop((bl, bt, bl + tw, bt + th)).filter(ImageFilter.GaussianBlur(34))
+        bg = ImageEnhance.Brightness(bg).enhance(0.55)
+        f = min((tw * 0.96) / im.width, (th * 0.68) / im.height)
+        fg = im.resize((max(1, int(im.width * f)), max(1, int(im.height * f))), Image.LANCZOS)
+        px = (tw - fg.width) // 2
+        py = int((th - fg.height) * (0.56 if side == "top" else 0.50))
+        bg.paste(fg, (px, py))
+        x = bg
+        l, t, r = 0, 0, f
     else:
-        l = (x.width - tw) // 2; t = int((x.height - th) * 0.28)
-        if side == "left": l = int((x.width - tw) * 0.65); t = int((x.height - th) * 0.12)   # v3.4: sir na kate
-    x = x.crop((l, t, l + tw, t + th))
+        r = max(tw / im.width, th / im.height) * 1.03
+        x = im.resize((int(im.width * r) + 1, int(im.height * r) + 1), Image.LANCZOS)
+        if focus:
+            fx_, fy_ = focus
+            l = int(min(max(0, fx_ * x.width - tw * (0.62 if side == "left" else 0.5)), x.width - tw))
+            t = int(min(max(0, fy_ * x.height - th * (0.58 if side != "left" else 0.5)), x.height - th))
+        else:
+            l = (x.width - tw) // 2; t = int((x.height - th) * 0.24)
+            if side == "left": l = int((x.width - tw) * 0.60); t = int((x.height - th) * 0.12)
+        x = x.crop((l, t, l + tw, t + th))
     # v4.10 Cinematic Grade: punchy film contrast, rich color pop & crisp hero detail
     x = ImageEnhance.Contrast(x).enhance(1.32)
     x = ImageEnhance.Color(x).enhance(1.42)

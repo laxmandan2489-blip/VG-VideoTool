@@ -665,7 +665,12 @@ def main():
         _gh_rid = os.environ.get("GITHUB_RUN_ID", "").strip()
         _gh_url = f"{_gh_srv}/{_gh_repo}/actions/runs/{_gh_rid}" if (_gh_repo and _gh_rid) else ""
         cap = f"✅ Cloud Video Ready ({size_mb:.1f} MB • {_fmt_elapsed(time.time() - t0)})\n{first_line}"
-        if dir_rep.get("score") is not None:          # v5.0: asli score – Gemini ne har shot dekh ke diya
+        if dir_rep.get("score") is None and dir_rep.get("judge") in ("clip", "none", ""):
+            cap += f"\n⚠️ Visual score: AI aankh nahi chali (sirf CLIP) — {dir_rep.get('beats', 0)} shot"
+            cap += f"\n🎞 {dir_rep.get('video_shots', 0)} asli video + {dir_rep.get('ai_shots', 0)} AI shot"
+            if dir_rep.get("ai_fail"):
+                cap += f"\n⚠️ {dir_rep['ai_fail']} AI photo nahi bani – " + (str(dir_rep.get("ai_why") or "wajah log me"))[:160]
+        elif dir_rep.get("score") is not None:          # v5.0: asli score – AI Vision ne har shot dekh ke diya
             _ds = float(dir_rep["score"])
             _jw = str(dir_rep.get("judge") or "")
             _jt = ("⚠️ sirf CLIP andaza – AI aankh nahi chali, score bharosemand nahi" if _jw in ("clip", "none", "")

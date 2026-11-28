@@ -9,7 +9,7 @@
 
 const KEYBOARD = {
   keyboard: [
-    [{ text: "🔥 /trends" }, { text: "📈 /planner" }],
+    [{ text: "🔥 /trends" }, { text: "🎬 /viralclips" }, { text: "📈 /planner" }],
     [{ text: "📂 /republish" }, { text: "📜 /log" }, { text: "📊 /status" }],
     [{ text: "🎬 /vmode" }, { text: "🎨 /vfilter" }, { text: "🛑 /rok" }],
     [{ text: "📅 /schedule" }, { text: "📖 /guide" }],
@@ -21,6 +21,7 @@ const KEYBOARD = {
 
 const BOT_COMMANDS = [
   { command: "trends", description: "🔥 SHORT & LONG viral topics (YouTube + X/IG/FB News + Influencer)" },
+  { command: "viralclips", description: "🎬 Auto Hindi Countdown Viral Clips (Animals/Chor/Science/News)" },
   { command: "planner", description: "📈 Auto-Pilot Winner Category & Views Tracker" },
   { command: "republish", description: "📂 Last 10 videos (Cover+Story) 1-tap Re-Upload" },
   { command: "schedule", description: "📅 Smart 3/Day Auto-Publish Schedule Queue (IST)" },
@@ -222,6 +223,9 @@ export default {
       } else if (cdata.startsWith("pl:")) {
         const p = handlePlannerCallback(env, update.callback_query);
         if (ctx && ctx.waitUntil) ctx.waitUntil(p); else await p;
+      } else if (cdata.startsWith("vc:") || cdata.startsWith("vclink:")) {
+        const p = handleViralClipCallback(env, update.callback_query);
+        if (ctx && ctx.waitUntil) ctx.waitUntil(p); else await p;
       } else if (cdata.startsWith("rb:")) {
         await handleRollbackConfirm(env, update.callback_query);
       } else {
@@ -297,7 +301,7 @@ export default {
     if (tl === "/start" || tl === "/menu") {
       await tgApi(env, "setMyCommands", { commands: BOT_COMMANDS });
       await tgReply(env.TG_TOKEN, chatId,
-        "☁️ VideoTool Cloud v4.17 Auto-Pilot LIVE hai!\n✅ Short/Long alag Trends, Influencer category, Full-Screen Shorts aur Realistic Newspaper sab active hain:", true);
+        "☁️ VideoTool Cloud v5.4.3 (FLUX.2 Realism + Auto Hindi Countdown Viral Clips) LIVE hai!\n✅ Short/Long alag Trends, Influencer category, Full-Screen Shorts aur Realistic Newspaper sab active hain:", true);
       return new Response("ok", { status: 200 });
     }
     if (tl === "/guide" || text.includes("/guide")) {
@@ -308,6 +312,12 @@ export default {
     // 2b) v4.10: 🔥 /trends (Separate SHORT 9:16 vs LONG 5-6m 16:9 + Category Viral Scripts)
     if (tl === "/trends" || tl === "/trend" || tl === "trends" || tl === "trend" || text.includes("/trends")) {
       const p = handleTrendsCommand(env, chatId);
+      if (ctx && ctx.waitUntil) ctx.waitUntil(p); else await p;
+      return new Response("ok", { status: 200 });
+    }
+    // 2b.5) v5.4: 🎬 /viralclips (100% Automatic Hindi Countdown Viral Clips Menu + Auto-Hunt 3-4/Day)
+    if (tl === "/viralclips" || tl.startsWith("/viralclips ") || text.includes("/viralclips")) {
+      const p = handleViralClipsCommand(env, chatId);
       if (ctx && ctx.waitUntil) ctx.waitUntil(p); else await p;
       return new Response("ok", { status: 200 });
     }
@@ -415,6 +425,14 @@ export default {
       return new Response("ok", { status: 200 });
     }
 
+    // 6a) v5.4 Direct X/Twitter or Reddit Clip Link Auto-Detect -> 1-Tap Hindi Countdown Short!
+    const vcUrlMatch = text.match(/https?:\/\/(?:www\.|mobile\.)?(?:x\.com|twitter\.com|reddit\.com|v\.redd\.it)\/\S+/i);
+    if (vcUrlMatch && text.split("\n").length <= 3 && !text.toUpperCase().startsWith("VIRAL_CLIP:")) {
+      const p = handleDirectViralClipLink(env, chatId, vcUrlMatch[0], text.replace(vcUrlMatch[0], "").trim());
+      if (ctx && ctx.waitUntil) ctx.waitUntil(p); else await p;
+      return new Response("ok", { status: 200 });
+    }
+
     if (text.length < 15) {
       await tgReply(env.TG_TOKEN, chatId, "⚠️ Script bahut chhoti hai. Poori script bhejo ya neeche ka button dabao!", true);
       return new Response("ok", { status: 200 });
@@ -447,7 +465,7 @@ export default {
   //   30 3 * * *       -> Daily 9:00 AM IST  (5 Viral Shorts topics — 70-80% Winner Category!)
   //   30 11 * * 0,2,4  -> Tue/Thu/Sun 5:00 PM IST (5 Viral Long 5-6 min 16:9 topics!)
   async scheduled(event, env, ctx) {
-    const p = Promise.allSettled([runAutoPilotCron(env, event && event.cron ? event.cron : ""), runScheduledPublishes(env)]);
+    const p = Promise.allSettled([runAutoPilotCron(env, event && event.cron ? event.cron : ""), runScheduledPublishes(env), runAutoViralCountdownCron(env, event && event.cron ? event.cron : "")]);
     if (ctx && ctx.waitUntil) ctx.waitUntil(p); else await p;
   },
 };
@@ -3091,5 +3109,287 @@ async function runScheduledPublishes(env) {
     }
   } catch (e) {
     console.log("runScheduledPublishes err:", e);
+  }
+}
+
+
+// ============================================================================
+// v5.4: 100% AUTOMATIC "HINDI COUNTDOWN" VIRAL CLIPS ENGINE
+//   - Hunts copyright-safe raw organic clips (Animals, Chor/Police, Science, Real Viral)
+//   - Direct X/Twitter & Reddit link auto-detect -> 1-tap Hindi Countdown Short
+//   - Auto-Hunt Cron: automatically renders 3-4 Shorts/day -> sends to Telegram for 1-tap Approve/Auto-Schedule
+// ============================================================================
+const VIRAL_CLIP_CATEGORIES = {
+  animals: {
+    label: "🐾 Animals & Wildlife",
+    subs: ["AnimalsBeingGeniuses", "natureismetal", "AnimalsBeingBros", "Damnthatsinteresting"],
+  },
+  crime: {
+    label: "🚨 Chor / Police / Karma",
+    subs: ["InstantKarma", "IdiotsInCars", "Whatcouldgowrong", "Unexpected"],
+  },
+  science: {
+    label: "⚙️ Science & Kaam Kaise Hota Hai",
+    subs: ["interestingasfuck", "specializedtools", "oddlysatisfying", "BeAmazed"],
+  },
+  news: {
+    label: "🔥 Shocking Real Moments",
+    subs: ["nextfuckinglevel", "HumansBeingBros", "AbruptChaos", "Unexpected"],
+  },
+  history: {
+    label: "🏛️ Rare & Unbelievable Clips",
+    subs: ["Damnthatsinteresting", "BeAmazed", "nextfuckinglevel"],
+  },
+};
+
+const VIRAL_CLIP_STATE_PATH = "seekha/viral_clips_state.json";
+const VIRAL_CLIP_PENDING_PATH = "seekha/pending_viral_link.json";
+const VIRAL_COPYRIGHT_BLOCK_RE = /\b(netflix|disney|marvel|espn|cnn|bbc|fox news|nba|nfl|ufc|wwe|official trailer|music video|podcast|mrbeast|pewdiepie|t-series|sony music|vevo|hbo|amazon prime)\b/i;
+
+function getIstDateKey(nowMs = Date.now()) {
+  const ist = new Date(nowMs + 5.5 * 3600e3);
+  return ist.toISOString().slice(0, 10);
+}
+
+async function readViralClipsState(env) {
+  const def = { enabled: true, daily_limit: 3, used_ids: [], today: getIstDateKey(), today_count: 0, last_run_ms: 0, cat_idx: 0 };
+  const { data, sha } = await readGhJson(env, VIRAL_CLIP_STATE_PATH, def);
+  const st = Object.assign({}, def, data || {});
+  if (!Array.isArray(st.used_ids)) st.used_ids = [];
+  const todayKey = getIstDateKey();
+  if (st.today !== todayKey) {
+    st.today = todayKey;
+    st.today_count = 0;
+  }
+  return { st, sha };
+}
+
+async function fetchViralClipForCategory(env, catKey, usedIds = []) {
+  const catKeys = Object.keys(VIRAL_CLIP_CATEGORIES);
+  const resolvedKey = VIRAL_CLIP_CATEGORIES[catKey] ? catKey : catKeys[Math.floor(Math.random() * catKeys.length)];
+  const cat = VIRAL_CLIP_CATEGORIES[resolvedKey];
+  const usedSet = new Set(usedIds || []);
+
+  for (const sub of cat.subs) {
+    try {
+      let js = null;
+      for (const baseHost of ["https://old.reddit.com", "https://www.reddit.com"]) {
+        try {
+          const url = `${baseHost}/r/${sub}/hot.json?limit=35&raw_json=1`;
+          const res = await fetchWithTimeout(url, {
+            headers: {
+              "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
+              "Accept": "application/json",
+            },
+          }, 9000);
+          if (res.ok) { js = await res.json(); break; }
+        } catch (_re) {}
+      }
+      if (!js) continue;
+      const posts = (js && js.data && Array.isArray(js.data.children)) ? js.data.children : [];
+      const candidates = [];
+      for (const ch of posts) {
+        const p = ch && ch.data;
+        if (!p || !p.id || usedSet.has(p.id)) continue;
+        if (p.over_18 || p.spoiler || p.stickied || !p.is_video) continue;
+        const rv = p.media && p.media.reddit_video;
+        if (!rv || !rv.fallback_url) continue;
+        const dur = Number(rv.duration || 0);
+        if (dur < 8 || dur > 75) continue;
+        const score = Number(p.score || 0);
+        if (score < 200) continue;
+        const title = String(p.title || "").trim();
+        if (!title || VIRAL_COPYRIGHT_BLOCK_RE.test(title)) continue;
+        candidates.push({
+          id: p.id,
+          title: title.slice(0, 140),
+          url: `https://www.reddit.com${p.permalink}`,
+          mediaUrl: String(rv.fallback_url).split("?")[0],
+          sub,
+          score,
+          dur,
+          catKey: resolvedKey,
+          catLabel: cat.label,
+        });
+      }
+      if (candidates.length > 0) {
+        candidates.sort((a, b) => b.score - a.score);
+        return candidates[0];
+      }
+    } catch (e) {
+      console.log("fetchViralClipForCategory sub err:", sub, e);
+    }
+  }
+  return null;
+}
+
+async function launchViralClipRender(env, clipUrl, titleHint, catKey) {
+  const safeTitle = String(titleHint || "").replace(/[\r\n]+/g, " ").trim().slice(0, 120);
+  const sc = [
+    `VIRAL_CLIP: ${clipUrl}`,
+    `CATEGORY: ${catKey || "viral"}`,
+    safeTitle ? `TITLE_HINT: ${safeTitle}` : "",
+  ].filter(Boolean).join("\n");
+  return await enqueueOrStart(env, [{ script: sc, mode: "SHORT" }]);
+}
+
+async function handleViralClipsCommand(env, chatId) {
+  const { st } = await readViralClipsState(env);
+  const autoBadge = st.enabled ? `🟢 ON (${st.today_count}/${st.daily_limit} aaj)` : "🔴 OFF";
+  const txt =
+    `🎬 *Hindi Countdown Auto Viral Clips (v5.4)*\n\n` +
+    `• Original audio 100% MUTE (Copyright-Safe)\n` +
+    `• Gemini Vision clip dekhkar Hindi script + floating PNG popups banata hai\n` +
+    `• Locked Charon awaaz + Smart Frame Fit + 1-Tap Approve/Auto-Schedule\n` +
+    `• Daily Auto-Hunt: *${autoBadge}*\n\n` +
+    `👇 Category chuno ya koi bhi X/Twitter/Reddit video link seedha chat me paste kar do:`;
+
+  await tgApi(env, "sendMessage", {
+    chat_id: chatId,
+    text: txt,
+    parse_mode: "Markdown",
+    reply_markup: {
+      inline_keyboard: [
+        [{ text: "⚡ Auto-Pick Best Viral Clip", callback_data: "vc:pick:auto" }],
+        [
+          { text: "🐾 Animals / Wildlife", callback_data: "vc:pick:animals" },
+          { text: "🚨 Chor / Police / Karma", callback_data: "vc:pick:crime" },
+        ],
+        [
+          { text: "⚙️ Science / How It Works", callback_data: "vc:pick:science" },
+          { text: "🔥 Real Shocking Moments", callback_data: "vc:pick:news" },
+        ],
+        [{ text: "🏛️ Rare & Unbelievable", callback_data: "vc:pick:history" }],
+        [
+          { text: st.enabled ? "⏸️ Auto-Hunt Band Karo" : "▶️ Auto-Hunt Chalu Karo", callback_data: "vc:toggle" },
+          { text: `🎯 Limit: ${st.daily_limit}/Day (Badlo)`, callback_data: "vc:limit" },
+        ],
+      ],
+    },
+  });
+}
+
+async function handleDirectViralClipLink(env, chatId, url, noteText = "") {
+  const { sha } = await readGhJson(env, VIRAL_CLIP_PENDING_PATH, {});
+  await writeGhJson(env, VIRAL_CLIP_PENDING_PATH, { url, title: noteText, ts: Date.now() }, sha, "save pending viral clip link");
+  await tgApi(env, "sendMessage", {
+    chat_id: chatId,
+    text:
+      `🎬 *Viral Clip Link Mil Gaya!*\n` +
+      `🔗 ${url.slice(0, 90)}\n\n` +
+      `Kya is clip par *Hindi Countdown* style Short (Muted audio + Vision Hindi script + PNG Popups + Charon voice) banau?`,
+    parse_mode: "Markdown",
+    reply_markup: {
+      inline_keyboard: [
+        [{ text: "🔥 Haan, Hindi Countdown Short Banao", callback_data: "vclink:go" }],
+        [{ text: "❌ Cancel", callback_data: "vclink:no" }],
+      ],
+    },
+  });
+}
+
+async function handleViralClipCallback(env, cq) {
+  const chatId = String(cq.message && cq.message.chat && cq.message.chat.id || env.ALLOWED_CHAT_ID || "");
+  const msgId = cq.message && cq.message.message_id;
+  const data = String(cq.data || "");
+  await tgApi(env, "answerCallbackQuery", { callback_query_id: cq.id });
+
+  if (data === "vclink:no") {
+    if (msgId) await tgApi(env, "editMessageText", { chat_id: chatId, message_id: msgId, text: "❌ Viral clip cancel kar di gayi." });
+    return;
+  }
+
+  if (data === "vclink:go") {
+    const { data: pend } = await readGhJson(env, VIRAL_CLIP_PENDING_PATH, {});
+    if (!pend || !pend.url) {
+      await tgReply(env.TG_TOKEN, chatId, "⚠️ Pending link expire ho gaya. Link dobara bhejo.", true);
+      return;
+    }
+    const ok = await launchViralClipRender(env, pend.url, pend.title || "", "viral");
+    const txt = ok
+      ? `🚀 *Hindi Countdown Short shuru ho gayi!*\n🔗 ${pend.url.slice(0, 80)}\nBante hi 1-Tap Approve / Auto-Schedule card yahin aayega.`
+      : "❌ Cloud render trigger fail ho gaya. Thodi der baad try karo.";
+    if (msgId) await tgApi(env, "editMessageText", { chat_id: chatId, message_id: msgId, text: txt, parse_mode: "Markdown" });
+    return;
+  }
+
+  if (data === "vc:toggle") {
+    const { st, sha } = await readViralClipsState(env);
+    st.enabled = !st.enabled;
+    await writeGhJson(env, VIRAL_CLIP_STATE_PATH, st, sha, "toggle viral clips auto-hunt");
+    await tgReply(env.TG_TOKEN, chatId, st.enabled
+      ? `✅ Daily Auto-Hunt CHALU ho gaya! Ab roz apne aap ${st.daily_limit} copyright-safe Hindi Countdown Shorts bankar review ke liye aayengi.`
+      : "⏸️ Daily Auto-Hunt BAND kar diya gaya. Aap jab chahein /viralclips se manually bana sakte hain.", true);
+    return;
+  }
+
+  if (data === "vc:limit") {
+    const { st, sha } = await readViralClipsState(env);
+    st.daily_limit = st.daily_limit === 3 ? 4 : (st.daily_limit === 4 ? 2 : 3);
+    await writeGhJson(env, VIRAL_CLIP_STATE_PATH, st, sha, "update viral clips daily limit");
+    await tgReply(env.TG_TOKEN, chatId, `🎯 Daily Auto-Hunt limit ab *${st.daily_limit} Shorts/day* set ho gayi hai!`, true);
+    return;
+  }
+
+  if (data.startsWith("vc:pick:")) {
+    const catKey = data.slice(8) || "auto";
+    if (msgId) {
+      await tgApi(env, "editMessageText", {
+        chat_id: chatId,
+        message_id: msgId,
+        text: `🔍 Copyright-safe viral clip dhoondh raha hoon (${catKey})...`,
+      });
+    }
+    const { st, sha } = await readViralClipsState(env);
+    const clip = await fetchViralClipForCategory(env, catKey, st.used_ids);
+    if (!clip) {
+      await tgReply(env.TG_TOKEN, chatId, "⚠️ Abhi is category me naya copyright-safe clip nahi mila. Doosri category try karo ya X/Reddit link paste karo.", true);
+      return;
+    }
+    st.used_ids = [clip.id, ...st.used_ids].slice(0, 200);
+    st.today_count = (st.today_count || 0) + 1;
+    st.last_run_ms = Date.now();
+    await writeGhJson(env, VIRAL_CLIP_STATE_PATH, st, sha, "record picked viral clip");
+    const ok = await launchViralClipRender(env, clip.url, clip.title, clip.catKey);
+    const txt = ok
+      ? `🚀 *Hindi Countdown Short shuru!*\n📂 ${clip.catLabel}\n🎬 ${clip.title}\n⏱ ${clip.dur}s raw clip (Audio Muted + Vision Script + PNG Popups)\n\nBante hi preview + 1-Tap Publish/Schedule card yahin aayega!`
+      : "❌ Cloud render trigger fail ho gaya.";
+    if (msgId) await tgApi(env, "editMessageText", { chat_id: chatId, message_id: msgId, text: txt, parse_mode: "Markdown" });
+    else await tgReply(env.TG_TOKEN, chatId, txt, true);
+  }
+}
+
+async function runAutoViralCountdownCron(env, cronExpr = "") {
+  try {
+    const chatId = String(env.ALLOWED_CHAT_ID || "").trim();
+    if (!chatId || !env.TG_TOKEN || !env.GH_TOKEN) return;
+    const { st, sha } = await readViralClipsState(env);
+    if (!st.enabled) return;
+    if ((st.today_count || 0) >= (st.daily_limit || 3)) return;
+    // Space out auto-hunted clips by at least 3 hours so 3-4/day spread naturally
+    if (st.last_run_ms && (Date.now() - st.last_run_ms) < 3 * 3600e3) return;
+
+    const rotCats = ["animals", "crime", "science", "news"];
+    const catKey = rotCats[(st.cat_idx || 0) % rotCats.length];
+    const clip = await fetchViralClipForCategory(env, catKey, st.used_ids);
+    if (!clip) return;
+
+    st.used_ids = [clip.id, ...st.used_ids].slice(0, 200);
+    st.today_count = (st.today_count || 0) + 1;
+    st.last_run_ms = Date.now();
+    st.cat_idx = ((st.cat_idx || 0) + 1) % rotCats.length;
+    await writeGhJson(env, VIRAL_CLIP_STATE_PATH, st, sha, "auto-hunt viral countdown clip");
+
+    const ok = await launchViralClipRender(env, clip.url, clip.title, clip.catKey);
+    if (ok) {
+      await tgReply(
+        env.TG_TOKEN,
+        chatId,
+        `🤖 Auto Hindi Countdown Clip #${st.today_count}/${st.daily_limit} shuru!\n📂 ${clip.catLabel}\n🎬 ${clip.title}\nBante hi preview aur 1-Tap Approve / Auto-Schedule button yahin aayega.`,
+        false
+      );
+    }
+  } catch (e) {
+    console.log("runAutoViralCountdownCron err:", e);
   }
 }

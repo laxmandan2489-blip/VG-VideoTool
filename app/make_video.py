@@ -384,6 +384,28 @@ def main():
     if not sp:
         fail("script.txt kahin nahi mili (tool folder / Documents / Downloads / Desktop). Script Notepad me 'script.txt' naam se save karo.")
     log(f"1) Script: {sp}")
+    # v5.4: 100% Automatic Hindi Countdown Viral Clips Mode (VIRAL_CLIP: <url>)
+    try:
+        _raw_sc = sp.read_text(encoding="utf-8", errors="ignore")
+        _vc_m = re.search(r"(?im)^\s*VIRAL_CLIP\s*:\s*(https?://\S+)", _raw_sc)
+        if _vc_m:
+            _vc_url = _vc_m.group(1).strip()
+            _vc_cat_m = re.search(r"(?im)^\s*CATEGORY\s*:\s*(.+)", _raw_sc)
+            _vc_tit_m = re.search(r"(?im)^\s*TITLE_HINT\s*:\s*(.+)", _raw_sc)
+            _vc_cat = _vc_cat_m.group(1).strip() if _vc_cat_m else "viral"
+            _vc_tit = _vc_tit_m.group(1).strip() if _vc_tit_m else ""
+            style["format"] = "short"
+            style["category"] = _vc_cat
+            _vc_work = WORK / ("vc_" + datetime.datetime.now().strftime("%Y%m%d_%H%M%S"))
+            import viral_clip_maker
+            _vc_out = viral_clip_maker.run_viral_clip_pipeline(_vc_url, _vc_tit, _vc_cat, style, keys, _vc_work)
+            log(f"\n✅ DONE (Hindi Countdown Viral Clip): {_vc_out} ({time.time()-t0:.1f}s)")
+            return
+    except SystemExit:
+        raise
+    except Exception as _vce:
+        if "VIRAL_CLIP" in (_raw_sc if "_raw_sc" in locals() else ""):
+            fail(f"Hindi Countdown viral clip render fail: {_vce}")
     # v2.6: script.txt me "TOPIC: ..." ho to Gemini poori script likhega
     import writer
     script_data = None
@@ -1639,7 +1661,7 @@ def main():
                                 _doc_forced = {"kind": "video", "path": _bc, "credit": "", "src": "kinetic card", "ss": 0.0, "beat_sfx": "boom"}
                                 _DOC_BEATS["year"] += 1; _DOC_BEATS["last_line"] = i
                         # Beat B: Breaking news/report/court/survey proof -> NewsHighlightCard (yellow highlighter sweep!)
-                        elif _DOC_BEATS["news"] < _news_cap and (
+                        elif _DOC_BEATS["news"] < _news_cap and bool(re.search(r"(रिपोर्ट|खबर|अखबार|कोर्ट|सुप्रीम|सरकार|घोषणा|ब्रेकिंग|कानून|नियम|report|news|court|study|announced|banned|order|survey)", _ltxt, re.I)) and (
                             re.search(r"\b(1[89]\d\d|20[0-2]\d)\b", _ltxt)
                             or (LONG and re.search(r"(रिपोर्ट|रिसर्च|सर्वे|अदालत|कोर्ट|सुप्रीम|सरकार|ब्रेकिंग|न्यूज़|खबर|वैज्ञानिक|अध्ययन|स्टडी|घोषणा|कानून|फैसला|report|study|survey|court|breaking|news|research|government|official|confirmed)", _ltxt, re.I))
                         ):
@@ -1719,9 +1741,15 @@ def main():
                                             _pal_d = _bibd.build(lines, eng, style)["palette"]
                                             _lt = str(s.get("script") or s["text"] or "")
                                             _kw_d = str(sources.KEYW.get(i) or "")
-                                            _dcd.render_news_highlight(_safe_trim(_clean_title(title, "FACT BRIEF"), 28), _safe_trim(_lt, 110),
-                                                                       _kw_d, max(1.0, pts[j + 1] - pts[j] + 0.15),
-                                                                       _dup_mp4, W, H, style, _pal_d, fps=render.FPS)
+                                            # v5.4.2: NEVER put fake newspaper card on non-news duplicate lines!
+                                            if re.search(r"(रिपोर्ट|खबर|अखबार|कोर्ट|सुप्रीम|सरकार|ब्रेकिंग|report|news|court|study|announced)", _lt, re.I):
+                                                _dcd.render_news_highlight(_safe_trim(_clean_title(title, "FACT BRIEF"), 28), _safe_trim(_lt, 110),
+                                                                           _kw_d, max(1.0, pts[j + 1] - pts[j] + 0.15),
+                                                                           _dup_mp4, W, H, style, _pal_d, fps=render.FPS)
+                                            else:
+                                                from cine import cards as _cd_d
+                                                _cd_d.render_word(_safe_trim(_kw_d or _clean_title(title, "KEY FACT"), 22), _safe_trim(_lt, 68),
+                                                                  max(1.0, pts[j + 1] - pts[j] + 0.15), _dup_mp4, W, H, style, _pal_d, fps=render.FPS)
                                         cand_it = {"kind": "video", "path": _dup_mp4, "credit": "", "src": "kinetic card", "ss": 0.0}
                                     except Exception:
                                         cand_it = items[j]  # guaranteed non-None safe fallback
@@ -1873,8 +1901,12 @@ def main():
                                     _dc.render_stat_pro(str(_kw), _clean_title(title, "KEY FACT")[:28], _dur_k, kc, W, H, style, _pal,
                                                         sub=_txt_line[:52], stamp=_stmp, fps=render.FPS)
                                 else:
-                                    _dc.render_news_highlight(_clean_title(title, "FACT REPORT")[:30], _txt_line[:110],
-                                                              str(_kw), _dur_k, kc, W, H, style, _pal, fps=render.FPS)
+                                    # v5.4: NEVER put fake newspaper card as filler on non-news lines — use clean broadcast card!
+                                    if re.search(r"(रिपोर्ट|खबर|अखबार|कोर्ट|सरकार|ब्रेकिंग|report|news|court|study|announced)", _txt_line, re.I):
+                                        _dc.render_news_highlight(_clean_title(title, "FACT REPORT")[:30], _txt_line[:110],
+                                                                  str(_kw), _dur_k, kc, W, H, style, _pal, fps=render.FPS)
+                                    else:
+                                        _cards.render_word(str(_kw)[:22] or _clean_title(title, "KEY FACT")[:22], _txt_line[:65], _dur_k, kc, W, H, style, _pal, fps=render.FPS)
                             else:
                                 _cards.render_word(_kw, "", _dur_k, kc, W, H, style, _pal, fps=render.FPS)
                         it = {"kind": "video", "path": kc, "credit": "", "src": "kinetic card", "ss": 0.0}

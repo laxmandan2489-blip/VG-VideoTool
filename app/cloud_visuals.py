@@ -117,54 +117,65 @@ def _save_resized(img_bytes, out_path, W, H, trim_watermark=False):
     return str(out_path)
 
 
-def _try_cloudflare_direct(prompt, out_path, cf_token, cf_account, W=1080, H=1920, timeout=45, seed=None):
-    """v4.32: 100% FREE Cloudflare Workers AI — FLUX.1-schnell (exact valid schema: prompt + steps ONLY) + SDXL-Lightning fallback."""
-    import requests
+def _try_cloudflare_direct(prompt, out_path, cf_token, cf_account, W=1080, H=1920, timeout=55, seed=None):
+    """v5.4: Next-Gen 100% FREE Cloudflare Workers AI — FLUX.2 [klein] 4B (native 9:16/16:9, ~95/day) + FLUX.2 [dev] + FLUX.1-schnell, with Smart 429 3x Retry!"""
+    import requests, time as _time
     acc = (cf_account or _DEFAULT_CF_ACCOUNT_ID).strip()
-    hdrs = {"Authorization": f"Bearer {cf_token}", "Content-Type": "application/json"}
-    # Model 1: FLUX.1-schnell (ONLY accepts prompt + steps 4..8; passing width/height causes HTTP 400!)
-    # Model 2: SDXL-Lightning (instant FREE backup on the same token if FLUX filters or hiccups)
-    _fx = {"prompt": prompt[:1800], "steps": 8}          # v5.0: 8 = schnell ki max quality
-    if seed is not None:
-        _fx["seed"] = int(seed) % 2147483647                # v5.0: har beat ka alag seed -> alag photo
-    models = []
-    _pm = os.environ.get("CF_PORTRAIT_MODEL", "").strip()  # optional: width/height wala model (jaise @cf/leonardo/lucid-origin)
-    if _pm and _pm not in _DEAD:
-        gw, gh = (1024, 576) if W > H else (720, 1280)
-        models.append((_pm, {"prompt": prompt[:1500], "width": gw, "height": gh,
-                             **({"seed": _fx["seed"]} if "seed" in _fx else {})}))
-    models += [
-        ("@cf/black-forest-labs/flux-1-schnell", _fx),
-        ("@cf/black-forest-labs/flux-1-schnell", {"prompt": prompt[:1800], "steps": 8}),
-    ]                                                   # v5.3: SDXL-Lightning Cloudflare ne hata diya (HTTP 410)
+    gw, gh = (1280, 720) if W > H else (768, 1344)
+    seed_int = int(seed) % 2147483647 if seed is not None else (abs(hash(prompt)) % 2147483647)
+
+    # Order: FLUX.2 [klein] 4B (multipart, fixed 4 steps — NEVER pass steps!) -> FLUX.2 [dev] (multipart) -> FLUX.1-schnell (JSON)
+    models = [
+        ("@cf/black-forest-labs/flux-2-klein-4b", "multipart",
+         {"prompt": prompt[:1800], "width": str(gw), "height": str(gh), "seed": str(seed_int)}),
+        ("@cf/black-forest-labs/flux-2-dev", "multipart",
+         {"prompt": prompt[:1800], "width": str(gw), "height": str(gh), "steps": "20", "seed": str(seed_int)}),
+        ("@cf/black-forest-labs/flux-1-schnell", "json",
+         {"prompt": prompt[:1800], "steps": 8, "seed": seed_int}),
+    ]
     last_err = ""
-    for mdl, payload in models:
+    for mdl, mode, payload in models:
         if mdl in _DEAD:
             continue
-        try:
-            url = f"https://api.cloudflare.com/client/v4/accounts/{acc}/ai/run/{mdl}"
-            r = requests.post(url, headers=hdrs, json=payload, timeout=timeout)
-            if r.status_code != 200:
+        url = f"https://api.cloudflare.com/client/v4/accounts/{acc}/ai/run/{mdl}"
+        for attempt in range(3):
+            try:
+                if mode == "multipart":
+                    files = {k: (None, v) for k, v in payload.items()}
+                    r = requests.post(url, headers={"Authorization": f"Bearer {cf_token}"}, files=files, timeout=timeout)
+                else:
+                    r = requests.post(url, headers={"Authorization": f"Bearer {cf_token}", "Content-Type": "application/json"},
+                                      json=payload, timeout=timeout)
+                if r.status_code == 200:
+                    ct = (r.headers.get("content-type") or "").lower()
+                    if ct.startswith("image/") and len(r.content) > 8000:
+                        return _save_resized(r.content, out_path, W, H)
+                    data = r.json()
+                    b64 = (data.get("result") or {}).get("image") or data.get("image")
+                    if b64:
+                        raw = base64.b64decode(b64)
+                        if len(raw) > 8000:
+                            return _save_resized(raw, out_path, W, H)
+                    last_err = f"{mdl} empty image"
+                    break
+                txt_low = (r.text or "").lower()
                 last_err = f"{mdl} HTTP {r.status_code}: {r.text[:110]}"
                 ERRS["Cloudflare " + mdl.split("/")[-1]] = _why(r.status_code, r.text)
-                if r.status_code in (404, 410) or (mdl == _pm and r.status_code == 400):
+                # Genuine daily neuron limit (4006 / daily free allocation) or auth/gone -> mark dead
+                if "4006" in txt_low or "daily free allocation" in txt_low or r.status_code in (401, 403, 404, 410):
                     _DEAD.add(mdl)
-                if r.status_code in (401, 403, 429) or "4006" in r.text:
-                    _DEAD.add(mdl)                   # aaj dobara koshish bekaar – baaki photo ke liye seedha agla engine
                     break
-                continue
-            ct = r.headers.get("content-type", "").lower()
-            if ct.startswith("image/") and len(r.content) > 8000:
-                return _save_resized(r.content, out_path, W, H)
-            data = r.json()
-            b64 = (data.get("result") or {}).get("image") or data.get("image")
-            if b64:
-                raw = base64.b64decode(b64)
-                if len(raw) > 8000:
-                    return _save_resized(raw, out_path, W, H)
-            last_err = f"{mdl} empty image"
-        except Exception as e:
-            last_err = f"{mdl}: {str(e)[:90]}"
+                # Temporary busy / rate-limit 429 or 5xx -> wait & retry up to 3x (v5.4 fix!)
+                if r.status_code in (429, 500, 502, 503, 504) and attempt < 2:
+                    _time.sleep(2.5 * (attempt + 1))
+                    continue
+                break
+            except Exception as e:
+                last_err = f"{mdl}: {str(e)[:90]}"
+                if attempt < 2:
+                    _time.sleep(2.0)
+                    continue
+                break
     raise RuntimeError(f"CF Direct failed ({last_err})")
 
 

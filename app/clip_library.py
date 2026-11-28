@@ -96,8 +96,14 @@ def find(texts, n=3, exclude=()):
         return []
     ex = {str(u).split("&t=")[0] for u in exclude if u}
     scored = []
+    _now = time.time()
     for r in rows:
         if r["url"] in ex:
+            continue
+        # v5.4.3 CROSS-VIDEO REPEAT GUARD: skip clips used in last 7 days or already used 3+ times across 1000 videos!
+        if int(r.get("uses", 0)) >= 3:
+            continue
+        if float(r.get("last_used") or 0) > 0 and (_now - float(r.get("last_used"))) < 7 * 86400:
             continue
         tg = set(r.get("tags") or [])
         hit = len(tg & want)
@@ -130,6 +136,7 @@ def materialize(r):
                 return None
             item = {"kind": r.get("kind", "video"), "path": p, "url": r["url"], "ss": float(r.get("ss") or 0.0)}
         r["uses"] = int(r.get("uses", 0)) + 1
+        r["last_used"] = int(time.time())
         item.update(src=f"library ({r.get('src', '')[:20]})", credit=r.get("credit", ""), score=None, lib=True)
         return item
     except Exception as e:

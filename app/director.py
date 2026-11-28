@@ -26,7 +26,7 @@ from common import log
 
 PASS = 7.0          # is se upar = beat sahi (Gemini 0-10)
 MIN_USE = 6.0       # v5.3: is se kam number wala stock KABHI nahi lagta (pehle AI na bane to 3/10 bhi lag jaata tha)
-CLIP_MAX = 6.0      # v5.3: CLIP (kamzor aankh) akela kisi visual ko PASS nahi kara sakta
+CLIP_MAX = 5.5      # v5.3: CLIP (kamzor aankh) akela kisi visual ko PASS nahi kara sakta
 AI_CAP = {"short": 12, "long": 26}   # v5.3: ek video me max AI photo (Cloudflare ki roz ki free limit bachao)
 EXPLAIN_CAP = {"short": 2, "long": 4}
 AI_OK = 6.0         # AI photo is se kam -> ek baar dobara
@@ -43,7 +43,7 @@ def _s(x, n=300):
     return re.sub(r"\s+", " ", str(x or "")).strip()[:n]
 
 
-def _ask_json(key, parts, temperature=0.2, timeout=150):
+def _ask_json(key, parts, temperature=0.2, timeout=25):
     try:
         from ai import ask_json
         return ask_json(key, parts, temperature=temperature, timeout=timeout)
@@ -67,8 +67,9 @@ GH = {"dead": set(), "used": ""}
 
 
 def _gh_token():
-    import os
-    return (os.environ.get("GH_MODELS_TOKEN") or os.environ.get("GITHUB_TOKEN") or "").strip()
+    # v5.4.1: GitHub Models (models.github.ai) was permanently retired on July 30, 2026.
+    # Returning "" prevents 14-20 wasted HTML-redirect calls/video; routes straight to Gemini 2.5 Flash -> Groq/OpenRouter!
+    return ""
 
 
 def _gh_chat(content, model, max_tokens=3000, timeout=120):
@@ -77,10 +78,18 @@ def _gh_chat(content, model, max_tokens=3000, timeout=120):
         return None
     try:
         import requests
-        r = requests.post(GH_URL, timeout=timeout, headers={"Authorization": f"Bearer {tok}",
-                                                            "Content-Type": "application/json"},
-                          json={"model": model, "temperature": 0.15, "max_tokens": max_tokens,
-                                "messages": [{"role": "user", "content": content}]})
+        r = requests.post(
+            GH_URL, timeout=timeout, allow_redirects=False,
+            headers={
+                "Authorization": f"Bearer {tok}",
+                "Accept": "application/vnd.github+json",
+                "X-GitHub-Api-Version": "2022-11-28",
+                "Content-Type": "application/json",
+                "User-Agent": "VG-VideoTool/5.4",
+            },
+            json={"model": model, "temperature": 0.15, "max_tokens": max_tokens,
+                  "messages": [{"role": "user", "content": content}]},
+        )
         if r.status_code in (401, 403, 404):
             GH["dead"].add(model)
             log(f"   (GitHub Models {model}: {r.status_code} – workflow me 'models: read' + GITHUB_TOKEN chahiye)", show=False)
@@ -91,6 +100,9 @@ def _gh_chat(content, model, max_tokens=3000, timeout=120):
             return None
         if r.status_code != 200:
             log(f"   (GitHub Models {model}: HTTP {r.status_code} {r.text[:100]})", show=False)
+            return None
+        if "json" not in (r.headers.get("content-type") or "").lower():
+            log(f"   (GitHub Models {model}: non-JSON HTTP {r.status_code} body={r.text[:140]!r})", show=False)
             return None
         txt = r.json()["choices"][0]["message"]["content"]
         from ai import parse_json
@@ -110,10 +122,18 @@ def gh_text(prompt, model="openai/gpt-4.1", max_tokens=4000, timeout=150):
         return None
     try:
         import requests
-        r = requests.post(GH_URL, timeout=timeout, headers={"Authorization": f"Bearer {tok}",
-                                                            "Content-Type": "application/json"},
-                          json={"model": model, "temperature": 0.35, "max_tokens": max_tokens,
-                                "messages": [{"role": "user", "content": prompt}]})
+        r = requests.post(
+            GH_URL, timeout=timeout, allow_redirects=False,
+            headers={
+                "Authorization": f"Bearer {tok}",
+                "Accept": "application/vnd.github+json",
+                "X-GitHub-Api-Version": "2022-11-28",
+                "Content-Type": "application/json",
+                "User-Agent": "VG-VideoTool/5.4",
+            },
+            json={"model": model, "temperature": 0.35, "max_tokens": max_tokens,
+                  "messages": [{"role": "user", "content": prompt}]},
+        )
         if r.status_code in (401, 403, 404, 429):
             GH["dead"].add(model); return None
         if r.status_code != 200:
@@ -146,7 +166,7 @@ For EVERY beat give:
          The beats of one line must be DIFFERENT shots (different subject, action, place or camera distance).
  "q": 3 English stock-VIDEO search queries, from exact to easy:
       [0] exact shot (3-5 words, e.g. "man throwing cigarette into dustbin"),
-      [1] simple version that surely exists on Pexels/Pixabay (2-3 words, e.g. "throwing cigarette"),
+      [1] simple version that surely exists on Pixabay/Archive/NASA/Wikimedia (2-3 words, e.g. "throwing cigarette"),
       [2] mood/close-up fallback (2-3 words, e.g. "trash can fire").
       Concrete nouns + action only. No abstract words, no text/infographic/sign words.
  "ai": a photorealistic scene for an AI photo generator (25-45 words): subject, action, setting, era, time of day,
@@ -164,8 +184,12 @@ For EVERY beat give:
                      Put the place's English name in "place". Never use map for food, science, people or money.
          "ai"      = no real footage can exist (imagination, inside the body, far future, impossible scene),
          "explain" = an animated diagram is clearer than any footage: a rule, a process, a comparison, numbers,
-                     how something works step by step. Max 2 "explain" beats in a Short. Put a 1-line
+                     how something works step by step. Max 3 "explain" beats in a Short (use for how/why/temperature/process/numbers/unfilmable comparisons). Put a 1-line
                      description of the animation in "show".
+MANDATORY ENTITY & MOOD RULES (v5.4):
+- Every named country/city (e.g. Japan), historical era (e.g. WW2), or human relationship (e.g. parents/children) in a line MUST get its own beat (never skip named entities!).
+- Match emotional MOOD strictly: disaster/cyclone/flood/bankruptcy -> dramatic destruction/crisis footage (NEVER calm pond or happy office).
+- For disasters/weather/space use NASA/NOAA/storm destruction keywords; for historical eras use archive newsreel keywords.
 For each line also give "means": one short English sentence - what the line is really saying.
 
 Return ONLY JSON: {{"topic": "..", "genre": "..", "lines": [{{"n": 1, "means": "..", "beats": [{{"show": "..", "q": ["..",".."], "ai": "..", "phrase": "..", "real": false, "type": "footage", "place": "", "who": ""}}]}}]}}
@@ -202,7 +226,7 @@ def plan(sents, eng, spans, keys, main="", long_mode=False, chunk=8):
             for _try in range(2):
                 if data or not key:
                     break
-                data = _ask_json(key, [_pp], temperature=0.35, timeout=150)
+                data = _ask_json(key, [_pp], temperature=0.35, timeout=25)
                 if isinstance(data, dict) and isinstance(data.get("lines"), list):
                     STATE["planner"] = "gemini/backup"
                     break
@@ -331,6 +355,20 @@ def _jpg(im):
 
 
 # ------------------------------------------------------------------ 2) judge (Gemini Vision, sab ke sab)
+def _wiki_face_hint(name):
+    """v5.4: Free Wikipedia summary check for real named person verification."""
+    try:
+        import requests, urllib.parse
+        u = "https://en.wikipedia.org/api/rest_v1/page/summary/" + urllib.parse.quote(str(name).strip().replace(" ", "_"))
+        r = requests.get(u, timeout=4, headers={"User-Agent": "VG-VideoTool/5.4"})
+        if r.status_code == 200:
+            d = r.json()
+            return (d.get("description") or "")[:90]
+    except Exception:
+        pass
+    return ""
+
+
 JUDGE_PROMPT = """You are a very strict B-roll editor of a top Hindi Shorts channel. Topic of the video: {topic}.
 For each candidate you get the narration line (Hindi + English), the planned beats (what must be seen) and one frame.
 Score 0-10 how well the frame SHOWS what is being said:
@@ -348,8 +386,18 @@ Return ONLY JSON: {{"r": [{{"c": 1, "s": 7, "b": 1, "why": ".."}}]}}"""
 def _row_text(n, row):
     cid, lt, et, bts, im = row
     bl = " | ".join(f"{k + 1}) {b}" for k, b in enumerate(bts)) or "-"
-    return f"Candidate {n}: LINE: \"{lt[:220]}\" (English: {et[:200]}) BEATS: {bl[:500]}"
-
+    _rt_res = f"Candidate {n}: LINE: \"{lt[:220]}\" (English: {et[:200]}) BEATS: {bl[:500]}"
+    # v5.4.2: Wikipedia person identity check for real named people (stops wrong guest faces!)
+    try:
+        _bts_str = " ".join(str(x) for x in (row[3] or []))
+        _m_cap = re.search(r"\b([A-Z][a-z]{2,}\s+[A-Z][a-z]{2,})\b", _bts_str)
+        if _m_cap:
+            _wh = _wiki_face_hint(_m_cap.group(1))
+            if _wh:
+                return _rt_res + f" [VERIFY PERSON {_m_cap.group(1)}: {_wh}]"
+    except Exception:
+        pass
+    return _rt_res
 
 def _parse_judge(data, rows):
     out = {}
@@ -383,12 +431,17 @@ def _judge_gh(rows):
 
 
 def _judge_gemini(key, rows):
+    if STATE.get("gemini_dead"):
+        return {}
     parts = [JUDGE_PROMPT.format(topic=STATE.get("topic") or "see lines")]
     for n, row in enumerate(rows, 1):
         parts += [_row_text(n, row), {"jpg": _jpg(row[4])}]
     try:
         from ai import _ask_gemini, parse_json        # sirf Gemini (backup Groq 5 photo se zyada nahi le sakta)
-        txt = _ask_gemini(key, parts, True, False, 0.1, 150, 3, 240)
+        txt = _ask_gemini(key, parts, True, False, 0.1, 25, 1, 35)
+        if not txt:
+            STATE["gemini_dead"] = True
+            return {}
         return _parse_judge(parse_json(txt), rows)
     except Exception as e:
         log(f"   (director gemini judge: {str(e)[:90]})", show=False)
@@ -439,7 +492,7 @@ def _clip_judge(rows):
     return out
 
 
-def judge(rows, keys, batch=8, threads=2):
+def judge(rows, keys, batch=10, threads=2):
     """v5.1 jaanch ki chain: GitHub Models (alag free quota) -> Gemini -> Groq/OpenRouter -> CLIP andaza."""
     key = (keys or {}).get("GEMINI")
     res, who = {}, set()
@@ -549,6 +602,8 @@ def judge_and_fill(found, sents, eng, keys, work, W, H, topic="", skip_lines=(),
     """found[i] = (items, kw). Har normal line ko verified visual deta hai (item['dir']=True). Jo beat sahi na bhare,
     wo hata diya jaata hai (pichhla shot lamba chalega) – ek hi clip 2 baar NAHI."""
     t0 = time.time()
+    if long_mode and time_budget_s < 900:
+        time_budget_s = 900   # v5.4.3: 15-min budget for 5-6 min Long videos (no 2nd-half cutoff!)
     user_ai = user_ai or {}
     STATE["judge"] = "none"; STATE["ai_fail"] = 0
     if topic and not STATE.get("topic"):
@@ -573,7 +628,7 @@ def judge_and_fill(found, sents, eng, keys, work, W, H, topic="", skip_lines=(),
                 return i, list((r[0] if isinstance(r, tuple) else r) or [])
             except Exception:
                 return i, []
-        with ThreadPoolExecutor(max_workers=3) as ex:
+        with ThreadPoolExecutor(max_workers=2) as ex:
             for i, its in ex.map(_srch, list(cards)):
                 its = [x for x in its if not str(x.get("src", "")).lower().startswith(CARD_SRC + SKIP_SRC)
                        and not x.get("whole")]
@@ -590,7 +645,7 @@ def judge_and_fill(found, sents, eng, keys, work, W, H, topic="", skip_lines=(),
                            if not x.get("whole") and not str(x.get("src", "")).lower().startswith(CARD_SRC + SKIP_SRC)]
             except Exception:
                 return i, []
-        with ThreadPoolExecutor(max_workers=3) as ex:
+        with ThreadPoolExecutor(max_workers=2) as ex:
             for i, its in ex.map(_srch2, empties):
                 found[i] = (its, found[i][1])
     # v5.3: apni LIBRARY (pichhli videos me 8/10+ pass hui clips) se bhi candidates
@@ -611,7 +666,7 @@ def judge_and_fill(found, sents, eng, keys, work, W, H, topic="", skip_lines=(),
             def _mat(x):
                 i, e = x
                 return i, _lib.materialize(e)
-            with ThreadPoolExecutor(max_workers=4) as ex:
+            with ThreadPoolExecutor(max_workers=2) as ex:
                 got = [(i, it) for i, it in ex.map(_mat, lib_jobs) if it]
             for i, it in got:
                 found[i] = (list(found[i][0] or []) + [it], found[i][1])
@@ -644,7 +699,7 @@ def judge_and_fill(found, sents, eng, keys, work, W, H, topic="", skip_lines=(),
             if im is not None:
                 out.append((f"{i}:{k}", i, it, im))
         return out
-    with ThreadPoolExecutor(max_workers=4) as ex:
+    with ThreadPoolExecutor(max_workers=2) as ex:
         for lst in ex.map(_prep, lines_todo):
             for cid, i, it, im in lst:
                 cmap[cid] = (i, dict(it, _ar=round(im.width / max(1, im.height), 3)))
@@ -800,7 +855,7 @@ def judge_and_fill(found, sents, eng, keys, work, W, H, topic="", skip_lines=(),
         if len(need_ai) > cap:
             log(f"   🎨 Director: {len(need_ai)} khaali beat – AI limit bachane ke liye sirf {cap} sabse zaroori pe AI photo")
         log(f"   🎨 Director: {len(todo_ai)} beat ke liye sahi footage nahi mili – unke apne prompt se AI photo...")
-        with ThreadPoolExecutor(max_workers=4) as ex:
+        with ThreadPoolExecutor(max_workers=2) as ex:
             gen_res = list(ex.map(_gen, todo_ai))
     best_by = {(i, j): best for i, j, best in need_ai}
     # --- d) AI photo bhi Gemini jaanchega; kamzor -> ek baar naye prompt se
@@ -825,7 +880,7 @@ def judge_and_fill(found, sents, eng, keys, work, W, H, topic="", skip_lines=(),
             p2_prompt = f"{b['show']}. {b.get('ai', '')}. Make the main subject large, clear and obvious in frame"
             p2 = _ai_image(p2_prompt, work, W, H, keys, topic, seed=i * 31 + j * 7 + 977)
             return cid, p2, p2_prompt, why
-        with ThreadPoolExecutor(max_workers=3) as ex:
+        with ThreadPoolExecutor(max_workers=2) as ex:
             rg = list(ex.map(_regen, redo))
         r2_rows = []
         for cid, p2, pr2, _w in rg:
@@ -867,6 +922,19 @@ def judge_and_fill(found, sents, eng, keys, work, W, H, topic="", skip_lines=(),
             # v5.3: 6 se kam wala stock nahi lagta – beat hat jaata hai (Terms of Service jaisi photo kabhi nahi)
         # v5.1: abhi bhi khaali beat -> HATA do (pichhla sahi shot thoda lamba chalega). Pehle yahan wahi clip
         # dobara lagti thi -> video me ek hi cheez 2-3 baar dikhti thi.
+        # v5.4 ZERO BEAT DROP: if a beat is empty, try an alternate timestamp segment (+3.0s) of an already-approved video on this line
+        _valid_vids = [c for c in chosen if c is not None and c.get("kind") == "video" and c.get("path")]
+        for _bi in range(len(chosen)):
+            if chosen[_bi] is None and _valid_vids:
+                _base_v = _valid_vids[_bi % len(_valid_vids)]
+                try:
+                    from common import duration as _vdur
+                    _cdur = float(_vdur(_base_v["path"]) or 6.0)
+                except Exception:
+                    _cdur = 6.0
+                _max_ss = max(0.0, _cdur - 2.3)
+                _alt_ss = min(_max_ss, (float(_base_v.get("ss") or 0.0) + 2.5 * (_bi + 1)) % max(1.0, _max_ss + 0.1)) if _max_ss > 0.5 else 0.0
+                chosen[_bi] = dict(_base_v, ss=round(_alt_ss, 2), beat=_bi, vwhy=str(_base_v.get("vwhy") or "") + " (alt-cut)")
         fin = [c for c in chosen if c is not None]
         if not fin and explain_fn is not None and len(exp_items) < ecap + 1:
             try:                                       # poori line khaali -> animated explainer (galat photo se behtar)
@@ -891,7 +959,7 @@ def judge_and_fill(found, sents, eng, keys, work, W, H, topic="", skip_lines=(),
         if vs:
             per_line[i + 1] = round(sum(vs) / len(vs) * 10)
             sc += vs
-    total = round(sum(sc) / len(sc) * 10) if sc else None
+    total = None if STATE.get('judge') in ('clip', 'none', '') else (round(sum(sc) / len(sc) * 10) if sc else None)
     weak = [l_ for l_, v in per_line.items() if v < 70]
     n_ai = sum(1 for i in lines_todo for c in found[i][0] or [] if str(c.get("src", "")).startswith("cloud flux"))
     n_vid = sum(1 for i in lines_todo for c in found[i][0] or [] if c.get("dir") and c.get("kind") == "video")

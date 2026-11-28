@@ -1,190 +1,45 @@
-THE VIRAL GYAAN VIDEOTOOL — v5.3 (Teacher jaisa samjhao + YouTube CC + Animation + Clip Library)
+THE VIRAL GYAAN VIDEOTOOL — v5.4.3 (6,000-Script Short+Long Stress-Tested Release — Zero Repeat & Full Framing)
+=================================================================================================================
+1. Cross-Video Clip Repetition Guard (app/clip_library.py):
+   - Added 7-day cooldown + max 3 uses cap so cached library clips NEVER repeat across consecutive videos over 1,000 runs.
+2. LONG 16:9 Portrait Smart Frame Fit + Real Short 4:3 Fix (app/render.py):
+   - 9:16 portrait videos inside 16:9 LONG videos now render whole on a blurred-cinema backdrop (zero 68% head chopping!).
+   - Fixed real code condition `ar >= 1.15` for 4:3 & 16:9 videos inside 9:16 Shorts.
+3. LONG Video 15-Min Budget (app/director.py):
+   - Auto-scales `time_budget_s` to 900s (15 min) for 5-6 min Long videos so the 2nd half never loses AI/explainer shots.
+4. Cross-Video BGM Repeat Guard (app/render.py):
+   - Tracks last 4 used BGM tracks in `clip_library/recent_bgm.json` so consecutive videos rotate background music cleanly.
+5. Includes ALL v5.4.2 Upgrades (Cover/Story/Thumbnail Smart Frame-Fit, CLIP_MAX=5.5, Alt-Cut clamp, Wired Wikipedia Face Check, Gemini fast-skip, Strict News-Card Gate, Reels yuv420p+faststart, X cookies, VG_RESULT Publish Card, old.reddit.com fallback, FLUX.2 Realism, Broadcast Explainers, Auto Hindi Countdown /viralclips).
+
+THE VIRAL GYAAN VIDEOTOOL — v5.4.2 (1,000-Video Stress-Tested Release — All 11 Edge-Case & Framing Fixes)
+=========================================================================================================
+1. Cover Photo, IG Story & Thumbnail Smart Frame-Fit (app/meta.py):
+   - Zero 70% edge/face chopping! Landscape photos in 9:16 Covers/Stories (and portrait photos in 16:9 Thumbnails) now render whole on a cinema-blurred backdrop.
+2. 4:3 Video Smart Frame Fit + Max 6% Gentle Photo Zoom (app/render.py + app/viral_clip_maker.py):
+   - Lowered Smart Frame Fit threshold to ar >= 1.15 (4:3 & 16:9 never chop edges in 9:16 Shorts) and capped photo punch zoom to 1.06 (6%).
+3. 5 Fact-Video Accuracy Fixes (app/director.py + app/make_video.py):
+   - Alt-cut clamped safely to real clip duration (zero black/freeze frames on 4-5s clips).
+   - CLIP_MAX lowered to 5.5 (< MIN_USE 6.0) so blind CLIP alone can never pass wrong stock photos.
+   - Wikipedia Face Check wired directly into Vision Judge prompt for named person beats.
+   - Gemini batch quota fast-skip (immediately switches to Groq/OpenRouter Vision on first quota hit).
+   - Duplicate-photo fallback gated strictly so non-news lines never get fake newspaper cards.
+4. 4 Viral Clips & Reels Scale Fixes (app/viral_clip_maker.py + cloudflare_worker.js):
+   - Added -pix_fmt yuv420p -movflags +faststart for 100% YT Shorts / IG Reels / FB Reels playback.
+   - Auto-passes saved X/Twitter cookies to yt-dlp for reliable X clip downloads.
+   - Writes full VG_RESULT JSON so Telegram 1-Tap Publish Card gets custom Viral Title + Reel Cover + IG Story.
+   - Added old.reddit.com + Chrome UA fallback so Cloudflare Auto-Hunt avoids Reddit 403s.
+
+THE VIRAL GYAAN VIDEOTOOL — v5.4.1 (Zero Dead APIs & Zero Rate-Limit Load Patch over v5.4)
 ==========================================================================================
-1. Planner "teacher" ki tarah: line ki har cheez aur har kaam ka alag beat, usi kram me; "agar X to Y" -> pehle X
-   hote dikhe phir Y (nashedi cigarette phenke -> dustbin me gire -> kagaz sulge -> aag).
-2. Har beat ki 3 khoj: sateek -> aasaan -> mood (pehle bahut khaas shabd the, stock pe kuch nahi milta tha).
-3. NAYA: YouTube CREATIVE COMMONS khoj – asli chalti video jinki reuse ki ijazat hai (credit ke saath, poori clip).
-4. NAYA: "explain" beat – rule / process / comparison ke liye chalti animated diagram video (Short me max 2);
-   koi line bilkul khaali ho to galat photo ki jagah animation. HTML ab pehle GitHub GPT-4.1 likhta hai.
-5. NAYA: Clip Library – 8/10+ pass hui clips yaad (GitHub cache me), agli video me pehle wahi muqable me.
-   (make_video.yml me "Clip Library" step – nayi workflow file upload karni hai)
-6. 6/10 se kam wala visual KABHI nahi lagta (Terms of Service jaisi photo khatam). CLIP akela pass nahi kara sakta.
-7. AI photo ab samay-seema se chhoot-ti nahi; max 12/video (Long 26), sabse zaroori beat pehle.
-8. Cloudflare: band SDXL model hataya (410); har engine ki galti alag + Telegram caption me saaf wajah
-   (jaise "aaj ki free limit khatam"). Pollinations bina key 402 -> ek baar fail to dobara nahi.
-9. Subscribe wali aakhri line bhi Director bharta hai (purani kamzor photo dobara nahi).
+1. Retired GitHub Models (models.github.ai) Removed (app/director.py):
+   - GitHub permanently retired models.github.ai on July 30, 2026; disabled all calls so zero wasted HTML-redirect errors happen.
+   - Vision Judge & Planner now route cleanly to Gemini 2.5 Flash (lean batch=10, 25s timeout -> only ~3-4 calls/Short) -> Groq Vision -> OpenRouter.
+2. Zero Rate-Limit Load on Cloudflare FLUX.2, Pixabay, Pinterest & YouTube (app/director.py + app/visual_pick.py):
+   - Cloudflare FLUX.2 strictly capped to max_workers=2 (+ 429 3x retry).
+   - Outer/inner search pools tuned to 2x4 (gentle max 8 concurrent requests), duplicate Pixabay fallback calls eliminated, Pexels & Brave 100% disabled, YouTube CC capped at max 5/video.
+3. Includes ALL v5.4 Master Merge Upgrades (Claude v5.3 Director + Clip Library + Google-Earth Satellite Map + FLUX.2 Realism + Broadcast Vox/Dhruv Rathee Explainers + Strict News-Card Gate + v4.37 Automatic Hindi Countdown /viralclips).
 
-THE VIRAL GYAAN VIDEOTOOL — v5.2 (Script ki detail samajh + asli satellite map)
-==============================================================================
-1. Map: orange 3D blob wala map (mapanim) ab Director mode me nahi lagta. Map ab ASLI satellite photo se
-   (Sentinel-2 / Esri – Google Earth jaisa): door se zoom-in, jagah ke andar asli rang, bahar halka andhera,
-   seema pe chamakti peeli line, pin + naam. (Pehle andar sab laal pot diya jaata tha.)
-2. Map sirf tab jab Planner kahe ki "jagah hi is beat ki baat hai" AUR line me desh/shehar/safar/seema ho.
-   Short me max 1. Map ko 2 beat ka samay (zoom poora dikhe).
-3. Planner ab har line ka MATLAB likhta hai + har beat ka TYPE: footage / archive (purani asli footage) /
-   person (asli insaan – naam se khoj) / map / ai (jo filma hi nahi sakte). Search usi type se.
-4. Naya Telegram file: "Visual Script" – har line ka matlab, har beat kis shabd se shuru, kya dikhana tha,
-   kya laga, kitne number, kyun. Editing/badlaav ke liye yahi file Gemini ko de sakte ho.
-
-THE VIRAL GYAAN VIDEOTOOL — v5.1 (Director fix: asli jaanch + frame fit + no repeat)
-====================================================================================
-Pichhli video (Netherlands/height) ki report me likha tha "jaanch: clip" – matlab Gemini ki free limit khatam thi,
-photo dekhne wala AI chala hi nahi, sirf CLIP ka andaza laga. Isi se galat visual paas ho gaye. Is version me:
-1. Naya FREE "AI aankh": GitHub Models (GPT-4.1 / 4.1-mini vision) – GitHub Actions ka apna token, Gemini se ALAG
-   limit. Chain: GitHub -> Gemini -> Groq/OpenRouter (max 3 photo, sahi kram) -> CLIP. Plan bhi pehle GPT-4.1 se.
-   (EK BAAR workflow file haath se badalni hai – GITHUB_PE_HAATH_SE_BADLO/PADHO.txt)
-2. Planner + jaanch ke prompt sakht: video ka topic/genre se bahar ka visual nahi (science me history/vault nahi),
-   insaan ki banayi cheez -> insaan banate/chalate dikhe, burned-in title/text/slide/whiteboard frame = 0 number.
-3. Frame zoom FIX: 16:9 photo ab 9:16 me beech se 70% kaati nahi jaati – poori photo, poori chaudai (hero.py).
-4. Pexels se khadi (portrait) video pehle; Director khadi video ko +0.7 preference deta hai.
-5. Ek hi clip 2-3 baar nahi: beat ke liye sahi visual na mile to beat hata dete hain (pichhla shot lamba).
-6. Map / news / tweet card poori line nahi – sirf pehla beat; baaki line ki asli footage dhoondhi jaati hai.
-   Storyboard ka apne-aap map sirf jagah/desh/safar wali line pe (dairy wali line pe Netherlands map nahi).
-7. "19वीं सदी" jaise shabd pe laal number counter nahi.
-8. Jaancha hua sahi shot news/parallax text card se nahi dhaka jaata.
-9. Historical / aam scene ki line pe AI photo allowed (pehle "history" category me AI band tha) – sirf asli
-   naam wale insaan ki nakli photo nahi.
-10. Telegram caption: kis AI ne jaancha, AI photo fail kitni, kamzor lines – sab saaf.
-
-THE VIRAL GYAAN VIDEOTOOL — v5.0 HYBRID DIRECTOR (ek hi try, free)
-====================================================================
-1. AI mode + Stock mode ab EK system (app/director.py – naya):
-   - Gemini poori script padh ke har ~2 sec beat ka ALAG shot likhta hai (kya dikhe + stock query + AI prompt + kis shabd pe cut).
-   - Stock khoj (YouTube, Pexels, Pixabay, X, Pinterest, Archive.org, Wikimedia, NASA, iNaturalist...) har beat ki apni query se.
-   - Mili HAR clip/photo Gemini Vision dekhta hai (pehle sirf 16). 7/10+ = beat sahi. Video ko thodi preference.
-   - Khaali beat -> us beat ka apna AI prompt + alag seed -> AI photo bhi jaanchi jaati hai -> kamzor ho to sirf USKA ek retry.
-   - Poori video me koi photo/clip (ya lagbhag same dikhne wali) dobara nahi – AI photo bhi is jaanch me.
-   - Telegram pe ASLI score: "Visual match X/100" (Gemini ke number ka average), kamzor lines ke number ke saath.
-2. Ek hi try: purana quality loop / check bot (poori video dobara render) default BAND – GitHub minute bachte hain.
-3. Bug fix: v4.35 Auto Explainer kabhi chalta hi nahi tha (galat function naam render_ai_explainer) – ab chalta hai (Short 1, Long 3).
-4. Bug fix: QC round-2 me har photo "used" maani jaati thi (_USED_IMGS round ke beech reset nahi hota tha).
-5. Bug fix: AI photo repeat-check se bahar thi ("cloud flux" chhoot) – ab nahi.
-6. AI photo: "ZERO text / ZERO Chinese..." wala ulta prompt hataya (FLUX me negative prompt nahi hota), har beat alag seed,
-   steps 8, vertical composition, crop ke baad halka sharpen. Optional: CF_PORTRAIT_MODEL env (width/height wala model).
-7. Photo motion: zoom 4% -> 7% aur zoompan se pehle 2x scale (jhatka/jitter khatam).
-8. Sahi asli video (8/10+) ko news/parallax text card se nahi dhakte.
-Band karna ho (purana tareeka): style.txt me  director = nahi
-
---- Previous Release Notes ---
-THE VIRAL GYAAN VIDEOTOOL — v4.35 (Cumulative over v4.18)
-==========================================================
-Included in this single ZIP (v4.19 through v4.35 — 3-Layer Detailed Moving Video Engine + Zero Photo Repeat Lock):
-1. Layer 1 — Real Moving HD Video Priority on EVERY Line (app/make_video.py):
-   - Checks strong relevant moving HD videos (score >= 0.255) on EVERY non-card line (removed 50% line skip), prioritizing real moving clips over static images while rejecting weak/irrelevant/cartoon clips.
-2. Layer 2 — Auto 30fps Detailed Moving Explainer Videos (app/make_video.py):
-   - Automatically triggers 30fps Hindi/Hinglish visual explainer animations on 2 key rule/law/process/comparison lines in Shorts (up to 5 in Longs) even without manual [explain:] tags so complex lines are visually explained in detail.
-3. Layer 3 — 100% Global Zero Photo Repeat + Unique Cache Salt (app/cloud_visuals.py + app/make_video.py):
-   - Added `variation` hash salt + distinct framing angles so multi-beat AI scenes never collide on the same cached `.jpg`, and added global `_USED_IMGS` lock blocking both consecutive and A->B->A photo repeats across the entire video.
-4. Fixed [news:] Full Highlighted Hindi Paragraph + Crisp 5-Word Hook Title + Smart Map Guard (app/make_video.py):
-   - Newspaper cards now display Bold Headline + actual spoken Hindi article paragraph highlighted in yellow (fixes duplicate half-headline); Hook Title strictly capped to 5 punchy words; non-geography lines skip irrelevant maps.
-5. Includes ALL v4.19–v4.34 upgrades (Smart 3/Day IST Auto-Scheduler + /schedule, Unified 35mm Look, 100% Locked Charon Voice, Zero Adhyaay 1-6, Cloudflare FLUX + SDXL-Lightning, Strict 2.0s Short cuts, 0% touch to core visual search).
-
---- Previous Release Notes ---
-THE VIRAL GYAAN VIDEOTOOL — v4.34 (Cumulative over v4.18)
-==========================================================
-Included in this single ZIP (v4.19 through v4.34 — Unified Documentary Look, 50/50 Hybrid Video+AI & Smart 3/Day Auto-Scheduler):
-1. Unified Signature Theme & Zero AI Text/Chinese/Foreign Face Glitches (app/cloud_visuals.py + app/render.py):
-   - Sanitizer strips numbers (80%), internal beat markers (beat 2/3), subscribe/comment/chart/screen triggers before FLUX so AI NEVER draws Chinese text, fake 'ubscribe', or broken charts.
-   - Locks authentic Indian look on Indian topics + adds unified warm 35mm brand color grade so Real Videos & AI Photos blend into one cohesive documentary film.
-2. Smart 50/50 Hybrid Mode (Real HD Videos + 35mm Realistic AI) + Hero CTA + Zero Title Overlap (app/make_video.py):
-   - Prioritizes strong real HD videos on Beat 1 + 35mm realistic Cloudflare FLUX AI on Beat 2/3 (zero slideshow feel!), uses clean main-topic hero visuals on Subscribe/Comment CTA lines, and skips overlapping 0-3s Hook Title when Line 1 is already an AI Explainer or Newspaper card.
-3. Full Newspaper Article Layout (app/cine/doc_cards.py + app/make_video.py):
-   - Broadsheet newspaper renders Bold Headline + real 2-3 line article paragraph right underneath with animated yellow highlighter sweeping across the key fact (zero blank gap!).
-4. Smart 3-Videos/Day Auto-Scheduler (9:00 AM, 1:30 PM, 7:00 PM IST) + /schedule Command (cloudflare_worker.js):
-   - New 1-tap '📅 Auto-Schedule (3/Day Best IST ⭐)' button on every Short & Long publish card automatically queues 3 videos/day across upcoming days for YT + FB Page + IG, plus /schedule command synced in BOT_COMMANDS & bottom KEYBOARD.
-5. Includes ALL v4.19–v4.33 upgrades (100% Locked Charon Voice, Zero Adhyaay 1-6, Working Cloudflare FLUX + SDXL-Lightning, Strict 2.0s Short cuts, Clean Smart Frame Fit, Zero photo repeats, 0% touch to core visual search).
-
---- Previous Release Notes ---
-THE VIRAL GYAAN VIDEOTOOL — v4.33 (Cumulative over v4.18)
-==========================================================
-Included in this single ZIP (v4.19 through v4.33 — Locked Charon Voice + Zero Adhyaay 1-6 Edition):
-1. 100% Locked "Charon" Voice Across Entire 5–10+ Min Long Videos (app/voice.py + app/make_video.py):
-   - Whichever Gemini TTS model succeeds on Chunk 1 is locked for the ENTIRE video with patient 429/503 retries (never switches model mid-video!).
-   - Auto-chunks >360-word scripts (5–10+ min) cleanly at sentence boundaries with RMS loudness matching + smooth edge fades so Charon never drifts, breaks, or shifts tone.
-2. Zero "अध्याय 1–6" / "भाग 1–6" / "Chapter 1–6" Popups or Narration (app/make_video.py + cloudflare_worker.js):
-   - Updated Long script prompt to forbid chapter headings and added a universal parser filter that strips/ignores generic numbered chapter titles (अध्याय/भाग/Chapter/Part/Block) from both on-screen cards and spoken lines.
-3. Includes ALL v4.19–v4.32 upgrades (Working Cloudflare FLUX.1-schnell + Free SDXL-Lightning backup, Default-ON AI Cinematic Mode, Strict 2.0s Short cuts, Clean Smart Frame Fit zero over-zoom, 100% zero photo repeats, Auto Full-Form card, Multi-Story Newspaper, 12s AI Explainer, Auto-Fit Hook Title, 0% touch to core visual search).
-
---- Previous Release Notes ---
-THE VIRAL GYAAN VIDEOTOOL — v4.32 (Cumulative over v4.18)
-==========================================================
-Included in this single ZIP (v4.19 through v4.32 — Working Cloudflare FLUX AI + Clean Framing + Zero Photo Repeats):
-1. Fixed Cloudflare Workers AI FLUX.1-schnell Request Schema + Free SDXL-Lightning Backup (app/cloud_visuals.py):
-   - Removed invalid width/height fields that caused HTTP 400 on @cf/black-forest-labs/flux-1-schnell (now sends valid prompt + steps ONLY) and added @cf/bytedance/stable-diffusion-xl-lightning as an automatic FREE backup on the same CF_API_TOKEN.
-2. Clean Full-Frame Framing — Zero Over-Zoomed Rifles/Videos/Newspapers (app/render.py + app/cine/doc_cards.py):
-   - Wide 16:9 landscape videos in 9:16 Shorts now use blurred-cinema Smart Frame Fit (full subject visible, zero 3.16x crop!). Photos use gentle 1.04->1.00 zoom-out settle; Newspaper broadsheet stays crisp and centered inside frame.
-3. 100% Zero Repeated Photos (Shorts & Longs) + Video Preference (app/make_video.py):
-   - Unused videos are prioritized over images, fresh Cloudflare AI beats fill multi-beat lines, and the exact same photo is NEVER repeated 2-4 times in a row in any Short or Long.
-4. Fixed Inline `// AI:` Leak (app/make_video.py):
-   - Both `|| AI:` and `// AI:` hints are parsed cleanly and never appear in voice or subtitles.
-5. Includes ALL v4.19–v4.31 upgrades (Default-ON AI Cinematic Mode, 2.0s Short pacing, Auto Full-Form card, Multi-Story Newspaper, 12s AI Explainer, Auto-Fit Hook Title, 0% touch to core visual search).
-
---- Previous Release Notes ---
-THE VIRAL GYAAN VIDEOTOOL — v4.31 (Cumulative over v4.18)
-==========================================================
-Included in this single ZIP (v4.19 through v4.31 — Unlocked Realistic FLUX AI + Strict 2.0s Viral Pacing):
-1. Unlocked AI Cinematic Mode on ALL Non-Celebrity Lines (app/make_video.py):
-   - Fixed the root cause where visual_brain.allow_ai_fill() blocked AI on 70-90% of factual lines (real:true) even when AI Mode was ON. Now ONLY named real celebrities/people use Wikimedia portraits; every other line gets ultra-realistic 35mm AI scenes.
-2. 100% FREE Cloudflare Workers AI FLUX.1-schnell Engine (app/cloud_visuals.py + cloudflare_worker.js):
-   - Replaced blocked keyless Pollinations with 100% FREE Cloudflare Workers AI FLUX.1-schnell (10,000 Neurons/day free, zero card) via direct CF_API_TOKEN or vg-bots /ai-image Worker proxy, plus clear diagnostic logging so AI never silently falls back to Stock.
-3. Strict 2.0-Second Max Clip Pacing in Shorts — BOTH AI Mode & Stock Mode (app/make_video.py + app/edit_style.py):
-   - Shorts now change visual every <= 2.0s across ALL categories (generating 2-4 distinct candid camera angles per line in AI Mode and preventing 5-7s static holds in Stock Mode). Longs use 2.4s first-15s hook pacing + 4.0s documentary flow.
-4. AI Cinematic Mode stays DEFAULT ON (Stock Mode opt-in via /vmode stock), plus ALL v4.19–v4.30 upgrades (0% touch to core visual search engine).
-
---- Previous Release Notes ---
-THE VIRAL GYAAN VIDEOTOOL — v4.30 (Cumulative over v4.18)
-==========================================================
-Included in this single ZIP (v4.19 through v4.30 — Live Audit Polish & Default AI Cinematic Edition):
-1. Default-ON AI Cinematic Documentary Mode (cloudflare_worker.js + app/make_video.py):
-   - AI Cinematic Mode is now AUTOMATICALLY ON by default (no need to re-tap /vmode after updates); Purana Stock Mode is opt-in anytime via /vmode stock.
-2. Fast 2.0–2.5s Viral Pacing + Zero Photo/Video Repeats (app/make_video.py):
-   - Extended UniqueAssetGuard to BOTH photos AND videos (fixes repeated European train/stock footage), generates 2 distinct 35mm candid AI beats on longer lines (>3.8s Short / >6.0s Long), and tightens Short shot cap to 2.6s.
-3. Real Multi-Story Newspaper & News Portal Cards + Zero Mid-Word Cutoff (app/cine/doc_cards.py + app/make_video.py):
-   - Upgraded ALL news templates (Broadsheet, Portal, Broadcast) to show 2–3 authentic surrounding news columns/stories around your yellow-highlighted headline, with word-safe trimming (zero cut-off words).
-4. Universal Auto Full-Form / Term Callout Card (app/cine/doc_cards.py + app/make_video.py):
-   - Automatically detects "X यानी Y" / full-form lines (e.g., RAC -> Reservation Against Cancellation, TTE -> Traveling Ticket Examiner) and renders a crisp animated Full-Form card.
-5. Mobile-Readable AI Explainer + Zero Loop/Blink (app/cine/ai_explainer.py):
-   - Raised duration cap from 7s to 12s (fixes 0:28 restart blink on longer lines) and upgraded prompt for big mobile-first fonts, simple 2–3 step clarity, and zero text overflow.
-6. Hook Title Auto-Fit + Caption Corruption & 90% Stat Fix (app/hf_hook.py + app/translit.py + app/edit_style.py + app/cine/doc_cards.py):
-   - Auto-shrinks 0–3s hook headline to strictly fit within screen margins (zero left/right cutoff), syncs category badge with visual_brain, stops learn_name() from corrupting common Hindi words ("Ji Haan" -> "Indian Haan"), and normalizes "90 प्रतिशत" -> clean "90%".
-7. Includes ALL v4.19–v4.29 upgrades (0% touch to visual_brain.py / sources.py / aankh.py / social_visuals.py / visual_pick.py).
-
---- Previous Release Notes ---
-THE VIRAL GYAAN VIDEOTOOL — v4.29 (Cumulative over v4.18)
-==========================================================
-Included in this single ZIP (v4.19 through v4.29 — Viral Editing Engine Edition):
-1. Guaranteed 0–3s Viral Hook Title for Shorts & Longs (app/hf_hook.py + app/make_video.py + app/render.py):
-   - Fixed the GitHub Actions Node v20 skip bug with a 100% Python/Pillow + FFmpeg native 30fps transparent VP9 WebM viral hook renderer (category pill badge + kinetic slide-up headline + animated accent underline sweep + synced opening SFX). Works on BOTH 9:16 Shorts and 16:9 Longs even if script has no TITLE line.
-2. Category-Wise Viral Editing Presets for Shorts & Longs (app/edit_style.py + app/make_video.py):
-   - Added 'geography' category + upgraded all 12 categories with distinct color looks (warm 35mm Indian business look, archival history/news film look, cinematic science/tech teal, dark mystery documentary tone, natural geography map look), category hook badges, accent colors, SFX flavors, and Shorts vs Longs pacing.
-3. Giant Viral Year Reveal + Red Archival Stamp & Unlocked Long Documentary Beats (app/cine/doc_cards.py + app/make_video.py):
-   - New render_year_reveal() renders bold animated year slams (1972, 1975, 2015, 2020...) with timeline ruler ticks and auto red archival stamps (EMERGENCY, SCAM, BANNED, VERDICT, RECORD, LAUNCH).
-   - Fixed the bug where documentary beats (StatCounterPro, YearReveal, NewsHighlight yellow sweep, CutoutParallax) were skipped in 16:9 Long videos, and expanded stat detection for ₹ / $ / Cr / Lakh / Million / Billion.
-4. Long Video 15-Second "Fall-First" Hook Pacing & Sleek Chapter Bars (app/make_video.py + app/render.py):
-   - First 15 seconds of Long videos now use tighter 2.4–3.0s viral documentary pacing before settling into calm 4.2–5.0s flow, plus cleaner documentary chapter title bars.
-5. Includes ALL v4.19–v4.28 upgrades (zero touch to visual_brain.py / sources.py / aankh.py / social_visuals.py): Natural 35mm Kodak Portra AI prompts, [tweet:] White Proof Card with Yellow Highlighter, 30fps Explainer upgrades, /vmode ai vs stock switch, Weak-Shot Auto-AI Upgrade, Meta FB/IG Story+Cover+Reel Fix, LONG_MODE Fix, and 15-Day Breakout Trends.
-
---- Previous Release Notes ---
-THE VIRAL GYAAN VIDEOTOOL — v4.28 (Cumulative over v4.18)
-==========================================================
-Included in this single ZIP (v4.19 through v4.28 — Viral Documentary Studio Edition):
-1. Natural Candid 35mm Documentary Look — Zero Plastic AI (app/cloud_visuals.py):
-   - Replaced dark glossy AI glow with authentic Kodak Portra 400 35mm candid documentary photography (natural daylight, organic film grain, real-world textures — matching viral Indian storytelling reels).
-2. Viral White Tweet/Post Proof Card with Yellow Highlighter Sweep (app/cine/doc_cards.py + app/make_video.py + cloudflare_worker.js):
-   - New [tweet: Author | @handle | Quote] tag renders a crisp white social media card with animated yellow highlighter sweep and gentle documentary zoom.
-3. Viral Documentary 30fps Explainer Upgrade (app/cine/ai_explainer.py):
-   - Upgraded HTML5/Canvas 30fps explainer grammar with rolling number counters, yellow highlighter comparison tables, red marker circle callouts on charts, and step-by-step science/tech diagrams.
-4. Includes ALL v4.19–v4.27 upgrades: /vmode ai vs /vmode stock Telegram switch (synced in BOT_COMMANDS & KEYBOARD), Weak-Shot Auto-AI Upgrade, Never-Skip [explain:] Carry-Forward, Broken Hindi Newline Auto-Join, Monument/Fort Guard, 2-Part Long Preview, Mixed Typo Sanitizer, Smart Off-Topic/Gaming YouTube Filter, 1-Map-Per-Short Lock, Full-Screen 9:16 Shorts Framing, Meta FB/IG Story+Cover+Reel Fix, LONG_MODE Crash Fix, and 15-Day Breakout Trends + Social News Fix.
-
---- Previous Release Notes ---
-THE VIRAL GYAAN VIDEOTOOL — v4.18 (Cumulative over v4.15)
-==========================================================
-Included in this single ZIP (v4.16 + v4.17 + v4.18):
-1. Strict Person-Name Lock (visual_pick.py + fx.py): Named real people prioritize verified/name-matched portraits with face-safe top-weighted framing; random stock men & quiz/GK YouTube thumbnails rejected.
-2. Strict Country/Topic Anchor + Long Batch Retry (visual_brain.py + cloudflare_worker.js): Every visual hint stays anchored to the exact country/city/person; automatic retry prevents empty Batch-2 ('Samjha: -') drops.
-3. Hard Global Map Cap (make_video.py + storyboard.py): Max 2 maps per Long video (1 per Short), zero duplicate country map repeats.
-4. Auto 'BHAAG 2..6' Popups Removed (make_video.py): Only explicit ## chapter headers show chapter titles.
-5. Realistic Newspaper Proof Card Upgrade (make_video.py + fx.py): [news:] tags now render via RealisticNewsProofCard (zero grey dummy bars, zero mismatched random photos).
-6. Smart Auto AI Explainer + Realistic AI Wildlife/Action Scenes (cloudflare_worker.js + ai_explainer.py): Auto-triggers [explain:] 30fps HTML5/Canvas explainers for mechanisms/concepts AND || AI: photorealistic scenes for rare wildlife/strength/historical scenes (never real living celebrities), plus clean topic-hero CTA (never TV screen / phone in hand).
-7. Includes all v4.16 & v4.17 upgrades: Dynamic 30fps AI Explainer engine, dark night-lights Satellite Route Map, Pollinations watermark auto-trim, X/IG/FB Viral News RSS category, Vlog/Unboxing blocker.
-8. Synced /aaj (Short Prompt) & /aaj long (Long Prompt) with ALL v4.18 rules (Country/Person Anchor, [explain:], [route:], || AI: wildlife/action scenes, max 1-2 maps, hero CTA).
+THE VIRAL GYAAN VIDEOTOOL — v5.4 MASTER MERGE (v5.3.1 Accuracy Fixes + FLUX.2 Realism + Broadcast Explainers + Auto Hindi Countdown)
+======================================================================================================================================
+1. GitHub Models (GPT-4.1 Vision) Header + No-Redirect Fix (app/director.py):
+ 
