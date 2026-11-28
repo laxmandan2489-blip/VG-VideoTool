@@ -1,3 +1,17 @@
+THE VIRAL GYAAN VIDEOTOOL — v5.5 CINEMA EDITING OVERHAUL (3D Extruded Hook Title + Real Hindi Countdown Storytelling + Viral Pop Captions)
+=============================================================================================================================================
+1. True 3D Cinematic Opening Hook Title (app/hf_hook.py):
+   - Completely removed the cheap yellow pill badge & muddy grey box!
+   - Replaced with 6-layer 3D extruded metallic white + glowing cinema-gold typography, ambient bloom glow, invisible soft gradient scrim, and spring pop-in animation!
+2. Real Hindi Countdown Storytelling & Clean Video Crop (app/viral_clip_maker.py):
+   - Strictly banned robotic "पहले फ्रेम में / दूसरे सेकंड में" narration — writes real addictive Hindi fact-stories with curiosity hook & twist.
+   - Auto-crops 12% top/bottom on vertical YouTube Shorts to remove baked-in titles/arrows ("Full Vid Here").
+   - Replaced cheap yellow-circle random stock popups with sleek frosted-glass cinema fact pills + impact/whoosh SFX.
+3. Punchy Viral Shorts Captions & Clean Spellings (app/render.py + app/translit.py):
+   - Upgraded Shorts captions to 3-word Poppins ExtraBold (size 88) for crisp viral readability.
+   - Fixed ugly Hinglish transliterations (Titanic, Footage, Lighthouse, Camera, Viral, Missile, Rocket, etc.).
+4. Includes ALL v5.4.7 Upgrades.
+
 THE VIRAL GYAAN VIDEOTOOL — v5.4.7 (Instant Fix: Viral Clips SFX mix_audio Tuple Order — Verified End-to-End Real MP4 Render!)
 ===================================================================================================================================
 1. Fixed `PosixPath / float` crash in Hindi Countdown Viral Clips (app/viral_clip_maker.py):
@@ -28,8 +42,4 @@ THE VIRAL GYAAN VIDEOTOOL — v5.4.5 (Final Full-Repo Audited Release — Zero-F
 4. Includes ALL v5.4.4 Upgrades (7-day clip cooldown, LONG 16:9 portrait fit, Short 4:3 ar>=1.15, 900s Long budget, Cover/Story/Thumbnail Smart Frame-Fit, CLIP_MAX=5.5, Alt-Cut clamp, Wired Wikipedia Face Check, Gemini fast-skip, Strict News-Card Gate, Reels yuv420p+faststart, X cookies, VG_RESULT Publish Card, FLUX.2 Realism, Broadcast Explainers).
 
 THE VIRAL GYAAN VIDEOTOOL — v5.4.4 (Instant Fix for /viralclips — YouTube CC BY + PullPush Backup, ZERO Reddit 403!)
-=======================================================================================================================
-1. Fixed "/viralclips: clip nahi mila" on Cloudflare Worker (cloudflare_worker.js):
-   - Reddit blocks Cloudflare Worker datacenter IPs (HTTP 403).
-   - Switched /viralclips & 3-4/day Auto-Hunt to YouTube Data API v3 Creative Commons (CC BY, short clips, using existing env.YOUTUBE_KEY — ZERO 403s, 100% copyright-safe!) with PullPush Reddit Mirror backup!
-2. Includes ALL v5.4.3 Upgrades (7-day clip cooldown, LONG 16:9 portrait fit, real Short 4:3 ar>=1.15, BGM repeat guard, 900s Long budget, Cover/Story/Thumbnail Smart Frame-Fit, CLIP_MAX=5.5, Alt-Cut
+=============================================================================

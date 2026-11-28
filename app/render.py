@@ -535,10 +535,10 @@ def write_ass(sents, path, style, total, events=(), hook=None, cards=(), endscre
     if REF:
         # v3.1 REFERENCE (Emergency reel jaisa): Title Case Hinglish, phrase dheere-dheere khulta hai (jo bola wahi
         # dikhe), Poppins SemiBold + zaroori shabd ExtraBold peela / khatre wala laal, patla outline + naram shadow
-        capfont = "Mukta ExtraBold" if hindi else "Poppins SemiBold"
-        size = int(num(style, "caption_ref_size", 40, 140) if style.get("caption_ref_size") else 82) * (W / 1080 if W < H else 0.9)
+        capfont = "Mukta ExtraBold" if hindi else "Poppins ExtraBold"
+        size = int(num(style, "caption_ref_size", 40, 140) if style.get("caption_ref_size") else 88) * (W / 1080 if W < H else 0.9)
         size = int(size)
-        n = max(n, int(num(style, "caption_ref_shabd", 2, 6)) if style.get("caption_ref_shabd") else 4)
+        n = max(n, int(num(style, "caption_ref_shabd", 2, 5)) if style.get("caption_ref_shabd") else 3)
         pos = (num(style, "caption_ref_jagah", 0.5, 0.9) if style.get("caption_ref_jagah") else 0.745) if W < H else 0.82
     elif cf == "viral":
         capfont = "Mukta ExtraBold" if hindi else "Poppins ExtraBold"

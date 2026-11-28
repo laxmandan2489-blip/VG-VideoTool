@@ -72,6 +72,10 @@ OVERRIDE = {}      # v3.1: Gemini ka "roman" + entity naam (har video ke liye) �
 
 
 def word(w):
+    _FIX_EN = {'टाइटैनिक': 'Titanic', 'फुटेज': 'Footage', 'लाइटहाउस': 'Lighthouse', 'एंकर': 'Anchor', 'फ्रेम': 'Frame', 'सेकंड': 'Second', 'वीडियो': 'Video', 'कैमरा': 'Camera', 'मिसाइल': 'Missile', 'रॉकेट': 'Rocket', 'सैटेलाइट': 'Satellite', 'इंटरनेट': 'Internet', 'वायरल': 'Viral', 'चक्रवात': 'Cyclone', 'लाइफबोट': 'Lifeboat', 'चिमनी': 'Chimney', 'चिमनियां': 'Chimneys', 'शिप': 'Ship', 'जहाज़': 'Ship', 'जहाज': 'Ship', 'पुलिस': 'Police', 'ब्रेकिंग': 'Breaking', 'रिपोर्ट': 'Report', 'सीक्रेट': 'Secret'}
+    _w_clean = str(w or '').strip('।,.!?"\' ')
+    if _w_clean in _FIX_EN:
+        return _FIX_EN[_w_clean]
     core = re.sub(r"[।,!?.\"'“”‘’:;()\-]+$", "", w)
     tail = w[len(core):].replace("।", ".")
     if core in OVERRIDE:

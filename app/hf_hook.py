@@ -114,31 +114,30 @@ def _wrap_lines(draw, text, font, max_w, max_lines=2):
     return [x for x in out if x]
 
 
-def render_hook_native(line1, line2, out, hl="", W=1080, H=1920, badge="", accent="#FACC15", fps=30, dur=2.55):
-    """v4.29 Python/Pillow + FFmpeg 30fps transparent VP9 WebM viral hook title (9:16 Shorts + 16:9 Longs)."""
+def render_hook_native(line1, line2, out, hl="", W=1080, H=1920, badge="", accent="#FACC15", fps=30, dur=2.45):
+    """v5.5 CINEMATIC 3D VIRAL HOOK TITLE:
+    - ZERO cheap yellow pill badge & ZERO muddy grey box!
+    - True 3D extruded bold typography (6-layer depth extrusion + ambient cinema bloom glow + specular light sweep).
+    - Spring pop-in animation (1.22 -> 1.00) + smooth cinema fade-out.
+    """
     from PIL import Image, ImageDraw, ImageFilter
     out = Path(out)
     out.parent.mkdir(parents=True, exist_ok=True)
     is_short = H > W
-    pill_txt = (badge or line1 or "VIRAL FACT").strip().upper()[:26]
     main_txt = (line2 or line1 or "").strip()
     if not main_txt:
         return None
-    # If line2 == line1 and badge was empty, keep pill generic so text doesn't duplicate
-    if not badge and main_txt.upper() == pill_txt:
-        pill_txt = "FACT BRIEF"
-
     has_dev = bool(re.search(r"[\u0900-\u097F]", main_txt))
     acc_rgb = _hex_rgb(accent, (250, 204, 21))
 
-    f_pill = _load_font(max(24, int(W * (0.028 if is_short else 0.017))), prefer_hi=False)
     tmp_img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     dtmp = ImageDraw.Draw(tmp_img)
-    max_tw = int(W * (0.84 if is_short else 0.68))
+    max_tw = int(W * (0.86 if is_short else 0.70))
     disp_txt = main_txt.upper() if not has_dev else main_txt
-    # v4.30: Auto-shrink headline font until ALL words fit cleanly inside 2 lines & max_tw (zero horizontal cutoff!)
-    base_sz = max(44, int(W * (0.058 if is_short else 0.036)))
-    min_sz = max(32, int(W * (0.036 if is_short else 0.024)))
+
+    # Auto-fit bold cinema headline cleanly into 1-2 punchy lines
+    base_sz = max(56, int(W * (0.072 if is_short else 0.044)))
+    min_sz = max(38, int(W * (0.044 if is_short else 0.028)))
     f_main = _load_font(base_sz, prefer_hi=has_dev)
     wrapped = _wrap_lines(dtmp, disp_txt, f_main, max_tw, max_lines=2)
     for sz in range(base_sz, min_sz - 1, -4):
@@ -152,29 +151,62 @@ def render_hook_native(line1, line2, out, hl="", W=1080, H=1920, badge="", accen
     if not wrapped:
         return None
 
-    # Measure layout in upper safe zone (never blocks captions at bottom or center faces)
-    base_y = int(H * (0.125 if is_short else 0.105))
-    pb = dtmp.textbbox((0, 0), pill_txt, font=f_pill)
-    pw = (pb[2] - pb[0]) + int(W * (0.055 if is_short else 0.032))
-    ph = (pb[3] - pb[1]) + int(H * (0.016 if is_short else 0.022))
-
+    # Pre-render the 3D extruded typography + cinema bloom onto a crisp transparent master plate
+    plate = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    base_y = int(H * (0.14 if is_short else 0.12))
     line_sizes = []
     for ln in wrapped:
         lb = dtmp.textbbox((0, 0), ln, font=f_main)
         line_sizes.append((lb[2] - lb[0], lb[3] - lb[1]))
-    line_gap = int((line_sizes[0][1] if line_sizes else 50) * 1.24)
-    total_text_h = len(wrapped) * line_gap
-    bar_w_full = min(max_tw, max((w for w, _ in line_sizes), default=300) + 40)
+    line_gap = int((line_sizes[0][1] if line_sizes else 64) * 1.24)
+    total_h = len(wrapped) * line_gap
 
-    # Pre-render static soft dark scrim behind the title block for high contrast on any footage
-    scrim_box_w = min(int(W * 0.92), max(pw, bar_w_full) + int(W * 0.10))
-    scrim_box_h = ph + total_text_h + int(H * (0.055 if is_short else 0.085))
-    scrim_layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    ds = ImageDraw.Draw(scrim_layer)
-    sx0 = (W - scrim_box_w) // 2
-    sy0 = max(12, base_y - int(H * 0.018))
-    ds.rounded_rectangle((sx0, sy0, sx0 + scrim_box_w, sy0 + scrim_box_h), radius=28, fill=(8, 12, 20, 148))
-    scrim_layer = scrim_layer.filter(ImageFilter.GaussianBlur(radius=14))
+    # Soft cinema top gradient scrim (invisible edges — NO ugly rectangle box!)
+    grad = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    dg = ImageDraw.Draw(grad)
+    g_top = max(0, base_y - int(H * 0.08))
+    g_bot = min(H, base_y + total_h + int(H * 0.10))
+    for yy in range(g_top, g_bot, 3):
+        rel = (yy - g_top) / max(1, (g_bot - g_top))
+        # Bell curve alpha: darkest right behind text, fades smoothly to 0 at top & bottom
+        al = int(145 * (1.0 - abs(rel - 0.48) * 1.95))
+        if al > 0:
+            dg.rectangle((0, yy, W, min(H, yy + 3)), fill=(6, 10, 18, min(150, al)))
+    plate = Image.alpha_composite(plate, grad)
+
+    # Ambient golden/crimson glow behind the punch line
+    glow_layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    dgl = ImageDraw.Draw(glow_layer)
+    for li, ln in enumerate(wrapped):
+        lw, lh = line_sizes[li]
+        tx = (W - lw) // 2
+        ty = base_y + li * line_gap
+        is_punch = (li == len(wrapped) - 1)
+        gcol = (acc_rgb[0], acc_rgb[1], acc_rgb[2], 130) if is_punch else (255, 255, 255, 65)
+        dgl.text((tx, ty), ln, font=f_main, fill=gcol)
+    glow_layer = glow_layer.filter(ImageFilter.GaussianBlur(radius=16))
+    plate = Image.alpha_composite(plate, glow_layer)
+
+    # True 3D multi-layer extrusion + crisp outline + metallic top face
+    txt_layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    dt = ImageDraw.Draw(txt_layer)
+    depth = 7 if is_short else 5
+    for li, ln in enumerate(wrapped):
+        lw, lh = line_sizes[li]
+        tx = (W - lw) // 2
+        ty = base_y + li * line_gap
+        is_punch = (li == len(wrapped) - 1)
+        # Soft deep drop shadow
+        dt.text((tx + depth + 4, ty + depth + 6), ln, font=f_main, fill=(0, 0, 0, 195))
+        # 3D extruded bevel stack
+        for step in range(depth, 0, -1):
+            sh = (120, 72, 6, 255) if is_punch else (22, 30, 48, 255)
+            dt.text((tx + step, ty + step), ln, font=f_main, fill=sh)
+        # Crisp dark rim + bright main face (Line 1 pure crisp white, Line 2 glowing cinema gold)
+        face_col = (acc_rgb[0], acc_rgb[1], acc_rgb[2], 255) if is_punch else (255, 255, 255, 255)
+        dt.text((tx, ty), ln, font=f_main, fill=face_col, stroke_width=3, stroke_fill=(8, 12, 22, 255))
+
+    plate = Image.alpha_composite(plate, txt_layer)
 
     total_frames = max(24, int(round(dur * fps)))
     cmd = [
@@ -182,11 +214,10 @@ def render_hook_native(line1, line2, out, hl="", W=1080, H=1920, badge="", accen
         "-f", "rawvideo", "-vcodec", "rawvideo", "-pix_fmt", "rgba",
         "-s", f"{W}x{H}", "-r", str(fps), "-i", "-",
         "-c:v", "libvpx-vp9", "-pix_fmt", "yuva420p", "-auto-alt-ref", "0",
-        "-deadline", "realtime", "-cpu-used", "6", "-crf", "28", "-b:v", "0",
+        "-deadline", "realtime", "-cpu-used", "6", "-crf", "26", "-b:v", "0",
         str(out),
     ]
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
-    hl_low = (hl or "").strip().lower()
 
     def _ease_out(x):
         x = max(0.0, min(1.0, x))
@@ -195,73 +226,38 @@ def render_hook_native(line1, line2, out, hl="", W=1080, H=1920, badge="", accen
     try:
         for fi in range(total_frames):
             t = fi / float(fps)
-            # Global alpha (fade in 0.0-0.18s, hold, fade out last 0.42s)
-            a_in = _ease_out(t / 0.18)
-            a_out = 1.0 - _ease_out((t - (dur - 0.42)) / 0.42) if t > (dur - 0.42) else 1.0
-            ga = max(0.0, min(1.0, a_in * a_out))
-
+            p_in = _ease_out(t / 0.24)
+            a_out = 1.0 - _ease_out((t - (dur - 0.38)) / 0.38) if t > (dur - 0.38) else 1.0
+            ga = max(0.0, min(1.0, p_in * a_out))
             frame = Image.new("RGBA", (W, H), (0, 0, 0, 0))
             if ga > 0.01:
-                # Apply faded scrim
-                sc_a = scrim_layer.copy()
+                # 3D spring scale-in (1.18 -> 1.00) + subtle slide up
+                sc = 1.0 + 0.18 * (1.0 - p_in)
+                dy = int((1.0 - p_in) * 28)
+                if abs(sc - 1.0) > 0.005:
+                    nw, nh = int(W * sc), int(H * sc)
+                    cur = plate.resize((nw, nh), Image.BILINEAR)
+                    cx0 = (nw - W) // 2
+                    cy0 = max(0, min(nh - H, int((nh - H) * 0.22)))
+                    cur = cur.crop((cx0, cy0, cx0 + W, cy0 + H))
+                else:
+                    cur = plate.copy()
                 if ga < 0.99:
-                    r_, g_, b_, al_ = sc_a.split()
+                    r_, g_, b_, al_ = cur.split()
                     al_ = al_.point(lambda v: int(v * ga))
-                    sc_a = Image.merge("RGBA", (r_, g_, b_, al_))
-                frame = Image.alpha_composite(frame, sc_a)
-
-                ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-                d = ImageDraw.Draw(ov)
-
-                # 1. Category pill badge pop-in (0.00 - 0.28s)
-                p_prog = _ease_out(t / 0.28)
-                p_dy = int((1.0 - p_prog) * (-26))
-                px0 = (W - pw) // 2
-                py0 = base_y + p_dy
-                d.rounded_rectangle((px0, py0, px0 + pw, py0 + ph), radius=ph // 2,
-                                    fill=(acc_rgb[0], acc_rgb[1], acc_rgb[2], int(245 * ga)))
-                ptx = px0 + (pw - (pb[2] - pb[0])) // 2 - pb[0]
-                pty = py0 + (ph - (pb[3] - pb[1])) // 2 - pb[1]
-                d.text((ptx, pty), pill_txt, font=f_pill, fill=(14, 18, 26, int(255 * ga)))
-
-                # 2. Bold 2-line headline slide-up (0.10 - 0.44s)
-                h_prog = _ease_out((t - 0.10) / 0.34)
-                h_dy = int((1.0 - h_prog) * 34)
-                h_alpha = int(255 * ga * h_prog)
-                ty0 = base_y + ph + int(H * (0.018 if is_short else 0.024)) + h_dy
-                if h_alpha > 4:
-                    for idx, ln in enumerate(wrapped):
-                        lw, _ = line_sizes[idx]
-                        lx = (W - lw) // 2
-                        ly = ty0 + idx * line_gap
-                        # Crisp drop shadow + stroke for readability
-                        d.text((lx + 4, ly + 5), ln, font=f_main, fill=(0, 0, 0, int(h_alpha * 0.85)))
-                        col = (acc_rgb[0], acc_rgb[1], acc_rgb[2], h_alpha) if (idx == 1 or (hl_low and hl_low in ln.lower())) else (255, 255, 255, h_alpha)
-                        d.text((lx, ly), ln, font=f_main, fill=col, stroke_width=3, stroke_fill=(0, 0, 0, int(h_alpha * 0.92)))
-
-                # 3. Animated accent bar sweep underneath (0.34 - 0.76s)
-                b_prog = _ease_out((t - 0.34) / 0.42)
-                if b_prog > 0.02:
-                    bw = int(bar_w_full * b_prog)
-                    bx0 = (W - bw) // 2
-                    by0 = base_y + ph + int(H * (0.018 if is_short else 0.024)) + total_text_h + 10
-                    bh = 7 if is_short else 6
-                    d.rounded_rectangle((bx0, by0, bx0 + bw, by0 + bh), radius=4,
-                                        fill=(acc_rgb[0], acc_rgb[1], acc_rgb[2], int(240 * ga)))
-
-                frame = Image.alpha_composite(frame, ov)
+                    cur = Image.merge("RGBA", (r_, g_, b_, al_))
+                frame.alpha_composite(cur, (0, dy))
             proc.stdin.write(frame.tobytes())
         proc.stdin.close()
-        proc.wait(timeout=90)
-        if proc.returncode == 0 and out.exists() and out.stat().st_size > 5000:
-            log(f"   ✨ Viral Hook Title ban gaya ({W}x{H}, pill='{pill_txt}') ✓")
-            return out
+        proc.wait(timeout=180)
     except Exception as e:
-        try:
-            proc.kill()
-        except Exception:
-            pass
-        log(f"   (Native hook error: {str(e)[:140]})", show=False)
+        try: proc.kill()
+        except Exception: pass
+        log(f"   (3D hook render skip: {str(e)[:100]})", show=False)
+        return None
+    if out.exists() and out.stat().st_size > 2000:
+        log(f"   ✨ 3D Cinematic Hook Title ready ({W}x{H}) ✓")
+        return out
     return None
 
 

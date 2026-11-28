@@ -119,18 +119,17 @@ def _vision_script_from_clip(frames, title_hint, category_hint, keys):
     import requests
     gkey = (keys or {}).get("GEMINI") or os.environ.get("GEMINI_KEY") or ""
     prompt = (
-        "You are the lead Hindi scriptwriter for 'Hindi Countdown' & 'The Viral Gyaan' (10M+ subs style).\n"
-        "Look closely at these 6 chronological frames from a real viral video clip.\n"
-        f"Context hint: {title_hint or 'viral real-life incident'} | Category: {category_hint or 'general'}.\n"
-        "Write a thrilling, 100% accurate, frame-synced 40-50 second Hindi YouTube Short commentary script.\n"
-        "STRICT RULES:\n"
-        "1. Write 7 to 9 punchy Hindi (Devanagari) lines that describe EXACTLY what happens in these frames (start with a 2-second scroll-stopper hook like 'ज़रा ध्यान से देखिए...' or 'कैमरे में कैद हुआ यह चौंकाने वाला नज़ारा!').\n"
-        "2. End with a short 1-line CTA ('ऐसे ही चौंकाने वाले असली वीडियो देखने के लिए अभी सब्सक्राइब करें!').\n"
-        "3. Pick 2 to 3 concrete visual objects mentioned in the script (e.g., gold chain, pigeon, thief, police badge, camera, wild animal) for floating PNG cutout popups over the moving video.\n"
-        "4. Return STRICT JSON ONLY (no markdown):\n"
-        '{"title": "3-5 word Hindi hook title", "category": "animals|crime|science|news|history", '
-        '"lines": ["line 1...", "line 2..."], '
-        '"popups": [{"time_pct": 0.24, "label": "SHORT LABEL", "search": "2-3 English noun words"}, {"time_pct": 0.56, "label": "SHORT LABEL", "search": "2-3 English noun words"}]}'
+        f"You are India's #1 viral Hindi Shorts storyteller (Hindi Countdown / FactTechz / Dhruv Rathee style).\n"
+        f"Topic / Clip Title: {title_hint or 'viral moment'} | Category: {category_hint or 'facts'}\n"
+        f"Look at these video frames to understand the REAL subject/incident shown.\n"
+        f"Write an ADDICTIVE 35-48 second viral Hindi fact-story script (9 to 12 crisp, punchy Hindi lines, 7-11 words per line).\n"
+        f"STRICT RULES (NEVER BREAK THESE):\n"
+        f"1. NEVER say 'पहले फ्रेम में', 'दूसरे सेकंड में', 'तीसरे फ्रेम में', 'कैमरा ज़ूम करता है', or describe frame numbers!\n"
+        f"2. NEVER invent fake objects that aren't real (no fake belt buckles, no fake lighthouses!).\n"
+        f"3. Tell REAL, jaw-dropping facts & hidden details about the actual subject in the video (shocking hook in Line 1, curiosity buildup, real numbers/history/science twist, crisp ending).\n"
+        f"4. Write natural spoken Hindi (English digits like 1912, 2200, 90% — NEVER Devanagari digits).\n"
+        f"5. Return at most 2 SHORT fact-callout badges (2-4 Hindi words each, e.g. '1912 की असली फुटेज', 'सिर्फ 3 चिमनियां असली') ONLY for real key facts in your script (NO random object photos!).\n"
+        f'Return ONLY valid JSON: {{"title": "<4-5 word punchy Hindi/English hook title>", "lines": ["line 1...", ...], "popups": [{{"time_pct": 0.35, "label": "short fact badge"}}]}}'
     )
     if gkey and frames:
         parts = [{"text": prompt}]
@@ -194,76 +193,45 @@ def _vision_script_from_clip(frames, title_hint, category_hint, keys):
 
 
 def _make_popup_badge_png(search_q, label_txt, out_png, keys=None):
-    """Fetch clean real photo/illustration from Pixabay/Wikimedia and turn it into a crisp transparent circular
-    Hindi-Countdown-style floating PNG callout badge with glowing gold ring + label + red arrow!"""
-    import requests
+    """v5.5: Sleek frosted-glass cinema fact callout pill (ZERO cheap yellow-circle random stock photos!)."""
+    from PIL import Image, ImageDraw, ImageFont
     out_png = Path(out_png)
     out_png.parent.mkdir(parents=True, exist_ok=True)
-    img_obj = None
-    px_key = (keys or {}).get("PIXABAY") or os.environ.get("PIXABAY_KEY") or ""
-    if px_key and search_q:
-        try:
-            r = requests.get(
-                "https://pixabay.com/api/",
-                params={"key": px_key, "q": search_q[:60], "image_type": "all", "per_page": 5, "safesearch": "true"},
-                timeout=12,
-            )
-            if r.status_code == 200:
-                hits = r.json().get("hits") or []
-                for h in hits:
-                    u = h.get("webformatURL") or h.get("previewURL")
-                    if u:
-                        ir = requests.get(u, timeout=12)
-                        if ir.status_code == 200 and len(ir.content) > 4000:
-                            import io
-                            img_obj = Image.open(io.BytesIO(ir.content)).convert("RGBA")
-                            break
-        except Exception:
-            pass
+    txt = str(label_txt or search_q or "").strip()[:32]
+    if not txt:
+        txt = "असली फैक्ट"
 
-    BW, BH = 340, 390
-    canvas = Image.new("RGBA", (BW, BH), (0, 0, 0, 0))
-    d = ImageDraw.Draw(canvas)
-    cx, cy, rad = BW // 2, 162, 128
+    font = None
+    for fp in (
+        ASSETS / "fonts" / "Mukta-ExtraBold.ttf",
+        ASSETS / "fonts" / "Poppins-ExtraBold.ttf",
+        Path("/usr/share/fonts/truetype/noto/NotoSansDevanagari-Bold.ttf"),
+        Path("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"),
+    ):
+        if fp.exists():
+            try:
+                font = ImageFont.truetype(str(fp), 40)
+                break
+            except Exception:
+                pass
+    if font is None:
+        font = ImageFont.load_default()
 
-    # Soft drop shadow behind floating circular cutout
-    sh = Image.new("RGBA", (BW, BH), (0, 0, 0, 0))
-    sd = ImageDraw.Draw(sh)
-    sd.ellipse([cx - rad - 6, cy - rad + 8, cx + rad + 6, cy + rad + 20], fill=(0, 0, 0, 165))
-    sh = sh.filter(ImageFilter.GaussianBlur(12))
-    canvas = Image.alpha_composite(canvas, sh)
-    d = ImageDraw.Draw(canvas)
-
-    # Outer glowing gold documentary ring
-    d.ellipse([cx - rad - 8, cy - rad - 8, cx + rad + 8, cy + rad + 8], fill=(250, 204, 21, 255))
-    d.ellipse([cx - rad - 2, cy - rad - 2, cx + rad + 2, cy + rad + 2], fill=(16, 22, 34, 255))
-
-    if img_obj is not None:
-        iw, ih = img_obj.size
-        side = min(iw, ih)
-        crop = img_obj.crop(((iw - side) // 2, (ih - side) // 2, (iw + side) // 2, (ih + side) // 2)).resize((rad * 2, rad * 2), Image.LANCZOS)
-        mask = Image.new("L", (rad * 2, rad * 2), 0)
-        ImageDraw.Draw(mask).ellipse([0, 0, rad * 2, rad * 2], fill=255)
-        canvas.paste(crop, (cx - rad, cy - rad), mask)
-    else:
-        d.ellipse([cx - rad, cy - rad, cx + rad, cy + rad], fill=(24, 34, 52, 245))
-        d.ellipse([cx - 56, cy - 56, cx + 56, cy + 56], outline=(239, 68, 68, 255), width=10)
-
-    # Label pill underneath the floating circular PNG
-    lbl = str(label_txt or search_q or "HIGHLIGHT").strip().upper()[:18]
-    font_p = ASSETS / "fonts" / "Poppins-ExtraBold.ttf"
-    try:
-        fnt = ImageFont.truetype(str(font_p), 26) if font_p.exists() else ImageFont.load_default()
-    except Exception:
-        fnt = ImageFont.load_default()
-    tw = int(d.textlength(lbl, font=fnt))
-    pw = min(BW - 16, tw + 36)
-    px0 = (BW - pw) // 2
-    py0 = cy + rad + 16
-    d.rounded_rectangle([px0, py0, px0 + pw, py0 + 48], radius=24, fill=(239, 68, 68, 250), outline=(255, 255, 255, 230), width=2)
-    d.text((BW // 2, py0 + 24), lbl, font=fnt, fill=(255, 255, 255, 255), anchor="mm")
-
-    canvas.save(out_png, format="PNG")
+    tmp = Image.new("RGBA", (900, 140), (0, 0, 0, 0))
+    dt = ImageDraw.Draw(tmp)
+    bb = dt.textbbox((0, 0), txt, font=font)
+    tw, th = bb[2] - bb[0], bb[3] - bb[1]
+    W_p = min(860, max(280, tw + 96))
+    H_p = max(92, th + 42)
+    img = Image.new("RGBA", (W_p, H_p), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    d.rounded_rectangle((4, 4, W_p - 4, H_p - 4), radius=24, fill=(10, 15, 28, 215), outline=(250, 204, 21, 225), width=3)
+    d.rounded_rectangle((14, 18, 24, H_p - 18), radius=5, fill=(250, 204, 21, 255))
+    tx = 46 + max(0, (W_p - 64 - tw) // 2)
+    ty = (H_p - th) // 2 - 4
+    d.text((tx + 2, ty + 2), txt, font=font, fill=(0, 0, 0, 200))
+    d.text((tx, ty), txt, font=font, fill=(255, 255, 255, 255))
+    img.save(out_png, "PNG")
     return out_png
 
 
@@ -299,15 +267,15 @@ def run_viral_clip_pipeline(clip_url, title_hint, category_hint, style, keys, wo
 
     # 4. Build floating PNG cutout badges + SFX cues
     popup_files = []
-    sfx_events = [("whoosh", 0.08, 0.42)]
-    for pi, pop in enumerate(popups[:3]):
+    sfx_events = [("whoosh", 0.08, 0.45), ("impact", round(total * 0.48, 2), 0.38)]
+    for pi, pop in enumerate(popups[:2]):
         try:
             tpct = max(0.18, min(0.82, float(pop.get("time_pct") or (0.25 + pi * 0.25))))
             t_start = round(total * tpct, 2)
             t_end = round(min(total - 1.2, t_start + 3.2), 2)
             png_p = _make_popup_badge_png(pop.get("search", ""), pop.get("label", ""), work / f"popup_{pi}.png", keys=keys)
-            pos_x = "W-w-36" if (pi % 2 == 0) else "36"
-            pos_y = "240"
+            pos_x = "(W-w)/2"
+            pos_y = "320"
             popup_files.append((png_p, t_start, t_end, pos_x, pos_y))
             sfx_events.append(("ding", t_start, 0.40))
         except Exception as _pe:
@@ -349,8 +317,9 @@ def run_viral_clip_pipeline(clip_url, title_hint, category_hint, style, keys, wo
         )
     else:
         base_f = (
-            f"[0:v]setpts=PTS-STARTPTS,fps={render.FPS},scale={W}:{H}:force_original_aspect_ratio=increase,"
-            f"crop={W}:{H},eq=contrast=1.06:saturation=1.08,vignette=angle=PI/5[v0]"
+            f"[0:v]setpts=PTS-STARTPTS,fps={render.FPS},crop=iw:ih*0.76:0:ih*0.12,"
+            f"scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,"
+            f"crop={W}:{H},eq=contrast=1.08:saturation=1.10,vignette=angle=PI/5[v0]"
         )
 
     inputs = ["-stream_loop", "-1", "-i", str(raw_clip), "-i", str(audio_mix)]
