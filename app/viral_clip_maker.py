@@ -22,35 +22,64 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 from common import ASSETS, OUT, TOOL, WORK, duration, log, run, yes
 
 
-def _download_viral_clip(url, out_mp4):
-    """Download raw viral clip cleanly via yt-dlp (muted later for 100% copyright safety)."""
+def _download_viral_clip(url, out_mp4, keys=None, fallback_query=""):
+    """v5.4.6: Download raw viral clip via yt-dlp using cookie_jar (YT_COOKIES/X_COOKIES/YTDLP_PROXY) + player_client fallback + Pixabay HD backup."""
     out_mp4 = Path(out_mp4)
     out_mp4.parent.mkdir(parents=True, exist_ok=True)
     if out_mp4.exists() and out_mp4.stat().st_size > 20000:
         return _trim_55s(out_mp4)
-    _ck_args = []
-    for _ck_nm in ("x_cookies.txt", "cookies.txt", "youtube_cookies.txt"):
-        _ck_p = TOOL / _ck_nm
-        if _ck_p.exists() and _ck_p.stat().st_size > 20:
-            _ck_args = ["--cookies", str(_ck_p)]
-            break
-    cmd = [
-        "yt-dlp", "--no-playlist", "--no-warnings", *_ck_args,
-        "-f", "bestvideo[height<=1080][ext=mp4]+bestaudio[ext=m4a]/best[height<=1080][ext=mp4]/best",
-        "--merge-output-format", "mp4",
-        "-o", str(out_mp4),
-        url,
+
+    kind = "x" if any(d in str(url).lower() for d in ("x.com", "twitter.com")) else "youtube"
+    cj_args = []
+    try:
+        import cookie_jar
+        cj_args = list(cookie_jar.args(kind) or [])
+    except Exception:
+        cj_args = []
+
+    attempts = [
+        cj_args,
+        cj_args + ["--extractor-args", "youtube:player_client=tv_embedded,android_vr,ios"],
+        ["--extractor-args", "youtube:player_client=tv_embedded,ios"],
     ]
-    r = subprocess.run(cmd, capture_output=True, text=True, timeout=120)
-    if out_mp4.exists() and out_mp4.stat().st_size > 20000:
-        return _trim_55s(out_mp4)
-    # Fallback: check if yt-dlp wrote .mkv/.webm with same stem
-    for cand in out_mp4.parent.glob(out_mp4.stem + ".*"):
-        if cand.stat().st_size > 20000:
-            run(["ffmpeg", "-y", "-v", "error", "-i", str(cand), "-c:v", "libx264", "-preset", "veryfast", "-an", str(out_mp4)])
+    last_err = ""
+    for extra_args in attempts:
+        cmd = [
+            "yt-dlp", "--no-playlist", "--no-warnings", *extra_args,
+            "-f", "bestvideo[height<=1080][ext=mp4]+bestaudio[ext=m4a]/best[height<=1080][ext=mp4]/best",
+            "--merge-output-format", "mp4",
+            "-o", str(out_mp4),
+            url,
+        ]
+        try:
+            r = subprocess.run(cmd, capture_output=True, text=True, timeout=120)
             if out_mp4.exists() and out_mp4.stat().st_size > 20000:
                 return _trim_55s(out_mp4)
-    raise RuntimeError(f"Viral clip download failed: {(r.stderr or '')[:180]}")
+            for cand in out_mp4.parent.glob(out_mp4.stem + ".*"):
+                if cand.stat().st_size > 20000:
+                    run(["ffmpeg", "-y", "-v", "error", "-i", str(cand), "-c:v", "libx264", "-preset", "veryfast", "-an", str(out_mp4)])
+                    if out_mp4.exists() and out_mp4.stat().st_size > 20000:
+                        return _trim_55s(out_mp4)
+            last_err = (r.stderr or r.stdout or "")[:200]
+        except Exception as _e:
+            last_err = str(_e)[:200]
+
+    # Zero-crash backup: if YouTube cookies expired/bot-blocked, fetch real moving HD video from Pixabay!
+    pkey = (keys or {}).get("PIXABAY") or os.environ.get("PIXABAY_KEY") or ""
+    if pkey and fallback_query:
+        try:
+            import sources
+            vids = sources.pixabay_videos(fallback_query, pkey) or sources.pixabay_videos("wildlife amazing nature", pkey)
+            for v in vids[:3]:
+                p = sources.download(v)
+                if p and Path(p).exists() and Path(p).stat().st_size > 20000:
+                    import shutil as _sh
+                    _sh.copy2(p, out_mp4)
+                    log(f"   ⚠️ YouTube bot-check aaya — Pixabay HD moving video backup use kiya ✓")
+                    return _trim_55s(out_mp4)
+        except Exception:
+            pass
+    raise RuntimeError(f"Viral clip download failed: {last_err}")
 
 
 def _trim_55s(mp4_path):
@@ -248,7 +277,7 @@ def run_viral_clip_pipeline(clip_url, title_hint, category_hint, style, keys, wo
     log(f"🔥 Hindi Countdown Mode shuru! Clip: {clip_url[:70]}")
 
     # 1. Download raw viral clip (muted for 100% copyright safety)
-    raw_clip = _download_viral_clip(clip_url, work / "viral_raw.mp4")
+    raw_clip = _download_viral_clip(clip_url, work / "viral_raw.mp4", keys=keys, fallback_query=(title_hint or category_hint or "amazing moment"))
     clip_dur = max(3.0, float(duration(raw_clip) or 15.0))
     log(f"   ✓ Raw viral clip ready ({clip_dur:.1f}s, original audio muted)")
 

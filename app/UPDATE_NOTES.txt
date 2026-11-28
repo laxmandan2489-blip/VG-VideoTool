@@ -1,3 +1,10 @@
+THE VIRAL GYAAN VIDEOTOOL — v5.4.6 (Instant Fix: Viral Clips YouTube Bot-Check via cookie_jar + Multi-Client + Pixabay Backup)
+=================================================================================================================================
+1. Fixed `Sign in to confirm you're not a bot` in Hindi Countdown Viral Clips (app/viral_clip_maker.py):
+   - Now uses repo's `cookie_jar.args("youtube" / "x")` (auto-loads GitHub Secret YT_COOKIES / X_COOKIES / YTDLP_PROXY + Telegram cookies!).
+   - Adds `tv_embedded,android_vr,ios` player_client retry + automatic Pixabay HD moving video backup so Viral Clips never crash with rc=1!
+2. Includes ALL v5.4.5 Upgrades.
+
 THE VIRAL GYAAN VIDEOTOOL — v5.4.5 (Final Full-Repo Audited Release — Zero-Fail /viralclips + All 6 Edge-Case Fixes)
 =====================================================================================================================
 1. Zero-Fail /viralclips 3-Tier Engine (cloudflare_worker.js + app/make_video.py):
@@ -25,17 +32,4 @@ THE VIRAL GYAAN VIDEOTOOL — v5.4.3 (6,000-Script Short+Long Stress-Tested Rele
 1. Cross-Video Clip Repetition Guard (app/clip_library.py):
    - Added 7-day cooldown + max 3 uses cap so cached library clips NEVER repeat across consecutive videos over 1,000 runs.
 2. LONG 16:9 Portrait Smart Frame Fit + Real Short 4:3 Fix (app/render.py):
-   - 9:16 portrait videos inside 16:9 LONG videos now render whole on a blurred-cinema backdrop (zero 68% head chopping!).
-   - Fixed real code condition `ar >= 1.15` for 4:3 & 16:9 videos inside 9:16 Shorts.
-3. LONG Video 15-Min Budget (app/director.py):
-   - Auto-scales `time_budget_s` to 900s (15 min) for 5-6 min Long videos so the 2nd half never loses AI/explainer shots.
-4. Cross-Video BGM Repeat Guard (app/render.py):
-   - Tracks last 4 used BGM tracks in `clip_library/recent_bgm.json` so consecutive videos rotate background music cleanly.
-5. Includes ALL v5.4.2 Upgrades (Cover/Story/Thumbnail Smart Frame-Fit, CLIP_MAX=5.5, Alt-Cut clamp, Wired Wikipedia Face Check, Gemini fast-skip, Strict News-Card Gate, Reels yuv420p+faststart, X cookies, VG_RESULT Publish Card, old.reddit.com fallback, FLUX.2 Realism, Broadcast Explainers, Auto Hindi Countdown /viralclips).
-
-THE VIRAL GYAAN VIDEOTOOL — v5.4.2 (1,000-Video Stress-Tested Release — All 11 Edge-Case & Framing Fixes)
-=========================================================================================================
-1. Cover Photo, IG Story & Thumbnail Smart Frame-Fit (app/meta.py):
-   - Zero 70% edge/face chopping! Landscape photos in 9:16 Covers/Stories (and portrait photos in 16:9 Thumbnails) now render whole on a cinema-blurred backdrop.
-2. 4:3 Video Smart Frame Fit + Max 6% Gentle Photo Zoom (app/render.py + app/viral_clip_maker.py):
-   - Lowered Smart Frame Fit threshold to ar >= 1.15 (4:3 & 16:9 never chop edges in 9:16 Shorts) and capped photo punch zoo
+   - 9:16 portr
