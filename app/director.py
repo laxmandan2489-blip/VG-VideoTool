@@ -30,7 +30,7 @@ CLIP_MAX = 5.5      # v5.3: CLIP (kamzor aankh) akela kisi visual ko PASS nahi k
 AI_CAP = {"short": 12, "long": 26}   # v5.3: ek video me max AI photo (Cloudflare ki roz ki free limit bachao)
 EXPLAIN_CAP = {"short": 2, "long": 4}
 AI_OK = 6.0         # AI photo is se kam -> ek baar dobara
-VIDEO_BONUS = 0.6   # barabar ho to chalti video, photo se pehle
+VIDEO_BONUS = 1.1   # barabar ho to chalti video, photo se pehle
 STATE = {"on": False, "beats": {}, "lock": {}, "report": {}, "judge": "none", "planner": "rules", "ai_fail": 0}
 _LOCK = threading.Lock()
 
@@ -745,9 +745,17 @@ def judge_and_fill(found, sents, eng, keys, work, W, H, topic="", skip_lines=(),
     ecap = EXPLAIN_CAP["long" if long_mode else "short"]
     if explain_fn is not None and ecap > 0:
         ej = []
+        _CTA_BAN_RE = re.compile(r"(सब्सक्राइब|subscribe|फॉलो|follow|अगली\s*वीडियो|लाइक\s*करें|कमेंट\s*करें|comment|channel)", re.I)
+        _OBJ_COUNT_RE = re.compile(r"\b\d+\s*(फ्रिगेट|फ्रिगेट्स|जहाज|युद्धपोत|मिसाइल|विमान|टैंक|ships?|frigates?|warships?|planes?|tanks?|missiles?)\b", re.I)
+        _TRUE_EXP_RE = re.compile(r"(कैसे|तुलना|बनाम|vs|फ़र्क|अंतर|प्रक्रिया|नियम|कानून|डेटा|प्रतिशत|%|टाइमलाइन|timeline|compare|process|how\s+it\s+works|step)", re.I)
         for i in lines_todo:
             if i in cards:
                 continue
+            _l_raw = _line_text(sents[i])
+            if _CTA_BAN_RE.search(_l_raw) or i >= len(sents) - 1:
+                continue   # v6.1: NEVER draw cartoon HTML5 Subscribe/Outro animations!
+            if _OBJ_COUNT_RE.search(_l_raw) and not _TRUE_EXP_RE.search(_l_raw):
+                continue   # v6.1: NEVER draw MS-Paint cartoon ships/objects in HTML5 Canvas!
             for j, b in enumerate(STATE["beats"].get(i) or []):
                 if b.get("type") == "explain" and (i, j) not in map_items:
                     ej.append((i, j)); break
@@ -936,7 +944,9 @@ def judge_and_fill(found, sents, eng, keys, work, W, H, topic="", skip_lines=(),
                 _alt_ss = min(_max_ss, (float(_base_v.get("ss") or 0.0) + 2.5 * (_bi + 1)) % max(1.0, _max_ss + 0.1)) if _max_ss > 0.5 else 0.0
                 chosen[_bi] = dict(_base_v, ss=round(_alt_ss, 2), beat=_bi, vwhy=str(_base_v.get("vwhy") or "") + " (alt-cut)")
         fin = [c for c in chosen if c is not None]
-        if not fin and explain_fn is not None and len(exp_items) < ecap + 1:
+        _l_fb = _line_text(sents[i])
+        _is_cta_fb = (i >= len(sents) - 1) or bool(re.search(r"(सब्सक्राइब|subscribe|फॉलो|follow|अगली\s*वीडियो|लाइक|कमेंट)", _l_fb, re.I))
+        if not fin and not _is_cta_fb and explain_fn is not None and len(exp_items) < ecap + 1:
             try:                                       # poori line khaali -> animated explainer (galat photo se behtar)
                 dur = (float(spans[i][1]) - float(spans[i][0]) + 0.3) if spans else 4.0
                 out = Path(work) / "shots" / f"dexp_{i:02d}_all.mp4"

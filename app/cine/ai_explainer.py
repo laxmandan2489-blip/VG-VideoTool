@@ -142,7 +142,7 @@ class _CDPClient:
 
 
 # ------------------------------------------------------------------ AI Dynamic HTML5 Motion-Graphics Generator
-_SYSTEM_PROMPT = """You are a Senior Broadcast Motion-Graphics Director for Dhruv Rathee, Vox, Fern, and MagnatesMedia.
+_SYSTEM_PROMPT = """You are a Senior Broadcast Motion-Graphics Director for Nitish Rajput, Dhruv Rathee, Vox, and MagnatesMedia.
 Write a COMPLETE, SELF-CONTAINED HTML5 file that renders a CINEMA-GRADE, VISUALLY RICH 30fps animated documentary explainer for the given scene.
 
 STRICT TECHNICAL REQUIREMENTS:
@@ -153,13 +153,15 @@ STRICT TECHNICAL REQUIREMENTS:
    where `t` is elapsed time in seconds from `0.0` to `{DUR:.2f}`.
    Every call to `window.renderAt(t)` MUST immediately redraw the entire {W}x{H} canvas/SVG for timestamp `t` (NO requestAnimationFrame dependency!). Also call `window.renderAt(0)` once on load.
 4. PREMIUM BROADCAST DOCUMENTARY DESIGN (STRICT BAN ON CHEAP TEXT-ONLY BOXES!):
-   - NEVER draw boring stacked plain text boxes or cheap HTML card lists!
-   - MANDATORY VISUAL HERO DIAGRAM (AT LEAST 60% OF THE VISUAL AREA):
-     * Draw a genuine, detailed, multi-part animated vector/Canvas ILLUSTRATION that visually SHOWS the concept in motion:
-       - Mechanisms / Vehicles / Tech / Science: animated schematic cutaway, moving gears/pistons/signals, glowing flowing energy/data particles along Bezier pipes, pulsing callout rings.
-       - Tax / Money / Business / Fines: animated balance scale tilting, coin/rupee stacks rising/splitting into tax vs savings buckets, sleek animated bar/area graph with glowing red/gold highlight ring and smooth rolling counter.
-       - Law / Rules / Bans / Investigations: animated magnifying glass sweeping across an editorial paper dossier, red ink stamp slamming down with micro-shake, shield/lock snapping shut, timeline rail sliding across milestones.
-       - Comparisons (Before vs After / A vs B): crisp split-stage visual with two custom illustrated icons, animated meter bars racing side-by-side, and bold badge pop-in.
+   - NEVER draw boring stacked plain text boxes, cheap cartoon silhouettes (no cartoon ships, flags, people, animals, or YouTube subscribe buttons!), or overlapping text labels!
+   - ONLY render sleek Nitish Rajput editorial motion graphics (crisp data charts, horizontal timeline scrubbers, split-screen emerald vs crimson comparisons, and dark geopolitical route maps).
+   - MANDATORY VISUAL HERO DIAGRAM (NITISH RAJPUT / VOX DOCUMENTARY STANDARD — AT LEAST 60% OF VISUAL AREA):
+     * STRICT FACTUAL ACCURACY LOCK: Display ONLY numbers, dates, names, and claims explicitly present in the narration/scene description — NEVER invent fake percentages, fake rupee/dollar figures, or fake dates!
+     * Draw a genuine, detailed, multi-part animated vector/Canvas ILLUSTRATION tailored to the scene:
+       - Geopolitics / Geography / Routes: dark desaturated map silhouette with glowing crimson dashed route line, pulsing location pins, and clean distance/border callout tag.
+       - Comparisons / Decisions / Policy (A vs B or 3 Options): crisp Nitish Rajput split-screen (emerald checkmark vs crimson cross) OR 3-option dark slate cards connected by animated glowing dashed arrows.
+       - Timelines / History / Investigations: animated bottom horizontal timeline scrubber rail with tick marks and glowing active year node + editorial torn-paper dossier card with yellow highlighter sweep & hand-drawn red circle.
+       - Mechanisms / Tech / Science / Finance: animated schematic cutaway, moving signals/data particles along Bezier paths, or sleek bar/line chart with rolling counter and glowing red highlight ring.
    - CINEMATIC LIGHTING & DEPTH (VOX / FERN / DHRUV RATHEE LOOK):
      * Rich deep editorial slate backdrop (#0a0f1c -> #060911) with soft radial studio spotlight, ultra-subtle 28px drafting grid (rgba(255,255,255,0.04)), layered glass/paper panels with crisp 1.5px rim light and soft shadows, and warm documentary gold (#FACC15), crisp emerald (#22C55E), and alert red (#EF4444) focal accents.
      * Smooth cubic ease-out & subtle camera drift/zoom so EVERY frame feels alive like After Effects!

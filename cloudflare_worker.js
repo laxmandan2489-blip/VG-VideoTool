@@ -301,7 +301,7 @@ export default {
     if (tl === "/start" || tl === "/menu") {
       await tgApi(env, "setMyCommands", { commands: BOT_COMMANDS });
       await tgReply(env.TG_TOKEN, chatId,
-        "☁️ VideoTool Cloud v5.5 (FLUX.2 Realism + Auto Hindi Countdown Viral Clips) LIVE hai!\n✅ Short/Long alag Trends, Influencer category, Full-Screen Shorts aur Realistic Newspaper sab active hain:", true);
+        "☁️ VideoTool Cloud v6.1 (Nitish Rajput Facts Short+Long + True Hindi Countdown Viral Clips) LIVE hai!\n✅ Short/Long alag Trends, Influencer category, Full-Screen Shorts aur Realistic Newspaper sab active hain:", true);
       return new Response("ok", { status: 200 });
     }
     if (tl === "/guide" || text.includes("/guide")) {
@@ -3306,7 +3306,7 @@ async function handleViralClipsCommand(env, chatId) {
   const { st } = await readViralClipsState(env);
   const autoBadge = st.enabled ? `🟢 ON (${st.today_count}/${st.daily_limit} aaj)` : "🔴 OFF";
   const txt =
-    `🎬 *Hindi Countdown Auto Viral Clips (v5.4)*\n\n` +
+    `🎬 *Hindi Countdown Auto Viral Clips (v6.1)*\n\n` +
     `• Original audio 100% MUTE (Copyright-Safe)\n` +
     `• Gemini Vision clip dekhkar Hindi script + floating PNG popups banata hai\n` +
     `• Locked Charon awaaz + Smart Frame Fit + 1-Tap Approve/Auto-Schedule\n` +

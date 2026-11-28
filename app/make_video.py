@@ -1643,28 +1643,30 @@ def main():
                                                             sub=_sub_clean, stamp=_stmp, trend="up", fps=render.FPS)
                                 _doc_forced = {"kind": "video", "path": _bc, "credit": "", "src": "kinetic card", "ss": 0.0}
                                 _DOC_BEATS["stat"] += 1; _DOC_BEATS["last_line"] = i
-                        # Beat Y (v4.29): Giant Viral Year Reveal + Optional Red Archival Stamp (1972, 1975, 2015, 2020...)
+                        # Beat Y (v6.0 Nitish Rajput): Multi-Year Horizontal Timeline Scrubber OR Giant Year Reveal (BOTH Short & Long!)
                         elif _DOC_BEATS["year"] < _year_cap and _yr_m and not (_is_action_line and items):
-                            _yr_s = _yr_m.group(1)
+                            _all_yrs = list(dict.fromkeys(re.findall(r"\b(19[4-9]\d|20[0-2]\d)\b", _ltxt)))
+                            _yr_s = _all_yrs[-1] if _all_yrs else _yr_m.group(1)
                             _bc = work / "shots" / f"doc_year_{i:02d}.mp4"
                             if not _bc.exists():
-                                _ystmp = ""
-                                if re.search(r"(आपातकाल|इमरजेंसी|emergency)", _ltxt, re.I): _ystmp = "EMERGENCY"
-                                elif re.search(r"(स्कैम|घोटाला|धोखा|scam|fraud)", _ltxt, re.I): _ystmp = "SCAM"
-                                elif re.search(r"(बैन|प्रतिबंध|रद्द|invalid|banned|illegal)", _ltxt, re.I): _ystmp = "BANNED"
-                                elif re.search(r"(फैसला|अदालत|कोर्ट|verdict|court)", _ltxt, re.I): _ystmp = "VERDICT"
-                                elif re.search(r"(रिकॉर्ड|इतिहास|पहली बार|record|historic)", _ltxt, re.I): _ystmp = "RECORD"
-                                elif re.search(r"(लॉन्च|शुरू|launch|founded)", _ltxt, re.I): _ystmp = "LAUNCH"
                                 _ysub = _ltxt[:76].rsplit(" ", 1)[0] if len(_ltxt) > 76 else _ltxt
-                                _dc.render_year_reveal(_yr_s, _ysub, _dur_b, _bc, W, H, style, _pal_b, stamp=_ystmp, fps=render.FPS)
+                                if len(_all_yrs) >= 2:
+                                    _ms = [(y_, _ysub if y_ == _yr_s else "") for y_ in sorted(_all_yrs)[:4]]
+                                    _dc.render_timeline(_safe_trim(_clean_title(title, "TIMELINE"), 28), _ms, len(_ms) - 1, _dur_b, _bc, W, H, style, _pal_b, fps=render.FPS)
+                                else:
+                                    _ystmp = ""
+                                    if re.search(r"(आपातकाल|इमरजेंसी|emergency)", _ltxt, re.I): _ystmp = "EMERGENCY"
+                                    elif re.search(r"(स्कैम|घोटाला|धोखा|scam|fraud)", _ltxt, re.I): _ystmp = "SCAM"
+                                    elif re.search(r"(बैन|प्रतिबंध|रद्द|invalid|banned|illegal)", _ltxt, re.I): _ystmp = "BANNED"
+                                    elif re.search(r"(फैसला|अदालत|कोर्ट|verdict|court)", _ltxt, re.I): _ystmp = "VERDICT"
+                                    elif re.search(r"(रिकॉर्ड|इतिहास|पहली बार|record|historic)", _ltxt, re.I): _ystmp = "RECORD"
+                                    elif re.search(r"(लॉन्च|शुरू|launch|founded)", _ltxt, re.I): _ystmp = "LAUNCH"
+                                    _dc.render_year_reveal(_yr_s, _ysub, _dur_b, _bc, W, H, style, _pal_b, stamp=_ystmp, fps=render.FPS)
                             if _bc.exists() and _bc.stat().st_size > 8000:
                                 _doc_forced = {"kind": "video", "path": _bc, "credit": "", "src": "kinetic card", "ss": 0.0, "beat_sfx": "boom"}
                                 _DOC_BEATS["year"] += 1; _DOC_BEATS["last_line"] = i
                         # Beat B: Breaking news/report/court/survey proof -> NewsHighlightCard (yellow highlighter sweep!)
-                        elif _DOC_BEATS["news"] < _news_cap and bool(re.search(r"(रिपोर्ट|खबर|अखबार|कोर्ट|सुप्रीम|सरकार|घोषणा|ब्रेकिंग|कानून|नियम|report|news|court|study|announced|banned|order|survey)", _ltxt, re.I)) and (
-                            re.search(r"\b(1[89]\d\d|20[0-2]\d)\b", _ltxt)
-                            or (LONG and re.search(r"(रिपोर्ट|रिसर्च|सर्वे|अदालत|कोर्ट|सुप्रीम|सरकार|ब्रेकिंग|न्यूज़|खबर|वैज्ञानिक|अध्ययन|स्टडी|घोषणा|कानून|फैसला|report|study|survey|court|breaking|news|research|government|official|confirmed)", _ltxt, re.I))
-                        ):
+                        elif _DOC_BEATS["news"] < _news_cap and bool(re.search(r"(रिपोर्ट|खबर|अखबार|कोर्ट|सुप्रीम|सरकार|घोषणा|ब्रेकिंग|कानून|नियम|रिसर्च|सर्वे|स्टडी|फैसला|report|news|court|study|announced|banned|order|survey|research)", _ltxt, re.I)):
                             _ym = re.search(r"\b(1[89]\d\d|20[0-2]\d)\b", _ltxt)
                             _nm = re.search(r"(रिपोर्ट|रिसर्च|सर्वे|अदालत|कोर्ट|सुप्रीम|सरकार|ब्रेकिंग|न्यूज़|खबर|वैज्ञानिक|अध्ययन|स्टडी|घोषणा|कानून|फैसला|report|study|survey|court|breaking|news|research|government|official|confirmed)", _ltxt, re.I)
                             _hl = (_ym.group(1) if _ym else (_kw_i[:20] if _kw_i else (_nm.group(1) if _nm else "FACT"))).strip()

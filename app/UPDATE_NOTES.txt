@@ -1,45 +1,14 @@
-THE VIRAL GYAAN VIDEOTOOL — v5.5 CINEMA EDITING OVERHAUL (3D Extruded Hook Title + Real Hindi Countdown Storytelling + Viral Pop Captions)
-=============================================================================================================================================
-1. True 3D Cinematic Opening Hook Title (app/hf_hook.py):
-   - Completely removed the cheap yellow pill badge & muddy grey box!
-   - Replaced with 6-layer 3D extruded metallic white + glowing cinema-gold typography, ambient bloom glow, invisible soft gradient scrim, and spring pop-in animation!
-2. Real Hindi Countdown Storytelling & Clean Video Crop (app/viral_clip_maker.py):
-   - Strictly banned robotic "पहले फ्रेम में / दूसरे सेकंड में" narration — writes real addictive Hindi fact-stories with curiosity hook & twist.
-   - Auto-crops 12% top/bottom on vertical YouTube Shorts to remove baked-in titles/arrows ("Full Vid Here").
-   - Replaced cheap yellow-circle random stock popups with sleek frosted-glass cinema fact pills + impact/whoosh SFX.
-3. Punchy Viral Shorts Captions & Clean Spellings (app/render.py + app/translit.py):
-   - Upgraded Shorts captions to 3-word Poppins ExtraBold (size 88) for crisp viral readability.
-   - Fixed ugly Hinglish transliterations (Titanic, Footage, Lighthouse, Camera, Viral, Missile, Rocket, etc.).
-4. Includes ALL v5.4.7 Upgrades.
+VG-VideoTool v6.1 — NITISH RAJPUT & HINDI COUNTDOWN POLISH (Script-to-Visual 100% Preserved!)
+===============================================================================================
+1. KILLED CARTOON OUTRO & OBJECT ANIMATIONS (`app/director.py` + `app/cine/ai_explainer.py`):
+   - Hard-banned HTML5 `ai_explainer` on Subscribe/CTA/Outro lines and simple object-count lines (no more ugly cartoon Subscribe buttons or MS-Paint ship/flag rows!).
+   - Locked `ai_explainer` strictly to Nitish Rajput editorial charts, horizontal timelines, split-screen comparisons, and dark geopolitical maps.
 
-THE VIRAL GYAAN VIDEOTOOL — v5.4.7 (Instant Fix: Viral Clips SFX mix_audio Tuple Order — Verified End-to-End Real MP4 Render!)
-===================================================================================================================================
-1. Fixed `PosixPath / float` crash in Hindi Countdown Viral Clips (app/viral_clip_maker.py):
-   - Corrected `sfx_events` tuple format for `render.mix_audio()` from `(t, "sfx", (cat, vol))` to `(cat, t, vol)`.
-   - Verified FULL end-to-end real MP4 render with exact GitHub Actions `read_style()` defaults!
-2. Includes ALL v5.4.6 Upgrades.
+2. ZERO GIBBERISH AI CALENDARS / SCREENS / PLAQUES (`app/cloud_visuals.py`):
+   - Added positive-only FLUX.2 sanitizer stripping calendar, laptop screen, plaque, and floating-diagram triggers so FLUX renders clean 35mm documentary photographs without gibberish text.
 
-THE VIRAL GYAAN VIDEOTOOL — v5.4.6 (Instant Fix: Viral Clips YouTube Bot-Check via cookie_jar + Multi-Client + Pixabay Backup)
-=================================================================================================================================
-1. Fixed `Sign in to confirm you're not a bot` in Hindi Countdown Viral Clips (app/viral_clip_maker.py):
-   - Now uses repo's `cookie_jar.args("youtube" / "x")` (auto-loads GitHub Secret YT_COOKIES / X_COOKIES / YTDLP_PROXY + Telegram cookies!).
-   - Adds `tv_embedded,android_vr,ios` player_client retry + automatic Pixabay HD moving video backup so Viral Clips never crash with rc=1!
-2. Includes ALL v5.4.5 Upgrades.
+3. VIDEO-FIRST PRIORITY BOOST (WITHOUT TOUCHING SCRIPT-TO-VISUAL MATCHING):
+   - Raised `VIDEO_BONUS` (`0.6 -> 1.1`) in `app/director.py` so verified real moving HD videos beat static photos cleanly, while keeping your working script-to-visual matching 100% untouched.
 
-THE VIRAL GYAAN VIDEOTOOL — v5.4.5 (Final Full-Repo Audited Release — Zero-Fail /viralclips + All 6 Edge-Case Fixes)
-=====================================================================================================================
-1. Zero-Fail /viralclips 3-Tier Engine (cloudflare_worker.js + app/make_video.py):
-   - Tier 1: YouTube Data API v3 Creative Commons (CC BY, short clips, env.YOUTUBE_KEY)
-   - Tier 2: PullPush Reddit Public Mirror (zero Cloudflare 403)
-   - Tier 3: GitHub Actions direct `ytsearch1:` via yt-dlp (0 API quota, 0 IP block — never says "clip nahi mila"!)
-2. Viral Clips 55s Smart Trim + Groq Vision Backup + FFmpeg Quote Escape (app/viral_clip_maker.py):
-   - Trims long YouTube CC clips to first 55s BEFORE keyframe extraction so Hindi script 100% matches the video.
-   - Adds free Groq/OpenRouter Vision (`free_ai.ask_vision`) backup when Gemini hits 429.
-   - Escapes single quotes in subtitle paths.
-3. Cover Photo RGBA Safety (app/meta.py) & 100% BGM Repeat Guard (app/render.py):
-   - Converts cover images to RGB before Smart Frame-Fit (zero 4-channel PNG crash).
-   - Routes both BGM selection paths through `_pick_non_repeating_bgm()`.
-4. Includes ALL v5.4.4 Upgrades (7-day clip cooldown, LONG 16:9 portrait fit, Short 4:3 ar>=1.15, 900s Long budget, Cover/Story/Thumbnail Smart Frame-Fit, CLIP_MAX=5.5, Alt-Cut clamp, Wired Wikipedia Face Check, Gemini fast-skip, Strict News-Card Gate, Reels yuv420p+faststart, X cookies, VG_RESULT Publish Card, FLUX.2 Realism, Broadcast Explainers).
-
-THE VIRAL GYAAN VIDEOTOOL — v5.4.4 (Instant Fix for /viralclips — YouTube CC BY + PullPush Backup, ZERO Reddit 403!)
-=============================================================================
+4. CUMULATIVE v6.0 + v5.5 BASE:
+   - Includes True Hindi Countdown engine (pure black rounded frame + Location/Date tag + Red Target/Arrow/SUSPECT/Comic popups) and Nitish Rajput Torn-Paper Proof Cards + Horizontal Timeline Scrubber for BOTH Shorts & Longs.

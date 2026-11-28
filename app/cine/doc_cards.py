@@ -590,6 +590,44 @@ def _dc_persp(src_pts, dst_pts):
     return np.linalg.solve(np.array(m, dtype=np.float64), np.array([c for pt in src_pts for c in pt], dtype=np.float64)).tolist()
 
 
+
+def _apply_torn_paper_edges(rgba_img, seed=0):
+    """v6.0 Nitish Rajput style: organic jagged torn-paper top & bottom edges with subtle warm inner fiber shadow."""
+    w, h = rgba_img.size
+    rng = np.random.default_rng(int(seed) % 100000 + 601)
+    xs = np.linspace(0, w - 1, 72)
+    top_y = 14.0 + np.cumsum(rng.normal(0.0, 4.2, len(xs)))
+    top_y = np.clip(top_y - top_y.min() + 10.0, 6.0, 34.0)
+    bot_y = (h - 14.0) + np.cumsum(rng.normal(0.0, 4.2, len(xs)))
+    bot_y = np.clip(bot_y - (bot_y.max() - (h - 10.0)), h - 34.0, h - 6.0)
+    poly = [(float(x), float(y)) for x, y in zip(xs, top_y)]
+    poly += [(float(x), float(y)) for x, y in zip(xs[::-1], bot_y[::-1])]
+    mask = Image.new("L", (w, h), 0)
+    ImageDraw.Draw(mask).polygon(poly, fill=255)
+    out = rgba_img.convert("RGBA")
+    out.putalpha(mask)
+    return out
+
+
+def _draw_hand_red_circle(draw, box, prog, color=(212, 26, 26, 240), width=7):
+    """v6.0 Nitish Rajput style: animated hand-drawn red marker oval sweeping smoothly around key proof line."""
+    prog = max(0.0, min(1.0, float(prog)))
+    if prog <= 0.02:
+        return
+    x0, y0, x1, y1 = box
+    cx, cy = (x0 + x1) * 0.5, (y0 + y1) * 0.5
+    rx, ry = max(24.0, (x1 - x0) * 0.52), max(18.0, (y1 - y0) * 0.58)
+    n_pts = max(8, int(68 * prog))
+    pts = []
+    for k in range(n_pts):
+        u = k / 67.0
+        ang = -math.pi * 0.55 + u * (2.0 * math.pi * 1.08)
+        wobble = 1.0 + 0.032 * math.sin(ang * 3.0 + 0.7) + 0.018 * math.cos(ang * 5.0)
+        pts.append((cx + rx * wobble * math.cos(ang), cy + ry * wobble * math.sin(ang)))
+    if len(pts) >= 2:
+        draw.line(pts, fill=color, width=width, joint="curve")
+
+
 class RealisticNewsProofCard:
     """v3.93 3 Realistic Documentary News Proof Styles (auto-rotated by category/headline):
       - broadsheet : Aged newsprint + halftone photo + warm amber multiply highlighter + macro DOF + dust motes
@@ -749,8 +787,28 @@ class RealisticNewsProofCard:
                 (cx + pws * (0.5 + tilt * 0.6), cy + phs * 0.5 - tilt * 26),
                 (cx - pws * (0.5 + tilt * 0.6), cy + phs * 0.5 + tilt * 26),
             ]
-            warped = pg.convert("RGBA").transform((W, H), Image.PERSPECTIVE, _dc_persp([(0, 0), (self.PW, 0), (self.PW, self.PH), (0, self.PH)], dst), Image.BICUBIC)
-            comp = Image.alpha_composite(Image.new("RGBA", (W, H), (16, 15, 18, 255)), warped)
+            # v6.0 Nitish Rajput signature: animated hand-drawn red circle around highlighted proof line + torn paper edges
+            red_p = _ease_out(max(0.0, min(1.0, (t - 0.46) / 0.36)))
+            if red_p > 0.02:
+                dp_r = ImageDraw.Draw(pg, "RGBA")
+                if self.art_lines:
+                    ry0 = 472 + len(self.hl_lines) * 66 + 10
+                    ry1 = ry0 + len(self.art_lines) * 56 + 12
+                else:
+                    ry0 = 482
+                    ry1 = ry0 + max(1, len(self.hl_lines)) * 82 + 12
+                _draw_hand_red_circle(dp_r, (58, ry0, self.PW - 58, ry1), red_p, color=(214, 28, 28, 238), width=8)
+            pg_torn = _apply_torn_paper_edges(pg, seed=len(self.headline) * 37)
+            warped = pg_torn.transform((W, H), Image.PERSPECTIVE, _dc_persp([(0, 0), (self.PW, 0), (self.PW, self.PH), (0, self.PH)], dst), Image.BICUBIC)
+            comp = Image.alpha_composite(Image.new("RGBA", (W, H), (12, 14, 20, 255)), warped)
+            # Clean Nitish Rajput SOURCE citation pill (bottom-right, strictly above subtitle safe zone)
+            d_src = ImageDraw.Draw(comp, "RGBA")
+            _src_txt = f"SOURCE: {self.source[:26]}"
+            _sw = int(self.f_sm.getlength(_src_txt)) + 32
+            _sy = int(H * (0.76 if H > W else 0.87))
+            _sx = W - _sw - int(W * 0.05)
+            d_src.rounded_rectangle((_sx, _sy, _sx + _sw, _sy + self.f_sm.size + 18), radius=8, fill=(10, 14, 22, 225), outline=(250, 204, 21, 210), width=2)
+            d_src.text((_sx + 16, _sy + 8), _src_txt, font=self.f_sm, fill=(245, 245, 248, 245))
             # Macro Depth-of-Field blur at top & bottom edges
             blurred = comp.filter(ImageFilter.GaussianBlur(5.0))
             dof_y = np.linspace(0, 1, H, dtype=np.float32)[:, None]
@@ -836,13 +894,26 @@ class RealisticNewsProofCard:
         dp = ImageDraw.Draw(pg, "RGBA")
         for li, ln in enumerate(self.hl_lines):
             _draw_mixed_text(dp, (74, 500 + li * 82), ln, self.f_pg_hi, self.f_pg_en, fill=(18, 16, 14, 252))
+        red_p = _ease_out(max(0.0, min(1.0, (t - 0.46) / 0.36)))
+        if red_p > 0.02:
+            dp_r2 = ImageDraw.Draw(pg, "RGBA")
+            _ry1 = 490 + max(1, len(self.hl_lines)) * 82 + 10
+            _draw_hand_red_circle(dp_r2, (58, 482, self.PW - 58, _ry1), red_p, color=(214, 28, 28, 238), width=8)
+        pg_torn2 = _apply_torn_paper_edges(pg, seed=len(self.headline) * 53 + 7)
         z = 0.88 + 0.05 * ent + 0.02 * t
         pws = int(W * 0.92 * z); phs = int(pws * (self.PH / self.PW))
-        scaled = pg.resize((max(10, pws), max(10, phs)), Image.LANCZOS).convert("RGBA")
-        frame = Image.new("RGBA", (W, H), (14, 15, 20, 255))
+        scaled = pg_torn2.resize((max(10, pws), max(10, phs)), Image.LANCZOS)
+        frame = Image.new("RGBA", (W, H), (12, 14, 20, 255))
         px0 = (W - pws) // 2
         py0 = int((H - phs) // 2 + (1 - ent) * 36 - t * 6)
         frame.alpha_composite(scaled, (px0, py0))
+        d_src2 = ImageDraw.Draw(frame, "RGBA")
+        _src_txt2 = f"SOURCE: {self.source[:26]}"
+        _sw2 = int(self.f_sm.getlength(_src_txt2)) + 32
+        _sy2 = int(H * (0.76 if H > W else 0.87))
+        _sx2 = W - _sw2 - int(W * 0.05)
+        d_src2.rounded_rectangle((_sx2, _sy2, _sx2 + _sw2, _sy2 + self.f_sm.size + 18), radius=8, fill=(10, 14, 22, 225), outline=(250, 204, 21, 210), width=2)
+        d_src2.text((_sx2 + 16, _sy2 + 8), _src_txt2, font=self.f_sm, fill=(245, 245, 248, 245))
         return frame.convert("RGB")
 
 
@@ -1109,44 +1180,85 @@ class ChartCalloutCard:
 
 # ------------------------------------------------------------------ 7. Documentary Timeline Card
 class TimelineCard:
-    """Animated milestone timeline (e.g. 2014 -> 2020 -> 2026) with glowing active node."""
+    """v6.0 Nitish Rajput Horizontal Documentary Timeline Scrubber (works cleanly on BOTH 16:9 Longs & 9:16 Shorts)."""
     def __init__(self, title, milestones, active_idx, W, H, pal, dur):
         self.W, self.H, self.pal, self.dur = W, H, pal, max(0.8, dur)
         self.title = latin(title or "TIMELINE").upper()
-        self.milestones = [(latin(str(y)), latin(str(lbl))) for y, lbl in (milestones or [])[:4]]
-        self.active = max(0, min(len(self.milestones) - 1, active_idx)) if self.milestones else 0
+        self.milestones = [(latin(str(y))[:14], str(lbl or "").strip()[:54]) for y, lbl in (milestones or [])[:4]]
+        if not self.milestones:
+            self.milestones = [("PAST", "Background"), ("NOW", "Key Event")]
+        self.active = max(0, min(len(self.milestones) - 1, active_idx))
         self.bg = _grunge_bg(W, H, pal, seed=len(self.title) * 41, grid=True)
-        self.f_t = _fit_font("bold", self.title, W * 0.82, int(W * 0.058))
-        self.f_y = _fit_font("head", "2026", W * 0.30, int(W * 0.072))
-        self.f_l = _fit_font("bold", "W" * 18, W * 0.62, int(W * 0.042))
+        is_short = H > W
+        self.f_t = _fit_font("bold", self.title, W * 0.84, int(W * (0.048 if is_short else 0.036)))
+        self.f_big_yr = _dc_font("Anton-Regular.ttf", max(54, int(W * (0.14 if is_short else 0.095))))
+        self.f_yr = _dc_font("Poppins-ExtraBold.ttf", max(22, int(W * (0.036 if is_short else 0.024))))
+        self.f_hi = _dc_font("NotoSansDevanagari-Bold.ttf", max(24, int(W * (0.038 if is_short else 0.026))))
+        self.f_en = _dc_font("Poppins-SemiBold.ttf", max(22, int(W * (0.034 if is_short else 0.024))))
 
     def frame(self, i, fps=30):
         t = i / fps
         W, H = self.W, self.H
+        is_short = H > W
         base = self.bg.copy().convert("RGBA")
-        d = ImageDraw.Draw(base)
+        ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        d = ImageDraw.Draw(ov)
 
+        # Header kicker
         tw = d.textlength(self.title, font=self.f_t)
-        d.text((W / 2 - tw / 2, int(H * 0.21)), self.title, font=self.f_t, fill=(255, 224, 64, 255))
+        y_head = int(H * (0.16 if is_short else 0.12))
+        d.rounded_rectangle((W // 2 - tw // 2 - 26, y_head - 10, W // 2 + tw // 2 + 26, y_head + self.f_t.size + 12),
+                            radius=10, fill=(250, 204, 21, 28), outline=(250, 204, 21, 165), width=2)
+        d.text((W / 2 - tw / 2, y_head), self.title, font=self.f_t, fill=(250, 204, 21, 255))
 
-        lx = int(W * 0.22)
-        y_start, y_end = int(H * 0.31), int(H * 0.68)
+        # Active Milestone Hero Spotlight Card (center-upper, clear of captions!)
+        act_yr, act_lbl = self.milestones[self.active]
+        ent = _ease_out(t / 0.45)
+        cw = int(W * (0.86 if is_short else 0.68))
+        ch = int(H * (0.24 if is_short else 0.34))
+        cx0 = (W - cw) // 2
+        cy0 = int(H * (0.27 if is_short else 0.24) + (1.0 - ent) * 28)
+        d.rounded_rectangle((cx0, cy0, cx0 + cw, cy0 + ch), radius=20,
+                            fill=(16, 22, 34, int(238 * ent)), outline=(250, 204, 21, int(190 * ent)), width=3)
+        d.text((W // 2, cy0 + int(ch * 0.34)), act_yr, font=self.f_big_yr, fill=(250, 204, 21, int(255 * ent)), anchor="mm")
+        if act_lbl:
+            lines = _wrap_mixed(act_lbl, self.f_hi, self.f_en, cw - 64)[:2]
+            for li, ln in enumerate(lines):
+                # Center-align mixed line
+                l_w = sum((self.f_hi if re.search(r"[\u0900-\u097F]", pt) else self.f_en).getlength(pt) for pt in _DEV_RUN_RE.split(ln) if pt)
+                _draw_mixed_text(d, (int(W / 2 - l_w / 2), cy0 + int(ch * 0.60) + li * int(self.f_hi.size * 1.35)),
+                                 ln, self.f_hi, self.f_en, fill=(242, 245, 252, int(248 * ent)))
+
+        # Signature Nitish Rajput Horizontal Timeline Scrubber Rail (strictly above bottom 26% subtitle safe zone!)
+        rail_y = int(H * (0.64 if is_short else 0.75))
+        x_l, x_r = int(W * 0.09), int(W * 0.91)
         lp = _ease_out(t / 0.65)
-        d.line([(lx, y_start), (lx, int(y_start + (y_end - y_start) * lp))], fill=(120, 150, 195, 160), width=6)
-
+        # Subtle ruler ticks
+        for tx in range(x_l, x_r + 1, max(18, (x_r - x_l) // 36)):
+            th_t = 14 if ((tx - x_l) % 4 == 0) else 7
+            d.line([(tx, rail_y - th_t), (tx, rail_y + th_t)], fill=(150, 170, 200, 65), width=2)
+        # Base rail + animated golden progress bar up to active node
+        d.line([(x_l, rail_y), (x_r, rail_y)], fill=(120, 145, 180, 150), width=5)
         n = max(1, len(self.milestones))
-        for idx, (yr, lbl) in enumerate(self.milestones):
-            mp = _ease_out((t - 0.16 * idx) / 0.35)
-            if mp <= 0.01:
+        act_x = x_l + int((x_r - x_l) * (self.active / max(1, n - 1))) if n > 1 else (x_l + x_r) // 2
+        cur_x = x_l + int((act_x - x_l) * lp)
+        d.line([(x_l, rail_y), (cur_x, rail_y)], fill=(250, 204, 21, 245), width=7)
+
+        for idx, (yr, _lbl) in enumerate(self.milestones):
+            mp = _ease_out((t - 0.10 * idx) / 0.32)
+            if mp <= 0.02:
                 continue
-            ny = int(y_start + (y_end - y_start) * (idx / max(1, n - 1))) if n > 1 else (y_start + y_end) // 2
+            nx = x_l + int((x_r - x_l) * (idx / max(1, n - 1))) if n > 1 else (x_l + x_r) // 2
             is_act = (idx == self.active)
-            col = (255, 212, 0, int(255 * mp)) if is_act else (180, 200, 225, int(210 * mp))
-            r = 20 if is_act else 13
-            d.ellipse((lx - r, ny - r, lx + r, ny + r), fill=col, outline=(255, 255, 255, 220), width=3)
-            dx = int((1.0 - mp) * 32)
-            d.text((lx + 42 + dx, ny - self.f_y.size // 2 - 14), yr, font=self.f_y, fill=col)
-            d.text((lx + 42 + dx, ny + self.f_y.size // 2 - 10), lbl[:34], font=self.f_l, fill=(235, 238, 245, int(235 * mp)))
+            if is_act:
+                d.ellipse((nx - 26, rail_y - 26, nx + 26, rail_y + 26), fill=(250, 204, 21, int(75 * mp)))
+                d.ellipse((nx - 15, rail_y - 15, nx + 15, rail_y + 15), fill=(250, 204, 21, int(255 * mp)), outline=(255, 255, 255, 240), width=3)
+            else:
+                d.ellipse((nx - 10, rail_y - 10, nx + 10, rail_y + 10), fill=(165, 188, 218, int(220 * mp)), outline=(255, 255, 255, 180), width=2)
+            yr_col = (250, 204, 21, int(255 * mp)) if is_act else (195, 210, 230, int(215 * mp))
+            d.text((nx, rail_y + 38), yr, font=self.f_yr, fill=yr_col, anchor="mm")
+
+        base.alpha_composite(ov)
         return base.convert("RGB")
 
 

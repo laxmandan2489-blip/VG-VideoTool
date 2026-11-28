@@ -1,20 +1,26 @@
-"""v4.37 AUTOMATIC HINDI COUNTDOWN ENGINE — Raw Viral Clip -> Frame-Synced Hindi Documentary Short!
+"""v6.0 TRUE HINDI COUNTDOWN ENGINE — Raw Viral Clip -> Authentic Hindi Countdown Short!
 
 100% FREE, Zero-Card, Copyright-Safe Pipeline:
-  1. Downloads raw user-recorded viral clip (Reddit / X-Twitter / YouTube) via yt-dlp & MUTES original audio (zero music claims!).
-  2. Extracts 6 evenly-spaced keyframes and uses Gemini Vision to write a 100% frame-synced Hindi Countdown script
-     + 2-3 transparent PNG object popup cues (e.g., gold chain, pigeon, police badge, red highlight callout).
-  3. Generates Locked "Charon" Hindi voiceover + subtle BGM + pop/whoosh SFX.
-  4. Renders crisp floating PNG/editorial callout overlays directly over the moving viral video (Smart Frame Fit — zero crop/over-zoom!)
-     + 0-3s 5-word Viral Hook Title + bold Hindi Countdown captions.
-  5. Writes standard final MP4 + metadata/upload kit so Telegram auto-sends video + 1-tap Publish / 3/Day Auto-Schedule card.
+  1. Downloads raw viral clip (X/Twitter, Facebook, Instagram, Reddit, YouTube CC) via yt-dlp & MUTES original audio.
+  2. Extracts 6 evenly-spaced keyframes and uses Gemini Vision (Groq/OpenRouter backup) for:
+     - Clean-clip watermark/emoji detection (tighter crop if baked-in text/emojis exist)
+     - Authentic Hindi Countdown witty desi-humor storytelling (Location -> Setup -> Twist -> Punchline; ZERO robotic frame narration)
+     - Structured callouts: `target_circle`, `red_arrow`, `suspect_box`, or `comic_pop`
+  3. Generates Locked "Charon" Hindi voiceover + subtle BGM + punchy whoosh/impact/ding SFX.
+  4. Renders Authentic Hindi Countdown Look:
+     - Pure Deep Black (#000000) studio canvas (ZERO cheap blurry bars!)
+     - Rounded-corner video viewport with subtle rim border
+     - Bottom-left Location + Date Lower-Third (Yellow Date Pill + Bold White Uppercase CITY, STATE + Orange/Yellow vertical bar)
+     - Signature Red Hand-Drawn Arrow, Dashed Red Target Circle, SUSPECT Tracking Box, and Comic Impact Popups
+     - 0-3s 3D cinema hook title + crisp 3-word Hindi Countdown captions
+  5. Writes standard final MP4 + metadata/upload kit + VG_RESULT JSON for 1-tap Telegram Publish / Auto-Schedule.
 """
 import base64
 import json
+import math
 import os
 import re
 import subprocess
-import urllib.parse
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
@@ -22,14 +28,53 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 from common import ASSETS, OUT, TOOL, WORK, duration, log, run, yes
 
 
+def _load_font(size, prefer="bold", hindi=False):
+    cands = []
+    if hindi:
+        cands += [
+            ASSETS / "fonts" / "Mukta-ExtraBold.ttf",
+            Path("/usr/share/fonts/truetype/noto/NotoSansDevanagari-Bold.ttf"),
+            ASSETS / "fonts" / "Poppins-ExtraBold.ttf",
+        ]
+    elif prefer == "impact":
+        cands += [
+            ASSETS / "fonts" / "Anton-Regular.ttf",
+            ASSETS / "fonts" / "BebasNeue-Regular.ttf",
+            ASSETS / "fonts" / "Poppins-ExtraBold.ttf",
+        ]
+    else:
+        cands += [
+            ASSETS / "fonts" / "Poppins-ExtraBold.ttf",
+            ASSETS / "fonts" / "Mukta-ExtraBold.ttf",
+            Path("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"),
+        ]
+    cands.append(Path("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"))
+    for fp in cands:
+        if fp.exists():
+            try:
+                return ImageFont.truetype(str(fp), int(size))
+            except Exception:
+                pass
+    return ImageFont.load_default()
+
+
 def _download_viral_clip(url, out_mp4, keys=None, fallback_query=""):
-    """v5.4.6: Download raw viral clip via yt-dlp using cookie_jar (YT_COOKIES/X_COOKIES/YTDLP_PROXY) + player_client fallback + Pixabay HD backup."""
+    """v6.0: Download raw viral clip via yt-dlp using cookie_jar (YT_COOKIES/X_COOKIES/YTDLP_PROXY) + player_client fallback + Pixabay HD backup."""
     out_mp4 = Path(out_mp4)
     out_mp4.parent.mkdir(parents=True, exist_ok=True)
     if out_mp4.exists() and out_mp4.stat().st_size > 20000:
         return _trim_55s(out_mp4)
 
-    kind = "x" if any(d in str(url).lower() for d in ("x.com", "twitter.com")) else "youtube"
+    u_low = str(url).lower()
+    if any(d in u_low for d in ("x.com", "twitter.com")):
+        kind = "x"
+    elif any(d in u_low for d in ("instagram.com", "instagr.am")):
+        kind = "instagram"
+    elif any(d in u_low for d in ("facebook.com", "fb.watch")):
+        kind = "facebook"
+    else:
+        kind = "youtube"
+
     cj_args = []
     try:
         import cookie_jar
@@ -64,7 +109,7 @@ def _download_viral_clip(url, out_mp4, keys=None, fallback_query=""):
         except Exception as _e:
             last_err = str(_e)[:200]
 
-    # Zero-crash backup: if YouTube cookies expired/bot-blocked, fetch real moving HD video from Pixabay!
+    # Zero-crash backup: if source cookies expired/bot-blocked, fetch real moving HD video from Pixabay!
     pkey = (keys or {}).get("PIXABAY") or os.environ.get("PIXABAY_KEY") or ""
     if pkey and fallback_query:
         try:
@@ -75,7 +120,7 @@ def _download_viral_clip(url, out_mp4, keys=None, fallback_query=""):
                 if p and Path(p).exists() and Path(p).stat().st_size > 20000:
                     import shutil as _sh
                     _sh.copy2(p, out_mp4)
-                    log(f"   ⚠️ YouTube bot-check aaya — Pixabay HD moving video backup use kiya ✓")
+                    log("   ⚠️ Source bot-check aaya — Pixabay HD moving video backup use kiya ✓")
                     return _trim_55s(out_mp4)
         except Exception:
             pass
@@ -83,7 +128,7 @@ def _download_viral_clip(url, out_mp4, keys=None, fallback_query=""):
 
 
 def _trim_55s(mp4_path):
-    """v5.4.5: Cap raw clip to first 55s BEFORE keyframe extraction so 4-min YT CC clips match 45-55s Short commentary!"""
+    """Cap raw clip to first 55s BEFORE keyframe extraction so long clips match 45-55s Short commentary."""
     try:
         _raw_dur = float(duration(mp4_path) or 0)
         if _raw_dur > 58.0:
@@ -115,21 +160,25 @@ def _extract_keyframes(mp4_path, kf_dir, count=6):
 
 
 def _vision_script_from_clip(frames, title_hint, category_hint, keys):
-    """Ask Gemini Vision to watch the actual keyframes and write a 100% frame-synced Hindi Countdown script + PNG popup cues."""
+    """v6.0: True Hindi Countdown Vision Director — witty desi-humor storytelling + location/date + red target callouts + watermark check."""
     import requests
     gkey = (keys or {}).get("GEMINI") or os.environ.get("GEMINI_KEY") or ""
     prompt = (
-        f"You are India's #1 viral Hindi Shorts storyteller (Hindi Countdown / FactTechz / Dhruv Rathee style).\n"
-        f"Topic / Clip Title: {title_hint or 'viral moment'} | Category: {category_hint or 'facts'}\n"
-        f"Look at these video frames to understand the REAL subject/incident shown.\n"
-        f"Write an ADDICTIVE 35-48 second viral Hindi fact-story script (9 to 12 crisp, punchy Hindi lines, 7-11 words per line).\n"
-        f"STRICT RULES (NEVER BREAK THESE):\n"
-        f"1. NEVER say 'पहले फ्रेम में', 'दूसरे सेकंड में', 'तीसरे फ्रेम में', 'कैमरा ज़ूम करता है', or describe frame numbers!\n"
-        f"2. NEVER invent fake objects that aren't real (no fake belt buckles, no fake lighthouses!).\n"
-        f"3. Tell REAL, jaw-dropping facts & hidden details about the actual subject in the video (shocking hook in Line 1, curiosity buildup, real numbers/history/science twist, crisp ending).\n"
-        f"4. Write natural spoken Hindi (English digits like 1912, 2200, 90% — NEVER Devanagari digits).\n"
-        f"5. Return at most 2 SHORT fact-callout badges (2-4 Hindi words each, e.g. '1912 की असली फुटेज', 'सिर्फ 3 चिमनियां असली') ONLY for real key facts in your script (NO random object photos!).\n"
-        f'Return ONLY valid JSON: {{"title": "<4-5 word punchy Hindi/English hook title>", "lines": ["line 1...", ...], "popups": [{{"time_pct": 0.35, "label": "short fact badge"}}]}}'
+        f"You are the lead writer & editor for 'Hindi Countdown' (Caught On Camera / Kya Chor Banega Re Tu style).\n"
+        f"Clip Title Hint: {title_hint or 'viral moment'} | Category: {category_hint or 'viral'}\n"
+        f"Watch these 6 frames carefully and write an ADDICTIVE 35-48 second Hindi Countdown Short (9 to 12 punchy spoken Hindi lines, 7-11 words per line).\n"
+        f"STRICT STORYTELLING RULES (HINDI COUNTDOWN SIGNATURE):\n"
+        f"1. STRUCTURE: Location/Hook (Line 1-2) -> Real Setup (Line 3-5) -> Unexpected Twist / Climax (Line 6-9) -> Witty Desi-Humor Punchline + Question to viewers (Line 10-12).\n"
+        f"2. BANNED FOREVER: NEVER say 'पहले फ्रेम में', 'दूसरे सेकंड में', 'तीसरे फ्रेम में', 'कैमरा ज़ूम करता है', or describe frame numbers!\n"
+        f"3. 100% ACCURACY: Describe ONLY what is genuinely happening in these frames. NEVER invent fake objects, fake names, or fake locations. If exact city is unknown, use a short honest label like 'CAUGHT ON CCTV' or 'VIRAL FOOTAGE'.\n"
+        f"4. Write natural conversational Hindi with crisp desi wit (English digits like 2026, 30, 90% — NEVER Devanagari digits).\n"
+        f"5. Choose 2 punchy visual callouts for the key moments using ONLY these types:\n"
+        f"   - 'target_circle': red dashed target circle around key action\n"
+        f"   - 'red_arrow': bold red hand-drawn arrow pointing at the surprise\n"
+        f"   - 'suspect_box': red CCTV corner tracking box with short uppercase English label (e.g. 'SUSPECT', 'CAUGHT!', 'LOOK HERE')\n"
+        f"   - 'comic_pop': sudden comic impact word (e.g. 'SHOCKING!', 'OOPS!', 'WAIT!', 'TWIST!')\n"
+        f"6. Inspect the frames for baked-in text/emojis/watermarks near top or bottom edges and set `has_baked_text_or_emojis` to true or false.\n"
+        f'Return ONLY valid JSON: {{"title": "<4-5 word punchy Hindi/English hook>", "location": "<SHORT UPPERCASE LOCATION e.g. FLORIDA, USA or CAUGHT ON CCTV>", "date_label": "<SHORT YEAR/DATE e.g. 2026 or VIRAL CLIP>", "has_baked_text_or_emojis": false, "lines": ["line 1...", ...], "callouts": [{{"time_pct": 0.32, "type": "target_circle", "label": "LOOK HERE", "pos": "center"}}, {{"time_pct": 0.65, "type": "comic_pop", "label": "TWIST!", "pos": "right"}}]}}'
     )
     if gkey and frames:
         parts = [{"text": prompt}]
@@ -152,7 +201,6 @@ def _vision_script_from_clip(frames, title_hint, category_hint, keys):
             except Exception as e:
                 log(f"   (vision script {mdl} skip: {str(e)[:70]})", show=False)
 
-    # Safe text fallback via app/ai.py if Vision unavailable
     try:
         import ai
         data = ai.ask_json(gkey, [prompt + f"\n(No images attached — base script on: {title_hint})"], temperature=0.4)
@@ -160,7 +208,7 @@ def _vision_script_from_clip(frames, title_hint, category_hint, keys):
             return data
     except Exception:
         pass
-    # v5.4.5: Free Groq / OpenRouter Vision backup before generic fallback!
+
     try:
         import free_ai as _fai
         _bk = {k: v for k, v in (keys or {}).items() if k in ("GROQ", "OPENROUTER") and v}
@@ -180,82 +228,240 @@ def _vision_script_from_clip(frames, title_hint, category_hint, keys):
 
     return {
         "title": (title_hint or "असली वायरल नज़ारा")[:32],
-        "category": category_hint or "general",
+        "location": "CAUGHT ON CAMERA",
+        "date_label": "VIRAL CLIP",
+        "has_baked_text_or_emojis": False,
         "lines": [
-            "ज़रा इस असली वीडियो को ध्यान से देखिए, जो कैमरे में कैद हुआ उसने सबको हैरान कर दिया!",
-            "शुरुआत में सब कुछ बिल्कुल सामान्य लग रहा था, लेकिन अगले ही पल पूरा नज़ारा बदल गया।",
-            "लोगों को अपनी आंखों पर यकीन नहीं हुआ जब उन्होंने यह चौंकाने वाला मोड़ देखा।",
-            "सोशल मीडिया पर यह असली क्लिप तेजी से वायरल हो गई और लाखों लोगों ने इसे शेयर किया।",
-            "ऐसे ही चौंकाने वाले असली वीडियो देखने के लिए अभी सब्सक्राइब करें!",
+            "ज़रा इस असली कैमरे में कैद नज़ारे को ध्यान से देखिए, जो हुआ उसने सबको हिला दिया!",
+            "शुरुआत में सब कुछ बिल्कुल नॉर्मल लग रहा था, किसी को अंदाज़ा भी नहीं था।",
+            "लेकिन अगले ही पल ऐसा खेल पलटा कि देखने वालों के होश उड़ गए।",
+            "भाई, ऐसा कॉन्फिडेंस भी किस काम का जब किस्मत ही साथ छोड़ दे!",
+            "आपकी क्या राय है? कमेंट में ज़रूर बताइए और ऐसे असली वीडियो के लिए सब्सक्राइब करें!",
         ],
-        "popups": [],
+        "callouts": [
+            {"time_pct": 0.35, "type": "target_circle", "label": "LOOK HERE", "pos": "center"},
+            {"time_pct": 0.68, "type": "comic_pop", "label": "TWIST!", "pos": "right"},
+        ],
     }
 
 
-def _make_popup_badge_png(search_q, label_txt, out_png, keys=None):
-    """v5.5: Sleek frosted-glass cinema fact callout pill (ZERO cheap yellow-circle random stock photos!)."""
-    from PIL import Image, ImageDraw, ImageFont
+def _make_rounded_frame_overlay(W, H, vx, vy, vw, vh, radius, out_png):
+    """v6.0: Pure #000000 black canvas mask with rounded-corner transparent viewport + subtle crisp border (Hindi Countdown signature)."""
     out_png = Path(out_png)
     out_png.parent.mkdir(parents=True, exist_ok=True)
-    txt = str(label_txt or search_q or "").strip()[:32]
-    if not txt:
-        txt = "असली फैक्ट"
+    # Start with solid pure black RGBA canvas, then punch out rounded viewport with alpha=0
+    mask_l = Image.new("L", (W, H), 255)
+    dm = ImageDraw.Draw(mask_l)
+    dm.rounded_rectangle((vx, vy, vx + vw, vy + vh), radius=radius, fill=0)
+    black = Image.new("RGBA", (W, H), (0, 0, 0, 255))
+    black.putalpha(mask_l)
 
-    font = None
-    for fp in (
-        ASSETS / "fonts" / "Mukta-ExtraBold.ttf",
-        ASSETS / "fonts" / "Poppins-ExtraBold.ttf",
-        Path("/usr/share/fonts/truetype/noto/NotoSansDevanagari-Bold.ttf"),
-        Path("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"),
-    ):
-        if fp.exists():
-            try:
-                font = ImageFont.truetype(str(fp), 40)
-                break
-            except Exception:
-                pass
-    if font is None:
-        font = ImageFont.load_default()
+    # Crisp subtle rim highlight around the rounded viewport
+    border = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    db = ImageDraw.Draw(border)
+    db.rounded_rectangle((vx, vy, vx + vw, vy + vh), radius=radius, outline=(255, 255, 255, 42), width=3)
+    comp = Image.alpha_composite(black, border)
+    comp.save(out_png, "PNG")
+    return out_png
 
-    tmp = Image.new("RGBA", (900, 140), (0, 0, 0, 0))
-    dt = ImageDraw.Draw(tmp)
-    bb = dt.textbbox((0, 0), txt, font=font)
-    tw, th = bb[2] - bb[0], bb[3] - bb[1]
-    W_p = min(860, max(280, tw + 96))
-    H_p = max(92, th + 42)
-    img = Image.new("RGBA", (W_p, H_p), (0, 0, 0, 0))
+
+def _make_location_date_tag(location_txt, date_txt, out_png):
+    """v6.0: Exact Hindi Countdown Bottom-Left Lower-Third (Yellow Date Pill + Bold White Uppercase LOCATION + Orange/Yellow Vertical Bar)."""
+    out_png = Path(out_png)
+    out_png.parent.mkdir(parents=True, exist_ok=True)
+    loc = re.sub(r"\s+", " ", str(location_txt or "CAUGHT ON CAMERA")).strip().upper()[:26]
+    dt = re.sub(r"\s+", " ", str(date_txt or "VIRAL CLIP")).strip().upper()[:18]
+    if not loc:
+        loc = "CAUGHT ON CAMERA"
+    if not dt:
+        dt = "VIRAL CLIP"
+
+    f_date = _load_font(28, prefer="bold", hindi=bool(re.search(r"[\u0900-\u097F]", dt)))
+    f_loc = _load_font(44, prefer="bold", hindi=bool(re.search(r"[\u0900-\u097F]", loc)))
+
+    tmp = Image.new("RGBA", (960, 180), (0, 0, 0, 0))
+    d0 = ImageDraw.Draw(tmp)
+    bd = d0.textbbox((0, 0), dt, font=f_date)
+    dw, dh = bd[2] - bd[0], bd[3] - bd[1]
+    bl = d0.textbbox((0, 0), loc, font=f_loc)
+    lw, lh = bl[2] - bl[0], bl[3] - bl[1]
+
+    pill_w = dw + 34
+    pill_h = max(42, dh + 16)
+    total_w = min(920, max(pill_w, lw) + 74)
+    total_h = pill_h + lh + 38
+
+    img = Image.new("RGBA", (total_w, total_h), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
-    d.rounded_rectangle((4, 4, W_p - 4, H_p - 4), radius=24, fill=(10, 15, 28, 215), outline=(250, 204, 21, 225), width=3)
-    d.rounded_rectangle((14, 18, 24, H_p - 18), radius=5, fill=(250, 204, 21, 255))
-    tx = 46 + max(0, (W_p - 64 - tw) // 2)
-    ty = (H_p - th) // 2 - 4
-    d.text((tx + 2, ty + 2), txt, font=font, fill=(0, 0, 0, 200))
-    d.text((tx, ty), txt, font=font, fill=(255, 255, 255, 255))
+
+    # Subtle dark gradient backing for instant readability on bright clips
+    d.rounded_rectangle((0, 0, total_w, total_h), radius=14, fill=(6, 8, 12, 165))
+    # Signature vertical orange-yellow accent bar on left
+    d.rounded_rectangle((12, 12, 22, total_h - 12), radius=5, fill=(245, 158, 11, 255))
+    d.rounded_rectangle((12, 12, 22, total_h // 2), radius=5, fill=(250, 204, 21, 255))
+
+    # Top yellow rounded date pill with bold black text
+    px0, py0 = 36, 12
+    d.rounded_rectangle((px0, py0, px0 + pill_w, py0 + pill_h), radius=8, fill=(250, 204, 21, 255))
+    d.text((px0 + 17, py0 + (pill_h - dh) // 2 - 3), dt, font=f_date, fill=(14, 14, 16, 255))
+
+    # Bottom bold white uppercase LOCATION with drop shadow
+    ly = py0 + pill_h + 10
+    d.text((px0 + 3, ly + 3), loc, font=f_loc, fill=(0, 0, 0, 220))
+    d.text((px0, ly), loc, font=f_loc, fill=(255, 255, 255, 255))
     img.save(out_png, "PNG")
     return out_png
 
 
+def _make_hc_callout_png(ctype, label_txt, out_png):
+    """v6.0: Authentic Hindi Countdown Red Target Circle / Hand-Drawn Red Arrow / SUSPECT CCTV Box / Comic Impact Popup."""
+    out_png = Path(out_png)
+    out_png.parent.mkdir(parents=True, exist_ok=True)
+    ctype = str(ctype or "target_circle").strip().lower()
+    lbl = re.sub(r"\s+", " ", str(label_txt or "")).strip().upper()[:20]
+    has_hi = bool(re.search(r"[\u0900-\u097F]", lbl))
+
+    if ctype == "suspect_box":
+        W_p, H_p = 420, 380
+        img = Image.new("RGBA", (W_p, H_p), (0, 0, 0, 0))
+        d = ImageDraw.Draw(img)
+        red = (239, 44, 44, 250)
+        # Solid red top pill label ("SUSPECT" / "CAUGHT!")
+        txt = lbl or "SUSPECT"
+        f = _load_font(34, prefer="bold", hindi=has_hi)
+        bb = d.textbbox((0, 0), txt, font=f)
+        tw, th = bb[2] - bb[0], bb[3] - bb[1]
+        pw = min(W_p - 40, tw + 46)
+        px0 = (W_p - pw) // 2
+        d.rounded_rectangle((px0, 8, px0 + pw, 62), radius=8, fill=red)
+        d.text((W_p // 2, 35), txt, font=f, fill=(255, 255, 255, 255), anchor="mm")
+        # CCTV red corner brackets
+        bx0, by0, bx1, by1 = 36, 76, W_p - 36, H_p - 26
+        clen = 64
+        w = 9
+        # Subtle red tint interior
+        d.rectangle((bx0, by0, bx1, by1), fill=(239, 44, 44, 24), outline=(239, 44, 44, 95), width=2)
+        for (x0, y0, dx, dy) in (
+            (bx0, by0, clen, clen),
+            (bx1, by0, -clen, clen),
+            (bx0, by1, clen, -clen),
+            (bx1, by1, -clen, -clen),
+        ):
+            d.line([(x0, y0), (x0 + dx, y0)], fill=red, width=w)
+            d.line([(x0, y0), (x0, y0 + dy)], fill=red, width=w)
+        img.save(out_png, "PNG")
+        return out_png
+
+    if ctype == "red_arrow":
+        W_p, H_p = 440, 260
+        img = Image.new("RGBA", (W_p, H_p), (0, 0, 0, 0))
+        d = ImageDraw.Draw(img)
+        # Curved hand-drawn crimson arrow with dark outline shadow
+        pts = [(48, 54), (115, 42), (195, 58), (268, 108), (326, 178)]
+        d.line([(x + 4, y + 5) for x, y in pts], fill=(0, 0, 0, 175), width=18, joint="curve")
+        d.line(pts, fill=(239, 38, 38, 255), width=14, joint="curve")
+        # Arrowhead polygon at (345, 205)
+        head = [(348, 210), (274, 186), (318, 166), (336, 120)]
+        d.polygon([(x + 4, y + 5) for x, y in head], fill=(0, 0, 0, 175))
+        d.polygon(head, fill=(239, 38, 38, 255))
+        if lbl:
+            f = _load_font(34, prefer="bold", hindi=has_hi)
+            bb = d.textbbox((0, 0), lbl, font=f)
+            tw = bb[2] - bb[0]
+            d.rounded_rectangle((18, 14, min(W_p - 18, 54 + tw), 70), radius=10, fill=(220, 32, 32, 235))
+            d.text((36, 22), lbl, font=f, fill=(255, 255, 255, 255))
+        img.save(out_png, "PNG")
+        return out_png
+
+    if ctype == "comic_pop":
+        W_p, H_p = 480, 220
+        img = Image.new("RGBA", (W_p, H_p), (0, 0, 0, 0))
+        d = ImageDraw.Draw(img)
+        txt = lbl or "TWIST!"
+        # Spiky comic starburst polygon behind punchy word
+        cx, cy = W_p // 2, H_p // 2
+        spikes = []
+        n_pts = 16
+        for k in range(n_pts):
+            ang = 2 * math.pi * k / n_pts
+            rx = 215 if k % 2 == 0 else 148
+            ry = 94 if k % 2 == 0 else 64
+            spikes.append((cx + rx * math.cos(ang), cy + ry * math.sin(ang)))
+        d.polygon([(x + 5, y + 6) for x, y in spikes], fill=(0, 0, 0, 175))
+        d.polygon(spikes, fill=(250, 204, 21, 252), outline=(220, 32, 32, 255))
+        f = _load_font(56, prefer="impact", hindi=has_hi)
+        d.text((cx + 4, cy + 4), txt, font=f, fill=(0, 0, 0, 225), anchor="mm")
+        d.text((cx, cy), txt, font=f, fill=(220, 28, 28, 255), anchor="mm")
+        img = img.rotate(-6, resample=Image.Resampling.BICUBIC, expand=True)
+        img.save(out_png, "PNG")
+        return out_png
+
+    # Default: 'target_circle' — Hindi Countdown Dashed Red Target Ring + Crosshairs + Crisp Label
+    W_p, H_p = 420, 420
+    img = Image.new("RGBA", (W_p, H_p), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    cx, cy = W_p // 2, H_p // 2
+    r_out = 152
+    r_in = 128
+    # Soft red outer glow
+    glow = Image.new("RGBA", (W_p, H_p), (0, 0, 0, 0))
+    ImageDraw.Draw(glow).ellipse((cx - r_out, cy - r_out, cx + r_out, cy + r_out), outline=(239, 44, 44, 155), width=14)
+    glow = glow.filter(ImageFilter.GaussianBlur(8))
+    img = Image.alpha_composite(img, glow)
+    d = ImageDraw.Draw(img)
+    # 12 dashed red arc segments
+    for k in range(12):
+        st = k * 30 + 4
+        en = st + 18
+        d.arc((cx - r_out, cy - r_out, cx + r_out, cy + r_out), start=st, end=en, fill=(239, 38, 38, 255), width=11)
+    # Inner thin solid red circle + 4 reticle ticks
+    d.ellipse((cx - r_in, cy - r_in, cx + r_in, cy + r_in), outline=(255, 82, 82, 195), width=3)
+    for ang_deg in (0, 90, 180, 270):
+        rad = math.radians(ang_deg)
+        x1, y1 = cx + (r_in - 18) * math.cos(rad), cy + (r_in - 18) * math.sin(rad)
+        x2, y2 = cx + (r_out + 18) * math.cos(rad), cy + (r_out + 18) * math.sin(rad)
+        d.line([(x1, y1), (x2, y2)], fill=(239, 38, 38, 255), width=6)
+    if lbl:
+        f = _load_font(30, prefer="bold", hindi=has_hi)
+        bb = d.textbbox((0, 0), lbl, font=f)
+        tw = bb[2] - bb[0]
+        pw = min(W_p - 24, tw + 38)
+        px0 = (W_p - pw) // 2
+        d.rounded_rectangle((px0, H_p - 58, px0 + pw, H_p - 8), radius=10, fill=(220, 32, 32, 240))
+        d.text((W_p // 2, H_p - 33), lbl, font=f, fill=(255, 255, 255, 255), anchor="mm")
+    img.save(out_png, "PNG")
+    return out_png
+
+
+def _make_popup_badge_png(search_q, label_txt, out_png, keys=None):
+    """Backwards-compatible helper (routes to Hindi Countdown target_circle callout)."""
+    return _make_hc_callout_png("target_circle", label_txt or search_q, out_png)
+
+
 def run_viral_clip_pipeline(clip_url, title_hint, category_hint, style, keys, work):
-    """End-to-end Hindi Countdown Short builder: returns final MP4 path + writes upload kit."""
+    """End-to-end Authentic Hindi Countdown Short builder: returns final MP4 path + writes upload kit."""
     import voice, render, hf_hook, meta
 
     W, H = 1080, 1920
     work = Path(work)
     work.mkdir(parents=True, exist_ok=True)
-    log(f"🔥 Hindi Countdown Mode shuru! Clip: {clip_url[:70]}")
+    log(f"🔥 Hindi Countdown Mode v6.0 shuru! Clip: {clip_url[:70]}")
 
     # 1. Download raw viral clip (muted for 100% copyright safety)
     raw_clip = _download_viral_clip(clip_url, work / "viral_raw.mp4", keys=keys, fallback_query=(title_hint or category_hint or "amazing moment"))
     clip_dur = max(3.0, float(duration(raw_clip) or 15.0))
     log(f"   ✓ Raw viral clip ready ({clip_dur:.1f}s, original audio muted)")
 
-    # 2. Extract 6 keyframes + Gemini Vision frame-synced Hindi script + PNG popup cues
+    # 2. Extract 6 keyframes + Gemini Vision Hindi Countdown script + Location/Date + Callouts + Clean-Clip check
     kfs = _extract_keyframes(raw_clip, work / "kfs", count=6)
     plan_data = _vision_script_from_clip(kfs, title_hint, category_hint, keys)
     lines = [str(x).strip() for x in (plan_data.get("lines") or []) if str(x).strip()]
     hook_title = str(plan_data.get("title") or title_hint or "असली वायरल नज़ारा").strip()
-    popups = plan_data.get("popups") or []
-    log(f"   ✓ Frame-synced Hindi script ready ({len(lines)} lines, {len(popups)} PNG popups)")
+    loc_label = str(plan_data.get("location") or "CAUGHT ON CAMERA").strip()
+    date_label = str(plan_data.get("date_label") or "VIRAL CLIP").strip()
+    has_baked = bool(plan_data.get("has_baked_text_or_emojis", False))
+    callouts = plan_data.get("callouts") or plan_data.get("popups") or []
+    log(f"   ✓ Hindi Countdown script ready ({len(lines)} lines, loc='{loc_label}', {len(callouts)} callouts)")
 
     # 3. Generate Locked Charon Voiceover
     voice.reset_tts_lock()
@@ -265,30 +471,66 @@ def run_viral_clip_pipeline(clip_url, title_hint, category_hint, style, keys, wo
     wav, sents = res
     total = float(duration(wav) or 45.0) + 0.5
 
-    # 4. Build floating PNG cutout badges + SFX cues
-    popup_files = []
-    sfx_events = [("whoosh", 0.08, 0.45), ("impact", round(total * 0.48, 2), 0.38)]
-    for pi, pop in enumerate(popups[:2]):
-        try:
-            tpct = max(0.18, min(0.82, float(pop.get("time_pct") or (0.25 + pi * 0.25))))
-            t_start = round(total * tpct, 2)
-            t_end = round(min(total - 1.2, t_start + 3.2), 2)
-            png_p = _make_popup_badge_png(pop.get("search", ""), pop.get("label", ""), work / f"popup_{pi}.png", keys=keys)
-            pos_x = "(W-w)/2"
-            pos_y = "320"
-            popup_files.append((png_p, t_start, t_end, pos_x, pos_y))
-            sfx_events.append(("ding", t_start, 0.40))
-        except Exception as _pe:
-            log(f"   (popup {pi} skip: {_pe})", show=False)
+    # 4. Build Hindi Countdown Signature Overlays:
+    #    (a) Rounded-Corner Black Frame Mask
+    #    (b) Bottom-Left Location + Date Lower-Third
+    #    (c) Red Target Circle / Hand-Drawn Arrow / SUSPECT Box / Comic Popups + SFX
+    cw, ch = render._dims(raw_clip)
+    ar = (cw / ch) if (cw and ch) else 1.77
+    if ar >= 1.15:
+        # Landscape / 4:3 viral clip inside sleek rounded-corner pure-black viewport
+        vw = W - 64  # 1016px wide (32px crisp black margins)
+        vh = min(1160, max(640, int(vw / ar * 1.08) // 2 * 2))
+        vx = (W - vw) // 2
+        vy = int((H - vh) * 0.44)
+        crop_filter = f"scale={vw}:{vh}:force_original_aspect_ratio=increase:flags=lanczos,crop={vw}:{vh}"
+    else:
+        # Vertical clip: auto-strip 16% top/bottom if baked-in emojis/watermarks detected, else 12%
+        trim_f = 0.16 if has_baked else 0.12
+        keep_f = max(0.64, 1.0 - 2.0 * trim_f)
+        vw = W - 48  # 1032px wide
+        vh = 1480
+        vx = (W - vw) // 2
+        vy = 180
+        crop_filter = (
+            f"crop=iw:ih*{keep_f:.2f}:0:ih*{trim_f:.2f},"
+            f"scale={vw}:{vh}:force_original_aspect_ratio=increase:flags=lanczos,crop={vw}:{vh}"
+        )
 
-    # 5. Prepare 0-3s 5-Word Viral Hook Title + Captions + Audio Mix
+    frame_mask_png = _make_rounded_frame_overlay(W, H, vx, vy, vw, vh, radius=36, out_png=work / "hc_frame_mask.png")
+    loc_tag_png = _make_location_date_tag(loc_label, date_label, out_png=work / "hc_loc_tag.png")
+
+    popup_files = []
+    sfx_events = [("whoosh", 0.08, 0.45), ("whoosh", 1.15, 0.30)]
+    pos_map = {
+        "left": (f"{vx + 45}", f"{vy + max(80, vh // 2 - 200)}"),
+        "right": (f"{vx + vw - 470}", f"{vy + max(80, vh // 2 - 200)}"),
+        "top": ("(W-w)/2", f"{vy + 60}"),
+        "center": ("(W-w)/2", f"{vy + max(60, (vh - 420) // 2)}"),
+    }
+    for pi, pop in enumerate(callouts[:2]):
+        try:
+            tpct = max(0.20, min(0.82, float(pop.get("time_pct") or (0.32 + pi * 0.32))))
+            t_start = round(total * tpct, 2)
+            t_end = round(min(total - 1.2, t_start + 3.0), 2)
+            ctype = str(pop.get("type") or ("target_circle" if pi == 0 else "comic_pop")).strip().lower()
+            lbl = str(pop.get("label") or pop.get("search") or "").strip()
+            png_p = _make_hc_callout_png(ctype, lbl, work / f"hc_callout_{pi}.png")
+            pos_k = str(pop.get("pos") or ("center" if pi == 0 else "right")).strip().lower()
+            pos_x, pos_y = pos_map.get(pos_k, pos_map["center"])
+            popup_files.append((png_p, t_start, t_end, pos_x, pos_y))
+            sfx_events.append(("impact" if ctype in ("comic_pop", "suspect_box") else "ding", t_start, 0.44))
+        except Exception as _pe:
+            log(f"   (callout {pi} skip: {_pe})", show=False)
+
+    # 5. Prepare 0-2.8s 3D Cinema Hook Title + Captions + Audio Mix
     ass = work / "captions.ass"
     hfh = work / "hook_hf.webm"
     hook_ok = False
     try:
         from translit import word as _tw
         _t2 = " ".join(_tw(w) for w in hook_title.split()[:5])
-        if hf_hook.render_hook("VIRAL CLIP", _t2, hfh, W=W, H=H, badge="VIRAL CLIP", accent="#FACC15"):
+        if hf_hook.render_hook("CAUGHT ON CAMERA", _t2, hfh, W=W, H=H, badge="CAUGHT ON CAMERA", accent="#FACC15"):
             hook_ok = True
     except Exception:
         pass
@@ -303,29 +545,31 @@ def run_viral_clip_pipeline(clip_url, title_hint, category_hint, style, keys, wo
     audio_mix = work / "mix.wav"
     render.mix_audio(wav, sents, [], [], style, audio_mix, total, extra=sfx_events)
 
-    # 6. Composite Moving Viral Video (Smart Frame Fit + Muted Original Audio) + PNG Popups + Hook + Captions
-    cw, ch = render._dims(raw_clip)
-    ar = (cw / ch) if (cw and ch) else 1.77
-    if ar >= 1.15:
-        bh = min(H, int(W / ar * 1.10) // 2 * 2)
-        y_off = max(0, int((H - bh) / 2 - H * 0.05))
-        base_f = (
-            f"[0:v]setpts=PTS-STARTPTS,fps={render.FPS},split[bg0][fg0];"
-            f"[bg0]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},gblur=sigma=24,eq=brightness=-0.14[bg];"
-            f"[fg0]scale={W}:{bh}:force_original_aspect_ratio=increase,crop={W}:{bh}[fg];"
-            f"[bg][fg]overlay=(W-w)/2:{y_off},eq=contrast=1.06:saturation=1.08,vignette=angle=PI/5[v0]"
-        )
-    else:
-        base_f = (
-            f"[0:v]setpts=PTS-STARTPTS,fps={render.FPS},crop=iw:ih*0.76:0:ih*0.12,"
-            f"scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,"
-            f"crop={W}:{H},eq=contrast=1.08:saturation=1.10,vignette=angle=PI/5[v0]"
-        )
+    # 6. Composite Pure-Black Canvas + Rounded-Corner Moving Clip + Location/Date Lower-Third + Red Target Overlays + Hook + Captions
+    base_f = (
+        f"color=c=black:s={W}x{H}:r={render.FPS}[canvas];"
+        f"[0:v]setpts=PTS-STARTPTS,fps={render.FPS},{crop_filter},"
+        f"eq=contrast=1.07:saturation=1.08[clip_v];"
+        f"[canvas][clip_v]overlay={vx}:{vy}:shortest=1[v_raw];"
+        f"[v_raw][2:v]overlay=0:0:shortest=1[v0]"
+    )
 
-    inputs = ["-stream_loop", "-1", "-i", str(raw_clip), "-i", str(audio_mix)]
+    inputs = [
+        "-stream_loop", "-1", "-i", str(raw_clip),
+        "-i", str(audio_mix),
+        "-loop", "1", "-i", str(frame_mask_png),
+        "-loop", "1", "-i", str(loc_tag_png),
+    ]
     fc_parts = [base_f]
-    cur_v = "v0"
-    in_idx = 2
+    # Location + Date Lower-Third: fades in cleanly at t=1.1s, stays till t=6.8s, positioned right above captions!
+    loc_y = min(H - 520, vy + vh - 165) if vh >= 900 else min(H - 520, vy + vh + 24)
+    loc_end = round(min(total - 1.5, 6.8), 2)
+    fc_parts.append(
+        f"[3:v]format=rgba,fade=t=in:st=1.10:d=0.28:alpha=1,fade=t=out:st={max(2.0, loc_end - 0.35):.2f}:d=0.30:alpha=1[loctag];"
+        f"[v0][loctag]overlay={vx + 22}:{loc_y}:enable='between(t,1.10,{loc_end:.2f})':shortest=1[v1]"
+    )
+    cur_v = "v1"
+    in_idx = 4
 
     if hook_ok and hfh.exists():
         inputs += ["-c:v", "libvpx-vp9", "-i", str(hfh)]
@@ -337,7 +581,7 @@ def run_viral_clip_pipeline(clip_url, title_hint, category_hint, style, keys, wo
         inputs += ["-loop", "1", "-i", str(png_p)]
         nxt = f"vp{pi}"
         fc_parts.append(
-            f"[{in_idx}:v]format=rgba,fade=t=in:st={ts:.2f}:d=0.22:alpha=1,fade=t=out:st={max(ts+0.3, te-0.25):.2f}:d=0.22:alpha=1[pop{pi}];"
+            f"[{in_idx}:v]format=rgba,fade=t=in:st={ts:.2f}:d=0.18:alpha=1,fade=t=out:st={max(ts + 0.3, te - 0.22):.2f}:d=0.20:alpha=1[pop{pi}];"
             f"[{cur_v}][pop{pi}]overlay={px}:{py}:enable='between(t,{ts:.2f},{te:.2f})':shortest=1[{nxt}]"
         )
         cur_v = nxt
@@ -359,7 +603,7 @@ def run_viral_clip_pipeline(clip_url, title_hint, category_hint, style, keys, wo
         + [str(out_mp4)]
     )
     run(cmd)
-    log(f"✅ Hindi Countdown Short ready: {out_mp4.name} ({total:.1f}s) ✓")
+    log(f"✅ Hindi Countdown Short v6.0 ready: {out_mp4.name} ({total:.1f}s) ✓")
 
     # Write upload kit metadata + Reel Cover/Story so Telegram auto-sends 1-tap Publish / Auto-Schedule card!
     try:
@@ -394,7 +638,7 @@ def run_viral_clip_pipeline(clip_url, title_hint, category_hint, style, keys, wo
             pass
     except Exception as _me:
         log(f"   (upload_kit note: {_me})", show=False)
-    # v5.4.2: Write VG_RESULT JSON for cloud_run.py (1-tap Publish Card gets Viral Title + Reel Cover + IG Story!)
+
     try:
         _res_p = os.environ.get("VG_RESULT")
         if _res_p:

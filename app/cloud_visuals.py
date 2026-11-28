@@ -60,6 +60,10 @@ def _sanitize_scene_for_ai(scene_desc, topic=""):
     s = re.sub(r"\s+", " ", s).strip(" ,.-—|")
     if len(s) < 6 and topic:
         s = f"authentic real-world documentary scene about {topic}"
+        # v6.1 Positive-Only Anti-Gibberish Guard: remove calendar/screen/plaque/floating-diagram triggers
+    # so FLUX.2 renders pure 35mm documentary photography (ZERO '27 Novmier' calendars, fake screens, or floating ships!)
+    s = re.sub(r"\b(wall\s+calendar|desk\s+calendar|calendar\s+showing|calendar|computer\s+screen|laptop\s+screen|monitor\s+showing|wooden\s+plaque|award\s+plaque|certificate|infographic|diagram|flowchart|subscribe\s+button|floating\s+numbers?|stacked\s+silhouettes?)\b", "documentary scene", s, flags=re.I)
+    s = re.sub(r"\b\d{1,2}\s+(january|february|march|april|may|june|july|august|september|october|november|december)\b", "historic ceremony", s, flags=re.I)
     return s
 
 
