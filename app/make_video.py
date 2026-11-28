@@ -387,7 +387,7 @@ def main():
     # v5.4: 100% Automatic Hindi Countdown Viral Clips Mode (VIRAL_CLIP: <url>)
     try:
         _raw_sc = sp.read_text(encoding="utf-8", errors="ignore")
-        _vc_m = re.search(r"(?im)^\s*VIRAL_CLIP\s*:\s*(https?://\S+)", _raw_sc)
+        _vc_m = re.search(r"(?im)^\s*VIRAL_CLIP\s*:\s*((?:https?://|ytsearch1:).+)", _raw_sc)
         if _vc_m:
             _vc_url = _vc_m.group(1).strip()
             _vc_cat_m = re.search(r"(?im)^\s*CATEGORY\s*:\s*(.+)", _raw_sc)

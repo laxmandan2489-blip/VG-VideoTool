@@ -169,6 +169,7 @@ def _compose(im, tw, th, side, focus=None):
     """v5.4.2 Smart Cinema Frame-Fit: agar photo ka shape Cover/Thumbnail se 30%+ alag ho (jaise 16:9 in 9:16 Cover),
     to blurred cinema backdrop ke upar POORI photo bina kate fit hoti hai (zero 70% face/edge chop!)."""
     from PIL import Image, ImageEnhance, ImageFilter
+    im = im.convert("RGB")
     ar_in = im.width / max(1, im.height)
     ar_out = tw / max(1, th)
     if abs(ar_in - ar_out) / max(0.01, ar_out) > 0.30:

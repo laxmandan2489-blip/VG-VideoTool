@@ -27,7 +27,7 @@ def _download_viral_clip(url, out_mp4):
     out_mp4 = Path(out_mp4)
     out_mp4.parent.mkdir(parents=True, exist_ok=True)
     if out_mp4.exists() and out_mp4.stat().st_size > 20000:
-        return out_mp4
+        return _trim_55s(out_mp4)
     _ck_args = []
     for _ck_nm in ("x_cookies.txt", "cookies.txt", "youtube_cookies.txt"):
         _ck_p = TOOL / _ck_nm
@@ -43,14 +43,28 @@ def _download_viral_clip(url, out_mp4):
     ]
     r = subprocess.run(cmd, capture_output=True, text=True, timeout=120)
     if out_mp4.exists() and out_mp4.stat().st_size > 20000:
-        return out_mp4
+        return _trim_55s(out_mp4)
     # Fallback: check if yt-dlp wrote .mkv/.webm with same stem
     for cand in out_mp4.parent.glob(out_mp4.stem + ".*"):
         if cand.stat().st_size > 20000:
             run(["ffmpeg", "-y", "-v", "error", "-i", str(cand), "-c:v", "libx264", "-preset", "veryfast", "-an", str(out_mp4)])
             if out_mp4.exists() and out_mp4.stat().st_size > 20000:
-                return out_mp4
+                return _trim_55s(out_mp4)
     raise RuntimeError(f"Viral clip download failed: {(r.stderr or '')[:180]}")
+
+
+def _trim_55s(mp4_path):
+    """v5.4.5: Cap raw clip to first 55s BEFORE keyframe extraction so 4-min YT CC clips match 45-55s Short commentary!"""
+    try:
+        _raw_dur = float(duration(mp4_path) or 0)
+        if _raw_dur > 58.0:
+            _trim = mp4_path.with_name(mp4_path.stem + "_55s.mp4")
+            run(["ffmpeg", "-y", "-v", "error", "-i", str(mp4_path), "-t", "55", "-c", "copy", str(_trim)])
+            if _trim.exists() and _trim.stat().st_size > 20000:
+                _trim.replace(mp4_path)
+    except Exception:
+        pass
+    return mp4_path
 
 
 def _extract_keyframes(mp4_path, kf_dir, count=6):
@@ -118,6 +132,24 @@ def _vision_script_from_clip(frames, title_hint, category_hint, keys):
             return data
     except Exception:
         pass
+    # v5.4.5: Free Groq / OpenRouter Vision backup before generic fallback!
+    try:
+        import free_ai as _fai
+        _bk = {k: v for k, v in (keys or {}).items() if k in ("GROQ", "OPENROUTER") and v}
+        if _bk and frames:
+            _imgs = [Path(fp).read_bytes() for fp in frames[:3] if Path(fp).exists()]
+            if _imgs:
+                _ftxt, _fwho = _fai.ask_vision(_bk, prompt + "\nReply with valid JSON only.", _imgs)
+                if _ftxt:
+                    _fm = re.search(r"\{[\s\S]*\}", _ftxt)
+                    if _fm:
+                        _fd = json.loads(_fm.group(0))
+                        if isinstance(_fd.get("lines"), list) and len(_fd["lines"]) >= 4:
+                            log(f"   ✓ Viral Clip Vision script via {_fwho} backup", show=False)
+                            return _fd
+    except Exception as _fve:
+        log(f"   (viral_clip Groq vision backup skip: {_fve})", show=False)
+
     return {
         "title": (title_hint or "असली वायरल नज़ारा")[:32],
         "category": category_hint or "general",
@@ -313,7 +345,7 @@ def run_viral_clip_pipeline(clip_url, title_hint, category_hint, style, keys, wo
         cur_v = nxt
         in_idx += 1
 
-    ass_esc = str(ass).replace("\\", "/").replace(":", "\\:")
+    ass_esc = str(ass).replace("\\", "/").replace(":", "\\:").replace("'", "\\'")
     fonts_esc = str(work / "fonts").replace("\\", "/").replace(":", "\\:")
     fc_parts.append(f"[{cur_v}]subtitles='{ass_esc}':fontsdir='{fonts_esc}'[vout]")
 

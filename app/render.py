@@ -1405,7 +1405,7 @@ def mix_audio(voice_wav, sents, effects, cap_times, style, out_wav, total, extra
     if mv > 0:
         mfiles = [p for p in (ASSETS.parent / "music").glob("*") if p.suffix.lower() in (".mp3", ".wav", ".m4a", ".ogg")]
         mp = Path(style["_music"]) if style.get("_music") and Path(style["_music"]).exists() else \
-            (random.choice(mfiles) if mfiles else ASSETS / "music" / "default_bed.wav")
+            _pick_non_repeating_bgm(mfiles)
         try:
             def track(path, length):
                 x = load_wav(path)
