@@ -1,3 +1,11 @@
+VG-VideoTool v6.9 — Gemini Deep Model Fallback (3.8/3.7/3.6 busy/timeout par 3.5/2.5 tak try)
+==============================================================================================
+Kyun ruk raha tha: Gemini ke top 3 models (gemini-3.8-flash, 3.7-flash, 3.6-flash) 503 busy ya timeout hone par
+app/ai.py ruk jaata tha aur list me maujood agle models (gemini-3.5-flash, gemini-2.5-flash) try hi nahi hote the.
+- app/ai.py (_deep_fallback_on, _ask_gemini): Ab default 5 models tak fallback hoga aur pehle timeout par baaki
+  models ke liye 45s budget bacha rahega (circuit-breaker 3 timeouts par abhi bhi chalu hai).
+- Switch: gemini_deep_fallback = haan (default haan; purane 3-model limit ke liye style.txt me gemini_deep_fallback = nahi).
+
 VG-VideoTool v6.8 — ViralClip Title, Description, Hashtags, Thumbnail & Reel Cover/Story Fix
 =============================================================================================
 Kyun nahi aa raha tha: viral_clip_maker.py me meta.make_meta() ke arguments ulte order me the, isliye Gemini metadata

@@ -104,6 +104,38 @@ DOWN = {"until": 0.0}          # v2.14: Gemini band mila -> 10 min tak chhote ka
 
 BACKUP = {"keys": {}, "used": None, "n": 0}
 TIMEOUTS = {"n": 0, "t": 0.0}      # v3.15: Gemini timeout circuit-breaker   # v3.12: make_video read_keys() yahan daalta hai (GROQ / OPENROUTER)
+_DEEP_FB_CACHE = {"v": None}
+
+
+def _deep_fallback_on():
+    """v6.9: style.txt switch gemini_deep_fallback (default haan; nahi se purana 3-model limit)."""
+    if _DEEP_FB_CACHE["v"] is not None:
+        return _DEEP_FB_CACHE["v"]
+    val = True
+    try:
+        import os
+        from common import TOOL, yes
+        _env = os.environ.get("VG_STYLE_JSON")
+        if _env:
+            _ej = json.loads(_env)
+            if isinstance(_ej, dict) and "gemini_deep_fallback" in _ej:
+                val = yes(_ej.get("gemini_deep_fallback", "haan"))
+                _DEEP_FB_CACHE["v"] = val
+                return val
+        _sp = TOOL / "style.txt"
+        if _sp.exists():
+            for _raw in _sp.read_text(encoding="utf-8-sig", errors="ignore").splitlines():
+                _ln = _raw.strip()
+                if not _ln or _ln.startswith("#") or "=" not in _ln:
+                    continue
+                _k, _v = _ln.split("=", 1)
+                if _k.strip().lower() == "gemini_deep_fallback":
+                    val = yes(_v.split("(")[0].split("#")[0].strip())
+                    break
+    except Exception as _dfe:
+        log(f"  (gemini_deep_fallback switch read err: {_dfe})", show=True)
+    _DEEP_FB_CACHE["v"] = val
+    return val
 
 
 def ask(key, parts, json_mode=False, search=False, temperature=0.7, timeout=120, tries=3, budget=300):
@@ -163,14 +195,17 @@ def _ask_gemini(key, parts, json_mode=False, search=False, temperature=0.7, time
     # agle 10 min Gemini ko poochho hi mat (seedha backup AI / offline) – video atke nahi
     if TIMEOUTS["n"] >= 3 and time.time() - TIMEOUTS["t"] < 600:
         return None
+    _deep = _deep_fallback_on()                                     # v6.9: style.txt switch gemini_deep_fallback
+    _m_limit = 5 if _deep else 3
+    _max_calls = max(MAX_TRY["n"], _m_limit) if _deep else MAX_TRY["n"]
     deadline = time.time() + budget
     rnd = 0; calls = 0
-    while time.time() < deadline and calls < MAX_TRY["n"]:          # v2.15b: sirf 2-3 koshish, phir aage
+    while time.time() < deadline and calls < _max_calls:            # v2.15b + v6.9: 5 models tak fallback
         rnd += 1
         busy_round = True
-        for model in models(key)[:3]:
+        for model in models(key)[:_m_limit]:
             left = deadline - time.time()
-            if left < 10 or calls >= MAX_TRY["n"]: break
+            if left < 10 or calls >= _max_calls: break
             calls += 1
             try:
                 r = _post(key, model, body, min(timeout, max(20, left)))
@@ -183,14 +218,17 @@ def _ask_gemini(key, parts, json_mode=False, search=False, temperature=0.7, time
                         log("   ⚠️ Gemini baar-baar timeout – agle 10 min backup AI / offline se kaam (video nahi rukegi)")
                     # v3.5 FIX ("footage 9/10 pe atki"): ek timeout = 2 min. Ab agle 5 min chhote intezaar (25 sec)
                     DOWN["until"] = time.time() + 300
-                    deadline = min(deadline, time.time() + 25)
+                    if _deep and calls < _m_limit and TIMEOUTS["n"] < 3:
+                        deadline = min(deadline, time.time() + 45)
+                    else:
+                        deadline = min(deadline, time.time() + 25)
                 continue      # timeout -> agla model
             if r.status_code in (429, 500, 503):
                 if r.status_code == 429 and re.search(r"quota|RESOURCE_EXHAUSTED|PerDay", r.text or "", re.I) and \
                         re.search(r"per ?day|PerDay|daily", r.text or "", re.I):
                     _dead.add(model); _quota_mark(model)      # v2.17c / v3.16: aaj ki limit – yaad bhi rakho
                     log(f"  gemini {model}: aaj ki limit khatam (quota)", show=False)
-                    if not [m for m in models(key)[:3] if m not in _dead]:
+                    if not [m for m in models(key)[:_m_limit] if m not in _dead]:
                         QUOTA["out"] = True; break
                     continue
                 log(f"  gemini {model}: {r.status_code} busy", show=False); continue
@@ -214,7 +252,7 @@ def _ask_gemini(key, parts, json_mode=False, search=False, temperature=0.7, time
             log(f"  gemini {model}: khaali jawab", show=False)
         if not busy_round:
             break                                     # busy nahi tha, asli galti – dobara se fayda nahi
-        if calls >= MAX_TRY["n"]: break
+        if calls >= _max_calls: break
         wait = min(8, max(0, deadline - time.time() - 10))
         if wait <= 0: break
         log(f"   ⏳ Gemini busy hai, {int(wait)} sec me dobara try (round {rnd})")
