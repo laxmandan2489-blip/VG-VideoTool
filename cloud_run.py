@@ -459,6 +459,24 @@ def main():
         tg_edit_text(tg_token, tg_chat, sid, msg[:4000]) if sid else tg_send_text(tg_token, tg_chat, msg)
         sys.exit(0)
 
+    # v6.7: Visual Planner "🔎 Tool ki poori khoj" -> video nahi, sirf har line ke visuals dhoondh ke planner ko bhejo
+    _vps = [l.strip() for l in script_text.splitlines() if l.strip().upper().startswith("VPLAN_SEARCH:")]
+    if _vps:
+        _bid = _vps[0].split(":", 1)[1].strip()
+        env_s = dict(os.environ, PYTHONIOENCODING="utf-8", PYTHONUNBUFFERED="1")
+        rc_s = subprocess.call([sys.executable, "-u", str(ROOT / "app" / "vplan_search.py"), _bid], cwd=str(ROOT), env=env_s)
+        try:
+            (JOBS / "tg_notified").write_text("1", encoding="utf-8")
+        except Exception:
+            pass
+        try:                                          # queue me koi video ho to aage badhe
+            _q_url = os.environ.get("VG_WORKER_URL", "https://vg-bots.laxmandan2489.workers.dev").rstrip("/") + "/queue-next"
+            if tg_token:
+                requests.post(_q_url, json={"_vg_queue_next": True, "auth": tg_token[:16], "chat_id": tg_chat}, timeout=20)
+        except Exception:
+            pass
+        sys.exit(0 if rc_s == 0 else 1)
+
     sp = JOBS / "script_cloud.txt"
     res = JOBS / "result_cloud.json"
     sp.write_text(script_text + "\n", encoding="utf-8")

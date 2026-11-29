@@ -1,3 +1,21 @@
+VG-VideoTool v6.7 — Visual Planner me TOOL KI POORI KHOJ (YouTube / X / Pinterest / video) + Shot slots + Cinematic Map
+=====================================================================================================================
+Kyun nahi ho raha tha: planner Cloudflare Worker pe chalta tha – aapki keys (Pixabay, CF token) GitHub Secrets me hain,
+Worker unhe padh nahi sakta, aur yt-dlp (YouTube/X/Pinterest) Worker pe chal hi nahi sakta. Isliye sirf Wikimedia photo
+aati thi aur AI pe "Workers AI binding nahi juda" aata tha.
+- 🔎 "Tool ki poori khoj": planner ek GitHub job chalata hai (VPLAN_SEARCH) jisme AAPKA VideoTool ka apna engine har line
+  ke beats ke liye visual dhoondhta hai: Pixabay video/photo, Wikimedia, NASA, Archive.org (beat_search), YouTube
+  (Creative Commons = clip, baaki = copyright-safe screenshot), X/Twitter + Pinterest video (social_visuals + yt-dlp),
+  Pinterest photo, aur jagah wali line pe cinematic map. 3-5 min, Telegram pe khabar, planner me apne-aap aa jaate hain.
+  (app/vplan_search.py, cloud_run.py me VPLAN_SEARCH, worker /vplan-cands)
+- Har line pe "🎬 Shots 1/2/3" slots: kya chuna, kis kram me (◀ ▶ se badlo, ✖ hatao). Beat / filter badalne pe bhi bane rehte.
+- Filters: Sab / Video / YouTube / X / Pinterest / Photo / Map. Har tile pe "▶ dekho" – video wahin chalti hai
+  (YouTube embed, Pixabay mp4, X/Pinterest link), "Kis second se shuru" chuno -> render pe ठीक wahi hissa katega.
+- 🗺 Map button: tool ka apna cinematic satellite zoom (ya A -> B route) – slideshow nahi.
+- ✨ AI FLUX: Worker binding na ho to Cloudflare REST (Worker secret CF_API_TOKEN) se; wo bhi na ho to "AI (video bante
+  waqt)" – render pe GitHub pe usi prompt se banti hai. Ab kabhi error nahi.
+- Quick search: lambi query pe kuch na mile to chhoti query se dobara.
+
 VG-VideoTool v6.6.1 — Nitish Rajput / Dhruv Rathee editing spec ab SACH me lagti hai + Thumbnail fix
 ==================================================================================================
 - v6.5 ki naapi hui spec (assets/style_specs/nitish_fact.json) pehle kahin se bulayi hi nahi jaati thi. Ab Long

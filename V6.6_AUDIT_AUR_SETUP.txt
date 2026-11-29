@@ -68,3 +68,12 @@ style.txt switches (sab default ON; band karne ke liye "= nahi"):
   plan_guard, short_max_shot = 2.0, long_max_shot = 6.0, plan_guard_ai = 6, repeat_memory, alt_cut,
   mood_bgm, mood_sfx, mood_look, mood_edit, mood_xfade = 1.3, vplan_mode, premium_explainer,
   explainer_engine = template | llm, paas_wali_clip (default nahi), ref_edit_specs, ref_look_short (default nahi)
+
+---------------------------------------------------------------------
+v6.7 – VISUAL PLANNER: TOOL KI POORI KHOJ
+---------------------------------------------------------------------
+Planner page -> breakdown -> upar "🔎 Tool ki poori khoj" -> GitHub pe aapka VideoTool (vplan_search.py) har line ke
+beats ke liye YouTube / X / Pinterest / Pixabay / Wikimedia / NASA / Archive / Map dhoondhta hai (3-5 min, Telegram pe
+khabar) -> planner me har line pe filters + "▶ dekho" + "kis second se" -> Shots 1/2/3 -> Save -> Render All.
+Koi nayi key Worker me nahi chahiye (khoj GitHub Secrets wali keys se hoti hai).
+✨ AI FLUX turant chahiye ho to Worker me secret CF_API_TOKEN (optional) – warna AI photo render ke waqt banegi.

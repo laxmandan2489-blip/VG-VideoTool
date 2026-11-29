@@ -13,6 +13,7 @@ import base64
 import json
 import os
 import re
+import subprocess
 from pathlib import Path
 
 from common import TOOL, log
@@ -137,14 +138,58 @@ def _tg_file(file_id, dest):
     return _download(f"https://api.telegram.org/file/bot{tok}/{fp}", dest)
 
 
-def fetch_pick(pk, work, tag):
-    """Ek pick -> local file path (ya None)."""
+def _cut_stream(page, ss, secs, dst):
+    """X / Pinterest / koi bhi yt-dlp wala page -> aapke chune second se `secs` ka tukda."""
+    try:
+        import social_visuals as sv
+        url = sv._ytdlp_direct_video(page, timeout=30)
+        if not url:
+            return None
+        r = subprocess.run(["ffmpeg", "-nostdin", "-y", "-v", "error", "-rw_timeout", "15000000", "-ss", f"{max(0.0, ss):.2f}",
+                            "-i", url, "-t", f"{secs:.2f}", "-an", "-vf", "scale='min(1920,iw)':-2", "-c:v", "libx264",
+                            "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(dst)],
+                           capture_output=True, timeout=90, stdin=subprocess.DEVNULL)
+        return dst if r.returncode == 0 and Path(dst).exists() and Path(dst).stat().st_size > 20000 else None
+    except Exception:
+        return None
+
+
+def fetch_pick(pk, work, tag, secs=4.0):
+    """Ek pick -> local file path (ya None). secs = is shot ko kitna chahiye (video tukda)."""
     d = Path(work) / "vplan"
     d.mkdir(parents=True, exist_ok=True)
     typ = pk.get("type")
+    src = str(pk.get("src") or "").lower()
+    ss = float(pk.get("ss") or 0.0)
+    secs = max(2.5, float(secs or 4.0) + 0.6)
     try:
+        if typ == "ai_prompt":                    # Worker pe AI nahi tha -> yahin GitHub pe usi prompt se
+            import cloud_visuals
+            return cloud_visuals.generate_scene_image(pk.get("prompt") or "", d, topic="", W=int(pk.get("_W") or 1080),
+                                                      H=int(pk.get("_H") or 1920), keys=pk.get("_keys") or {},
+                                                      variation=7, raw=True)
         if typ == "ai" or pk.get("tg_file_id"):
             return _tg_file(pk.get("tg_file_id"), d / f"{tag}.jpg")
+        if pk.get("yt"):                          # YouTube: CC = clip, baaki = screenshot (copyright-safe)
+            import yt_clips
+            if typ == "video" and "screenshot" not in src:
+                return yt_clips._cut(pk["yt"], ss, secs, d / f"{tag}_yt")
+            return yt_clips._extract_screenshot(pk["yt"], max(1.0, ss or 5.0), d / f"{tag}_ytss")
+        if src in ("x", "pinterest") and typ == "video" and pk.get("url"):
+            r = _cut_stream(pk["url"], ss, secs, d / f"{tag}_soc.mp4")
+            if r:
+                return r
+            import social_visuals as sv
+            g = sv.grab(pk["url"], secs)
+            return (g or {}).get("path")
+        if pk.get("url") and not str(pk.get("url")).startswith("https://www.youtube.com"):
+            try:                                  # tool ka apna downloader (Pixabay/Wikimedia/NASA/Archive)
+                import sources
+                q = sources.download({"kind": "video" if typ == "video" else "image", "url": pk["url"]})
+                if q:
+                    return q
+            except Exception:
+                pass
         url = pk.get("url") or ""
         if not url:
             return None
@@ -190,13 +235,37 @@ def materialize(i, line_text, span, W, H, style, keys, work, fps=30):
             except Exception as e:
                 log(f"   ⚠️ line {i + 1}: explainer fail: {str(e)[:80]}")
             continue
-        p = fetch_pick(pk, work, tag)
+        if typ == "map":
+            try:
+                out = Path(work) / "shots" / f"vplan_map_{tag}.mp4"
+                out.parent.mkdir(parents=True, exist_ok=True)
+                place = str(pk.get("place") or "").strip()
+                ok = None
+                if pk.get("style") == "route" and pk.get("to"):
+                    from cine import route_map
+                    ok = route_map.render_route(f"{place} -> {pk['to']}", slot, out, W, H, style, {})
+                if not ok and place:
+                    import fx
+                    ok = fx.map_clip(place, place.split(",")[0], slot, out, W, H, style, work, fps=fps)
+                if ok and out.exists():
+                    items.append({"kind": "video", "path": out, "credit": "Map data: OpenStreetMap / satellite",
+                                  "src": "vplan map", "ss": 0.0, "dir": True, "vplan": True, "vscore": 10.0,
+                                  "vwhy": f"aapka chuna map: {place}", "beat": k})
+                else:
+                    log(f"   ⚠️ line {i + 1}: map '{place}' nahi bana")
+            except Exception as e:
+                log(f"   ⚠️ line {i + 1}: map fail: {str(e)[:80]}")
+            continue
+        pk = dict(pk, _W=W, _H=H, _keys=keys)
+        p = fetch_pick(pk, work, tag, secs=slot)
         if not p:
+            log(f"   ⚠️ line {i + 1}: shot {k + 1} ({pk.get('src') or typ}) download nahi hua – chhoda")
             continue
         kind = "video" if Path(str(p)).suffix.lower() in (".mp4", ".webm", ".mov") else "image"
         items.append({"kind": kind, "path": Path(str(p)), "url": pk.get("url") or "",
                       "credit": str(pk.get("credit") or "")[:200], "src": f"vplan ({pk.get('src') or typ})",
-                      "ss": float(pk.get("ss") or 0.0), "fullbleed": kind == "image", "dir": True, "vplan": True,
+                      "ss": 0.0, "fullbleed": kind == "image",   # tukda pehle hi aapke second se kata hai
+                      "dir": True, "vplan": True,
                       "vscore": 10.0, "vwhy": "aapka chuna visual", "beat": k})
     if items:
         log(f"   🗂 line {i + 1}: aapke chune {len(items)} visual (kram: " +
