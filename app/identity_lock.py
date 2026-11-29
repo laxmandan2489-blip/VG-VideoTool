@@ -26,40 +26,47 @@ PRONOUN = re.compile(r"(^|\s)(उनका|उनकी|उनके|उन्�
 GENERIC_FORBIDDEN = ["random abstract animation", "random fire or flames", "glowing eyes", "unrelated science footage",
                      "unrelated space scene", "unrelated animals", "random nature landscape"]
 DOMAIN_ALLOWED = {
-    "gaming": ["gaming setup", "gamer playing video games", "game controller", "gaming monitor with gameplay",
-               "headset and microphone streaming", "esports", "video game gameplay"],
-    "youtube": ["YouTube channel page", "video creator recording", "camera and microphone studio",
-                "subscriber count", "video editing timeline", "content creator setup"],
-    "roast": ["comedy reaction video", "creator talking to camera", "funny reaction"],
-    "business": ["office", "company building", "product", "factory", "charts and graphs", "money"],
+    # v6.6: kamera / mic / film-crew wale "allowed" hata diye – inhi se camera lens & studio gear wali faltu
+    # footage har topic me aati thi (Japan ke jahaz wali line pe camera shutter).
+    "gaming": ["gamer playing video games", "game controller", "video game gameplay", "esports arena"],
+    "youtube": ["YouTube channel page", "subscriber count", "video editing timeline"],
+    "roast": ["comedy reaction video", "funny reaction"],
+    "business": ["office", "company building", "product", "factory", "money"],
     "space": ["planet", "stars", "galaxy", "rocket", "astronaut", "telescope"],
     "ocean": ["deep sea", "underwater", "marine animals", "ocean waves"],
     "biology": ["cells under microscope", "human body", "DNA", "laboratory"],
     "history": ["archival photo", "historical building", "old documents", "map"],
     "military": ["soldiers", "army", "military vehicles", "parade", "uniform"],
     "cricket": ["cricket match", "stadium", "batsman", "cricket ball"],
-    "film": ["film set", "movie scene", "red carpet", "cinema", "film camera on movie set", "film crew behind the scenes",
-             "green screen studio", "video editing visual effects", "clapperboard"],
+    "film": ["movie scene", "red carpet", "cinema hall", "green screen studio", "clapperboard"],
 }
+# v6.6 FIX: pehle har shabd SUBSTRING se milta tha ("वीडियो" -> youtube, "research" me "sea" -> ocean,
+# "making" me "king" -> history, "scene/shoot/camera" -> film). Ab sirf POORA shabd, aur bahut aam shabd
+# (वीडियो/चैनल/साल/सीन/कैमरा/video/scene/camera) trigger nahi.
 DOMAIN_WORDS = {
-    "gaming": "गेमिंग गेम गेमर gaming game gamer gameplay pubg minecraft counter strike esports स्ट्रीम",
-    "youtube": "यूट्यूब यूट्यूबर चैनल वीडियो सब्सक्राइबर youtube youtuber channel video subscriber",
-    "roast": "रोस्टिंग रोस्ट रोस्टर मजाक roast roasting comedy",
-    "business": "बिजनेस कंपनी करोड़ पैसा business company startup brand",
-    "space": "अंतरिक्ष ग्रह तारे नासा space planet nasa galaxy",
-    "ocean": "समुद्र महासागर ocean sea underwater",
-    "biology": "कोशिका शरीर डीएनए cell body dna",
-    "history": "इतिहास साल राजा युद्ध history war king",
-    "military": "सैनिक सेना फौज soldier army military",
-    "cricket": "क्रिकेट मैच cricket match",
-    "film": "फिल्म बॉलीवुड मूवी सीन शूट एक्टर वीएफएक्स कैमरा film movie bollywood scene shoot actor vfx camera",
+    "gaming": "गेमिंग गेमर gaming gamer gameplay pubg minecraft esports",
+    "youtube": "यूट्यूब यूट्यूबर youtube youtuber सब्सक्राइबर्स subscribers",
+    "roast": "रोस्टिंग रोस्ट रोस्टर roast roasting",
+    "business": "बिजनेस कंपनी business company startup",
+    "space": "अंतरिक्ष ग्रह नासा इसरो space planet nasa isro galaxy",
+    "ocean": "समुद्र महासागर ocean underwater",
+    "biology": "कोशिका डीएनए cell cells dna",
+    "history": "इतिहास राजा history king emperor",
+    "military": "सैनिक सेना फौज soldier soldiers army military",
+    "cricket": "क्रिकेट cricket",
+    "film": "फिल्म बॉलीवुड मूवी वीएफएक्स film movie bollywood vfx",
 }
+_CTA_DOM = re.compile(r"(सब्सक्राइब|फॉलो|लाइक|कमेंट|शेयर|अगली\s*वीडियो|subscribe|follow|comment)", re.I)
 FOOTAGE_TYPES = ("real_subject_clip", "subject_photo", "stock", "map", "3d", "graphic")
 
 
 def _domains(text):
-    t = text.lower()
-    return [d for d, w in DOMAIN_WORDS.items() if any(x.lower() in t for x in w.split())]
+    """v6.6: sirf poore shabd; CTA wala vakya (सब्सक्राइब / अगली वीडियो) gina nahi jaata. Domain ko kam se kam
+    1 asli shabd chahiye (pehle 'वीडियो' jaisa shabd har video ko 'youtube' bana deta tha)."""
+    parts = re.split(r"(?<=[।.!?\n])", str(text or ""))
+    t = " ".join(p for p in parts if not _CTA_DOM.search(p)).lower()
+    toks = set(re.findall(r"[\u0900-\u097F]+|[a-z0-9]+", t))
+    return [d for d, w in DOMAIN_WORDS.items() if any(x.lower() in toks for x in w.split())]
 
 
 NAME_STOP = set("""But And In Just The You Your Follow This That These Those It Its He She They We I So Or If When

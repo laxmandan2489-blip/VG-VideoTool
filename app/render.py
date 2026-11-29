@@ -266,6 +266,12 @@ LOOKS["archive"] = ("hue=s=0.12,eq=contrast=1.18:brightness=-0.02:gamma=0.95,noi
                      "vignette=angle=PI/4")                      # v3.1: itihaas – purani B&W film
 LOOKS["warm"] = ("eq=contrast=1.06:saturation=1.16:gamma=0.98,colorbalance=rs=0.05:gs=0.01:bs=-0.05:rh=0.04:bh=-0.05,"
                   "vignette=angle=PI/5")                       # v3.16: tyohaar / sanskriti – sunehra garam rang
+LOOKS["nitish"] = ("eq=contrast=1.12:saturation=1.14:gamma=0.97:brightness=-0.01,"
+                    "colorbalance=rs=0.04:gs=0.0:bs=-0.035:rh=0.035:bh=-0.04,vignette=angle=PI/3.6")   # v6.6: Nitish/Dhruv doc grade
+LOOKS["sad"] = ("eq=contrast=1.02:saturation=0.72:brightness=-0.02:gamma=1.02,colorbalance=rs=-0.02:bs=0.04:bh=0.03,"
+                 "vignette=angle=PI/4.2")                       # v6.6: sad / serious – halka thanda, kam rang
+LOOKS["curious"] = ("eq=contrast=1.10:saturation=0.95:brightness=-0.03,colorbalance=rs=-0.03:bs=0.05:rh=0.02:bh=-0.02,"
+                     "vignette=angle=PI/3.8")                 # v6.6: mystery – teal shadows, gehra vignette
 LOOKS["danger"] = ("eq=contrast=1.12:saturation=1.05,colorbalance=rs=0.18:gs=-0.06:bs=-0.08:rm=0.10:bm=-0.05,"
                     "vignette=angle=PI/3.5")                     # v3.1: khatra – laal tint
 
@@ -1203,6 +1209,17 @@ def mix_audio(voice_wav, sents, effects, cap_times, style, out_wav, total, extra
     main_mix = mix
     TRQ = {"n": 0, "last": -99.0, "skip": 0}
     mix = sfx_bus                       # neeche ke saare put()/put_raw() ab sfx bus me jaate hain
+    # v6.6 MOOD ENGINE: har line ka mood (Visual Planner ka lock pehle) -> BGM + SFX filter
+    MOODS_L = []
+    try:
+        import mood as _mood
+        MOODS_L = list(style.get("_line_moods") or []) or _mood.line_moods(
+            [str(s_.get("script") or s_.get("text") or "") for s_ in sents], style.get("_mood_lock") or {})
+    except Exception as _me:
+        _mood = None
+        log(f"   (mood engine skip: {_me})", show=False)
+    MOOD_SFX = bool(_mood) and bool(MOODS_L) and yes(style.get("mood_sfx", "haan"))
+    SFX_BLOCKED = {"n": 0}
 
     if yes(style.get("sfx")):
         g = num(style, "sfx_awaaz", 0, 100) / 100
@@ -1224,7 +1241,13 @@ def mix_audio(voice_wav, sents, effects, cap_times, style, out_wav, total, extra
                 bank[cat] = pick_sfx(cat)
             return bank[cat]
 
-        def put(cat, t_peak, gain):
+        def put(cat, t_peak, gain, _force=False):
+            if MOOD_SFX and not _force:            # v6.6: sad line pe pop/cash/glitch NAHI – mood ke hisaab se
+                _mg = _mood.sfx_gain(_mood.mood_at(t_peak, sents, MOODS_L), cat)
+                if _mg <= 0.0:
+                    SFX_BLOCKED["n"] += 1
+                    return
+                gain = gain * _mg
             snd = get(cat)
             if snd is None: return
             x, peak = snd
@@ -1236,6 +1259,8 @@ def mix_audio(voice_wav, sents, effects, cap_times, style, out_wav, total, extra
 
         def put_tr(t_peak, db, cat="whoosh"):
             """v3.5: transition whoosh – aapki Pixabay file, loudness se level, alag bus (sirf halka duck)."""
+            if MOOD_SFX and _mood.mood_at(t_peak, sents, MOODS_L) == "sad":
+                db = db - 6.0                      # v6.6: sad line pe transition bhi halki
             snd = get(cat)
             if snd is None: return False
             x, peak = snd
@@ -1264,7 +1289,7 @@ def mix_audio(voice_wav, sents, effects, cap_times, style, out_wav, total, extra
             _hook_end = float(sents[0].get("end", 1.8)) if sents else 1.8
             _hook_peak = min(max(1.15, _hook_end - 0.10), 2.35)
             if get("riser"):
-                put("riser", _hook_peak, 0.42 * ig_)          # gentle buildup under voice
+                put("riser", _hook_peak, 0.42 * ig_, _force=True)   # gentle buildup under voice
                 _cat_cnt["riser"] = 1; _cat_last["riser"] = _hook_peak
                 if get("boom"):
                     put("boom", _hook_peak + 0.02, 0.45 * ig_) # subtle impact right at hook reveal
@@ -1295,7 +1320,7 @@ def mix_audio(voice_wav, sents, effects, cap_times, style, out_wav, total, extra
             tr = ev[2] if len(ev) > 2 else None
             if eff == "mark":                                        # explicit script tag [boom]
                 if _sfx_ok(str(tr), t, force=True):
-                    put(tr, t, 0.95)
+                    put(tr, t, 0.95, _force=True)              # aapka likha tag – mood filter nahi rokta
                 continue
             if eff == "sfx" and tr:                                  # v3.42: motivated SFX with anti-collision guard
                 if _sfx_ok(str(tr[0]), t):
@@ -1397,6 +1422,8 @@ def mix_audio(voice_wav, sents, effects, cap_times, style, out_wav, total, extra
     sfx_duck = 1.0 - num(style, "sfx_duck", 0, 90) / 100 * speaking if style.get("sfx_duck") else 1.0 - 0.45 * speaking
     tr_duck = 1.0 - (num(style, "transition_duck", 0, 90) if style.get("transition_duck") else 15.0) / 100 * speaking
     mix = main_mix + sfx_bus * sfx_duck + tr_bus * tr_duck
+    if SFX_BLOCKED["n"]:
+        log(f"   🔇 mood SFX filter: {SFX_BLOCKED['n']} sound effect line ke mood se match nahi the – nahi lagaye")
     if TRQ["n"] or TRQ["skip"]:
         log(f"   🔊 transition whoosh: {TRQ['n']} lagi (saaf, aapki whoosh files), {TRQ['skip']} paas-paas the – chhodi")
     elif yes(style.get("transition_whoosh", "haan")) and any(e_[1] == "transition" for e_ in effects):
@@ -1413,8 +1440,23 @@ def mix_audio(voice_wav, sents, effects, cap_times, style, out_wav, total, extra
                 x = _loop_xfade(x, length)                 # v3.5: music loop jod pe 'chatak' nahi (crossfade)
                 return x / (np.sqrt(np.mean(x ** 2)) + 1e-9) * 0.18
             m = None
+            _mood_bed = False
+            if _mood is not None and MOODS_L and yes(style.get("mood_bgm", "haan")):
+                try:                                     # v6.6: mood BGM – curious/sad/engaging/normal, 1.3s crossfade
+                    from common import TOOL as _TOOL
+                    _xf = float(style.get("mood_xfade", "1.3") or 1.3)
+                    m, _msegs = _mood.build_bed(sents, MOODS_L, total, SR, load_wav, _loop_xfade, _TOOL, ASSETS,
+                                                xfade_s=_xf, min_len=(12.0 if total > 120 else 6.0), log=log)
+                    _mood_bed = m is not None and float(np.max(np.abs(m))) > 1e-4
+                    if _mood_bed:
+                        log(f"   🎵 mood BGM: {len(_msegs)} hisse ({_mood.summary(MOODS_L)}), crossfade {_xf:.1f}s, "
+                            f"awaaz pe -6 dB ducking")
+                    else:
+                        m = None
+                except Exception as _mbe:
+                    m = None; log(f"   (mood BGM skip, purana music: {_mbe})", show=False)
             cuts = sorted({0.0} | {float(t) for t in sections_t if 0 < t < total - 2})
-            if len(cuts) > 1 and len(mfiles) > 1:        # v2.11 lambi video: har section me alag music
+            if m is None and len(cuts) > 1 and len(mfiles) > 1:        # v2.11 lambi video: har section me alag music
                 order = random.sample(mfiles, len(mfiles))
                 m = np.zeros(n, dtype=np.float32); xf = int(1.5 * SR)
                 for k, a in enumerate(cuts):
@@ -1432,7 +1474,8 @@ def mix_audio(voice_wav, sents, effects, cap_times, style, out_wav, total, extra
                 m = track(mp, n)
             if m is not None and len(m) > 0:
                 # ducking envelope from voice energy (v3.1: shared smooth envelope)
-                gain = mv * (1.0 - 0.55 * speaking) * 1.6
+                # v6.6: mood BGM pe saaf -6 dB ducking (0.5x) jab awaaz chal rahi ho
+                gain = mv * (1.0 - (0.5 if _mood_bed else 0.55) * speaking) * 1.6
                 # v3.47 PRO BGM SILENCE DROP: 0.9s dramatic music dip right before big twist/reveal lines (max 2)
                 if yes(style.get("pro_editing", "haan")) and sents:
                     _RE_DROP = re.compile(r"(लेकिन|मगर|पर असली|असली सच|रहस्य|सीक्रेट|चौंक|कहानी यहीं|twist|secret|mystery|shocking)", re.I)

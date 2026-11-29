@@ -36,6 +36,9 @@ _LOCK = threading.Lock()
 
 SKIP_SRC = ("aapki footage", "aapka link", "chehra", "ai explainer", "blender", "film trailer", "my_clips")
 CARD_SRC = ("map", "news card", "tweet card")
+_GEAR_RE = re.compile(r"\b(camera|cameras|lens|lenses|dslr|tripod|photographer|photography|cameraman|film[- ]?crew|"
+                      r"filmmaker|videographer|microphone|studio[- ]?light|shutter|clapperboard|gimbal|camcorder)\b", re.I)
+_GEAR_LINE_RE = re.compile(r"(कैमरा|लेंस|फोटोग्राफ|शूटिंग|सीसीटीवी|camera|lens|photograph|cctv|shooting|filming|film\s*crew)", re.I)
 NEWS_RE = re.compile(r"(रिपोर्ट|खबर|ख़बर|अखबार|अख़बार|कोर्ट|अदालत|सुप्रीम|सरकार|घोषणा|ऐलान|ब्रेकिंग|फैसला|फ़ैसला|आदेश|"
                      r"मंत्रालय|पुलिस ने|के मुताबिक|के अनुसार|सर्वे|रिसर्च|स्टडी|अध्ययन|दावा|report|news|court|"
                      r"government|announced|ruling|verdict|survey|study|according to|official)", re.I)      # v5.1: poori line ka card nahi – sirf pehla beat, baaki asli footage
@@ -53,6 +56,16 @@ def _ask_json(key, parts, temperature=0.2, timeout=90):
     except Exception as e:
         log(f"   (director gemini: {str(e)[:90]})", show=False)
         return None
+
+
+_QJUNK = re.compile(r"\b(cinematic|footage|stock|b-?roll|shot|shots|scene|camera|lens|shutter|clip|video|4k|hd|"
+                    r"close-?up|wide|aerial view|drone|slow motion|establishing)\b", re.I)
+
+
+def _clean_q(q):
+    """v6.6: stock search me 'camera / footage / cinematic / shot' jaise shabd -> Pexels camera gear deta tha."""
+    q2 = re.sub(r"\s{2,}", " ", _QJUNK.sub(" ", str(q or ""))).strip(" ,-")
+    return q2 if len(q2.split()) >= 1 and len(q2) >= 3 else ""
 
 
 def _line_text(s):
@@ -173,8 +186,10 @@ For EVERY beat give:
       [2] mood/close-up fallback (2-3 words, e.g. "trash can fire").
       Concrete nouns + action only. No abstract words, no text/infographic/sign words.
  "ai": a photorealistic scene for an AI photo generator (25-45 words): subject, action, setting, era, time of day,
-       camera distance/angle, lighting. Indian topic -> Indian people/places. Historical line -> that era's
+       framing (wide / medium / close-up), lighting. Indian topic -> Indian people/places. Historical line -> that era's
        clothes and places. NEVER ask for text, signs, logos, screens with writing, charts or numbers.
+       NEVER mention cameras, lenses, "shot on", 35mm, photographers, film crews or tripods (the image generator then
+       draws a camera!) unless the line itself is about a camera.
  "phrase": the first 1-3 Hindi words (copied EXACTLY from the line) where this beat starts (beat 1 = line start).
  "real": true ONLY if the beat shows a specific REAL named person, a brand logo/product, or one specific recent
          news event that must not be faked. Generic historical or everyday scenes are NOT real (false).
@@ -193,6 +208,9 @@ MANDATORY ENTITY & MOOD RULES (v5.4):
 - Every named country/city (e.g. Japan), historical era (e.g. WW2), or human relationship (e.g. parents/children) in a line MUST get its own beat (never skip named entities!).
 - Match emotional MOOD strictly: disaster/cyclone/flood/bankruptcy -> dramatic destruction/crisis footage (NEVER calm pond or happy office).
 - For disasters/weather/space use NASA/NOAA/storm destruction keywords; for historical eras use archive newsreel keywords.
+STRICT RELEVANCE (v6.6): every "show"/"q" must contain the concrete noun of THAT beat (Japan + ship -> "japanese
+warship at sea", never "camera", "photographer", "film reel", "studio", "abstract light", "random people").
+Never use the words camera, lens, shutter, footage, cinematic, stock, b-roll, scene, shot in "q".
 For each line also give "means": one short English sentence - what the line is really saying.
 
 Return ONLY JSON: {{"topic": "..", "genre": "..", "lines": [{{"n": 1, "means": "..", "beats": [{{"show": "..", "q": ["..",".."], "ai": "..", "phrase": "..", "real": false, "type": "footage", "place": "", "who": ""}}]}}]}}
@@ -254,7 +272,8 @@ def plan(sents, eng, spans, keys, main="", long_mode=False, chunk=8):
                         continue
                     show = _s(b.get("show"), 200)
                     ai_p = _s(b.get("ai"), 420) or show
-                    q = [_s(q_, 50) for q_ in (b.get("q") or []) if isinstance(q_, str) and _s(q_)][:3]
+                    q = [_clean_q(_s(q_, 50)) for q_ in (b.get("q") or []) if isinstance(q_, str) and _s(q_)][:3]
+                    q = [q_ for q_ in q if q_]
                     if not show and not q:
                         continue
                     typ = _s(b.get("type"), 12).lower() or "footage"
@@ -289,7 +308,7 @@ def plan(sents, eng, spans, keys, main="", long_mode=False, chunk=8):
                    "real": False} for k in range(need)]
         while len(bs) < need:                        # Gemini ne kam beat diye -> alag angle se bharo
             b0 = bs[len(bs) % len(bs)]
-            bs.append(dict(b0, ai=f"different camera angle, close-up detail, {b0['ai']}", phrase=""))
+            bs.append(dict(b0, ai=f"another view, close-up detail, {b0['ai']}", phrase=""))
         STATE["beats"][i] = bs[:need]
     STATE["on"] = True
     good = sum(1 for i in range(n) if STATE["beats"].get(i))
@@ -389,7 +408,9 @@ Score 0-10 how well the frame SHOWS what is being said:
   4 = weak: same broad topic but wrong subject/action/place/era
   2 = wrong or misleading (different person/country/thing, different genre than the video)
   0 = unrelated; OR burned-in titles/subtitles/big text/watermark/logo; OR a slide/diagram/whiteboard/screenshot
-      of a web page; OR cartoon/clip-art when real footage is needed; OR black, washed-out, blurry or tiny frame
+      of a web page; OR cartoon/clip-art when real footage is needed; OR black, washed-out, blurry or tiny frame;
+      OR cameras / camera lenses / tripods / photographers / film crews / studio gear / microphones when the line
+      is NOT about them; OR generic filler (bokeh lights, abstract particles, random smiling people, sky timelapse)
 "b" = beat number (1..N) the frame fits best, "why" = 3-8 words.
 Return ONLY JSON: {{"r": [{{"c": 1, "s": 7, "b": 1, "why": ".."}}]}}"""
 
@@ -453,6 +474,12 @@ def _judge_gemini(key, rows):
         if not txt:
             # v6.3: ek baar ki hichki pe poori video ke liye band nahi – 2 baar lagatar fail tab band
             STATE["gemini_fail"] = int(STATE.get("gemini_fail") or 0) + 1
+            try:                                      # v6.6: chupchaap nahi – asli wajah log me dikhe
+                import ai as _aiw
+                _why = "limit/busy" if _aiw.BUSY.get("flag") else "khaali jawab"
+            except Exception:
+                _why = "khaali jawab"
+            log(f"   ⚠️ Gemini vision judge ne jawab nahi diya ({_why}) – backup judge pe ja raha hoon")
             if STATE["gemini_fail"] >= 2:
                 STATE["gemini_dead"] = True
             return {}
@@ -692,6 +719,21 @@ def judge_and_fill(found, sents, eng, keys, work, W, H, topic="", skip_lines=(),
         STATE["topic"] = _s(topic, 80)
     vertical = H > W
     guard = _Dedup()
+    _RM = None
+    if _on("repeat_memory"):
+        try:
+            import repeat_memory as _RM
+            _RM.load()
+        except Exception:
+            _RM = None
+    STATE["pool"] = {}
+
+    def _BANNED_GEAR(c, li):
+        """v6.6: camera/lens/studio gear wali clip (url/title/query me) – jab line camera ke baare me NA ho."""
+        meta = " ".join(str(c["it"].get(k_) or "") for k_ in ("url", "title", "tags", "_q", "query", "alt")).lower()
+        if not _GEAR_RE.search(meta):
+            return False
+        return not _GEAR_LINE_RE.search(_line_text(sents[li]) + " " + _s(eng[li] if li < len(eng) else "", 300))
     # v5.1: map / news / tweet card -> sirf pehla beat; us line ke baaki beat ke liye asli footage khojo
     cards = {}
     for i in range(len(found)):
@@ -920,6 +962,7 @@ def judge_and_fill(found, sents, eng, keys, work, W, H, topic="", skip_lines=(),
                     log(f"   ✨ line {i + 1}: animated explainer beat ready")
     # --- b) har beat ko sabse achha visual (pehle na laga, video ko thodi preference)
     plan_out, need_ai = {}, []
+    cand_by = {}
     for i in lines_todo:
         beats = STATE["beats"][i]
         k = len(beats)
@@ -956,10 +999,13 @@ def judge_and_fill(found, sents, eng, keys, work, W, H, topic="", skip_lines=(),
                     continue
                 if guard and guard.is_duplicate(c["it"]):
                     continue
+                if _BANNED_GEAR(c, i):
+                    continue
                 ar = float(c["it"].get("_ar") or 1.0)
                 eff = c["s"] + (VIDEO_BONUS if c["it"].get("kind") == "video" else 0.0) + (0.8 if c["b"] == j else 0.0) \
                     + (0.7 if vertical and ar < 0.8 else 0.0) - (0.4 if vertical and ar > 1.9 else 0.0) \
-                    + (0.3 if str(c["it"].get("src", "")).startswith("library") else 0.0)
+                    + (0.3 if str(c["it"].get("src", "")).startswith("library") else 0.0) \
+                    - (2.5 if _RM is not None and _RM.recent(c["it"]) else 0.0)   # v6.6: pichhli videos me lag chuki
                 if eff > best_eff:
                     best, best_eff = c, eff
             _clip_ok = V637_FIX and best is not None and "clip andaza" in str(best.get("why")) and best["s"] >= 5.0
@@ -975,6 +1021,7 @@ def judge_and_fill(found, sents, eng, keys, work, W, H, topic="", skip_lines=(),
             else:
                 need_ai.append((i, j, best))
         plan_out[i] = chosen
+        cand_by[i] = (cands, used)                 # v6.6: line ke candidates – final step me spare/alt ke liye
     # --- c) khaali beats -> beat ka apna AI prompt (har beat alag)
     def _gen(job):
         i, j, best = job
@@ -1053,6 +1100,7 @@ def judge_and_fill(found, sents, eng, keys, work, W, H, topic="", skip_lines=(),
     # --- e) final: har beat bharo
     for i in lines_todo:
         chosen = plan_out[i]
+        cands, used = cand_by.get(i, ([], set()))
         for j in range(len(chosen)):
             if chosen[j] is not None:
                 continue
@@ -1077,8 +1125,21 @@ def judge_and_fill(found, sents, eng, keys, work, W, H, topic="", skip_lines=(),
         # dobara lagti thi -> video me ek hi cheez 2-3 baar dikhti thi.
         # v5.4 ZERO BEAT DROP: if a beat is empty, try an alternate timestamp segment (+3.0s) of an already-approved video on this line
         _valid_vids = [c for c in chosen if c is not None and c.get("kind") == "video" and c.get("path")]
+        # v6.6: pehle khaali beat pe USI video ka doosra hissa lagta tha (same clip 2-3 baar dikhti thi).
+        # Ab pehle is line ke baaki ACHHE (6/10+) na-lage candidates, alt-cut sirf lambi (10s+) clip ka, 3s+ door.
         for _bi in range(len(chosen)):
-            if chosen[_bi] is None and _valid_vids:
+            if chosen[_bi] is not None:
+                continue
+            _alt = sorted([c for c in cands if c["cid"] not in used and c["s"] >= MIN_USE and c.get("judged")
+                           and not (guard and guard.is_duplicate(c["it"])) and not _BANNED_GEAR(c, i)],
+                          key=lambda c: -c["s"])
+            if _alt:
+                used.add(_alt[0]["cid"])
+                chosen[_bi] = dict(_alt[0]["it"], dir=True, vscore=_alt[0]["s"], vwhy=_alt[0]["why"], beat=_bi)
+                if guard: guard.register(chosen[_bi])
+        _AC_OK = _on("alt_cut")
+        for _bi in range(len(chosen)):
+            if chosen[_bi] is None and _valid_vids and _AC_OK:
                 _base_v = _valid_vids[_bi % len(_valid_vids)]
                 try:
                     from common import duration as _vdur
@@ -1086,9 +1147,24 @@ def judge_and_fill(found, sents, eng, keys, work, W, H, topic="", skip_lines=(),
                 except Exception:
                     _cdur = 6.0
                 _max_ss = max(0.0, _cdur - 2.3)
-                _alt_ss = min(_max_ss, (float(_base_v.get("ss") or 0.0) + 2.5 * (_bi + 1)) % max(1.0, _max_ss + 0.1)) if _max_ss > 0.5 else 0.0
+                if _cdur < 10.0:
+                    continue                             # chhoti clip ka doosra hissa = wahi scene dobara
+                _taken = [float(c.get("ss") or 0.0) for c in chosen if c is not None and str(c.get("path")) == str(_base_v.get("path"))]
+                _alt_ss = None
+                for _cand_ss in [x * 0.5 for x in range(0, int(_max_ss * 2) + 1)]:
+                    if all(abs(_cand_ss - t_) >= 3.5 for t_ in _taken):
+                        _alt_ss = _cand_ss; break
+                if _alt_ss is None:
+                    continue
                 chosen[_bi] = dict(_base_v, ss=round(_alt_ss, 2), beat=_bi, vwhy=str(_base_v.get("vwhy") or "") + " (alt-cut)")
         fin = [c for c in chosen if c is not None]
+        try:                                       # v6.6: plan_guard ke liye – is line ke achhe, na-lage visuals
+            STATE["pool"][i] = [dict(c["it"], dir=True, vscore=c["s"], vwhy=c["why"] + " (spare)")
+                                for c in sorted(cands, key=lambda c: -c["s"])
+                                if c["cid"] not in used and c.get("judged") and c["s"] >= MIN_USE
+                                and not _BANNED_GEAR(c, i)][:4]
+        except Exception:
+            pass
         _l_fb = _line_text(sents[i])
         _is_cta_fb = (i >= len(sents) - 1) or bool(re.search(r"(सब्सक्राइब|subscribe|फॉलो|follow|अगली\s*वीडियो|लाइक|कमेंट)", _l_fb, re.I))
         if not fin and not _is_cta_fb and explain_fn is not None and len(exp_items) < ecap + 1:

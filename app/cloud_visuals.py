@@ -69,6 +69,30 @@ def _sanitize_scene_for_ai(scene_desc, topic=""):
     return s
 
 
+# v6.6 ANTI-CAMERA GUARD: prompt me "shot on camera / 35mm lens / photojournalism / camera angle" likhne se FLUX
+# tasveer me ASLI kamera, lens, tripod ya photographer bana deta tha (Japan ke jahaz ki jagah camera shutter).
+# Ye sirf "photography ki bhasha" hatata hai – line ka asli object (jaise CCTV camera) nahi chhedta.
+_CAM_META = [
+    (r"\b(?:shot|captured|filmed|taken|photographed)\s+(?:on|with|by|using)\s+[^,.;]{0,40}?(?:camera|lens|dslr|film|leica|canon|nikon|sony|arri|red|imax)\b[^,.;]*", ""),
+    (r"\b\d{2,3}\s*mm\b(?:\s+(?:lens|film|photo(?:graph)?y?))?", ""),
+    (r"\b(?:dslr|mirrorless|full[- ]frame|telephoto|macro|anamorphic|prime|zoom)\s+lens\b", ""),
+    (r"\b(?:lens flare|bokeh|film grain|kodak|portra|fujifilm|leica|canon|nikon|arri alexa)\b", ""),
+    (r"\bcamera\s+(angle|distance|movement|move|position|view|perspective|shot|framing|height)\b", r"\1"),
+    (r"\b(?:close to|towards?|at|into|facing)\s+(?:the\s+)?camera\b", "toward the viewer"),
+    (r"\b(?:photojournalis(?:m|t|tic)|press photographer|documentary photographer|cinematographer|camera ?(?:man|crew|operator))\b", ""),
+    (r"\b(?:film crew|behind the scenes|on set|film set|tripod|gimbal|clapperboard)\b", ""),
+    (r"\bcinematic\s+(?:still|photograph|photo)\b", "realistic scene"),
+]
+
+
+def strip_camera_words(text):
+    t = str(text or "")
+    for pat, rep in _CAM_META:
+        t = re.sub(pat, rep, t, flags=re.I)
+    t = re.sub(r"\s*,\s*(?:,\s*)+", ", ", t)
+    return re.sub(r"\s{2,}", " ", t).strip(" ,.;")
+
+
 def _is_indian(text):
     return bool(re.search(
         r"(india|indian|bharat|hindi|delhi|mumbai|kashmir|tata|mahindra|railway|rupee|gst|isro|rbi|kirana|modi|"
@@ -80,7 +104,7 @@ def _doc_prompt(scene_desc, topic="", W=1080, H=1920, raw=False):
     """v5.0: Saaf photoreal prompt. Pehle prompt me "ZERO text, ZERO Chinese, signs, screens..." likha tha –
     FLUX me negative prompt hota hi nahi, ye shabd likhne se ULTA wahi cheezein aati thi. Ab sirf ye likhte hain ki
     kya CHAHIYE. raw=True: Director ka beat prompt (pehle se poora scene) – topic jodte nahi."""
-    clean = _sanitize_scene_for_ai(scene_desc, topic)
+    clean = strip_camera_words(_sanitize_scene_for_ai(scene_desc, topic))
     if not clean:
         return ""
     combined = f"{clean} {topic}"
@@ -88,9 +112,10 @@ def _doc_prompt(scene_desc, topic="", W=1080, H=1920, raw=False):
     frame = ("Vertical 9:16 composition with the main subject large and centered in the middle of the frame. "
              if H > W else "Wide cinematic composition. ")
     ctx = "" if raw or not topic or topic.lower() in clean.lower() else f" Context: {topic}."
-    return (f"Candid documentary photograph: {clean}.{ctx} {loc}{frame}"
-            "Shot on a full-frame camera, natural light, realistic colors, sharp focus on the subject, "
-            "shallow depth of field, photojournalism, true-to-life detail.")
+    # v6.6: "Shot on a full-frame camera / photojournalism" HATAYA – isi se tasveer me camera ban jaata tha.
+    return (f"Photorealistic real-world scene: {clean}.{ctx} {loc}{frame}"
+            "Natural light, realistic colors, sharp focus on the main subject, true-to-life detail, "
+            "the subject fills the frame.")
 
 
 def _save_resized(img_bytes, out_path, W, H, trim_watermark=False):
@@ -308,7 +333,7 @@ def generate_scene_image(scene_desc, out_dir, topic="", W=1080, H=1920, keys=Non
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     if variation and not raw:
-        _var_tag = ("wide establishing shot", "medium action shot", "close-up detail shot", "over-the-shoulder shot")[int(variation or 0) % 4]
+        _var_tag = ("wide view", "medium view of the action", "close-up detail view", "side view")[int(variation or 0) % 4]
         prompt = f"{_var_tag}. {prompt}"
     h = hashlib.sha1(f"{prompt}|{W}x{H}|v{int(variation or 0)}".encode("utf-8")).hexdigest()[:12]
     out_path = out_dir / f"ai_doc_{h}.jpg"

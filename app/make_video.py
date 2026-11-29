@@ -58,6 +58,14 @@ FX = {}                # v2.15: line -> [("map", "Chamoli"), ("label", "1:14 PM"
 
 USER_HINT = {}   # v3.18: line -> aapka (English) hint
 CONTENT_MODE = {"v": None}  # v3.66: script me "MODE: history" (auto / news / influencer / history / science ...)
+def _vplan_on():
+    try:
+        import vplan_runner
+        return bool(vplan_runner.VP.get("on"))
+    except Exception:
+        return False
+
+
 USER_AI_HINT = {}  # v3.58: line -> explicit "|| AI: ..." cinematic AI scene prompt
 
 # v3.18: '/' ya '//' ke baad = visual hint ("लाइन / Voyager 1 spacecraft"). Hint NAHI maana jaata jab slash:
@@ -211,7 +219,7 @@ def read_script(path):
         if marks: MARKS[len(lines)] = [m.lower() for m in marks]
         if fxl: FX[len(lines)] = fxl
         # v3.80 FIX: safe micro-beat split (never empty line, never double '।')
-        if not hint and len(s.split()) >= 15 and not fxl and not marks:
+        if not hint and len(s.split()) >= 15 and not fxl and not marks and not _vplan_on():   # v6.6: vplan index pakka
             _parts = re.split(r"(?:,\s*|\s+(?=(?:लेकिन|बल्कि|मगर|परंतु|जबकि)\b))", s, maxsplit=1)
             _parts = [p_.strip(" ,।") for p_ in _parts if p_.strip(" ,।")]
             if len(_parts) == 2 and len(_parts[0].split()) >= 5 and len(_parts[1].split()) >= 5:
@@ -384,6 +392,14 @@ def main():
     if not sp:
         fail("script.txt kahin nahi mili (tool folder / Documents / Downloads / Desktop). Script Notepad me 'script.txt' naam se save karo.")
     log(f"1) Script: {sp}")
+    # v6.6 VISUAL PLANNER: "VPLAN_ID: batch:index" -> aapke chune visuals / mood / thumbnail wali script
+    try:
+        import vplan_runner
+        _vp_sp = vplan_runner.prepare(sp, style)
+        if _vp_sp:
+            sp = _vp_sp
+    except Exception as _vpe:
+        fail(f"Visual Planner plan load nahi hua: {_vpe}")
     # v5.4: 100% Automatic Hindi Countdown Viral Clips Mode (VIRAL_CLIP: <url>)
     try:
         _raw_sc = sp.read_text(encoding="utf-8", errors="ignore")
@@ -439,7 +455,11 @@ def main():
     _ld_m = re.search(r"(?im)^\s*LONG_DOC\s*:\s*(.+)", _raw_ld)
     topic = _ld_m.group(1).strip() if _ld_m else writer.read_topic(sp)
     if topic:
-        _use_long_doc = bool(_ld_m) or (str(style.get("format", "")).lower() == "long" and yes(style.get("long_fresh_scripts", "haan")))
+        # v6.6 FIX: Long video me format "lambi" hota hai ("long" nahi) aur cloud script ki pehli line "LONG" –
+        # pehle Long TOPIC: kabhi investigative writer tak nahi pahunchta tha.
+        _is_long_req = (str(style.get("format", "")).lower() in ("long", "lambi")
+                        or bool(re.match(r"\s*(LONG|LAMBI)\b", _raw_ld, re.I)))
+        _use_long_doc = bool(_ld_m) or (_is_long_req and yes(style.get("long_fresh_scripts", "haan")))
         if _use_long_doc:
             script_data = writer.write_long_investigative_script(topic, keys.get("GEMINI"), sp)
         else:
@@ -484,7 +504,11 @@ def main():
                      "documentary_mode": "haan"}.items():
             style[k] = v
         # v4.18: Never auto-insert unwanted 'भाग 2..6' popups; only show chapters if script explicitly has ## headings
-        log(f"   LAMBI NEWS+FACT DOCUMENTARY mode ✓  (16:9, {len(SECTIONS)} chapters, calm 5s pacing)")
+        log(f"   LAMBI NEWS+FACT DOCUMENTARY mode ✓  (16:9, {len(SECTIONS)} chapters)")
+    try:                                              # v6.6: Nitish Rajput / Dhruv Rathee naapi hui editing spec
+        edit_style.apply_ref_spec(style, LONG, log)
+    except Exception as _rse:
+        log(f"   (ref editing spec skip: {_rse})", show=False)
     FB = None
     if PREV and os.environ.get("VG_FEEDBACK"):
         import feedback
@@ -1039,6 +1063,16 @@ def main():
 
     def job2(i):
         txt_i = (sents[i].get("script") or sents[i]["text"]).lower()
+        try:                                           # v6.6: Visual Planner me aapne chuna -> wahi, kuch aur nahi
+            import vplan_runner as _vpr
+            if _vpr.locked(i):
+                _its = _vpr.materialize(i, sents[i].get("script") or sents[i]["text"], spans[i], W, H, style, keys,
+                                        work, fps=render.FPS)
+                if _its:
+                    return (_its, [])
+                log(f"   ⚠️ line {i+1}: Visual Planner ke visual download nahi hue – auto visual lagega")
+        except Exception as _vpe2:
+            log(f"   ⚠️ line {i+1}: vplan visual fail ({str(_vpe2)[:80]}) – auto visual lagega")
         if i == len(sents) - 1 and i > 0 and i not in user_assign and re.search(r"(फॉलो|फोलो|सब्सक्राइब|subscribe|follow)", txt_i):
             return ([], [])       # v2.17c: aakhri "follow" line – pichhli achhi clip + ek hi subscribe button (stock nahi)
         if i in face_lines:
@@ -1376,7 +1410,8 @@ def main():
     if DIRECTOR_ON:
         try:                                           # v5.0 HYBRID DIRECTOR: har beat ki asli jaanch + AI fill (ek hi try)
             import director as _dir2
-            _skip = set(user_assign) | set(face_lines)
+            _skip = set(user_assign) | set(face_lines) | {i_ for i_ in range(len(sents))
+                                                              if any(x_.get("vplan") for x_ in (found[i_][0] or []))}
             for i_ in range(len(sents)):
                 _t_ = str(sents[i_].get("script") or sents[i_]["text"] or "").lower()
                 pass   # v5.3: subscribe/CTA line bhi Director bharta hai (pehle purani kamzor photo dobara aati thi)
@@ -1481,6 +1516,17 @@ def main():
             log(f"   line {i_cta+1}: follow/CTA line – mukhya vishay ka shot wapas ({best_.get('src', '')})", show=False)
             return [dict(best_, show_name=False, crop_v=int(best_.get("crop_v") or 0) + 1)]
         return []
+    MOODS_V = []
+    try:                                              # v6.6 MOOD: har line ka mood -> BGM, SFX, rang, effects
+        import mood as _mood_m
+        MOODS_V = _mood_m.line_moods([s_.get("script") or s_["text"] for s_ in sents], style.get("_mood_lock") or {})
+        style["_line_moods"] = MOODS_V
+        log(f"   🎭 line mood: {_mood_m.summary(MOODS_V)}")
+    except Exception as _mde:
+        log(f"   (mood skip: {_mde})", show=False)
+
+    def _mood_of(li):
+        return MOODS_V[li] if MOODS_V and li is not None and 0 <= li < len(MOODS_V) else "normal"
     PREV_TR = {}; SHOT_DONE = {}                       # v3.6: dobara round me sirf badle shots dobara banenge
     for qc_round in range(qc_rounds + 1):
         QL["t_round"] = time.time()
@@ -1607,7 +1653,7 @@ def main():
                 # (StatCounterPro, Giant YearReveal + Red Stamp, NewsHighlight yellow sweep, 2.5D CutoutParallax)
                 # NEVER overrides explicit whole-line tags ([explain:], [route:], [tweet:], [news:], map)
                 _doc_forced = None
-                _has_whole_tag = bool(items and items[0].get("whole"))
+                _has_whole_tag = bool(items and (items[0].get("whole") or items[0].get("vplan")))
                 _min_beat_gap = 3 if LONG else 2
                 # v4.30: Universal Auto Full-Form Callout (e.g. "आरएसी यानी रिजर्वेशन अगेंस्ट कैंसिलेशन" / "TTE यानी...")
                 _ltxt_ff = str(s.get("script") or s["text"] or "")
@@ -1995,12 +2041,51 @@ def main():
                 if it.get("credit") and it["credit"] not in credits:
                     credits.append(it["credit"])
 
+        # v6.6 PLAN GUARD: poori video me ZERO repeat + Shorts me koi shot 2s se lamba nahi (naya, usi line ka visual)
+        try:
+            import plan_guard as _pg
+            _pools = {}
+            try:
+                import director as _dpool
+                _pools = {int(k_): list(v_ or []) for k_, v_ in (_dpool.STATE.get("pool") or {}).items()}
+                _bprompts = {i_: [b_.get("ai") or b_.get("show") for b_ in (bs_ or [])]
+                             for i_, bs_ in (_dpool.STATE.get("beats") or {}).items()}
+            except Exception:
+                _bprompts = {}
+            for i_ in range(len(sents)):              # director ke bina: line ke na-lage asli visual bhi spare
+                _used_p = {str(x_[2].get("path")) for x_ in plan if isinstance(x_[2], dict)}
+                _pools.setdefault(i_, [])
+                _pools[i_] += [x_ for x_ in (found[i_][0] if i_ < len(found) else []) or []
+                               if x_.get("kind") in ("video", "image") and str(x_.get("path")) not in _used_p
+                               and not x_.get("whole") and not x_.get("face")]
+                if not _bprompts.get(i_):
+                    _bprompts[i_] = [str(sources.SHOW.get(i_) or (eng[i_] if i_ < len(eng) else "") or "")]
+
+            def _pg_ai(prompt, seed):
+                _li = seed // 53
+                try:
+                    import visual_brain as _vbg
+                    if not _vbg.allow_ai_fill(_li, style):
+                        return None                    # asli insaan ki nakli AI photo nahi
+                except Exception:
+                    pass
+                if _li in sources.NO_AI_PHOTO or not yes(style.get("ai_visual_auto", "haan")):
+                    return None
+                import cloud_visuals as _cvg
+                return _cvg.generate_scene_image(prompt, work / "ai_visuals", topic=_clean_title(title, ""), W=W, H=H,
+                                                 keys=keys, variation=seed, raw=True)
+            plan, line_start, _PG_REP = _pg.guard(plan, line_start, sents, style, long_mode=LONG, pools=_pools,
+                                                  beat_prompts=_bprompts, ai_fn=_pg_ai)
+        except Exception as _pge:
+            log(f"   (plan guard skip: {str(_pge)[:120]})")
         # ---------------- 4) render shots
         log(f"4) {len(plan)} scenes edit kar raha hoon (zoom, flash)...")
         files = []
         eh = int(num(style, "effect_har", 0, 10))
         import motion
         tb = motion.TransitionBank() if yes(style.get("transition", "haan")) else None
+        if tb is not None and style.get("_tr_kw"):
+            tb.pref_kw = style["_tr_kw"]                 # v6.6: Nitish/Dhruv spec wale transitions pehle
         # v2.1: references jaisa – line ke andar seedhe fast cuts; transition sirf jab baat badle
         gap = num(style, "transition_gap", 1.5, 30)
         lo_g, hi_g = max(1.5, gap - 0.5), gap + 0.5
@@ -2104,6 +2189,14 @@ def main():
                     want_tr = SCENES[line_start[n]].get("transition")
                 if new_line and _ai_tr(li_) == "cut":
                     want_tr = "cut"
+                if MOODS_V and want_tr != "cut" and yes(style.get("mood_edit", "haan")):
+                    _mm = _mood_of(line_start[n]) if new_line else "normal"   # v6.6: transition bhi mood ke hisaab se
+                    if _mm == "sad" and want_tr in (None, "", "flash", "glitch", "whip", "zoom"):
+                        want_tr = "fade"
+                    elif _mm == "curious" and want_tr in (None, "", "flash", "glitch"):
+                        want_tr = "light_leak"
+                    elif _mm == "engaging" and want_tr in (None, "", "fade"):
+                        want_tr = "whip"
                 if tb and want_tr != "cut":
                     _tk = (n, str(it.get("path")))
                     trans = dict(PREV_TR[_tk]) if _tk in PREV_TR else dict(tb.pick(want_tr))
@@ -2116,7 +2209,9 @@ def main():
                     effects.append((t_cut, eff, "whoosh"))
                     last_tr = t_cut
             rc = None
-            if CH and new_line:
+            if CH and new_line and _mood_of(line_start[n]) == "sad" and yes(style.get("mood_edit", "haan")):
+                pass                                   # v6.6: sad / serious line pe zoom-hit / flip jaisa effect nahi
+            elif CH and new_line:
                 li = line_start[n]; fl = FX.get(li, [])
                 forced = next((v for nm, v in fl if nm == "fx" and v), None)
                 busy = any(nm in ("label", "bubble", "list", "gola", "map", "news") for nm, _ in fl)
@@ -2147,6 +2242,13 @@ def main():
                 plan_look[line_start[n]] = it.get("look")
             elif not new_line and plan_look.get(_cur_line(n)):
                 it = dict(it, look=plan_look[_cur_line(n)])
+            if not it.get("look") and yes(style.get("mood_look", "haan")) and MOODS_V:
+                try:                                   # v6.6: mood ka rang (sad = thanda/kam rang, curious = teal)
+                    _lk = _mood_m.LOOK.get(_mood_of(_cur_line(n)))
+                    if _lk and _lk in render.LOOKS and not it.get("vplan_nolook"):
+                        it = dict(it, look=_lk)
+                except Exception:
+                    pass
             fa = int(round(a * render.FPS)); fb = int(round(b * render.FPS))
             d = max(2, fb - fa) / render.FPS
             out = work / "shots" / f"shot_{n:03d}.mp4"
@@ -2597,6 +2699,13 @@ def main():
             log("   " + STYLE_NOTE)
         except Exception:
             pass
+    if yes(style.get("repeat_memory", "haan")):
+        try:                                           # v6.6: agli videos me yahi clips pehle na aayein
+            import repeat_memory as _rmem
+            _nrm = _rmem.record([x_[2] for x_ in plan if isinstance(x_[2], dict)], _clean_title(title, ""))
+            log(f"   🧠 repeat memory: {_nrm} clips yaad (agli {_rmem.KEEP_VIDEOS} videos me pehle nahi aayengi)", show=False)
+        except Exception as _rme:
+            log(f"   (repeat memory skip: {_rme})", show=False)
     # v2.6 + v3.93: title, description, hashtags, thumbnail, Reel Cover, Designer IG Story, upload kit
     kit = None; drive_day = None; md = None; reel_cover_p = None; ig_story_p = None
     try:
@@ -2612,9 +2721,29 @@ def main():
             for it in its:
                 if it.get("face") or str(it.get("path", "")).find("card_") >= 0 or it.get("src") == "news card": continue
                 if (str(it["path"]), it["kind"]) not in tsrc: tsrc.append((str(it["path"]), it["kind"]))
+        _th_topic = ", ".join([e for e in eng[:2] if e] + list(topic_kw)[:2])
+        try:                                           # v6.6: Visual Planner ka Thumbnail Check (BG / text / subject / arrow)
+            import vplan_runner as _vpt
+            _tov = _vpt.thumb_override()
+            if _tov:
+                if _tov.get("text"):
+                    md["thumb_text"] = str(_tov["text"]).strip()
+                if isinstance(_tov.get("bg"), dict):
+                    _tbg = _vpt.fetch_pick(_tov["bg"], work, "thumb_bg")
+                    if _tbg:
+                        tsrc = [(str(_tbg), "video" if str(_tbg).lower().endswith((".mp4", ".webm", ".mov")) else "image")]
+                        style["thumb_ai"] = "nahi"     # aapne BG chuna – AI apni marzi ka BG nahi banayega
+                if _tov.get("subject"):
+                    _th_topic = str(_tov["subject"]).strip()   # red arrow / gola SIRF isi cheez pe
+                if _tov.get("arrow") is False:
+                    style["thumb_subject_lock"] = "nahi"; style["thumb_gola"] = "nahi"
+                log(f"   🖼 thumbnail: aapka chuna (text: {md.get('thumb_text', '')[:30]}, subject: {_th_topic[:30]}, "
+                    f"arrow: {'haan' if _tov.get('arrow') is not False else 'nahi'})")
+        except Exception as _tve:
+            log(f"   (vplan thumbnail skip: {_tve})", show=False)
         kit = meta.upload_kit(out, md, credits, style, work, ai_voice=style.get("voice") != "meri", frame_src=joined,
                               chapters=chapters, srcs=tsrc, key=keys.get("GEMINI"),
-                              topic=", ".join([e for e in eng[:2] if e] + list(topic_kw)[:2]))
+                              topic=_th_topic)
         try:
             _cat_nm = style.get("category") or (script_data.get("category") if isinstance(script_data, dict) else "") or "general"
             reel_cover_p, ig_story_p = meta.make_reel_cover_and_story(out, md, out.with_suffix(""), work, srcs=tsrc, category=_cat_nm)

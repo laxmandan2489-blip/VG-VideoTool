@@ -239,3 +239,38 @@ def load_style_spec(mode="nitish_fact", style=None):
         return _json.loads(spec_path.read_text(encoding="utf-8"))
     except Exception:
         return {}
+
+
+def apply_ref_spec(style, long_mode, log=None):
+    """v6.6: v6.5 ki naapi hui Nitish Rajput / Dhruv Rathee editing spec ab SACH me lagti hai (pehle load_style_spec
+    kahin se bulaya hi nahi jaata tha). Long documentary: hook ke pehle 15s tez cuts, baaki median ~2.2-4.4s,
+    garam high-contrast rang + gehra vignette, transitions 0.27-0.40s, line me 3 shot tak.
+    Band: style.txt  ref_edit_specs = nahi   |   Shorts pe rang bhi:  ref_look_short = haan"""
+    spec = load_style_spec(style.get("ref_spec") or "nitish_fact", style)
+    if not spec:
+        return None
+    pc = spec.get("pacing") or {}
+    tr = spec.get("transitions") or {}
+    done = []
+    if long_mode:
+        med = float(pc.get("main_median_cut_sec") or 2.2)
+        p75 = float(pc.get("main_p75_cut_sec") or 4.4)
+        cut = max(2.6, min(4.0, (med + p75) / 2))          # 2.2..4.4 ka beech = documentary rhythm (5s se tez)
+        if not style.get("lambi_clip_har"):
+            style["visual_badle_har"] = f"{cut:.1f}"; done.append(f"cut {cut:.1f}s")
+        style["line_max_clips"] = "3"
+        hk = float(pc.get("hook_median_cut_sec") or 1.1)
+        style["_long_hook_cut"] = f"{max(1.8, hk * 1.6):.1f}"; done.append(f"hook cut {style['_long_hook_cut']}s")
+        if not style.get("long_max_shot"):
+            style["long_max_shot"] = f"{max(4.4, p75 + 0.6):.1f}"; done.append(f"max shot {style['long_max_shot']}s")
+    if long_mode or str(style.get("ref_look_short", "nahi")).strip().lower() in ("haan", "yes", "on", "1"):
+        if str(style.get("color_look", "film")).strip().lower() in ("film", "", "auto"):
+            style["color_look"] = "nitish"; done.append("rang nitish (garam, heavy vignette)")
+    if tr.get("duration_max_sec"):
+        style["_tr_max"] = str(tr.get("duration_max_sec"))
+    kw = [k for k in (tr.get("preferred_overlay_keywords") or []) if isinstance(k, str)]
+    if kw and not style.get("_tr_kw"):
+        style["_tr_kw"] = ",".join(kw[:10])
+    if log:
+        log(f"   🎞 ref editing spec: {spec.get('name', spec.get('id'))} – " + (", ".join(done) or "rang/transition"))
+    return spec

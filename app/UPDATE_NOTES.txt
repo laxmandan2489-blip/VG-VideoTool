@@ -1,3 +1,51 @@
+VG-VideoTool v6.6.1 — Nitish Rajput / Dhruv Rathee editing spec ab SACH me lagti hai + Thumbnail fix
+==================================================================================================
+- v6.5 ki naapi hui spec (assets/style_specs/nitish_fact.json) pehle kahin se bulayi hi nahi jaati thi. Ab Long
+  documentary me: hook ke pehle 15s ~1.8s cuts, baaki ~3.3s rhythm (pehle calm 5s), line me 3 shot tak, max shot 5s,
+  naya "nitish" rang (garam, high contrast, heavy vignette), transitions spec ke pasand wale (flash/burn/leak/whip/paper).
+  Switch: ref_edit_specs = nahi | Shorts pe bhi Nitish rang: ref_look_short = haan
+- Thumbnail: Gemini image model khaali lautata tha (error nahi) -> free Cloudflare FLUX backup chalta hi nahi tha. Fix.
+  FLUX thumbnail prompt se "ZERO text / 35mm film" hataya (FLUX ulta ajeeb akshar / camera banata tha).
+- AI Explainer ka background spec ke #090D16 slate rang me.
+
+VG-VideoTool v6.6 — Zero-Repeat Visuals + Camera-Junk Fix + Visual Planner (/vplan) + Mood BGM/SFX + Premium Explainer
+=====================================================================================================================
+ASLI BUGS JO PAKDE (repeat / bematlab visual ki jad):
+- identity_lock._domains: shabd SUBSTRING se milte the -> har script ki CTA "अगली वीडियो" se video "youtube" topic ban
+  jaati thi -> tool khud "camera and microphone studio / film camera on movie set" search karta tha (camera lens /
+  camera footage yahin se). "research"->sea, "making"->king bhi. Ab sirf poore shabd + CTA line ginti nahi + gear hataya.
+- cloud_visuals: har AI photo prompt me "Shot on a full-frame camera, photojournalism" -> FLUX photo me KAMERA bana deta
+  tha. Hataya + naya strip_camera_words() (35mm, lens, shot on..., camera angle) har AI prompt pe.
+- fallback_visuals (v6.3.7 dedupe): `found` list pe `.values()` -> poora fallback chupchaap crash -> khaali line pe
+  pichhli clip dobara. Fix + paas wali line ki clip (repeat) ab default band (paas_wali_clip = haan se chalu).
+- director: khaali beat pe USI video ka doosra hissa (same clip 2-3 baar) -> ab pehle line ke baaki 6/10+ visual, alt-cut
+  sirf 10s+ clip ka 3.5s door. Gemini judge khaali jawab ab log me dikhta hai. Plan prompt/queries se camera/footage/
+  cinematic/shot shabd hataye; judge camera-gear / filler frame ko 0 deta hai; camera gear URL wali clip line camera
+  ki na ho to reject.
+- cine/ai_explainer: realistic base image ka function GALAT arguments se bulaya jaata tha -> har baar fail -> explainer
+  kabhi realistic/premium nahi bana. Fix + NAYA default engine "template": line ke asli subject ki realistic photo
+  (Ken Burns) + upar Hindi headline + beech me 2-3 animated cause->effect cards, neeche 28% subtitles ke liye khaali.
+  (explainer_engine = llm -> purana Gemini-HTML tareeka.)
+- make_video: Long video ka "TOPIC:" kabhi investigative writer tak nahi jaata tha ("long" vs "lambi"). Fix.
+
+NAYA:
+- app/plan_guard.py: render se pehle poori video me ZERO repeat (photo / clip ka hissa) + Shorts me har shot max 2.0s
+  (naya, usi line ka visual: spare asli -> nayi AI -> lambi clip ka alag hissa). Switch: plan_guard = nahi,
+  short_max_shot = 2.0, long_max_shot = 6.0, plan_guard_ai = 6
+- app/repeat_memory.py: pichhli 40 videos me lagi stock clips agli videos me pehle nahi (clip_library/used_history.json).
+  Switch: repeat_memory = nahi
+- app/mood.py + render.py: har line ka mood (Curious / Sad / Engaging / Normal). BGM mood ke hisaab se 1.3s crossfade,
+  awaaz pe -6 dB ducking; SFX filter (sad line pe pop/cash/glitch/boom nahi; curious = riser/tick; engaging = boom/
+  whoosh; normal = paper/click); rang (sad = thanda, curious = teal) aur transition/effects bhi mood se.
+  4 copyright-free BGM: assets/music/{curious,sad,engaging,normal}.wav (app/music_gen.py se khud bane – CC0).
+  Apni files: music/curious/, music/sad/, music/engaging/, music/normal/.
+  Switches: mood_bgm = nahi | mood_sfx = nahi | mood_look = nahi | mood_edit = nahi | mood_xfade = 1.3
+- VISUAL PLANNER: Telegram /vplan -> signed mobile page (sirf aap). 1-15 scripts -> har line ke beats + mood ->
+  Pexels/Pixabay/Wikimedia/Openverse visuals + ✨ AI FLUX + ✨ AI Explainer preview -> 1/2/3 tap (us kram me shots)
+  -> Thumbnail Check (BG, hook text, subject, red arrow on/off) -> Save & Next -> Render All (queue).
+  app/vplan_runner.py aapke chune visual / mood / explainer / thumbnail bina badle lagata hai. Switch: vplan_mode = nahi
+  Worker env (optional): PEXELS_KEY, PIXABAY_KEY (na ho to Wikimedia + Openverse + AI).
+
 v6.5 (Complete Upgrade: Premium AI Explainer + Category Series + Ref Editing Engine):
 - Module A (app/cine/ai_explainer.py): Cloudflare FLUX dark-studio realistic base image + embedded Mukta-ExtraBold Devanagari font + strict 3-zone zero-overlap layout (bottom 28% subtitle-safe). Switch: premium_explainer = nahi.
 - Module B (app/series_maker.py, app/make_video.py, cloudflare_worker.js, cloud_run.py): /series Telegram menu (5 categories, Auto-Pilot OFF default), 5-6 min 16:9 pure black rounded-corner countdown (#8->#1, Part N), <5 clips Hindi safety stop, per-clip @creator + source URL credits. Switch: series_mode = nahi.

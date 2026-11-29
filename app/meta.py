@@ -690,14 +690,17 @@ def make_thumbs(video, text, out_base, work, W=1080, H=1920, srcs=(), key=None, 
                 if min(aim.size) >= 300:
                     variants.append(("_ai", aim, None))
                     log("   Gemini ne AI thumbnail bhi banaya ✓")
+            if not any(v_[0] == "_ai" for v_ in variants):
+                # v6.6 FIX: Gemini image model aksar khaali lautata hai (error nahi) -> pehle FLUX backup chalta hi nahi tha
+                raise RuntimeError("Gemini image model ne photo nahi di")
         except Exception as e:
             log(f"   ⚠️ Gemini AI thumb skip, trying free Cloudflare FLUX: {str(e)[:90]}")
             try:
                 import cloud_visuals
                 _cf_p = cloud_visuals.generate_scene_image(
-                    f"Ultra-dramatic photorealistic cinema documentary thumbnail background for: {topic or text}. "
-                    "High contrast golden-orange rim lighting, moody dark cinematic shadows, sharp focus, 35mm film. "
-                    "ZERO text, ZERO letters, ZERO logos.",
+                    f"Ultra-dramatic photorealistic thumbnail background showing: {topic or text}. "
+                    "One big clear subject, high contrast golden-orange rim light, moody dark shadows, sharp focus, "
+                    "clean plain dark area in the upper part of the frame, clean surfaces without any signage.",
                     Path(work) / "thumb_flux", topic=topic, W=1280, H=720, raw=True
                 )
                 if _cf_p and Path(_cf_p).exists():

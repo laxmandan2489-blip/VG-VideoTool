@@ -19,3 +19,9 @@ VG-VideoTool Asset Licenses & Attribution Policy (v6.5)
    - Original clip audio is 100% muted (replaced by original Hindi commentary + royalty-free BGM).
    - Every clip included in a Series video records its original source URL and @creator credit
      in result.json and the Telegram/YouTube description.
+
+v6.6 Mood BGM beds (assets/music/curious.wav, sad.wav, engaging.wav, normal.wav):
+  Generated from scratch by app/music_gen.py (pure numpy synthesis – no samples, no third-party audio).
+  Dedicated to the public domain (CC0 1.0). Safe for YouTube / Facebook / Instagram monetization, no Content ID.
+Visual Planner search results: Pexels License / Pixabay Content License / Wikimedia Commons (per-file licence,
+  credit saved with each pick) / Openverse (CC licences, creator credited).

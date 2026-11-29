@@ -195,10 +195,15 @@ def fill(found, sents, spans, scenes, style, keys, work, W, H, fps=30, keyw=None
                 log(f"   (Blender line {i+1} skip: {e})", show=False)
         if item is None and yes(style.get("topic_broll", "haan")):
             # v3.9 / v6.3.7: TEXT CARD SE PEHLE topic ka B-roll – duplicate file avoid karke
-            _used_fb = {str(x.get("path")) for arr, _ in (found or {}).values() for x in (arr or []) if isinstance(x, dict) and x.get("path")}
+            # v6.6 FIX: `found` LIST hai (dict nahi) – pehle `.values()` pe poora fallback chupchaap crash hota tha
+            # aur khaali line pe pichhli clip dobara lag jaati thi (repeat video ki ek badi wajah).
+            _fl = found.values() if isinstance(found, dict) else (found or [])
+            _used_fb = {str(x.get("path")) for ent in _fl if ent for x in (ent[0] or []) if isinstance(x, dict) and x.get("path")}
             item = topic_broll(i, sents, keys, style, scenes, avoid_paths=_used_fb)
             if item: log(f"   line {i+1}: topic B-roll lagaya ({item.get('src')})", show=False)
-        if item is None and n_cards[0] >= int(num(style, "text_card_max", 0, 10) if style.get("text_card_max") else 1):
+        if item is None and n_cards[0] >= int(num(style, "text_card_max", 0, 10) if style.get("text_card_max") else 1) \
+                and yes(style.get("paas_wali_clip", "nahi")):
+            # v6.6: default BAND – paas wali line ki wahi clip dobara = repeat. Ab khaali line ko plan_guard AI se bharta hai.
             item = _neighbour(found, i)                 # v3.9: text card max 1 – baaki pe paas wali line ki footage (alag hissa)
             if item: log(f"   line {i+1}: paas wali line ki footage (text card ki jagah)", show=False)
         if item is None:

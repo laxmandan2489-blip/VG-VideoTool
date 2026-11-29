@@ -12,7 +12,7 @@ const KEYBOARD = {
     [{ text: "🔥 /trends" }, { text: "🎬 /viralclips" }, { text: "📈 /planner" }],
     [{ text: "📂 /republish" }, { text: "📜 /log" }, { text: "📊 /status" }],
     [{ text: "🎬 /vmode" }, { text: "🎨 /vfilter" }, { text: "🛑 /rok" }],
-    [{ text: "📅 /schedule" }, { text: "📖 /guide" }],
+    [{ text: "🗂 /vplan" }, { text: "📅 /schedule" }, { text: "📖 /guide" }],
     [{ text: "▶️ Aaj shuru karo (5 Prompt)" }, { text: "🎬 Long Prompt" }],
   ],
   resize_keyboard: true,
@@ -22,6 +22,7 @@ const KEYBOARD = {
 const BOT_COMMANDS = [
   { command: "trends", description: "🔥 SHORT & LONG viral topics (YouTube + X/IG/FB News + Influencer)" },
   { command: "viralclips", description: "🎬 Auto Hindi Countdown Viral Clips (Animals/Chor/Science/News)" },
+  { command: "vplan", description: "🗂 Visual Planner: har line ka visual khud chuno (1-15 scripts)" },
   { command: "series", description: "📺 5-6 Min Long Series Parts (Chori/Police/Karma/Shocking/Janwar)" },
   { command: "planner", description: "📈 Auto-Pilot Winner Category & Views Tracker" },
   { command: "republish", description: "📂 Last 10 videos (Cover+Story) 1-tap Re-Upload" },
@@ -74,7 +75,7 @@ Write 5 complete, high-retention Hindi Shorts scripts separated by a line with o
    - SFX tags (max 2-3 per script — NEVER write [riser], opening riser is automatic!): [impact] on shock/army/reveal, [whoosh] on fast jump, [ding] on stat/fact, [typing] on tech/news.
 
 4) VISUAL HINT RULES (MOST IMPORTANT — EVERY SINGLE LINE INCLUDING LAST CTA MUST HAVE "||"):
-   - STRICT COUNTRY & PERSON ANCHOR: Every "||" hint MUST include the EXACT country/city/person/entity of that line (3-5 simple lowercase English camera words, e.g., "pakistan karachi street protest", "isro rocket launch sriharikota", "ratan tata nano 2008", "grey wolf pack snow"). NEVER use bare generic hints like "protest flag", "flag waving", "military statue", "tv screen", "phone in hand", "rock concert", "new year balloons", "shocked face", "question mark", "subscribe animation".
+   - STRICT COUNTRY & PERSON ANCHOR: Every "||" hint MUST include the EXACT country/city/person/entity of that line (3-5 simple lowercase English visual words (concrete nouns of that line — never camera/lens/footage), e.g., "pakistan karachi street protest", "isro rocket launch sriharikota", "ratan tata nano 2008", "grey wolf pack snow"). NEVER use bare generic hints like "protest flag", "flag waving", "military statue", "tv screen", "phone in hand", "rock concert", "new year balloons", "shocked face", "question mark", "subscribe animation".
    - SMART AUTO AI REALISTIC SCENES (1-4 lines where real stock footage fails or does not exist — e.g., wildlife emotion/action like "grey wolf lovingly nuzzling wolf cubs snow forest" or "wolf leaping across snowy mountain cliff", feats of strength like "giant muscular strongman lifting heavy man arena dramatic lighting", ancient history, space/deep-sea):
      * Format: || AI: <8-14 vivid photorealistic documentary words>
      * NEVER use "|| AI:" for real living politicians/celebrities/news people!
@@ -118,7 +119,7 @@ PRO EDITING TAGS (put at END of Hindi line, right BEFORE "||"):
 - [ink] or [impact] on major reveals (NEVER write [riser], opening riser is automatic!).
 
 VISUAL HINT RULES (EVERY SINGLE LINE INCLUDING LAST CTA MUST HAVE "||"):
-- STRICT COUNTRY & PERSON ANCHOR: Every "||" hint MUST include the EXACT country/city/person/entity of that line (3-5 simple lowercase English camera words, e.g., "pakistan karachi street protest crowd", "asim munir pakistan army general", "india parliament delhi exterior"). NEVER bare generic words like "protest flag", "flag waving", "military statue", "tv screen", "phone in hand", "rock concert", "new year 2025", "question mark", "subscribe animation", "economy", "growth", "crisis", "secret", "interview", "chart", "slide".
+- STRICT COUNTRY & PERSON ANCHOR: Every "||" hint MUST include the EXACT country/city/person/entity of that line (3-5 simple lowercase English visual words (concrete nouns of that line — never camera/lens/footage), e.g., "pakistan karachi street protest crowd", "asim munir pakistan army general", "india parliament delhi exterior"). NEVER bare generic words like "protest flag", "flag waving", "military statue", "tv screen", "phone in hand", "rock concert", "new year 2025", "question mark", "subscribe animation", "economy", "growth", "crisis", "secret", "interview", "chart", "slide".
 - SMART AUTO AI REALISTIC SCENES (up to 25% of lines where real stock footage fails or does not exist — e.g., wildlife emotion/action like "grey wolf lovingly nuzzling wolf cubs snow forest" or "wolf leaping across snowy mountain cliff", feats of strength like "muscular strongman lifting heavy boulder arena dramatic lighting", ancient history, space/deep-sea):
   * Format: || AI: <8-14 vivid photorealistic documentary words>
   * NEVER use "|| AI:" for real living politicians/celebrities/news people!
@@ -149,12 +150,22 @@ const GUIDE_TEXT = `📖 VIRAL GYAAN CLOUD BOT (24×7)
 • 📂 /republish: Aakhri 10 videos (Cover+Story sahit) 1-tap dobara upload.
 • 📤 Video bhejo (<20MB) ya /publish <catbox_link> | <Title> (20-200MB).
 • 🎬 /vmode: AI Cinematic Mode (100% script-matched realistic visuals) vs Purana Stock Search.
-• 🎨 /vfilter: Visual Quality Filter ON/OFF.
+• 🎨 /vfilter: Visual Quality Filter ON/OFF.\n• 🗂 /vplan: Visual Planner – har line ke visual (1/2/3 tap), mood, AI Explainer aur Thumbnail khud chuno, phir Render All.
 • 📦 Update: Koi bhi nayi .zip file caption "update" ke saath bhejo -> cloud 30 sec me update!
 • ⏪ /purana: Pichhle version par wapas jaane ke liye.`;
 
 export default {
   async fetch(request, env, ctx) {
+    // v6.6: Visual Planner page + API (HMAC-signed, sirf owner)
+    try {
+      const _vpPath = new URL(request.url).pathname;
+      if (_vpPath === "/vplan" || _vpPath.startsWith("/vplan/api/")) {
+        const _vpRes = await handleVplanHttp(request, env);
+        if (_vpRes) return _vpRes;
+      }
+    } catch (e) {
+      return new Response("vplan error: " + String(e).slice(0, 120), { status: 500 });
+    }
     // v4.31: FREE Cloudflare Workers AI FLUX.1-schnell proxy route for GitHub Actions (authenticated by TG_TOKEN)
     if (request.method === "POST" && new URL(request.url).pathname === "/ai-image") {
       const auth = (request.headers.get("X-VG-Auth") || "").trim();
@@ -319,7 +330,7 @@ export default {
     if (tl === "/start" || tl === "/menu") {
       await tgApi(env, "setMyCommands", { commands: BOT_COMMANDS });
       await tgReply(env.TG_TOKEN, chatId,
-        "☁️ VideoTool Cloud v6.3 (Auto-Pilot 3/din + approval + timing brain) LIVE hai!\n✅ Short/Long alag Trends, Influencer category, Full-Screen Shorts aur Realistic Newspaper sab active hain:", true);
+        "☁️ VideoTool Cloud v6.6 (Visual Planner /vplan + Mood BGM + Zero-Repeat) LIVE hai!\n✅ Short/Long alag Trends, Influencer category, Full-Screen Shorts aur Realistic Newspaper sab active hain:", true);
       return new Response("ok", { status: 200 });
     }
     if (tl === "/guide" || text.includes("/guide")) {
@@ -337,6 +348,11 @@ export default {
     if (tl === "/viralclips" || tl.startsWith("/viralclips ") || text.includes("/viralclips")) {
       const p = handleViralClipsCommand(env, chatId);
       if (ctx && ctx.waitUntil) ctx.waitUntil(p); else await p;
+      return new Response("ok", { status: 200 });
+    }
+    // 2b.55) v6.6: 🗂 /vplan – Visual Planner (signed mobile page)
+    if (tl === "/vplan" || tl.startsWith("/vplan ") || tl === "vplan" || text.includes("/vplan")) {
+      await handleVplanCommand(env, chatId, new URL(request.url).origin);
       return new Response("ok", { status: 200 });
     }
     // 2b.6) v6.5: 📺 /series (Category-wise 5-6 Min Long Countdown Parts — Manual Default, Auto-Pilot OFF)
@@ -1651,11 +1667,11 @@ SCRIPT:
 LONG
 MODE: <science | army | news | business | history | mystery | sports | influencer | technology | general>
 TITLE: <45-60 char high-CTR Hindi SEO title> | <2-3 bold Hindi thumbnail words ONLY — NEVER add a 3rd pipe '|'>
-<STRICT FORMAT — EVERY SINGLE SPOKEN LINE MUST END WITH " || <3-4 lowercase English camera words>"! NEVER start with "क्या आपने कभी सोचा है" or "चलिए शुरू करते हैं". Follow this exact pattern for all 42-55 lines (750-880 words total) with 3-5 [map:]/[news:]/[impact]/[ink] tags:>
+<STRICT FORMAT — EVERY SINGLE SPOKEN LINE MUST END WITH " || <3-4 lowercase English visual words (concrete nouns of that line — never camera/lens/footage)>"! NEVER start with "क्या आपने कभी सोचा है" or "चलिए शुरू करते हैं". Follow this exact pattern for all 42-55 lines (750-880 words total) with 3-5 [map:]/[news:]/[impact]/[ink] tags:>
 2009 में NASA के ऑर्बिटर ने चाँद की सतह के नीचे एक रहस्यमयी गड्ढा पकड़ा! [impact] || nasa lunar orbiter crater closeup
 यह गड्ढा Mare Tranquillitatis इलाके में मिला था। [map: Mare Tranquillitatis, Moon] || moon surface dark crater aerial
 रिपोर्ट के मुताबिक इसके अंदर का तापमान हमेशा स्थिर रहता है। [news: NASA Confirms Subsurface Lunar Cave | NASA LRO] || lunar cave rocky interior shadows
-... (continue 42-55 lines, EVERY line ending with " || <3-4 lowercase English camera words>") ...
+... (continue 42-55 lines, EVERY line ending with " || <3-4 lowercase English visual words (concrete nouns of that line — never camera/lens/footage)>") ...
 इस पूरे मामले पर आपकी क्या राय है? कमेंट में ज़रूर बताएं और ऐसे ही रिसर्च वीडियो के लिए सब्सक्राइब करें। || <hero closing visual of main topic>`
   : `You are India's #1 viral Hindi YouTube Shorts Director for "The Viral Gyaan".
 TASK:
@@ -1683,10 +1699,10 @@ VISUAL_REFS:
 SCRIPT:
 MODE: <science | army | news | business | history | mystery | sports | influencer | technology | general>
 TITLE: <45-60 char high-CTR Hindi SEO title> | <2-3 bold Hindi thumbnail words ONLY — NEVER add a 3rd pipe '|'>
-<STRICT FORMAT — EVERY SINGLE SPOKEN LINE MUST END WITH " || <3-4 lowercase English camera words>"! Follow this exact pattern for all 14-17 lines with 2-3 [map:]/[news:]/[impact]/[ink] tags:>
+<STRICT FORMAT — EVERY SINGLE SPOKEN LINE MUST END WITH " || <3-4 lowercase English visual words (concrete nouns of that line — never camera/lens/footage)>"! Follow this exact pattern for all 14-17 lines with 2-3 [map:]/[news:]/[impact]/[ink] tags:>
 क्या आप यकीन करेंगे कि समुद्र के 11 किलोमीटर नीचे भी ज़िंदगी मौजूद है? [impact] || deep ocean mariana trench submarine
 वैज्ञानिकों ने यहाँ एक अनोखा जीव खोजा है। [news: New Deep Sea Species Found | NOAA] || glowing deep sea creature underwater
-... (continue 14-17 short lines, EVERY line ending with " || <3-4 lowercase English camera words>") ...
+... (continue 14-17 short lines, EVERY line ending with " || <3-4 lowercase English visual words (concrete nouns of that line — never camera/lens/footage)>") ...
 ऐसे ही चौंकाने वाले फैक्ट्स के लिए अभी सब्सक्राइब करें और अगली वीडियो देखना मत भूलना। || <hero closing visual of main topic>`;
 
   const errs = [];
@@ -1845,7 +1861,7 @@ async function repairMissingVisualHints(env, rawText, isLongVideo, deadlineMs) {
   const repairPrompt = `You are a VideoTool Visual Hint Doctor. Audit and upgrade the "|| <visual hint>" hints in the Hindi script below so our automated stock/YouTube/AI visual engine finds 100% sharp, relatable visuals on EVERY line!
 STRICT RULES:
 1) KEEP THE EXACT SAME HINDI STORY word-for-word, plus MODE:, TITLE: (max 2 parts separated by ONE '|'), and ${isLongVideo ? "LONG header" : "Short lines"}. Do NOT alter Hindi facts or dialogue.
-2) Every spoken Hindi line MUST end with " || <3-5 simple lowercase real-world English camera words>" anchored to the exact country/city/person/object (searchable on YouTube/Pixabay/Pinterest).
+2) Every spoken Hindi line MUST end with " || <3-5 simple lowercase real-world English visual words (concrete nouns of that line — never camera/lens/footage)>" anchored to the exact country/city/person/object (searchable on YouTube/Pixabay/Pinterest).
 3) REPLACE all weak, long (>6 words), or unsearchable hints (NEVER use "mockup", "warning screen", "settings screen", "graphic", "animation overlay", "subscribe button", "bell icon", "diagram", "cartoon", "shocked face", "flag waving", "tv screen", "phone in hand").
 4) SMART AUTO ROUTING for hard-to-film scenes:
    - On ${isLongVideo ? "2-3" : "1-2"} lines explaining HOW a mechanism, surveillance, software, science, or rule works, put "[explain: clear 30fps animated diagram/mechanism]" BEFORE "||" (and a simple real-world fallback after "||").
@@ -4316,3 +4332,516 @@ async function handleSeriesCallback(env, cq) {
     await tgReply(env.TG_TOKEN, chatId, msg, true);
   }
 }
+
+// =====================================================================================================
+// v6.6 VISUAL PLANNER (/vplan) – HMAC-signed mobile page: 1-15 scripts -> har line ke beats + mood -> 4-6 asli
+// visual (Pexels / Pixabay / Wikimedia / Openverse) + ✨ AI FLUX + ✨ AI Explainer preview -> 1/2/3 tap (kram lock)
+// -> Thumbnail Check -> Save (seekha/vplans/<id>.json) -> Render All (enqueueOrStart FIFO: "VPLAN_ID: id:k").
+// =====================================================================================================
+const VPLAN_TTL_SEC = 3 * 24 * 3600;
+
+async function vpHmac(env, msg) {
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(String(env.TG_TOKEN || "")),
+    { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const sig = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(msg));
+  return Array.from(new Uint8Array(sig)).map(b => b.toString(16).padStart(2, "0")).join("").slice(0, 40);
+}
+
+async function vpMakeLink(env, origin, chatId) {
+  const exp = Math.floor(Date.now() / 1000) + VPLAN_TTL_SEC;
+  const s = await vpHmac(env, `vplan.${chatId}.${exp}`);
+  return `${origin}/vplan?c=${encodeURIComponent(chatId)}&e=${exp}&s=${s}`;
+}
+
+async function vpVerify(env, c, e, s) {
+  if (!env.TG_TOKEN || !c || !e || !s) return false;
+  if (Number(e) < Math.floor(Date.now() / 1000)) return false;
+  if (env.ALLOWED_CHAT_ID && String(c) !== String(env.ALLOWED_CHAT_ID).trim()) return false;
+  const want = await vpHmac(env, `vplan.${c}.${e}`);
+  if (want.length !== String(s).length) return false;
+  let d = 0;
+  for (let i = 0; i < want.length; i++) d |= want.charCodeAt(i) ^ String(s).charCodeAt(i);
+  return d === 0;
+}
+
+function vpJson(obj, status = 200) {
+  return new Response(JSON.stringify(obj), {
+    status, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" },
+  });
+}
+
+async function handleVplanCommand(env, chatId, origin) {
+  const link = await vpMakeLink(env, origin, chatId);
+  await tgApi(env, "sendMessage", {
+    chat_id: chatId,
+    text: "🗂 VISUAL PLANNER (sirf aapke liye, 3 din valid)\n\n" +
+      "1) 1-15 scripts paste karo (=== se alag) → Short/Long chuno\n" +
+      "2) Har line ke beats + mood apne-aap → 4-6 visual har line pe\n" +
+      "3) Tap = visual (2-3 tap = us KRAM me 2-3 shot) • ✨ AI • ✨ Explainer\n" +
+      "4) Thumbnail Check → 💾 Save & Next → 🚀 Render All\n\n" +
+      "Pexels/Pixabay ke liye Cloudflare Worker me PEXELS_KEY / PIXABAY_KEY daalo (na ho to Wikimedia + Openverse + AI chalega).",
+    reply_markup: { inline_keyboard: [[{ text: "🗂 Visual Planner kholo", url: link }]] },
+  });
+}
+
+function vpStripCamera(t) {
+  return String(t || "")
+    .replace(/\b(?:shot|captured|filmed|taken)\s+(?:on|with)\s+[^,.;]{0,40}/gi, "")
+    .replace(/\b\d{2,3}\s*mm\b(?:\s+lens)?/gi, "")
+    .replace(/\b(camera|lens|dslr|tripod|photographer|photojournalism|cinematographer|film crew|bokeh|footage|cinematic|stock)\b/gi, "")
+    .replace(/\s{2,}/g, " ").replace(/^[\s,]+|[\s,]+$/g, "");
+}
+
+function vpLocalMood(t) {
+  const s = String(t || "");
+  if (/(मौत|मर गए|मर गया|मारे गए|हादसे|शहीद|दुख|दर्द|आंसू|आँसू|त्रासदी|हादसा|बर्बाद|तबाह|अनाथ|बेघर|भूख|मासूम|died|death|tragedy|grief)/i.test(s)) return "sad";
+  if (/(रहस्य|राज़|सीक्रेट|छुपा|अजीब|सोचो|कल्पना|क्यों|कैसे|कौन|सवाल|पहेली|असली सच|लेकिन|मगर|अचानक|गायब|\?|mystery|secret|why|how)/i.test(s)) return "curious";
+  if (/(सबसे बड़|रिकॉर्ड|पहली बार|जबरदस्त|धमाका|विस्फोट|लॉन्च|हमला|युद्ध|मिसाइल|करोड़|अरब|खुलासा|खतरनाक|record|biggest|launch|attack|war)/i.test(s)) return "engaging";
+  return "normal";
+}
+
+function vpParseScript(raw) {
+  const out = { title: "", mode: "", fmt: "", lines: [] };
+  for (let ln of String(raw || "").split(/\n/)) {
+    ln = ln.trim();
+    if (!ln) continue;
+    const up = ln.toUpperCase();
+    if (/^(LONG|LAMBI)\b/.test(up) && !out.lines.length) { out.fmt = "long"; continue; }
+    if (/^(SHORT|SHORTS)\b/.test(up) && !out.lines.length) { out.fmt = "short"; continue; }
+    if (up.startsWith("TITLE:")) { out.title = ln.slice(6).trim(); continue; }
+    if (/^(MODE|CATEGORY|STYLE):/.test(up)) { out.mode = ln.split(":").slice(1).join(":").trim(); continue; }
+    if (ln.startsWith("#") || /^(KEYWORDS|HOOK TEXT|FACT CHECK)/.test(up)) continue;
+    let hint = "";
+    if (ln.includes("||")) { const p = ln.split("||"); ln = p[0].trim(); hint = p.slice(1).join(" ").trim(); }
+    hint = hint.replace(/^AI\s*:\s*/i, "");
+    const text = ln.replace(/\[[^\]]{0,120}\]/g, " ").replace(/\*{2,}/g, "").replace(/\s{2,}/g, " ").trim();
+    if (!text || !/[\u0900-\u097F]/.test(text)) continue;
+    out.lines.push({ text, hint });
+  }
+  return out;
+}
+
+async function vpGemini(env, prompt, timeoutMs = 25000) {
+  const key = String(env.GEMINI_KEY || "").trim();
+  const models = ["gemini-flash-latest", "gemini-flash-lite-latest"];
+  if (key) {
+    for (const m of models) {
+      try {
+        const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), timeoutMs);
+        const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${encodeURIComponent(key)}`, {
+          method: "POST", signal: ctl.signal, headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }],
+            generationConfig: { temperature: 0.25, responseMimeType: "application/json" } }),
+        });
+        clearTimeout(tm);
+        if (!r.ok) continue;
+        const j = await r.json();
+        const txt = (((j.candidates || [])[0] || {}).content || {}).parts?.map(p => p.text || "").join("") || "";
+        const obj = vpParseJson(txt);
+        if (obj) return obj;
+      } catch (e) {}
+    }
+  }
+  const gk = String(env.GROQ_KEY || "").trim();
+  if (gk) {
+    try {
+      const r = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+        method: "POST", headers: { "Authorization": `Bearer ${gk}`, "Content-Type": "application/json" },
+        body: JSON.stringify({ model: "llama-3.3-70b-versatile", temperature: 0.25, response_format: { type: "json_object" },
+          messages: [{ role: "user", content: prompt }] }),
+      });
+      if (r.ok) {
+        const j = await r.json();
+        const obj = vpParseJson(((j.choices || [])[0] || {}).message?.content || "");
+        if (obj) return obj;
+      }
+    } catch (e) {}
+  }
+  return null;
+}
+
+function vpParseJson(t) {
+  try { return JSON.parse(t); } catch (e) {}
+  const m = String(t || "").match(/\{[\s\S]*\}/);
+  if (m) { try { return JSON.parse(m[0]); } catch (e) {} }
+  return null;
+}
+
+const VP_BEAT_PROMPT = `You are the B-roll editor of a Hindi documentary channel. For EVERY numbered Hindi narration line,
+break it into visual beats IN SPOKEN ORDER and give each beat a concrete English STOCK SEARCH phrase (2-5 words)
+that literally shows those words. Every named country/city/person/object gets its own beat
+(e.g. "जापान का जहाज़" -> "japanese warship at sea", never a camera). Short line (<7 words) = 1-2 beats, longer = 2-4.
+Banned words in beats: camera, lens, shutter, footage, cinematic, stock, shot, scene, video, abstract, concept.
+Also give the line's mood: curious (mystery/question/twist), sad (tragic/serious/loss), engaging (hook/reveal/record/action), normal (calm fact).
+Also "explain": true only if an animated diagram explains the line better (process, rule, comparison, how-it-works).
+Return ONLY JSON: {"lines":[{"n":1,"beats":["..",".."],"mood":"curious","explain":false}]}
+LINES:
+`;
+
+async function vpBreakdown(env, body) {
+  const fmt = body.fmt === "long" ? "long" : "short";
+  const parsed = vpParseScript(body.script || "");
+  if (!parsed.lines.length) return { ok: false, error: "Is script me Hindi lines nahi mili" };
+  const L = parsed.lines.slice(0, 70);
+  const res = L.map((x) => ({ text: x.text, beats: x.hint ? [x.hint] : [], mood: vpLocalMood(x.text), explain: false, picks: [] }));
+  for (let a = 0; a < L.length; a += 18) {
+    const chunk = L.slice(a, a + 18);
+    const body_ = chunk.map((x, k) => `${a + k + 1}. ${x.text}${x.hint ? "   (editor hint: " + x.hint + ")" : ""}`).join("\n");
+    const obj = await vpGemini(env, VP_BEAT_PROMPT + body_);
+    for (const r of ((obj && obj.lines) || [])) {
+      const i = Number(r.n) - 1;
+      if (!(i >= a && i < a + chunk.length)) continue;
+      const beats = (r.beats || []).map(b => vpStripCamera(b)).filter(b => b && b.length >= 3).slice(0, 4);
+      if (beats.length) res[i].beats = Array.from(new Set((L[i].hint ? [L[i].hint] : []).concat(beats))).slice(0, 4);
+      if (["curious", "sad", "engaging", "normal"].includes(String(r.mood || "").toLowerCase())) res[i].mood = String(r.mood).toLowerCase();
+      res[i].explain = !!r.explain;
+    }
+  }
+  for (const r of res) {                                   // AI na chale to bhi kuch to khoje (Latin shabd / line)
+    if (!r.beats.length) {
+      const lat = (r.text.match(/[A-Za-z0-9]{3,}/g) || []).join(" ");
+      r.beats = [lat || r.text.split(/\s+/).slice(0, 5).join(" ")];
+    }
+  }
+  if (res.length && res[0].mood === "normal") res[0].mood = "engaging";
+  return { ok: true, fmt: parsed.fmt || fmt, title: parsed.title, mode: parsed.mode, lines: res };
+}
+
+async function vpFetchJson(url, headers = {}, ms = 9000) {
+  try {
+    const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), ms);
+    const r = await fetch(url, { headers: Object.assign({ "User-Agent": "VG-VideoTool/6.6 (vplan; personal)" }, headers), signal: ctl.signal });
+    clearTimeout(tm);
+    if (!r.ok) return null;
+    return await r.json();
+  } catch (e) { return null; }
+}
+
+async function vpSearch(env, body) {
+  const q = vpStripCamera(String(body.q || "")).slice(0, 80);
+  if (!q) return { ok: true, items: [] };
+  const vertical = body.fmt !== "long";
+  const page = Math.max(1, Math.min(8, Number(body.page || 1)));
+  const jobs = [];
+  const pk = String(env.PEXELS_KEY || "").trim();
+  const xk = String(env.PIXABAY_KEY || "").trim();
+  if (pk) {
+    jobs.push(vpFetchJson(`https://api.pexels.com/videos/search?query=${encodeURIComponent(q)}&per_page=4&page=${page}&orientation=${vertical ? "portrait" : "landscape"}`, { Authorization: pk }).then(j => ((j && j.videos) || []).map(v => {
+      const files = (v.video_files || []).filter(f => (f.file_type || "").includes("mp4") && f.width && f.height);
+      files.sort((a, b) => Math.abs(Math.max(a.width, a.height) - 1920) - Math.abs(Math.max(b.width, b.height) - 1920));
+      const f = files[0];
+      return f ? { type: "video", url: f.link, thumb: v.image, src: "pexels", dur: v.duration, credit: `Pexels / ${(v.user || {}).name || ""}` } : null;
+    })));
+    jobs.push(vpFetchJson(`https://api.pexels.com/v1/search?query=${encodeURIComponent(q)}&per_page=2&page=${page}&orientation=${vertical ? "portrait" : "landscape"}`, { Authorization: pk }).then(j => ((j && j.photos) || []).map(p => ({
+      type: "image", url: (p.src || {}).large2x || (p.src || {}).original, thumb: (p.src || {}).medium, src: "pexels", credit: `Pexels / ${p.photographer || ""}` }))));
+  }
+  if (xk) {
+    jobs.push(vpFetchJson(`https://pixabay.com/api/videos/?key=${encodeURIComponent(xk)}&q=${encodeURIComponent(q)}&per_page=3&page=${page}&safesearch=true`).then(j => ((j && j.hits) || []).map(h => {
+      const v = (h.videos || {}); const m = v.medium || v.small || v.large || {};
+      return m.url ? { type: "video", url: m.url, thumb: m.thumbnail || (v.tiny || {}).thumbnail || "", src: "pixabay", dur: h.duration, credit: `Pixabay / ${h.user || ""}` } : null;
+    })));
+    jobs.push(vpFetchJson(`https://pixabay.com/api/?key=${encodeURIComponent(xk)}&q=${encodeURIComponent(q)}&per_page=3&page=${page}&image_type=photo&safesearch=true`).then(j => ((j && j.hits) || []).map(h => ({
+      type: "image", url: h.largeImageURL, thumb: h.webformatURL, src: "pixabay", credit: `Pixabay / ${h.user || ""}` }))));
+  }
+  jobs.push(vpFetchJson(`https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=4&gsroffset=${(page - 1) * 4}&gsrsearch=${encodeURIComponent(q + " filetype:bitmap")}&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=480`).then(j => Object.values(((j && j.query) || {}).pages || {}).map(p => {
+    const ii = (p.imageinfo || [])[0] || {};
+    const art = String(((ii.extmetadata || {}).Artist || {}).value || "").replace(/<[^>]+>/g, "").slice(0, 60);
+    return ii.url ? { type: "image", url: ii.thumburl && ii.width > 1600 ? ii.url : ii.url, thumb: ii.thumburl || ii.url, src: "wikimedia", credit: `Wikimedia Commons / ${art}` } : null;
+  })));
+  if (!pk && !xk) {
+    jobs.push(vpFetchJson(`https://api.openverse.org/v1/images/?q=${encodeURIComponent(q)}&page_size=4&page=${page}&mature=false`).then(j => ((j && j.results) || []).map(r => ({
+      type: "image", url: r.url, thumb: r.thumbnail || r.url, src: "openverse", credit: `${r.creator || "Openverse"} (${r.license || "cc"})` }))));
+  }
+  const all = (await Promise.all(jobs)).flat().filter(x => x && x.url && x.thumb);
+  const vids = all.filter(x => x.type === "video"), ims = all.filter(x => x.type === "image");
+  const items = [];
+  while ((vids.length || ims.length) && items.length < 8) {
+    if (vids.length) items.push(vids.shift());
+    if (ims.length && items.length < 8) items.push(ims.shift());
+  }
+  return { ok: true, q, items };
+}
+
+function vpB64ToBytes(b64) {
+  const bin = atob(b64); const u = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+  return u;
+}
+
+async function vpAi(env, body, chatId) {
+  if (!env.AI) return { ok: false, error: "Worker me Workers AI binding (AI) nahi juda" };
+  const prompt = vpStripCamera(String(body.prompt || "")).slice(0, 600);
+  if (!prompt) return { ok: false, error: "prompt khaali" };
+  const vertical = body.fmt !== "long";
+  const full = `Photorealistic real-world scene: ${prompt}. ${vertical ? "Vertical composition, main subject large and centered." : "Wide composition."} Natural light, realistic colors, sharp focus, true-to-life detail.`;
+  let out;
+  try {
+    out = await env.AI.run("@cf/black-forest-labs/flux-1-schnell", { prompt: full, steps: 6, seed: Number(body.seed || 0) || Math.floor(Math.random() * 1e9) });
+  } catch (e) { return { ok: false, error: String(e).slice(0, 140) }; }
+  const b64 = out && out.image ? out.image : "";
+  if (!b64) return { ok: false, error: "AI image khaali" };
+  let fid = "";
+  try {                                               // Telegram me rakh ke turant delete -> file_id (repo bhaari nahi)
+    const fd = new FormData();
+    fd.append("chat_id", String(chatId));
+    fd.append("disable_notification", "true");
+    fd.append("document", new Blob([vpB64ToBytes(b64)], { type: "image/jpeg" }), "vplan_ai.jpg");
+    const r = await fetch(`https://api.telegram.org/bot${env.TG_TOKEN}/sendDocument`, { method: "POST", body: fd });
+    const j = await r.json();
+    fid = ((j.result || {}).document || {}).file_id || "";
+    const mid = (j.result || {}).message_id;
+    if (mid) await tgApi(env, "deleteMessage", { chat_id: chatId, message_id: mid });
+  } catch (e) {}
+  return { ok: true, img: "data:image/jpeg;base64," + b64, tg_file_id: fid, prompt };
+}
+
+const VP_EXP_PROMPT = `Design a premium Hindi documentary explainer card for this narration line.
+Line (Hindi): {LINE}
+Visual beat: {BEAT}
+Return ONLY JSON {"headline":"2-5 Hindi words","steps":["2-5 Hindi words","2-5 Hindi words","(optional 3rd)"],"subject":"English: one concrete real photo subject for the background (no text, no camera)"}
+Steps = cause -> effect in order, ONLY facts/numbers present in the line.`;
+
+async function vpExplainer(env, body) {
+  const line = String(body.line || "").slice(0, 400);
+  const obj = await vpGemini(env, VP_EXP_PROMPT.replace("{LINE}", line).replace("{BEAT}", String(body.beat || "")), 20000);
+  if (obj && obj.headline && Array.isArray(obj.steps) && obj.steps.length >= 2) {
+    return { ok: true, headline: String(obj.headline).slice(0, 40), steps: obj.steps.map(s => String(s).slice(0, 40)).slice(0, 3),
+      subject: vpStripCamera(obj.subject || body.beat || "") };
+  }
+  const parts = line.replace(/[।?!]/g, "").split(/,|\s(?:और|लेकिन|मगर|क्योंकि|इसलिए|तो)\s/).map(s => s.trim().split(/\s+/).slice(0, 5).join(" ")).filter(s => s.split(" ").length >= 2).slice(0, 3);
+  return { ok: true, headline: line.split(/\s+/).slice(0, 4).join(" "), steps: parts.length >= 2 ? parts : [line.split(/\s+/).slice(0, 5).join(" ")], subject: vpStripCamera(body.beat || "") };
+}
+
+function vpCleanPick(p) {
+  if (!p || typeof p !== "object") return null;
+  const t = String(p.type || "");
+  if (t === "explainer") {
+    return { type: "explainer", headline: String(p.headline || "").slice(0, 60), steps: (p.steps || []).map(s => String(s).slice(0, 60)).slice(0, 3),
+      subject: String(p.subject || "").slice(0, 200), bg: vpCleanPick(p.bg) };
+  }
+  if (t === "ai") return p.tg_file_id ? { type: "ai", tg_file_id: String(p.tg_file_id), prompt: String(p.prompt || "").slice(0, 300) } : null;
+  if ((t === "video" || t === "image") && /^https:\/\//.test(String(p.url || ""))) {
+    return { type: t, url: String(p.url), thumb: /^https:\/\//.test(String(p.thumb || "")) ? String(p.thumb) : "", src: String(p.src || "").slice(0, 20), credit: String(p.credit || "").slice(0, 160) };
+  }
+  return null;
+}
+
+async function vpSave(env, body) {
+  const id = /^[A-Za-z0-9_\-]{6,40}$/.test(String(body.batch_id || "")) ? String(body.batch_id) :
+    ("vp" + new Date().toISOString().slice(0, 16).replace(/[-:T]/g, "") + Math.random().toString(36).slice(2, 6));
+  const scripts = (body.scripts || []).slice(0, 15).map(sc => ({
+    title: String(sc.title || "").slice(0, 120), mode: String(sc.mode || "").slice(0, 30),
+    fmt: sc.fmt === "long" ? "long" : "short",
+    lines: (sc.lines || []).slice(0, 80).map(l => ({
+      text: String(l.text || "").slice(0, 500), mood: ["curious", "sad", "engaging", "normal"].includes(l.mood) ? l.mood : "",
+      beats: (l.beats || []).map(b => String(b).slice(0, 80)).slice(0, 4),
+      picks: (l.picks || []).map(vpCleanPick).filter(Boolean).slice(0, 3),
+    })),
+    thumb: sc.thumb ? { bg: vpCleanPick(sc.thumb.bg), text: String(sc.thumb.text || "").slice(0, 60),
+      subject: String(sc.thumb.subject || "").slice(0, 80), arrow: sc.thumb.arrow !== false } : null,
+  }));
+  const path = `/contents/seekha/vplans/${id}.json`;
+  const cur = await readGhJson(env, path, null);
+  const ok = await writeGhJson(env, path, { batch_id: id, saved: Date.now(), scripts }, cur.sha, `vplan save ${id} (${scripts.length})`);
+  return ok ? { ok: true, batch_id: id, n: scripts.length } : { ok: false, error: "GitHub save fail (GH_TOKEN Contents: write?)" };
+}
+
+async function vpLoad(env, body) {
+  const id = String(body.batch_id || "");
+  if (!/^[A-Za-z0-9_\-]{6,40}$/.test(id)) return { ok: false, error: "galat batch id" };
+  const cur = await readGhJson(env, `/contents/seekha/vplans/${id}.json`, null);
+  return cur.data ? { ok: true, data: cur.data } : { ok: false, error: "batch nahi mila" };
+}
+
+async function vpRender(env, body, chatId) {
+  const saved = await vpSave(env, body);
+  if (!saved.ok) return saved;
+  const sc = (body.scripts || []).slice(0, 15);
+  const items = sc.map((s, k) => ({ script: `VPLAN_ID: ${saved.batch_id}:${k}`, mode: s.fmt === "long" ? "LONG" : "SHORT", ts: Date.now() }));
+  const res = await enqueueOrStart(env, items);
+  const tot = res.started + res.queued;
+  await tgReply(env.TG_TOKEN, chatId, tot > 0
+    ? `🗂 Visual Planner batch ${saved.batch_id}: ${res.started} video shuru + ${res.queued} queue me.\nAapke chune visuals, mood aur thumbnail hi lagenge. /status se haal dekho.`
+    : "❌ Visual Planner render shuru nahi hua (GH_TOKEN / queue).", true);
+  return { ok: tot > 0, batch_id: saved.batch_id, started: res.started, queued: res.queued };
+}
+
+async function handleVplanHttp(request, env) {
+  const u = new URL(request.url);
+  if (request.method === "GET" && u.pathname === "/vplan") {
+    const ok = await vpVerify(env, u.searchParams.get("c"), u.searchParams.get("e"), u.searchParams.get("s"));
+    if (!ok) return new Response("Link expire / galat. Telegram me /vplan dobara bhejo.", { status: 403 });
+    return new Response(VPLAN_HTML, { status: 200, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store",
+      "X-Robots-Tag": "noindex", "Referrer-Policy": "no-referrer" } });
+  }
+  if (request.method === "POST" && u.pathname.startsWith("/vplan/api/")) {
+    let body = {};
+    try { body = await request.json(); } catch (e) { return vpJson({ ok: false, error: "bad json" }, 400); }
+    const a = body.auth || {};
+    if (!(await vpVerify(env, a.c, a.e, a.s))) return vpJson({ ok: false, error: "auth" }, 403);
+    const act = u.pathname.slice("/vplan/api/".length);
+    try {
+      if (act === "breakdown") return vpJson(await vpBreakdown(env, body));
+      if (act === "search") return vpJson(await vpSearch(env, body));
+      if (act === "ai") return vpJson(await vpAi(env, body, a.c));
+      if (act === "explainer") return vpJson(await vpExplainer(env, body));
+      if (act === "save") return vpJson(await vpSave(env, body));
+      if (act === "load") return vpJson(await vpLoad(env, body));
+      if (act === "render") return vpJson(await vpRender(env, body, a.c));
+    } catch (e) { return vpJson({ ok: false, error: String(e).slice(0, 160) }, 500); }
+    return vpJson({ ok: false, error: "unknown action" }, 404);
+  }
+  return null;
+}
+
+const VPLAN_HTML = `<!DOCTYPE html><html lang="hi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>VG Visual Planner</title><meta name="robots" content="noindex">
+<style>
+:root{--bg:#0b0f19;--card:#141a29;--card2:#1b2336;--line:#2a3550;--tx:#eef2ff;--mut:#9aa6c2;--acc:#facc15;--ok:#22c55e;--bad:#ef4444;--cur:#38bdf8;--sad:#a78bfa;--eng:#fb923c;--nor:#94a3b8}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif;font-size:15px}
+body{padding:env(safe-area-inset-top,0) 0 calc(86px + env(safe-area-inset-bottom,0))}
+header{position:sticky;top:0;z-index:20;background:rgba(11,15,25,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:10px 12px}
+h1{font-size:17px;margin:0 0 6px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+button{font:inherit;border:1px solid var(--line);background:var(--card2);color:var(--tx);border-radius:10px;padding:9px 12px;min-height:40px}
+button.pri{background:var(--acc);color:#111;border-color:var(--acc);font-weight:700}button.on{outline:2px solid var(--acc)}
+button:disabled{opacity:.5}textarea,input{font:inherit;width:100%;background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:10px}
+textarea{min-height:190px}.wrap{padding:12px;max-width:900px;margin:0 auto}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px}.tabs button{flex:0 0 auto;padding:6px 11px;min-height:34px}
+.tabs .done{border-color:var(--ok)}.lc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px;margin:12px 0}
+.lt{font-size:16px;line-height:1.45;margin-bottom:8px}.ln{color:var(--mut);font-size:12px}
+.moods button{padding:4px 9px;min-height:30px;font-size:13px;border-radius:20px}
+.moods .curious.on{background:var(--cur);color:#04121b}.moods .sad.on{background:var(--sad);color:#120a24}.moods .engaging.on{background:var(--eng);color:#1f0c00}.moods .normal.on{background:var(--nor);color:#0b1220}
+.beats{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.beats button{padding:4px 10px;min-height:30px;font-size:13px;border-radius:20px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}@media(min-width:640px){.grid{grid-template-columns:repeat(4,1fr)}}
+.tile{position:relative;border-radius:10px;overflow:hidden;background:#000;border:2px solid transparent;aspect-ratio:9/16}
+.long .tile{aspect-ratio:16/9}.tile img{width:100%;height:100%;object-fit:cover;display:block}
+.tile .tag{position:absolute;left:4px;bottom:4px;font-size:10px;background:rgba(0,0,0,.7);padding:1px 5px;border-radius:6px}
+.tile .ord{position:absolute;right:4px;top:4px;width:26px;height:26px;border-radius:50%;background:var(--acc);color:#111;font-weight:800;display:none;align-items:center;justify-content:center}
+.tile.sel{border-color:var(--acc)}.tile.sel .ord{display:flex}.tile.vid::after{content:"▶";position:absolute;left:6px;top:4px;font-size:13px;text-shadow:0 0 4px #000}
+.exp{position:relative;width:100%;height:100%;background:#0a0f1c center/cover no-repeat}
+.exp .h{position:absolute;left:6%;right:6%;top:9%;font-size:10px;font-weight:800;text-align:center;background:rgba(8,12,24,.78);border:1px solid var(--acc);border-radius:8px;padding:3px}
+.exp .st{position:absolute;left:8%;right:8%;top:28%;display:flex;flex-direction:column;gap:4px}
+.long .exp .st{flex-direction:row}.exp .st div{font-size:9px;font-weight:700;background:rgba(10,14,26,.85);border:1px solid rgba(250,204,21,.7);border-radius:6px;padding:3px}
+.tools{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.tools button{padding:6px 10px;min-height:34px;font-size:13px}
+.qrow{display:flex;gap:6px;margin-top:6px}.qrow input{padding:7px}.qrow button{flex:0 0 auto}
+.foot{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(11,15,25,.97);border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom,0));display:flex;gap:8px}
+.foot button{flex:1}.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#111827;border:1px solid var(--line);padding:9px 14px;border-radius:12px;z-index:40;display:none;max-width:92vw}
+.thumb{background:var(--card);border:1px solid var(--acc);border-radius:14px;padding:11px;margin:16px 0}
+.tp{position:relative;width:min(100%,260px);aspect-ratio:9/16;border-radius:12px;overflow:hidden;background:#111 center/cover no-repeat;margin:8px auto}
+.long .tp{width:100%;aspect-ratio:16/9}.tp .tt{position:absolute;left:6%;right:6%;top:24%;background:#ffee00;color:#111;font-weight:900;text-align:center;font-size:22px;border:3px solid #000;border-radius:8px;padding:6px;line-height:1.15}
+.long .tp .tt{top:auto;bottom:10%;right:40%}.tp .ar{position:absolute;right:10%;bottom:22%;font-size:13px;background:rgba(239,68,68,.9);padding:3px 7px;border-radius:8px;display:none}
+.small{font-size:12px;color:var(--mut)}.hide{display:none}label.sw{display:flex;gap:8px;align-items:center}
+</style></head><body>
+<header><h1>🗂 Visual Planner</h1><div class="row small" id="hdr">Script paste karo → Breakdown</div><div class="tabs" id="tabs"></div></header>
+<div class="wrap" id="app"></div>
+<div class="foot"><button id="bSave">💾 Save &amp; Next</button><button class="pri" id="bRender">🚀 Render All</button></div>
+<div class="toast" id="toast"></div>
+<script>
+var P=new URLSearchParams(location.search);var AUTH={c:P.get("c"),e:P.get("e"),s:P.get("s")};
+var KEY="vgvp_"+AUTH.c;var ST=load()||{batch_id:"",fmt:"short",raw:"",scripts:[],cur:0};
+var MOODS=[["curious","🤔 Curious"],["sad","😢 Sad"],["engaging","⚡ Engaging"],["normal","📘 Normal"]];
+var CAND={};
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){return null}}
+function persist(){try{var c=JSON.parse(JSON.stringify(ST));c.scripts.forEach(function(s){s.lines.forEach(function(l){l.picks.forEach(strip)});if(s.thumb&&s.thumb.bg)strip(s.thumb.bg)});localStorage.setItem(KEY,JSON.stringify(c))}catch(e){}}
+function strip(p){if(!p)return;if(p.thumb&&String(p.thumb).indexOf("data:")===0)p.thumb="";if(p.bg)strip(p.bg)}
+function toast(t,ms){var e=document.getElementById("toast");e.textContent=t;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(function(){e.style.display="none"},ms||2600)}
+function api(a,b){b=b||{};b.auth=AUTH;return fetch("/vplan/api/"+a,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)}).then(function(r){return r.json()}).catch(function(e){return{ok:false,error:String(e)}})}
+function esc(t){return String(t||"").replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function el(h){var d=document.createElement("div");d.innerHTML=h;return d.firstElementChild}
+function cur(){return ST.scripts[ST.cur]}
+function renderInput(){var a=document.getElementById("app");document.getElementById("tabs").innerHTML="";
+ a.innerHTML='<div class="row" style="margin-bottom:8px"><button id="fS">📱 Short 9:16</button><button id="fL">📺 Long 16:9</button><button id="addS">+ Add Script</button></div>'+
+ '<textarea id="raw" placeholder="1 se 15 scripts paste karo. Har script ke beech ek line me ===\\n\\nTITLE: ...\\nपहली लाइन...\\nदूसरी लाइन..."></textarea>'+
+ '<div class="row" style="margin-top:10px"><button class="pri" id="go" style="flex:1">⚡ Breakdown (beats + mood + visuals)</button></div>'+
+ '<p class="small">Har line apne-aap 1-4 visual beats me tutegi, mood lagega aur 4-6 visual aayenge. Tap = chuno, 2-3 tap = utne shot usi kram me.</p>'+
+ (ST.scripts.length?'<button id="back" style="width:100%">↩️ Pichhla plan kholo ('+ST.scripts.length+' scripts)</button>':'');
+ document.getElementById("raw").value=ST.raw||"";
+ function fm(){document.getElementById("fS").className=ST.fmt==="short"?"on":"";document.getElementById("fL").className=ST.fmt==="long"?"on":""}fm();
+ document.getElementById("fS").onclick=function(){ST.fmt="short";fm()};document.getElementById("fL").onclick=function(){ST.fmt="long";fm()};
+ document.getElementById("addS").onclick=function(){var r=document.getElementById("raw");r.value=r.value.replace(/\\s+$/,"")+"\\n===\\n";r.focus()};
+ if(document.getElementById("back"))document.getElementById("back").onclick=function(){renderPlan()};
+ document.getElementById("go").onclick=breakdown}
+function breakdown(){var raw=document.getElementById("raw").value;ST.raw=raw;
+ var parts=raw.split(/\\n\\s*={3,}\\s*\\n/).map(function(s){return s.trim()}).filter(function(s){return s.length>=10}).slice(0,15);
+ if(!parts.length){toast("Script khaali hai");return}
+ ST.scripts=[];ST.batch_id="";ST.cur=0;var btn=document.getElementById("go");btn.disabled=true;var k=0;
+ (function next(){if(k>=parts.length){btn.disabled=false;persist();renderPlan();return}
+  btn.textContent="⏳ Script "+(k+1)+"/"+parts.length+" samajh raha hoon...";
+  api("breakdown",{script:parts[k],fmt:ST.fmt}).then(function(r){
+   if(r&&r.ok){ST.scripts.push({title:r.title||"",mode:r.mode||"",fmt:r.fmt||ST.fmt,lines:r.lines,thumb:{bg:null,text:(r.title||"").split("|").pop().trim(),subject:"",arrow:true},done:false})}
+   else toast("Script "+(k+1)+": "+((r&&r.error)||"fail"));k++;next()})})()}
+function renderTabs(){var t=document.getElementById("tabs");t.innerHTML="";
+ var b0=el('<button>✏️ Scripts</button>');b0.onclick=renderInput;t.appendChild(b0);
+ ST.scripts.forEach(function(s,i){var b=el('<button class="'+(i===ST.cur?"on ":"")+(s.done?"done":"")+'">S'+(i+1)+(s.done?" ✓":"")+'</button>');b.onclick=function(){ST.cur=i;renderPlan()};t.appendChild(b)})}
+function renderPlan(){if(!ST.scripts.length){renderInput();return}renderTabs();var s=cur();var a=document.getElementById("app");
+ a.className="wrap "+(s.fmt==="long"?"long":"");a.innerHTML="";
+ document.getElementById("hdr").textContent="Script "+(ST.cur+1)+"/"+ST.scripts.length+" • "+(s.fmt==="long"?"Long 16:9":"Short 9:16")+" • "+s.lines.length+" lines"+(s.title?" • "+s.title.slice(0,40):"");
+ s.lines.forEach(function(l,i){a.appendChild(lineCard(s,l,i))});a.appendChild(thumbPanel(s));
+ var q=s.lines.map(function(l,i){return i}).filter(function(i){return !CAND[ST.cur+":"+i]});var run=0;
+ (function pump(){while(run<2&&q.length){var i=q.shift();run++;loadCands(i,s.lines[i].beats[0]||s.lines[i].text,1,function(){run--;pump()})}})()}
+function lineCard(s,l,i){var c=el('<div class="lc" id="lc'+i+'"></div>');
+ c.innerHTML='<div class="ln">Line '+(i+1)+' • chuna: <b id="pc'+i+'">'+l.picks.length+'</b>/3</div><div class="lt">'+esc(l.text)+'</div>'+
+ '<div class="row moods">'+MOODS.map(function(m){return '<button class="'+m[0]+(l.mood===m[0]?" on":"")+'" data-m="'+m[0]+'">'+m[1]+'</button>'}).join("")+'</div>'+
+ '<div class="beats">'+l.beats.map(function(b,k){return '<button data-b="'+k+'">'+(k+1)+') '+esc(b)+'</button>'}).join("")+'</div>'+
+ '<div class="grid" id="g'+i+'"><div class="small">⏳ visuals aa rahe hain...</div></div>'+
+ '<div class="tools"><button data-t="more">🔄 More</button><button data-t="ai">✨ AI FLUX</button><button data-t="exp">✨ AI Explainer</button><button data-t="clr">✖ Clear</button></div>'+
+ '<div class="qrow"><input id="q'+i+'" placeholder="apna search (English) – optional"><button data-t="q">🔎</button></div>';
+ c.querySelectorAll(".moods button").forEach(function(b){b.onclick=function(){l.mood=b.getAttribute("data-m");c.querySelectorAll(".moods button").forEach(function(x){x.classList.toggle("on",x===b)});persist()}});
+ c.querySelectorAll(".beats button").forEach(function(b){b.onclick=function(){var k=+b.getAttribute("data-b");loadCands(i,l.beats[k],1)}});
+ c.querySelectorAll(".tools button,.qrow button").forEach(function(b){b.onclick=function(){var t=b.getAttribute("data-t");
+  var key=ST.cur+":"+i;var st=CAND[key]||{q:l.beats[0],page:1,items:[]};
+  if(t==="more")loadCands(i,st.q,(st.page||1)+1,null,true);
+  if(t==="q"){var v=document.getElementById("q"+i).value.trim();if(v)loadCands(i,v,1)}
+  if(t==="clr"){l.picks=[];drawGrid(i);persist()}
+  if(t==="ai"){b.disabled=true;b.textContent="⏳ AI...";var pr=(st.q||l.beats[0]||l.text);
+   api("ai",{prompt:pr,fmt:s.fmt}).then(function(r){b.disabled=false;b.textContent="✨ AI FLUX";
+    if(r.ok){addCand(i,{type:"ai",tg_file_id:r.tg_file_id,thumb:r.img,prompt:r.prompt,src:"AI"},true)}else toast("AI: "+r.error)})}
+  if(t==="exp"){b.disabled=true;b.textContent="⏳ Explainer...";
+   api("explainer",{line:l.text,beat:l.beats[0]||""}).then(function(r){b.disabled=false;b.textContent="✨ AI Explainer";
+    if(r.ok){var bg=l.picks.filter(function(p){return p.type==="image"||p.type==="ai"})[0]||((CAND[key]||{}).items||[]).filter(function(x){return x.type==="image"})[0]||null;
+     addCand(i,{type:"explainer",headline:r.headline,steps:r.steps,subject:r.subject,bg:bg?JSON.parse(JSON.stringify(bg)):null,src:"Explainer"},true);toast("Explainer preview bana – tap karke chuno. Photo badalni ho to pehle photo chuno, phir dobara ✨")}else toast("Explainer fail")})}}});
+ return c}
+function loadCands(i,q,page,cb,append){var s=cur();var key=ST.cur+":"+i;var g=document.getElementById("g"+i);
+ if(g&&!append)g.innerHTML='<div class="small">⏳ "'+esc(q)+'" ...</div>';
+ api("search",{q:q,fmt:s.fmt,page:page}).then(function(r){var old=(CAND[key]&&append)?CAND[key].items:((CAND[key]||{}).items||[]).filter(function(x){return x.type==="ai"||x.type==="explainer"});
+  CAND[key]={q:q,page:page,items:old.concat((r&&r.items)||[])};drawGrid(i);if(r&&r.ok&&!(r.items||[]).length)toast("'"+q+"' pe kuch nahi mila – doosra beat / ✨ AI try karo");if(cb)cb()})}
+function addCand(i,it,sel){var key=ST.cur+":"+i;CAND[key]=CAND[key]||{q:"",page:1,items:[]};CAND[key].items.unshift(it);
+ if(sel){var l=cur().lines[i];if(l.picks.length<3)l.picks.push(it);persist()}drawGrid(i)}
+function same(a,b){return a&&b&&a.type===b.type&&(a.url&&a.url===b.url||a.tg_file_id&&a.tg_file_id===b.tg_file_id||a.type==="explainer"&&a.headline===b.headline&&String(a.steps)===String(b.steps))}
+function tileHtml(it){if(it.type==="explainer"){var bg=it.bg&&it.bg.thumb?'background-image:url('+esc(it.bg.thumb)+')':"";
+  return '<div class="exp" style="'+bg+'"><div class="h">'+esc(it.headline)+'</div><div class="st">'+(it.steps||[]).map(function(s,k){return "<div>"+(k+1)+". "+esc(s)+"</div>"}).join("")+'</div></div>'}
+ return '<img loading="lazy" src="'+esc(it.thumb)+'">'}
+function drawGrid(i){var g=document.getElementById("g"+i);if(!g)return;var l=cur().lines[i];var st=CAND[ST.cur+":"+i]||{items:[]};
+ var items=l.picks.filter(function(p){return !st.items.some(function(x){return same(x,p)})}).concat(st.items);g.innerHTML="";
+ if(!items.length){g.innerHTML='<div class="small">Kuch nahi mila – beat badlo, apna search likho ya ✨ AI</div>'}
+ items.forEach(function(it){var idx=-1;l.picks.forEach(function(p,k){if(same(p,it))idx=k});
+  var t=el('<div class="tile'+(it.type==="video"?" vid":"")+(idx>=0?" sel":"")+'">'+tileHtml(it)+'<span class="tag">'+esc(it.src||it.type)+'</span><span class="ord">'+(idx+1)+'</span></div>');
+  t.onclick=function(){var k=-1;l.picks.forEach(function(p,j){if(same(p,it))k=j});if(k>=0)l.picks.splice(k,1);else if(l.picks.length<3)l.picks.push(it);else{toast("Max 3 visual ek line pe");return}persist();drawGrid(i)};g.appendChild(t)});
+ var pc=document.getElementById("pc"+i);if(pc)pc.textContent=l.picks.length;if(window.TH_REFRESH)window.TH_REFRESH()}
+function thumbPanel(s){var th=s.thumb=s.thumb||{bg:null,text:"",subject:"",arrow:true};
+ var c=el('<div class="thumb"><b>🖼 Thumbnail Check</b><div class="small">BG chuno (neeche chune visuals me se) ya ✨ AI Thumb</div><div class="grid" id="tbg" style="margin-top:6px"></div>'+
+ '<div class="tools"><button id="tai">✨ AI Thumb</button></div><div style="margin-top:8px"><input id="ttx" placeholder="Hook text (2-4 Hindi shabd)"></div>'+
+ '<div style="margin-top:6px"><input id="tsb" placeholder="Subject focus (jaise: orange black box)"></div><label class="sw" style="margin-top:8px"><input type="checkbox" id="tar" style="width:auto"> Red arrow / tracker sirf is subject pe</label>'+
+ '<div class="tp" id="tpv"><div class="tt" id="tpt"></div><div class="ar" id="tpa">➜ arrow: subject</div></div></div>');
+ var ttx=c.querySelector("#ttx"),tsb=c.querySelector("#tsb"),tar=c.querySelector("#tar");ttx.value=th.text||"";tsb.value=th.subject||"";tar.checked=th.arrow!==false;
+ function pv(){c.querySelector("#tpv").style.backgroundImage=th.bg&&(th.bg.thumb)?"url("+th.bg.thumb+")":"none";c.querySelector("#tpt").textContent=th.text||"HOOK TEXT";
+  var a=c.querySelector("#tpa");a.style.display=th.arrow!==false&&th.subject?"block":"none";a.textContent="➜ arrow: "+(th.subject||"");}
+ function grid(){var g=c.querySelector("#tbg");g.innerHTML="";var opts=[];s.lines.forEach(function(l){l.picks.forEach(function(p){if(p.type!=="explainer"&&p.thumb)opts.push(p)})});if(th.bg&&!opts.some(function(o){return same(o,th.bg)}))opts.unshift(th.bg);
+  if(!opts.length)g.innerHTML='<div class="small">Pehle lines ke visual chuno</div>';
+  opts.slice(0,12).forEach(function(o){var t=el('<div class="tile'+(same(o,th.bg)?" sel":"")+'"><img src="'+esc(o.thumb)+'"><span class="ord">✓</span></div>');t.onclick=function(){th.bg=same(o,th.bg)?null:o;persist();grid();pv()};g.appendChild(t)})}
+ ttx.oninput=function(){th.text=ttx.value;pv();persist()};tsb.oninput=function(){th.subject=tsb.value;pv();persist()};tar.onchange=function(){th.arrow=tar.checked;pv();persist()};
+ c.querySelector("#tai").onclick=function(){var b=this;b.disabled=true;b.textContent="⏳...";
+  var pr=(th.subject||"")+" "+((s.lines[0]||{}).beats||[""])[0]+", dramatic thumbnail background, high contrast, one big clear subject";
+  api("ai",{prompt:pr,fmt:s.fmt}).then(function(r){b.disabled=false;b.textContent="✨ AI Thumb";if(r.ok){th.bg={type:"ai",tg_file_id:r.tg_file_id,thumb:r.img,prompt:r.prompt,src:"AI"};persist();grid();pv()}else toast("AI: "+r.error)})};
+ window.TH_REFRESH=function(){grid();pv()};setTimeout(function(){grid();pv()},0);return c}
+function payload(){return{batch_id:ST.batch_id,scripts:ST.scripts.map(function(s){return{title:s.title,mode:s.mode,fmt:s.fmt,thumb:s.thumb,lines:s.lines.map(function(l){return{text:l.text,mood:l.mood,beats:l.beats,picks:l.picks}})}})}}
+document.getElementById("bSave").onclick=function(){if(!ST.scripts.length){toast("Pehle Breakdown karo");return}var b=this;b.disabled=true;
+ api("save",payload()).then(function(r){b.disabled=false;if(r.ok){ST.batch_id=r.batch_id;cur().done=true;persist();toast("💾 Save ✓ ("+r.batch_id+")");if(ST.cur<ST.scripts.length-1){ST.cur++;}renderPlan();window.scrollTo(0,0)}else toast("Save fail: "+r.error,4000)})};
+document.getElementById("bRender").onclick=function(){if(!ST.scripts.length){toast("Pehle Breakdown karo");return}
+ var none=ST.scripts.reduce(function(n,s){return n+s.lines.filter(function(l){return !l.picks.length}).length},0);
+ if(!confirm(ST.scripts.length+" video render karun?"+(none?"\\n("+none+" lines pe aapne visual nahi chuna – unpe auto visual lagega)":"")))return;
+ var b=this;b.disabled=true;b.textContent="⏳...";api("render",payload()).then(function(r){b.disabled=false;b.textContent="🚀 Render All";
+  if(r.ok){ST.batch_id=r.batch_id;ST.scripts.forEach(function(s){s.done=true});persist();toast("🚀 "+r.started+" shuru + "+r.queued+" queue me. Telegram dekho!",5000);renderTabs()}else toast("Render fail: "+(r.error||""),5000)})};
+if(ST.scripts.length)renderPlan();else renderInput();
+</script></body></html>`;

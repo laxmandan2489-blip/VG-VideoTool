@@ -160,31 +160,157 @@ def _mukta_font_css():
         return ""
 
 
-def _make_realistic_base_b64(scene_desc, W, H, keys):
-    """v6.5: Generate realistic dark-studio no-text base visual via Cloudflare FLUX (base64 JPEG)."""
+def _make_realistic_base_b64(scene_desc, W, H, keys, img_path=None):
+    """v6.6 FIX: pehle generate_scene_image ko GALAT kram me arguments jaate the (W topic ban jaata, keys H) ->
+    har baar crash -> explainer kabhi realistic nahi bana. Ab: line ke ASLI subject ki realistic photo
+    (dark studio nahi), base64 JPEG. img_path diya ho (Visual Planner me chuni photo) to wahi."""
     try:
         import base64 as _b64, tempfile as _tf
-        import cloud_visuals
-        prompt = (
-            f"Photorealistic dark broadcast studio documentary photography of {scene_desc}, "
-            "cinematic rim lighting, deep navy slate background, shallow depth of field, "
-            "editorial National Geographic Vox style, ultra sharp, strictly NO text, NO letters, "
-            "NO words, NO watermark, NO cartoon, NO UI boxes"
-        )
-        with _tf.TemporaryDirectory(prefix="vg_exp_base_") as td:
-            out_img = Path(td) / "base.jpg"
-            res = cloud_visuals.generate_scene_image(prompt, out_img, W, H, keys or {})
-            if not res or not Path(res).exists():
-                return ""
-            with Image.open(res) as im:
-                im = im.convert("RGB")
-                im.thumbnail((min(int(W), 1280), min(int(H), 1280)))
-                buf = io.BytesIO()
-                im.save(buf, format="JPEG", quality=82, optimize=True)
-            return "data:image/jpeg;base64," + _b64.b64encode(buf.getvalue()).decode("ascii")
+        src = None
+        td_obj = None
+        if img_path and Path(str(img_path)).exists():
+            src = str(img_path)
+        else:
+            import cloud_visuals
+            td_obj = _tf.TemporaryDirectory(prefix="vg_exp_base_")
+            prompt = (f"{scene_desc}. Realistic, detailed, natural light, the main subject large and clearly visible, "
+                      "calm empty area in the upper part of the frame")
+            src = cloud_visuals.generate_scene_image(prompt, Path(td_obj.name), topic="", W=W, H=H, keys=keys or {},
+                                                     variation=0, raw=True)
+        if not src or not Path(src).exists():
+            return ""
+        with Image.open(src) as im:
+            im = im.convert("RGB")
+            im.thumbnail((min(int(W), 1280), min(int(H), 1280)))
+            buf = io.BytesIO()
+            im.save(buf, format="JPEG", quality=84, optimize=True)
+        if td_obj is not None:
+            td_obj.cleanup()
+        return "data:image/jpeg;base64," + _b64.b64encode(buf.getvalue()).decode("ascii")
     except Exception as e:
         log(f"   (ai_explainer realistic base skip: {str(e)[:90]})", show=True)
         return ""
+
+
+# ------------------------------------------------------------------ v6.6 PREMIUM REALISTIC TEMPLATE (bina LLM HTML)
+_SPEC_PROMPT = """You design a premium Hindi documentary explainer card (Nitish Rajput / Dhruv Rathee style).
+Narration line (Hindi): {line}
+What the scene is about: {desc}
+Return ONLY JSON: {{"headline": "2-5 Hindi words, the core point", "steps": ["2-5 Hindi words", "..."],
+"subject": "English: one concrete photo subject that literally shows this line (real object/place/people, no text)"}}
+Rules: steps = 2 or 3 short cause -> effect points IN ORDER, using ONLY facts/numbers present in the line
+(never invent numbers). Devanagari Hindi (English names/numbers allowed). No emojis.
+subject: never cameras, lenses, studios, screens, charts or text."""
+
+
+def _local_spec(scene_desc, hindi_line):
+    t = re.sub(r"\s+", " ", str(hindi_line or "")).strip(" ।.!?")
+    parts = [x.strip(" ,।") for x in re.split(r",|।|\s(?:और|लेकिन|मगर|क्योंकि|इसलिए|तो|जिससे|पर)\s", t) if x and x.strip(" ,।")]
+    parts = [" ".join(x.split()[:5]) for x in parts if len(x.split()) >= 2][:3]
+    if len(parts) < 2:
+        w = t.split()
+        parts = [" ".join(w[:4]), " ".join(w[4:8])] if len(w) >= 6 else [t]
+    head = " ".join(t.split()[:4])
+    return {"headline": head, "steps": [x for x in parts if x][:3],
+            "subject": re.sub(r"\|.*$", "", str(scene_desc or "")).strip()[:160]}
+
+
+def explain_spec(scene_desc, hindi_line, keys=None):
+    key = (keys or {}).get("GEMINI") or ""
+    try:
+        import ai
+        if key or ai.BACKUP["keys"].get("GROQ") or ai.BACKUP["keys"].get("OPENROUTER"):
+            r = ai.ask_json(key, [_SPEC_PROMPT.format(line=hindi_line, desc=scene_desc)], temperature=0.3,
+                            timeout=40, budget=60) or {}
+            steps = [re.sub(r"\s+", " ", str(x)).strip()[:40] for x in (r.get("steps") or []) if str(x).strip()][:3]
+            if r.get("headline") and len(steps) >= 2:
+                return {"headline": str(r["headline"]).strip()[:40], "steps": steps,
+                        "subject": str(r.get("subject") or scene_desc)[:200]}
+    except Exception as e:
+        log(f"   (explainer spec AI skip: {str(e)[:80]})", show=False)
+    return _local_spec(scene_desc, hindi_line)
+
+
+def _esc(t):
+    return (str(t or "").replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;"))
+
+
+def template_html(spec, base_b64, W, H, dur, font_css=""):
+    """Deterministic premium explainer: asli photo (Ken Burns) + upar headline + beech me 2-3 animated
+    cause->effect cards + teer. Neeche 28% KHAALI (subtitles). window.renderAt(t) har frame."""
+    vertical = H >= W
+    steps = [s for s in (spec.get("steps") or []) if s][:3] or [spec.get("headline") or ""]
+    n = len(steps)
+    fs_head = int(min(W, H) * (0.068 if vertical else 0.052))
+    fs_step = int(min(W, H) * (0.050 if vertical else 0.040))
+    cards = []
+    for k, st in enumerate(steps):
+        cards.append(f'<div class="card" id="c{k}"><div class="num">{k + 1}</div><div class="txt">{_esc(st)}</div></div>')
+        if k + 1 < n:
+            cards.append(f'<div class="arrow" id="a{k}"><svg viewBox="0 0 40 40"><path d="M20 4 L20 30 M10 21 L20 33 L30 21" '
+                         f'stroke="#FACC15" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round" '
+                         f'pathLength="1" id="ap{k}"/></svg></div>')
+    flow = "column" if vertical else "row"
+    rot = "0deg" if vertical else "-90deg"
+    bg = f'<img id="bg" src="{base_b64}">' if base_b64 else '<div id="bg" class="nobg"></div>'
+    return f"""<!DOCTYPE html><html><head><meta charset="utf-8"><style>{font_css}
+html,body{{margin:0;width:{W}px;height:{H}px;overflow:hidden;background:#090D16;font-family:'MuktaLocal','Noto Sans Devanagari',system-ui,sans-serif}}
+#bg{{position:absolute;left:0;top:0;width:{W}px;height:{H}px;object-fit:cover;transform-origin:50% 45%}}
+.nobg{{background:radial-gradient(circle at 50% 40%,#1d2b4a,#05070d 70%)}}
+#shade{{position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,6,14,.80) 0%,rgba(3,6,14,.30) 26%,rgba(3,6,14,.38) 58%,rgba(3,6,14,.86) 100%)}}
+#vig{{position:absolute;inset:0;box-shadow:inset 0 0 {int(min(W,H)*0.25)}px rgba(0,0,0,.75)}}
+#head{{position:absolute;left:50%;top:{int(H*0.085)}px;transform:translateX(-50%);max-width:{int(W*0.86)}px;padding:{int(fs_head*0.32)}px {int(fs_head*0.7)}px;
+background:rgba(8,12,24,.72);border:2px solid rgba(250,204,21,.85);border-radius:{int(fs_head*0.5)}px;color:#fff;font-size:{fs_head}px;font-weight:800;
+text-align:center;line-height:1.25;box-shadow:0 10px 40px rgba(0,0,0,.55);backdrop-filter:blur(6px)}}
+#bar{{position:absolute;left:50%;top:{int(H*0.085 + fs_head*1.9)}px;height:5px;background:#FACC15;transform:translateX(-50%);border-radius:3px;box-shadow:0 0 18px #FACC15}}
+#flow{{position:absolute;left:{int(W*0.07)}px;right:{int(W*0.07)}px;top:{int(H*0.25)}px;height:{int(H*0.42)}px;display:flex;flex-direction:{flow};
+align-items:center;justify-content:center;gap:{int(min(W,H)*0.018)}px}}
+.card{{display:flex;align-items:center;gap:{int(fs_step*0.45)}px;padding:{int(fs_step*0.42)}px {int(fs_step*0.7)}px;background:rgba(10,14,26,.80);
+border:2px solid rgba(255,255,255,.18);border-radius:{int(fs_step*0.45)}px;color:#fff;font-size:{fs_step}px;font-weight:800;line-height:1.2;
+box-shadow:0 12px 36px rgba(0,0,0,.6);max-width:{int(W*(0.84 if vertical else 0.27))}px;opacity:0}}
+.num{{flex:0 0 auto;width:{int(fs_step*1.25)}px;height:{int(fs_step*1.25)}px;border-radius:50%;background:#FACC15;color:#111;display:flex;
+align-items:center;justify-content:center;font-size:{int(fs_step*0.75)}px}}
+.arrow{{width:{int(fs_step*1.3)}px;height:{int(fs_step*1.3)}px;transform:rotate({rot});opacity:0}}
+.arrow svg{{width:100%;height:100%}}
+</style></head><body>{bg}<div id="shade"></div><div id="vig"></div>
+<div id="head">{_esc(spec.get("headline"))}</div><div id="bar"></div><div id="flow">{"".join(cards)}</div>
+<script>
+var D={float(dur):.3f},N={n};
+function ease(x){{x=Math.max(0,Math.min(1,x));return 1-Math.pow(1-x,3);}}
+window.renderAt=function(t){{
+ var bg=document.getElementById('bg');var p=t/D;
+ bg.style.transform='scale('+(1.04+0.08*p)+') translate('+(-1.2*p)+'%,'+(-0.8*p)+'%)';
+ var h=document.getElementById('head');var e=ease((t-0.05)/0.45);
+ h.style.opacity=e;h.style.transform='translateX(-50%) translateY('+((1-e)*-24)+'px)';
+ var bar=document.getElementById('bar');bar.style.width=(ease((t-0.3)/0.6)*{int(W*0.42)})+'px';
+ var span=Math.max(0.6,(D-0.9)/N);
+ for(var k=0;k<N;k++){{
+  var c=document.getElementById('c'+k);var t0=0.55+k*span;var ek=ease((t-t0)/0.4);
+  var active=(t>=t0&&(k==N-1||t<t0+span));
+  c.style.opacity=(ek*(active?1:0.62)).toFixed(3);
+  c.style.transform='translateY('+((1-ek)*30)+'px) scale('+(active?1.0+0.03*Math.sin(Math.min(1,(t-t0)/0.5)*Math.PI):0.97)+')';
+  c.style.borderColor=active?'rgba(250,204,21,0.95)':'rgba(255,255,255,0.18)';
+  c.style.boxShadow=active?'0 0 34px rgba(250,204,21,0.45),0 12px 36px rgba(0,0,0,0.6)':'0 12px 36px rgba(0,0,0,0.6)';
+  var a=document.getElementById('a'+k);
+  if(a){{var ea=ease((t-(t0+span-0.35))/0.35);a.style.opacity=ea;var ap=document.getElementById('ap'+k);
+   ap.style.strokeDasharray='1';ap.style.strokeDashoffset=(1-ea).toFixed(3);}}
+ }}
+ return 'OK';
+}};
+window.renderAt(0);
+</script></body></html>"""
+
+
+def render_template_explainer(scene_desc, hindi_line, dur, out_mp4, W, H, style, keys, fps=30, spec=None, bg_path=None):
+    """v6.6: premium realistic explainer – LLM ka HTML nahi chahiye (hamesha same quality, kabhi blank nahi)."""
+    spec = spec or explain_spec(scene_desc, hindi_line, keys)
+    base = _make_realistic_base_b64(spec.get("subject") or scene_desc, W, H, keys, img_path=bg_path)
+    html = template_html(spec, base, W, H, dur, _mukta_font_css())
+    res = render_html_to_mp4(html, out_mp4, W, H, dur, style=style, fps=fps)
+    if res:
+        log(f"   ✨ premium explainer ({'asli photo' if base else 'bina photo'}): {spec.get('headline')} -> "
+            + " → ".join(spec.get("steps") or []), show=False)
+    return res
 
 
 _PREMIUM_SYSTEM_PROMPT = """You are a Senior Broadcast Motion-Graphics Director for Nitish Rajput, Dhruv Rathee, and Vox.
@@ -372,6 +498,16 @@ def render_html_to_mp4(html_str, out_mp4, W, H, dur, style=None, fps=30):
         fid = ft["frameTree"]["frame"]["id"]
         cdp.call("Page.setDocumentContent", {"frameId": fid, "html": html_str})
         time.sleep(0.15)
+        for _w in range(30):                      # v6.6: photo + Hindi font load hone tak ruko (pehle kaala frame)
+            try:
+                rdy = cdp.call("Runtime.evaluate", {"expression": "Array.from(document.images).every(function(i){return i.complete})"
+                                                                 " && (!document.fonts || document.fonts.status==='loaded')",
+                                                    "returnByValue": True})
+                if (rdy.get("result") or {}).get("value") is True:
+                    break
+            except Exception:
+                break
+            time.sleep(0.1)
         chk = cdp.call("Runtime.evaluate", {
             "expression": f"(typeof window.renderAt === 'function') ? (window.renderAt({dur * 0.55:.3f}), 'OK') : 'WAIT'",
             "returnByValue": True,
@@ -434,7 +570,18 @@ def render_html_to_mp4(html_str, out_mp4, W, H, dur, style=None, fps=30):
 
 
 def render_explainer(scene_desc, hindi_line, dur, out_mp4, W, H, style, keys, fps=30):
-    """End-to-end zero-template dynamic AI HTML5 30fps explainer -> MP4 (returns path or None)."""
+    """End-to-end 30fps explainer -> MP4 (returns path or None).
+    v6.6: default engine = 'template' (asli photo + saaf Hindi cards, premium & hamesha bharosemand).
+    style.txt: explainer_engine = llm  -> purana Gemini-HTML tareeka pehle."""
+    eng_ = str((style or {}).get("explainer_engine", "template")).strip().lower()
+    prem = str((style or {}).get("premium_explainer", "haan")).strip().lower() not in ("nahi", "no", "off", "0", "false")
+    if prem and eng_ != "llm":
+        try:
+            r = render_template_explainer(scene_desc, hindi_line, dur, out_mp4, W, H, style, keys, fps=fps)
+            if r:
+                return r
+        except Exception as e:
+            log(f"   (premium explainer template skip: {str(e)[:90]})", show=False)
     html = generate_html_scene(scene_desc, hindi_line, W, H, dur, keys, style=style)
     if not html:
         return None

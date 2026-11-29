@@ -112,6 +112,11 @@ class TransitionBank:
                 return {"file": p, "ss": max(0.0, peak_time(p) - 0.12)}
         if not self.bag:
             self.bag = [p for p in self.all if p != getattr(self, "_last", None)] or self.all[:]
+            kw = [k for k in str(getattr(self, "pref_kw", "") or "").split(",") if k]
+            if kw:                                   # v6.6: ref spec ke pasand wale (flash/burn/leak/whip...) pehle
+                pref = [p for p in self.bag if any(k in p.stem.lower() for k in kw)]
+                if len(pref) >= 4:
+                    self.bag = pref
             random.shuffle(self.bag)
         p = self.bag.pop(); self._last = p
         ss = max(0.0, peak_time(p) - 0.12)
