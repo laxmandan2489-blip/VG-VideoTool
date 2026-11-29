@@ -1,14 +1,12 @@
-VG-VideoTool v6.1 — NITISH RAJPUT & HINDI COUNTDOWN POLISH (Script-to-Visual 100% Preserved!)
-===============================================================================================
-1. KILLED CARTOON OUTRO & OBJECT ANIMATIONS (`app/director.py` + `app/cine/ai_explainer.py`):
-   - Hard-banned HTML5 `ai_explainer` on Subscribe/CTA/Outro lines and simple object-count lines (no more ugly cartoon Subscribe buttons or MS-Paint ship/flag rows!).
-   - Locked `ai_explainer` strictly to Nitish Rajput editorial charts, horizontal timelines, split-screen comparisons, and dark geopolitical maps.
-
-2. ZERO GIBBERISH AI CALENDARS / SCREENS / PLAQUES (`app/cloud_visuals.py`):
-   - Added positive-only FLUX.2 sanitizer stripping calendar, laptop screen, plaque, and floating-diagram triggers so FLUX renders clean 35mm documentary photographs without gibberish text.
-
-3. VIDEO-FIRST PRIORITY BOOST (WITHOUT TOUCHING SCRIPT-TO-VISUAL MATCHING):
-   - Raised `VIDEO_BONUS` (`0.6 -> 1.1`) in `app/director.py` so verified real moving HD videos beat static photos cleanly, while keeping your working script-to-visual matching 100% untouched.
-
-4. CUMULATIVE v6.0 + v5.5 BASE:
-   - Includes True Hindi Countdown engine (pure black rounded frame + Location/Date tag + Red Target/Arrow/SUSPECT/Comic popups) and Nitish Rajput Torn-Paper Proof Cards + Horizontal Timeline Scrubber for BOTH Shorts & Longs.
+VG-VideoTool v6.2 — 6/DAY AUTO-PILOT + STRICT 1-BY-1 QUEUE + 20-DAY WINNER BRAIN + CHANGE KARO
+=================================================================================================
+1. STRICT 1-AT-A-TIME SEQUENTIAL RENDER QUEUE (`cloudflare_worker.js`):
+   - `dispatchGH()` checks active `in_progress`/`queued` GitHub Actions runs before launching `make_video.yml`.
+   - Extra scripts wait safely in `seekha/render_queue.json` (FIFO) and start strictly 1-by-1 after the current render ends.
+2. DAILY 6-VIDEO AUTO-PILOT (AFTER 9:00 AM IST, DELIVERED 30 MIN BEFORE PUBLISH):
+   - 6 Fixed IST Slots: 9:30 AM, 12:00 PM, 2:30 PM, 5:00 PM, 7:30 PM, 9:30 PM IST.
+   - Auto-writes scripts (Nitish Rajput/Dhruv Rathee Facts + Hindi Countdown Viral Clips) and sends review + 1-Tap `🔄 Change Karo (Same Category)` card ~30 min before each slot.
+3. 20-DAY YOUTUBE VIEWS WINNER & VIRAL PART-SERIES BRAIN:
+   - Daily `syncYouTubeViews20Day()` tracks last-20-day YouTube views via `YOUTUBE_KEY`, prioritizes 3x–4x viral breakouts, and focuses winning categories + Part-2/3/4 viral clip sequels.
+4. CUMULATIVE v6.1 + v6.0 + v5.5 BASE:
+   - Script-to-visual matching 100% preserved, cartoon Subscribe/ship animations killed, FLUX gibberish sanitizer active, `VIDEO_BONUS = 1.1`, True Hindi Countdown + Nitish Rajput Torn-Paper & Timeline cards.
