@@ -971,38 +971,100 @@ def run_viral_clip_pipeline(clip_url, title_hint, category_hint, style, keys, wo
     log(f"✅ Hindi Countdown Short v6.0 ready: {out_mp4.name} ({total:.1f}s) ✓")
 
     # Write upload kit metadata + Reel Cover/Story so Telegram auto-sends 1-tap Publish / Auto-Schedule card!
-    try:
-        md = None
+    _vc_credits = [f"Source clip: {clip_url}" + (f" (credit: @{LAST_DL['author']})" if LAST_DL.get("author") else "")]
+    _vc_kit = None
+    md = None
+    if yes((style or {}).get("viral_clip_meta", "haan")):
+        # v6.8: Auto Fact videos jaisa poora Gemini SEO metadata + Thumbnail + Reel Cover + IG Story
+        _vc_style = dict(style or {})
+        _vc_style["viral_clip"] = True
         try:
-            md = meta.make_meta(lines, hook_title, keys.get("GEMINI"), style)
-        except Exception:
-            pass
+            md = meta.make_meta(keys.get("GEMINI"), lines or [hook_title], None, _vc_style, _vc_credits)
+        except Exception as _mme:
+            log(f"   ⚠️ viral_clip meta.make_meta fail: {_mme}", show=True)
         if not isinstance(md, dict):
-            md = {
-                "titles": [hook_title],
-                "title": hook_title,
-                "description": "\n".join(lines[:3]) + "\n\n#shorts #viral #hindicountdown #theviralgyaan",
-                "tags": ["shorts", "viral", "hindi facts", "hindi countdown", "the viral gyaan"],
-            }
+            md = {}
+        _fb_title = str(md.get("yt_title") or hook_title or (lines[0] if lines else "असली वायरल नज़ारा")).strip()[:95]
+        _fb_desc = str(md.get("yt_description") or "\n".join(lines[:3]) or _fb_title).strip()
+        _raw_tags = md.get("hashtags") or []
+        if isinstance(_raw_tags, str):
+            _raw_tags = _raw_tags.split()
+        _all_tags = []
+        for _t in list(_raw_tags) + ["#shorts", "#viral", "#hindicountdown", "#TheViralGyaan"]:
+            _t = "#" + str(_t).lstrip("#").replace(" ", "")
+            if len(_t) > 1 and _t.lower() not in [x.lower() for x in _all_tags]:
+                _all_tags.append(_t)
+        _all_tags = _all_tags[:12]
+        _fb_thumb = str(md.get("thumb_text") or " ".join(_fb_title.split()[:4]) or "असली सच").strip()
+        _fb_story = str(md.get("story_hook") or f"क्या आपने देखा? {_fb_title[:48]}?").strip()[:90]
+        _fb_ig = str(md.get("ig_caption") or _fb_desc).strip()
+        _ig_tags = " ".join(_all_tags[:10])
+        if _ig_tags and "#" not in _fb_ig:
+            _fb_ig = f"{_fb_ig}\n\n{_ig_tags}".strip()
+        md.update({
+            "yt_title": _fb_title,
+            "yt_description": _fb_desc,
+            "hashtags": _all_tags,
+            "thumb_text": _fb_thumb,
+            "story_hook": _fb_story,
+            "ig_caption": _fb_ig,
+            "titles": [_fb_title],
+            "title": _fb_title,
+            "description": f"{_fb_desc}\n\n{_ig_tags}".strip(),
+            "tags": [t.lstrip("#") for t in _all_tags],
+        })
         tsrc = [(str(raw_clip), "video")]
-        meta.upload_kit(
-            out_mp4, md, [f"Source clip: {clip_url}" + (f" (credit: @{LAST_DL['author']})" if LAST_DL.get("author") else "")], style, work,
-            ai_voice=True, frame_src=out_mp4, chapters=[],
-            srcs=tsrc, key=keys.get("GEMINI"), topic=hook_title,
-        )
+        try:
+            _vc_kit = meta.upload_kit(
+                out_mp4, md, _vc_credits, _vc_style, work,
+                ai_voice=True, frame_src=out_mp4, chapters=[],
+                srcs=tsrc, key=keys.get("GEMINI"), topic=hook_title,
+            )
+        except Exception as _uke:
+            log(f"   ⚠️ viral_clip upload_kit fail: {_uke}", show=True)
         try:
             meta.make_reel_cover_and_story(
                 out_mp4, md, out_mp4.with_suffix(""), work,
                 srcs=tsrc, category=(category_hint or "viral"),
             )
         except Exception as _se:
-            log(f"   (reel cover/story skip: {_se})", show=False)
+            log(f"   ⚠️ viral_clip reel cover/story fail: {_se}", show=True)
         try:
-            meta.to_drive(out_mp4, style)
-        except Exception:
-            pass
-    except Exception as _me:
-        log(f"   (upload_kit note: {_me})", show=False)
+            meta.to_drive(out_mp4, _vc_style)
+        except Exception as _de:
+            log(f"   (viral_clip drive skip: {_de})", show=False)
+    else:
+        try:
+            try:
+                md = meta.make_meta(lines, hook_title, keys.get("GEMINI"), style)
+            except Exception:
+                pass
+            if not isinstance(md, dict):
+                md = {
+                    "titles": [hook_title],
+                    "title": hook_title,
+                    "description": "\n".join(lines[:3]) + "\n\n#shorts #viral #hindicountdown #theviralgyaan",
+                    "tags": ["shorts", "viral", "hindi facts", "hindi countdown", "the viral gyaan"],
+                }
+            tsrc = [(str(raw_clip), "video")]
+            _vc_kit = meta.upload_kit(
+                out_mp4, md, _vc_credits, style, work,
+                ai_voice=True, frame_src=out_mp4, chapters=[],
+                srcs=tsrc, key=keys.get("GEMINI"), topic=hook_title,
+            )
+            try:
+                meta.make_reel_cover_and_story(
+                    out_mp4, md, out_mp4.with_suffix(""), work,
+                    srcs=tsrc, category=(category_hint or "viral"),
+                )
+            except Exception as _se:
+                log(f"   (reel cover/story skip: {_se})", show=False)
+            try:
+                meta.to_drive(out_mp4, style)
+            except Exception:
+                pass
+        except Exception as _me:
+            log(f"   (upload_kit note: {_me})", show=False)
 
     try:
         _res_p = os.environ.get("VG_RESULT")
@@ -1010,9 +1072,14 @@ def run_viral_clip_pipeline(clip_url, title_hint, category_hint, style, keys, wo
             _rc_p = out_mp4.with_suffix("")
             _rc_jpg = Path(f"{_rc_p}_reel_cover.jpg")
             _st_jpg = Path(f"{_rc_p}_ig_story.jpg")
+            _vc_thumbs = [f"{_rc_p}{x}" for x in ("_thumbnail_short.jpg", "_thumbnail_ai_short.jpg",
+                                                   "_thumbnail_16x9.jpg", "_thumbnail_ai_16x9.jpg")
+                          if Path(f"{_rc_p}{x}").exists()]
             Path(_res_p).write_text(json.dumps({
                 "video": str(out_mp4),
-                "meta": md if isinstance(locals().get("md"), dict) else {"titles": [hook_title], "title": hook_title},
+                "upload": str(_vc_kit) if _vc_kit else None,
+                "thumbs": _vc_thumbs,
+                "meta": md if isinstance(locals().get("md"), dict) else {"yt_title": hook_title, "titles": [hook_title], "title": hook_title},
                 "category": category_hint or "viral",
                 "source_url": clip_url,
                 "source_note": LAST_DL.get("note") or "",
@@ -1020,5 +1087,5 @@ def run_viral_clip_pipeline(clip_url, title_hint, category_hint, style, keys, wo
                 "ig_story": str(_st_jpg) if _st_jpg.exists() else "",
             }, ensure_ascii=False), encoding="utf-8")
     except Exception as _re_e:
-        log(f"   (VG_RESULT write note: {_re_e})", show=False)
+        log(f"   ⚠️ viral_clip VG_RESULT write fail: {_re_e}", show=True)
     return out_mp4

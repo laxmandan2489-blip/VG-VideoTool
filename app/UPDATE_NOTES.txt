@@ -1,19 +1,16 @@
-VG-VideoTool v6.8 — SHABD-WISE SAHI KHOJ (Visual Planner + Auto)
-==================================================================
-Galti kya thi: search bahut lambi aur khaas thi ("silchar doloo assam airport") -> Pixabay pe kuch nahi, YouTube pe
-news anchor / vlogger (random insaan) -> aur koi jaanch nahi thi ki photo me sach me airport hai ya nahi.
-- Visual Planner: har line ke 1-4 MUKHYA SHABD buttons ([📍 असम] [🎯 एयरपोर्ट] [🔢 ₹2,014 करोड़]). Har shabd ki SAADI
-  English khoj ("Assam", "airport"); dabao -> sirf usi shabd ke visual. Dobara dabao -> ✏️ khoj badlo. ➕ apna shabd.
-  Jagah wale shabd pe cinematic map apne-aap.
-- 🔎 Tool ki poori khoj ab shabd-wise: jagah -> map + Wikimedia + landscape; cheez -> Pixabay video pehle, YouTube sirf
-  Creative Commons (naam wali cheez jaise Airbus A320 pe screenshot bhi); jagah+cheez ("Assam airport") pe asli khabar
-  wala footage (YouTube / X / Pinterest, max 2).
-- AI AANKH (CLIP) har thumbnail jaanchti hai: shabd wali cheez nahi dikhi / bolta hua aadmi / news text -> bahar.
-- 🧪 Jaanch: har shabd pe kya khoja, kitna mila, AI aankh ne kitna hataya, kis source se.
-- YouTube thumbnail ab 16:9 (kaali patti wali nahi).
-- AUTO video: director har beat me ek SAADI query bhi jodta hai (jagah / naam hata ke: "silchar doloo airport runway"
-  -> "airport runway") taaki Pixabay se sahi cheez aaye; asli faisla pehle jaisa vision judge karta hai.
-- Bina AI ke bhi aam Hindi shabd pehchaan (एयरपोर्ट, रनवे, विमान, यात्री, सरकार, पैसा, असम, दिल्ली...).
+VG-VideoTool v6.8 — ViralClip Title, Description, Hashtags, Thumbnail & Reel Cover/Story Fix
+=============================================================================================
+Kyun nahi aa raha tha: viral_clip_maker.py me meta.make_meta() ke arguments ulte order me the, isliye Gemini metadata
+call har baar silent fail ho raha tha. Fallback me galat keys (title/description/tags) thi, jisse upload_kit() bhi
+thumb_text KeyError pe ruk jaata tha aur YouTube Thumbnail, Reel Cover, IG Story, Title, Hashtags aur Facebook/IG
+Caption nahi bante the.
+- app/viral_clip_maker.py (run_viral_clip_pipeline): Auto Fact videos jaisa hi meta.make_meta(GEMINI, lines, None,
+  style, credits) sahi order me call hoga, poori standard keys (yt_title, yt_description, hashtags, thumb_text,
+  story_hook, ig_caption) ke saath.
+- Thumbnail (_thumbnail_short.jpg), Reel Cover (_reel_cover.jpg), Designer IG Story (_ig_story.jpg), aur _UPLOAD.txt
+  ab alag-alag try/except (show=True log) me banenge aur VG_RESULT + Telegram/YouTube/Facebook/IG publish card me
+  sahi se jaayenge.
+- Switch: viral_clip_meta = haan (default haan; band karne ke liye style.txt me viral_clip_meta = nahi).
 
 VG-VideoTool v6.7 — Visual Planner me TOOL KI POORI KHOJ (YouTube / X / Pinterest / video) + Shot slots + Cinematic Map
 =====================================================================================================================
