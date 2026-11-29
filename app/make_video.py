@@ -396,6 +396,12 @@ def main():
             _vc_tit = _vc_tit_m.group(1).strip() if _vc_tit_m else ""
             style["format"] = "short"
             style["category"] = _vc_cat
+            _vc_xa = re.search(r"(?im)^\s*X_ALSO\s*:\s*(.+)", _raw_sc)      # v6.3.3: YouTube + X dono se best
+            _vc_yv = re.search(r"(?im)^\s*YT_VIEWS\s*:\s*(\d+)", _raw_sc)
+            if _vc_xa:
+                style["vc_x_also"] = _vc_xa.group(1).strip()
+            if _vc_yv:
+                style["vc_yt_views"] = int(_vc_yv.group(1))
             _vc_work = WORK / ("vc_" + datetime.datetime.now().strftime("%Y%m%d_%H%M%S"))
             import viral_clip_maker
             _vc_out = viral_clip_maker.run_viral_clip_pipeline(_vc_url, _vc_tit, _vc_cat, style, keys, _vc_work)

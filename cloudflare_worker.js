@@ -3365,39 +3365,58 @@ async function fetchViralClipForCategory(env, catKey, usedIds = []) {
   const cat = VIRAL_CLIP_CATEGORIES[resolvedKey];
   const usedSet = new Set(usedIds || []);
 
-  // 1) PRIMARY (v5.4.4 — 100% Cloudflare-Safe, ZERO 403s!): YouTube Data API v3 Creative Commons (CC BY) short clips
+  // 1) PRIMARY (v6.3.3): YouTube CC BY – sirf HD, pichhle 1 saal ki, sabse zyada VIEWS wali (pehle: relevance, koi bhi purani/SD)
   const ytKey = (env.YOUTUBE_KEY || "").trim();
   if (ytKey && Array.isArray(cat.ytQueries) && cat.ytQueries.length > 0) {
     const shuffled = [...cat.ytQueries].sort(() => Math.random() - 0.5);
+    const after = new Date(Date.now() - 365 * 86400000).toISOString();
+    const pool = [];
     for (const q of shuffled.slice(0, 2)) {
       try {
         const apiUrl =
           `https://www.googleapis.com/youtube/v3/search?part=snippet&type=video` +
-          `&videoLicense=creativeCommon&videoDuration=short&videoEmbeddable=true&safeSearch=moderate` +
-          `&maxResults=12&order=relevance&q=${encodeURIComponent(q)}&key=${encodeURIComponent(ytKey)}`;
+          `&videoLicense=creativeCommon&videoDefinition=high&videoEmbeddable=true&safeSearch=moderate` +
+          `&publishedAfter=${encodeURIComponent(after)}&maxResults=25&order=viewCount` +
+          `&q=${encodeURIComponent(q)}&key=${encodeURIComponent(ytKey)}`;
         const res = await fetchWithTimeout(apiUrl, {}, 9000);
         if (!res.ok) continue;
         const js = await res.json();
-        const items = Array.isArray(js && js.items) ? js.items : [];
-        for (const it of items) {
+        for (const it of (Array.isArray(js && js.items) ? js.items : [])) {
           const vid = it && it.id && it.id.videoId;
           const title = String((it && it.snippet && it.snippet.title) || "").trim();
-          if (!vid || usedSet.has("yt_" + vid) || !title) continue;
-          if (VIRAL_COPYRIGHT_BLOCK_RE.test(title)) continue;
-          return {
-            id: "yt_" + vid,
-            title: title.slice(0, 140),
-            url: `https://www.youtube.com/watch?v=${vid}`,
-            mediaUrl: `https://www.youtube.com/watch?v=${vid}`,
-            sub: "YouTube CC BY",
-            score: 1000,
-            dur: 35,
-            catKey: resolvedKey,
-            catLabel: cat.label,
-          };
+          if (!vid || usedSet.has("yt_" + vid) || !title || VIRAL_COPYRIGHT_BLOCK_RE.test(title)) continue;
+          if (!pool.find(p => p.vid === vid)) pool.push({ vid, title });
         }
       } catch (e) {
         console.log("fetchViralClip YT CC err:", q, e);
+      }
+    }
+    if (pool.length) {
+      try {                                          // views + lambai (1 unit)
+        const vr = await fetchWithTimeout(`https://www.googleapis.com/youtube/v3/videos?part=statistics,contentDetails` +
+          `&id=${pool.slice(0, 50).map(p => p.vid).join(",")}&key=${encodeURIComponent(ytKey)}`, {}, 9000);
+        const vj = vr.ok ? await vr.json() : { items: [] };
+        const secs = (iso) => { const m = String(iso || "").match(/PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/); return m ? (+m[1] || 0) * 3600 + (+m[2] || 0) * 60 + (+m[3] || 0) : 0; };
+        for (const v of (vj.items || [])) {
+          const p = pool.find(x => x.vid === v.id);
+          if (p) { p.views = Number((v.statistics || {}).viewCount || 0); p.dur = secs((v.contentDetails || {}).duration); }
+        }
+      } catch (e) {}
+      const good = pool.filter(p => !p.dur || (p.dur >= 8 && p.dur <= 600)).sort((a, b) => (b.views || 0) - (a.views || 0));
+      const best = good[0];
+      if (best) {
+        return {
+          id: "yt_" + best.vid,
+          title: best.title.slice(0, 140),
+          url: `https://www.youtube.com/watch?v=${best.vid}`,
+          mediaUrl: `https://www.youtube.com/watch?v=${best.vid}`,
+          sub: "YouTube CC BY (HD, 1 saal)",
+          score: best.views || 1000,
+          views: best.views || 0,
+          dur: Math.min(55, best.dur || 35),
+          catKey: resolvedKey,
+          catLabel: cat.label,
+        };
       }
     }
   }
@@ -3458,12 +3477,16 @@ async function fetchViralClipForCategory(env, catKey, usedIds = []) {
   return null;
 }
 
-async function launchViralClipRender(env, clipUrl, titleHint, catKey) {
+async function launchViralClipRender(env, clipUrl, titleHint, catKey, ytViews = null) {
   const safeTitle = String(titleHint || "").replace(/[\r\n]+/g, " ").trim().slice(0, 120);
+  const isYt = /youtube\.com|youtu\.be/i.test(String(clipUrl || ""));
   const sc = [
     `VIRAL_CLIP: ${clipUrl}`,
     `CATEGORY: ${catKey || "viral"}`,
     safeTitle ? `TITLE_HINT: ${safeTitle}` : "",
+    // v6.3.3: YouTube clip ke saath X bhi dekho – jiske views zyada, wahi (fail ho to doosra)
+    (isYt && ytViews !== null) ? `X_ALSO: ${catKey || "news"}` : "",
+    (isYt && ytViews !== null) ? `YT_VIEWS: ${Math.max(0, Number(ytViews) || 0)}` : "",
   ].filter(Boolean).join("\n");
   return await enqueueOrStart(env, [{ script: sc, mode: "SHORT" }]);
 }
@@ -3603,7 +3626,7 @@ async function handleViralClipCallback(env, cq) {
     st.today_count = (st.today_count || 0) + 1;
     st.last_run_ms = Date.now();
     await writeGhJson(env, VIRAL_CLIP_STATE_PATH, st, sha, "record picked viral clip");
-    const ok = await launchViralClipRender(env, clip.url, clip.title, clip.catKey);
+    const ok = await launchViralClipRender(env, clip.url, clip.title, clip.catKey, clip.views !== undefined ? clip.views : null);
     const txt = ok
       ? `🚀 *Hindi Countdown Short shuru!*\n📂 ${clip.catLabel}\n🎬 ${clip.title}\n⏱ ${clip.dur}s raw clip (Audio Muted + Vision Script + PNG Popups)\n\nBante hi preview + 1-Tap Publish/Schedule card yahin aayega!`
       : "❌ Cloud render trigger fail ho gaya.";
@@ -3633,7 +3656,7 @@ async function runAutoViralCountdownCron(env, cronExpr = "") {
     st.cat_idx = ((st.cat_idx || 0) + 1) % rotCats.length;
     await writeGhJson(env, VIRAL_CLIP_STATE_PATH, st, sha, "auto-hunt viral countdown clip");
 
-    const ok = await launchViralClipRender(env, clip.url, clip.title, clip.catKey);
+    const ok = await launchViralClipRender(env, clip.url, clip.title, clip.catKey, clip.views !== undefined ? clip.views : null);
     if (ok) {
       await tgReply(
         env.TG_TOKEN,
@@ -3732,7 +3755,7 @@ async function triggerSingleAutoPilotSlot(env, chatId, slotObj, isManual = false
     const titled = (hasWinner && subCat === ap.viral_winner && nextPart >= 2) ? `${clip.title} (Part ${nextPart})` : clip.title;
     await writeGhJson(env, AUTOPILOT_6DAY_PATH, ap, apCur.sha, "autopilot6 part count");
 
-    const ok = await launchViralClipRender(env, clip.url, titled, subCat);
+    const ok = await launchViralClipRender(env, clip.url, titled, subCat, clip.views !== undefined ? clip.views : null);
     if (ok && chatId && env.TG_TOKEN) {
       await tgReply(env.TG_TOKEN, chatId,
         `🤖 Auto-Pilot (${slotObj.label}) — Hindi Countdown Clip ${LAST_GH_QUEUED ? "Queue mein" : "shuru"}!\n📂 ${clip.catLabel}\n🎬 ${titled}\n(Publish se ~30 min pehle review + Publish/Change card yahin aayega)`, false);

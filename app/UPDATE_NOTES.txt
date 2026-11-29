@@ -1,3 +1,15 @@
+VG-VideoTool v6.3.3 — VIRAL CLIPS: YouTube + X dono me se BEST, sirf HD, 1 saal tak ki (v6.3–6.3.2 bhi isi ZIP me)
+=========================================================================================================
+- YouTube (CC BY): ab sirf HD (720p+), pichhle 1 saal ki, sabse zyada VIEWS wali (pehle: relevance, koi bhi purani/SD).
+- Category button dabao -> YouTube ki best + X ki best (30 din, 2000+ likes) ke views milaye jaate hain;
+  jiske zyada, wo pehle; wo fail -> doosra; dono fail -> Reddit. Log me: "⚖️ YouTube (X views) vs X (~Y views)".
+- QUALITY GATE har clip pe (YouTube/X/Reddit): chhoti side 720px se kam = reject; dhundhli/blur (OpenCV) = reject.
+  YouTube se H.264 HD format pehle.
+- "Clip dekh ke script nahi ban payi" FIX:
+  * har vision fail ki asli wajah log me (Gemini HTTP 429 = roz ki limit, key nahi, frame nahi, Groq jawab nahi...)
+  * naya teesra backup: Cloudflare Workers AI vision (llama-4-scout / gemma-3) – usi CF_API_TOKEN se
+  * clip se frame nikalne ka doosra (pakka) tareeka agar pehla fail ho; log me "🖼 N frame nikale"
+
 VG-VideoTool v6.3.2 — X/TWITTER VIRAL CLIPS + SAAF WAJAH WALE LOG (v6.3 + v6.3.1 bhi isi ZIP me)
 =================================================================================================
 - /viralclips me naye button: 🐦 X: Animals / Chor-Karma / Shocking / Desi-India

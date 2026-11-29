@@ -140,6 +140,11 @@ def _reddit_backup(out_mp4, category):
                 except Exception:
                     pass
             if out_mp4.exists() and out_mp4.stat().st_size > 20000:
+                q_ok, q_why = _quality(out_mp4)
+                if not q_ok:
+                    why.append(f"r/{sub}: {q_why}")
+                    out_mp4.unlink()
+                    continue
                 LAST_DL.update(url=link, title=str(p.get("title") or "")[:140], backup=True)
                 log(f"   ↪️ Backup: same category ki Reddit clip li (r/{sub}) – script ISI clip ke frames se banegi")
                 return _trim_55s(out_mp4)
@@ -184,26 +189,24 @@ def _x_mark(tid):
         pass
 
 
-def _x_search(spec, out_mp4):
-    """spec = 'xsearch:<category>' ya 'xsearch:q=<keyword>'. X search (gallery-dl + X_COOKIES) -> top video tweet.
-    Return path; LAST_DL me tweet link/text/author. Login cookies zaroori (X bina login search nahi deta)."""
+def _x_candidates(spec, days=30, min_faves=2000):
+    """X search (gallery-dl + X_COOKIES) -> [{murl, tid, text, author, likes, views}] (zyada likes pehle).
+    Galti pe RuntimeError (saaf wajah)."""
     import datetime as _dt
+    import urllib.parse
     import cookie_jar
     ck = cookie_jar.path("x")
     if not ck:
-        raise RuntimeError("X search ke liye X_COOKIES GitHub secret chahiye (spare X account se cookies.txt)")
-    body = spec.split(":", 1)[1].strip() if ":" in spec else ""
+        raise RuntimeError("X ke liye X_COOKIES GitHub secret chahiye (spare X account se cookies.txt)")
+    body = spec.split(":", 1)[1].strip() if ":" in spec else spec
     if body.lower().startswith("q="):
         core = body[2:].strip() or "viral"
-        cat = LAST_DL.get("category") or "viral"
     else:
-        cat = body.lower() or "news"
-        core = X_QUERIES.get(cat, X_QUERIES["news"])
-    since = (_dt.datetime.utcnow() - _dt.timedelta(days=10)).strftime("%Y-%m-%d")
-    import urllib.parse
-    q = f"{core} filter:native_video min_faves:1500 -filter:replies since:{since}"
+        core = X_QUERIES.get(body.lower(), X_QUERIES["news"])
+    since = (_dt.datetime.utcnow() - _dt.timedelta(days=days)).strftime("%Y-%m-%d")
+    q = f"{core} filter:native_video min_faves:{min_faves} -filter:replies since:{since}"
     url = "https://x.com/search?q=" + urllib.parse.quote(q) + "&f=top"
-    log(f"   🐦 X search: {core[:60]} (top, 10 din, 1500+ likes)")
+    log(f"   🐦 X search: {core[:60]} (top, {days} din, {min_faves}+ likes)")
     try:
         r = subprocess.run(["gallery-dl", "--cookies", str(ck), "-j", "--range", "1-60", url],
                            capture_output=True, text=True, timeout=150)
@@ -220,35 +223,54 @@ def _x_search(spec, out_mp4):
         tid = str(md.get("tweet_id") or md.get("id") or "")
         if not tid or tid in _x_used():
             continue
+        if md.get("width") and md.get("height") and min(int(md["width"]), int(md["height"])) < 700:
+            continue                                   # low quality pehle hi chhod do
         au = md.get("author") or md.get("user") or {}
         au = au.get("name") if isinstance(au, dict) else str(au)
+        likes = int(md.get("favorite_count") or 0)
+        views = int(md.get("view_count") or md.get("views") or 0) or likes * 25
         cands.append({"murl": murl, "tid": tid, "text": str(md.get("content") or "")[:200],
-                      "author": str(au or ""), "likes": int(md.get("favorite_count") or 0)})
+                      "author": str(au or ""), "likes": likes, "views": views})
     if not cands:
         err = (r.stderr or "")[-160:].replace("\n", " ")
-        raise RuntimeError("X pe nayi video nahi mili" + (f" ({err})" if err.strip() else "") +
+        raise RuntimeError("X pe nayi HD video nahi mili" + (f" ({err})" if err.strip() else "") +
                            " – X_COOKIES purani ho sakti hain ya query me kuch nahi aaya")
-    cands.sort(key=lambda c: -c["likes"])
+    cands.sort(key=lambda c: -c["views"])
+    return cands
+
+
+def _x_download(cands, out_mp4):
+    why = []
     for c in cands[:6]:
         try:
             if out_mp4.exists():
                 out_mp4.unlink()
             run(["ffmpeg", "-y", "-v", "error", "-i", c["murl"], "-t", "60", "-c:v", "libx264", "-preset", "veryfast",
-                 "-an", str(out_mp4)])
+                 "-crf", "18", "-an", str(out_mp4)])
         except Exception:
+            why.append("download fail")
             continue
         d = float(duration(out_mp4) or 0) if out_mp4.exists() else 0
-        if out_mp4.exists() and out_mp4.stat().st_size > 20000 and 6 <= d <= 90:
-            _x_mark(c["tid"])
-            link = f"https://x.com/{c['author'] or 'i'}/status/{c['tid']}"
-            LAST_DL.update(url=link, title=c["text"], backup=False, author=c["author"])
-            log(f"   🐦 X clip: @{c['author']} ({c['likes']} likes, {d:.0f}s) – {c['text'][:60]}")
-            return _trim_55s(out_mp4)
-        _x_mark(c["tid"])                            # chhoti/lambi/tooti -> dobara mat uthao
-    raise RuntimeError("X ki top videos download nahi hui (6-90 sec wali nahi mili)")
+        _x_mark(c["tid"])                              # jaise bhi ho, dobara mat uthao
+        if not (out_mp4.exists() and out_mp4.stat().st_size > 20000 and 6 <= d <= 90):
+            why.append(f"{d:.0f}s (6-90s chahiye)")
+            continue
+        q_ok, q_why = _quality(out_mp4)
+        if not q_ok:
+            why.append(q_why)
+            continue
+        link = f"https://x.com/{c['author'] or 'i'}/status/{c['tid']}"
+        LAST_DL.update(url=link, title=c["text"], backup=False, author=c["author"])
+        log(f"   🐦 X clip: @{c['author']} ({c['likes']} likes, {d:.0f}s, {q_why}) – {c['text'][:60]}")
+        return _trim_55s(out_mp4)
+    raise RuntimeError("X ki top videos nahi chali: " + "; ".join(why[:5]))
 
 
-def _download_viral_clip(url, out_mp4, keys=None, fallback_query=""):
+def _x_search(spec, out_mp4):
+    return _x_download(_x_candidates(spec), out_mp4)
+
+
+def _download_viral_clip(url, out_mp4, keys=None, fallback_query="", reddit_backup=True):
     """v6.0: Download raw viral clip via yt-dlp using cookie_jar (YT_COOKIES/X_COOKIES/YTDLP_PROXY) + player_client fallback + Pixabay HD backup."""
     out_mp4 = Path(out_mp4)
     out_mp4.parent.mkdir(parents=True, exist_ok=True)
@@ -282,7 +304,9 @@ def _download_viral_clip(url, out_mp4, keys=None, fallback_query=""):
     for extra_args in attempts:
         cmd = [
             "yt-dlp", "--no-playlist", "--no-warnings", *extra_args,
-            "-f", "bestvideo[height<=1080][ext=mp4]+bestaudio[ext=m4a]/best[height<=1080][ext=mp4]/best",
+            "-f", ("bestvideo[height<=1080][height>=720][vcodec^=avc1]+bestaudio[ext=m4a]/"
+                   "bestvideo[height<=1080][height>=720][ext=mp4]+bestaudio[ext=m4a]/"
+                   "bestvideo[height<=1080][ext=mp4]+bestaudio[ext=m4a]/best[height<=1080][ext=mp4]/best"),
             "--merge-output-format", "mp4",
             "-o", str(out_mp4),
             url,
@@ -290,6 +314,12 @@ def _download_viral_clip(url, out_mp4, keys=None, fallback_query=""):
         try:
             r = subprocess.run(cmd, capture_output=True, text=True, timeout=120)
             if out_mp4.exists() and out_mp4.stat().st_size > 20000:
+                q_ok, q_why = _quality(out_mp4)
+                if not q_ok:
+                    last_err = q_why
+                    log(f"   ⚠️ {kind} clip reject: {q_why}")
+                    out_mp4.unlink()
+                    break
                 return _trim_55s(out_mp4)
             for cand in out_mp4.parent.glob(out_mp4.stem + ".*"):
                 if cand.stat().st_size > 20000:
@@ -305,10 +335,42 @@ def _download_viral_clip(url, out_mp4, keys=None, fallback_query=""):
     # wo bhi na mile -> saaf wajah ke saath ruk jao (GitHub minute bhi bachenge).
     LAST_DL["fail_reason"] = _why_fail(kind, last_err)
     log(f"   ⚠️ {kind} clip download nahi hui: {LAST_DL['fail_reason']}")
-    bk = _reddit_backup(out_mp4, LAST_DL.get("category") or "")
+    bk = _reddit_backup(out_mp4, LAST_DL.get("category") or "") if reddit_backup else None
     if bk:
         return bk
     raise RuntimeError(f"Clip download nahi hui – {LAST_DL['fail_reason']}. Galat video nahi banayi (pehle Pixabay ki koi bhi video lag jaati thi).")
+
+
+def _quality(mp4_path):
+    """v6.3.3: (ok, kaaran). Chhoti side >= 720 px (HD) aur blur nahi (OpenCV Laplacian)."""
+    try:
+        pr = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height",
+                             "-of", "csv=p=0", str(mp4_path)], capture_output=True, text=True, timeout=20)
+        w, h = [int(x) for x in (pr.stdout.strip().split("\n")[0] or "0,0").split(",")[:2]]
+    except Exception:
+        return True, "size pata nahi"
+    if min(w, h) < 700:
+        return False, f"low quality {w}x{h} (HD 720p+ chahiye)"
+    try:
+        import cv2
+        d = max(2.0, float(duration(mp4_path) or 10))
+        vals = []
+        for frac in (0.25, 0.5, 0.75):
+            fp = Path(mp4_path).with_name(f"_q{int(frac * 100)}.jpg")
+            subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", f"{d * frac:.2f}", "-i", str(mp4_path), "-frames:v", "1",
+                            "-vf", "scale='if(gt(iw,ih),-2,720)':'if(gt(iw,ih),720,-2)'", str(fp)],
+                           capture_output=True, timeout=20)
+            im = cv2.imread(str(fp), cv2.IMREAD_GRAYSCALE)
+            if im is not None:
+                vals.append(float(cv2.Laplacian(im, cv2.CV_64F).var()))
+        if vals:
+            vals.sort()
+            med = vals[len(vals) // 2]
+            if med < 25:
+                return False, f"dhundhli/blur video (sharpness {med:.0f})"
+    except Exception:
+        pass
+    return True, f"{w}x{h} HD"
 
 
 def _trim_55s(mp4_path):
@@ -338,9 +400,51 @@ def _extract_keyframes(mp4_path, kf_dir, count=6):
              "-frames:v", "1", "-vf", "scale=512:-2", "-q:v", "4", str(fp)],
             capture_output=True, timeout=20,
         )
-        if fp.exists() and fp.stat().st_size > 2000:
+        if fp.exists() and fp.stat().st_size > 800:
             frames.append(fp)
+    if len(frames) < 3:                                # v6.3.3: tez seek fail -> dheema par pakka tareeka
+        frames = []
+        for idx in range(count):
+            ts = max(0.2, min(d - 0.2, d * (idx + 0.5) / count))
+            fp = kf_dir / f"kf2_{idx:02d}.jpg"
+            subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(mp4_path), "-ss", f"{ts:.2f}", "-frames:v", "1",
+                            "-vf", "scale=512:-2", "-q:v", "4", str(fp)], capture_output=True, timeout=60)
+            if fp.exists() and fp.stat().st_size > 800:
+                frames.append(fp)
+    log(f"   🖼 Clip se {len(frames)} frame nikale (script inhi ko dekh ke)")
     return frames
+
+
+def _cf_vision(prompt, frames, keys, why):
+    """Cloudflare Workers AI (OpenAI jaisa endpoint) vision model. dict ya None."""
+    import requests
+    tok = ((keys or {}).get("CF_API_TOKEN") or os.environ.get("CF_API_TOKEN") or os.environ.get("CLOUDFLARE_API_TOKEN") or "").strip()
+    if not tok:
+        why.append("Cloudflare token nahi")
+        return None
+    acc = ((keys or {}).get("CF_ACCOUNT_ID") or os.environ.get("CF_ACCOUNT_ID") or os.environ.get("CLOUDFLARE_ACCOUNT_ID")
+           or "79108b20de09ead3bfff43e738f1b8b9").strip()
+    content = [{"type": "text", "text": prompt}] + [
+        {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + base64.b64encode(Path(f).read_bytes()).decode()}}
+        for f in frames]
+    for mdl in ("@cf/meta/llama-4-scout-17b-16e-instruct", "@cf/google/gemma-3-12b-it"):
+        try:
+            r = requests.post(f"https://api.cloudflare.com/client/v4/accounts/{acc}/ai/v1/chat/completions",
+                              headers={"Authorization": f"Bearer {tok}"}, timeout=90,
+                              json={"model": mdl, "messages": [{"role": "user", "content": content}],
+                                    "max_tokens": 1400, "temperature": 0.4})
+            if r.status_code != 200:
+                why.append(f"CF {mdl.split('/')[-1]}: HTTP {r.status_code}")
+                continue
+            txt = ((r.json().get("choices") or [{}])[0].get("message") or {}).get("content") or ""
+            m = re.search(r"\{[\s\S]*\}", txt)
+            d = json.loads(m.group(0)) if m else None
+            if isinstance(d, dict) and isinstance(d.get("lines"), list) and len(d["lines"]) >= 4:
+                return d
+            why.append(f"CF {mdl.split('/')[-1]}: JSON nahi")
+        except Exception as e:
+            why.append(f"CF {mdl.split('/')[-1]}: {str(e)[:50]}")
+    return None
 
 
 def _vision_script_from_clip(frames, title_hint, category_hint, keys):
@@ -366,6 +470,11 @@ def _vision_script_from_clip(frames, title_hint, category_hint, keys):
         f"6. Inspect the frames for baked-in text/emojis/watermarks near top or bottom edges and set `has_baked_text_or_emojis` to true or false.\n"
         f'Return ONLY valid JSON: {{"title": "<4-5 word punchy Hindi/English hook>", "location": "<SHORT UPPERCASE LOCATION e.g. FLORIDA, USA or CAUGHT ON CCTV>", "date_label": "<SHORT YEAR/DATE e.g. 2026 or VIRAL CLIP>", "has_baked_text_or_emojis": false, "lines": ["line 1...", ...], "callouts": [{{"time_pct": 0.32, "type": "target_circle", "label": "LOOK HERE", "pos": "center"}}, {{"time_pct": 0.65, "type": "comic_pop", "label": "TWIST!", "pos": "right"}}]}}'
     )
+    why = []                                           # v6.3.3: har fail ki wajah log me
+    if not frames:
+        why.append("clip se frame nahi nikle")
+    if not gkey:
+        why.append("Gemini key nahi")
     if gkey and frames:
         parts = [{"text": prompt}]
         for fp in frames[:6]:
@@ -383,15 +492,26 @@ def _vision_script_from_clip(frames, title_hint, category_hint, keys):
                     raw = r.json()["candidates"][0]["content"]["parts"][0]["text"]
                     data = json.loads(re.sub(r"^```[a-zA-Z]*|```$", "", raw.strip()).strip())
                     if isinstance(data, dict) and isinstance(data.get("lines"), list) and len(data["lines"]) >= 4:
+                        log(f"   ✓ Clip dekh ke script: Gemini ({mdl})")
                         return data
+                    why.append(f"{mdl}: JSON adhoora")
+                else:
+                    msg = ""
+                    try:
+                        msg = (r.json().get("error") or {}).get("message", "")[:70]
+                    except Exception:
+                        pass
+                    why.append(f"{mdl}: HTTP {r.status_code}{' (roz ki free limit khatam)' if r.status_code == 429 else ''} {msg}".strip())
             except Exception as e:
-                log(f"   (vision script {mdl} skip: {str(e)[:70]})", show=False)
+                why.append(f"{mdl}: {str(e)[:60]}")
 
     # v6.3: bina frame dekhe sirf title se script KABHI nahi (isi se "hair studio" ki awaaz + jheel ki video bani thi)
 
     try:
         import free_ai as _fai
         _bk = {k: v for k, v in (keys or {}).items() if k in ("GROQ", "OPENROUTER") and v}
+        if not _bk:
+            why.append("Groq/OpenRouter key nahi")
         if _bk and frames:
             _imgs = [Path(fp).read_bytes() for fp in frames[:3] if Path(fp).exists()]
             if _imgs:
@@ -401,14 +521,23 @@ def _vision_script_from_clip(frames, title_hint, category_hint, keys):
                     if _fm:
                         _fd = json.loads(_fm.group(0))
                         if isinstance(_fd.get("lines"), list) and len(_fd["lines"]) >= 4:
-                            log(f"   ✓ Viral Clip Vision script via {_fwho} backup", show=False)
+                            log(f"   ✓ Clip dekh ke script: {_fwho} (backup)")
                             return _fd
+                why.append(f"{_fwho or 'Groq/OpenRouter'}: jawab nahi/adhoora")
     except Exception as _fve:
-        log(f"   (viral_clip Groq vision backup skip: {_fve})", show=False)
+        why.append(f"Groq/OpenRouter: {str(_fve)[:60]}")
+
+    # v6.3.3: teesra raasta – Cloudflare Workers AI vision (usi CF_API_TOKEN se, free neurons)
+    if frames:
+        cf = _cf_vision(prompt + "\nReply with valid JSON only.", frames[:4], keys, why)
+        if cf:
+            log("   ✓ Clip dekh ke script: Cloudflare vision (backup)")
+            return cf
+    log(f"   ⚠️ Clip-vision ki wajah: {' | '.join(why)[:400]}")
 
     # v6.3: clip dekhe bina ratti-ratai generic lines wali video nahi – saaf wajah ke saath ruko
-    raise RuntimeError("Clip dekh ke script nahi ban payi (Gemini aur Groq/OpenRouter vision dono band/limit) – "
-                       "galat/generic video nahi banayi. Thodi der baad dobara try karo.")
+    raise RuntimeError("Clip dekh ke script nahi ban payi – " + (" | ".join(why)[:260] or "sab vision band") +
+                       ". Galat/generic video nahi banayi.")
 
 
 def _make_rounded_frame_overlay(W, H, vx, vy, vw, vh, radius, out_png):
@@ -615,11 +744,41 @@ def run_viral_clip_pipeline(clip_url, title_hint, category_hint, style, keys, wo
 
     # 1. Download raw viral clip (muted for 100% copyright safety)
     LAST_DL.update(url=clip_url, title=title_hint or "", category=category_hint or "", fail_reason="", backup=False)
+    out_raw = work / "viral_raw.mp4"
+    out_raw.parent.mkdir(parents=True, exist_ok=True)
     if str(clip_url).lower().startswith("xsearch:"):   # v6.3.2: X/Twitter se khud dhoondho
-        raw_clip = _x_search(clip_url, work / "viral_raw.mp4")
+        raw_clip = _x_search(clip_url, out_raw)
         clip_url, title_hint = LAST_DL["url"], LAST_DL.get("title") or title_hint
+    elif (style or {}).get("vc_x_also"):
+        # v6.3.3: YouTube + X dono me se jiske views zyada, wo pehle; fail ho to doosra (phir Reddit)
+        yt_views = int((style or {}).get("vc_yt_views") or 0)
+        xc, x_err = [], ""
+        try:
+            xc = _x_candidates(str(style.get("vc_x_also")))
+        except Exception as e:
+            x_err = str(e)[:120]
+        x_best = xc[0]["views"] if xc else -1
+        log(f"   ⚖️ YouTube ({yt_views:,} views) vs X ({'~' + format(x_best, ',') + ' views' if xc else 'nahi: ' + x_err})")
+        order = ["x", "yt"] if xc and x_best > yt_views else ["yt", "x"]
+        raw_clip, errs = None, []
+        for src in order:
+            try:
+                if src == "x" and xc:
+                    raw_clip = _x_download(xc, out_raw)
+                    clip_url, title_hint = LAST_DL["url"], LAST_DL.get("title") or title_hint
+                elif src == "yt":
+                    raw_clip = _download_viral_clip(clip_url, out_raw, keys=keys, fallback_query="",
+                                                    reddit_backup=False)
+                if raw_clip:
+                    break
+            except Exception as e:
+                errs.append(f"{src}: {str(e)[:110]}")
+        if not raw_clip:
+            raw_clip = _reddit_backup(out_raw, category_hint or "")
+        if not raw_clip:
+            raise RuntimeError("Na YouTube, na X, na Reddit se HD clip mili – " + " | ".join(errs)[:300])
     else:
-        raw_clip = _download_viral_clip(clip_url, work / "viral_raw.mp4", keys=keys,
+        raw_clip = _download_viral_clip(clip_url, out_raw, keys=keys,
                                         fallback_query=(title_hint or category_hint or "amazing moment"))
     if LAST_DL.get("backup"):                       # v6.3: backup clip aayi -> uska apna title/link
         clip_url, title_hint = LAST_DL["url"], LAST_DL.get("title") or ""
