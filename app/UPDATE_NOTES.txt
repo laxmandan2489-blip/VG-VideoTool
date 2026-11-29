@@ -1,3 +1,13 @@
+VG-VideoTool v6.3.1 — VIRAL CLIP FIX (galat video kabhi nahi)
+==============================================================
+- PEHLE: YouTube/X se clip download fail -> Pixabay ki KOI BHI video (jheel/pahad) + title se andaaze wali script
+  ("hair studio" ki awaaz, jheel ki video). AB: ye jugaad band.
+- Download fail -> same category ki Reddit clip (backup), script USI clip ke frames se, credit usi ka link.
+- Wo bhi na mile -> render turant rukta hai, Telegram pe saaf wajah (jaise "YouTube ne roka – YT_COOKIES naye chahiye").
+- Script sirf clip ke FRAMES dekh ke (Gemini -> Groq/OpenRouter vision). Bina dekhe title se / ratti-ratai lines KABHI nahi.
+- Frames aur title me mel na ho -> frames ki baat maani jaati hai.
+- X/Twitter link chat me paste karo -> wahi clip (X_COOKIES secret zaroori).
+
 VG-VideoTool v6.3 — ASLI VISUAL PEHLE + CHEHRA CHECK + AUTO-PILOT v2 (3/din, aapki approval) + TIMING BRAIN
 ==========================================================================================================
 Matching (planner prompt, judge, PASS=7, beat logic) BILKUL NAHI CHHUA – sirf zyada asli maal + galtiyan theek.

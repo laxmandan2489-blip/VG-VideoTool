@@ -58,6 +58,67 @@ def _load_font(size, prefer="bold", hindi=False):
     return ImageFont.load_default()
 
 
+LAST_DL = {"url": "", "title": "", "category": "", "fail_reason": "", "backup": False}
+_REDDIT_SUBS = {
+    "animals": ["AnimalsBeingGeniuses", "AnimalsBeingBros", "natureismetal"],
+    "crime": ["InstantKarma", "Whatcouldgowrong", "IdiotsInCars"],
+    "science": ["interestingasfuck", "oddlysatisfying", "BeAmazed"],
+    "news": ["nextfuckinglevel", "HumansBeingBros", "AbruptChaos"],
+    "history": ["Damnthatsinteresting", "BeAmazed"],
+}
+
+
+def _why_fail(kind, err):
+    e = str(err or "").lower()
+    if "sign in" in e or "bot" in e or "confirm you" in e:
+        return f"{kind} ne GitHub server ko 'bot' samajh ke roka – {kind.upper()} cookies naye chahiye"
+    if "login" in e or "cookies" in e or "authentication" in e or "nsfw" in e:
+        return f"{kind} login maang raha hai – {('X_COOKIES' if kind == 'x' else 'YT_COOKIES')} secret purana/khaali hai"
+    if "private" in e or "unavailable" in e or "removed" in e or "404" in e:
+        return "video hata di gayi / private hai"
+    if "no video" in e:
+        return "is post me video nahi mili (shayad sirf photo/text)"
+    return (str(err or "pata nahi")[:120]).strip()
+
+
+def _reddit_backup(out_mp4, category):
+    """Same category ki Reddit video (PullPush mirror). Return path ya None. Title LAST_DL me."""
+    import requests
+    subs = _REDDIT_SUBS.get(str(category or "").lower()) or _REDDIT_SUBS["news"]
+    for sub in subs:
+        try:
+            r = requests.get("https://api.pullpush.io/reddit/search/submission/",
+                             params={"subreddit": sub, "size": 25, "sort": "desc"},
+                             headers={"User-Agent": "VG-VideoTool/6.3"}, timeout=12)
+            posts = (r.json() or {}).get("data") or [] if r.status_code == 200 else []
+        except Exception:
+            posts = []
+        for p in posts:
+            rv = ((p or {}).get("media") or {}).get("reddit_video") or {}
+            if p.get("over_18") or not p.get("is_video") or not rv.get("fallback_url"):
+                continue
+            if not (6 <= float(rv.get("duration") or 0) <= 90):
+                continue
+            link = "https://www.reddit.com" + str(p.get("permalink") or "")
+            try:
+                subprocess.run(["yt-dlp", "--no-playlist", "--no-warnings", "-f", "bv*[height<=1080]+ba/b",
+                                "--merge-output-format", "mp4", "-o", str(out_mp4), link],
+                               capture_output=True, text=True, timeout=90)
+            except Exception:
+                pass
+            if not (out_mp4.exists() and out_mp4.stat().st_size > 20000):
+                try:
+                    run(["ffmpeg", "-y", "-v", "error", "-i", str(rv["fallback_url"]).split("?")[0], "-c:v", "libx264",
+                         "-preset", "veryfast", "-an", str(out_mp4)])
+                except Exception:
+                    pass
+            if out_mp4.exists() and out_mp4.stat().st_size > 20000:
+                LAST_DL.update(url=link, title=str(p.get("title") or "")[:140], backup=True)
+                log(f"   ↪️ Backup: same category ki Reddit clip li (r/{sub}) – script ISI clip ke frames se banegi")
+                return _trim_55s(out_mp4)
+    return None
+
+
 def _download_viral_clip(url, out_mp4, keys=None, fallback_query=""):
     """v6.0: Download raw viral clip via yt-dlp using cookie_jar (YT_COOKIES/X_COOKIES/YTDLP_PROXY) + player_client fallback + Pixabay HD backup."""
     out_mp4 = Path(out_mp4)
@@ -109,22 +170,15 @@ def _download_viral_clip(url, out_mp4, keys=None, fallback_query=""):
         except Exception as _e:
             last_err = str(_e)[:200]
 
-    # Zero-crash backup: if source cookies expired/bot-blocked, fetch real moving HD video from Pixabay!
-    pkey = (keys or {}).get("PIXABAY") or os.environ.get("PIXABAY_KEY") or ""
-    if pkey and fallback_query:
-        try:
-            import sources
-            vids = sources.pixabay_videos(fallback_query, pkey) or sources.pixabay_videos("wildlife amazing nature", pkey)
-            for v in vids[:3]:
-                p = sources.download(v)
-                if p and Path(p).exists() and Path(p).stat().st_size > 20000:
-                    import shutil as _sh
-                    _sh.copy2(p, out_mp4)
-                    log("   ⚠️ Source bot-check aaya — Pixabay HD moving video backup use kiya ✓")
-                    return _trim_55s(out_mp4)
-        except Exception:
-            pass
-    raise RuntimeError(f"Viral clip download failed: {last_err}")
+    # v6.3: PEHLE yahan Pixabay ki KOI BHI video (jheel/pahad) lag jaati thi -> awaaz kuch, video kuch.
+    # Ab: galat video KABHI nahi. Same category ki Reddit clip try (Reddit GitHub ko block nahi karta);
+    # wo bhi na mile -> saaf wajah ke saath ruk jao (GitHub minute bhi bachenge).
+    LAST_DL["fail_reason"] = _why_fail(kind, last_err)
+    log(f"   ⚠️ {kind} clip download nahi hui: {LAST_DL['fail_reason']}")
+    bk = _reddit_backup(out_mp4, LAST_DL.get("category") or "")
+    if bk:
+        return bk
+    raise RuntimeError(f"Clip download nahi hui – {LAST_DL['fail_reason']}. Galat video nahi banayi (pehle Pixabay ki koi bhi video lag jaati thi).")
 
 
 def _trim_55s(mp4_path):
@@ -166,6 +220,8 @@ def _vision_script_from_clip(frames, title_hint, category_hint, keys):
     prompt = (
         f"You are the lead writer & editor for 'Hindi Countdown' (Caught On Camera / Kya Chor Banega Re Tu style).\n"
         f"Clip Title Hint: {title_hint or 'viral moment'} | Category: {category_hint or 'viral'}\n"
+        f"IMPORTANT: The FRAMES are the truth. If the title hint does not match what the frames show, IGNORE the title "
+        f"completely and write only about what the frames show.\n"
         f"Watch these 6 frames carefully and write an ADDICTIVE 35-48 second Hindi Countdown Short (9 to 12 punchy spoken Hindi lines, 7-11 words per line).\n"
         f"STRICT STORYTELLING RULES (HINDI COUNTDOWN SIGNATURE):\n"
         f"1. STRUCTURE: Location/Hook (Line 1-2) -> Real Setup (Line 3-5) -> Unexpected Twist / Climax (Line 6-9) -> Witty Desi-Humor Punchline + Question to viewers (Line 10-12).\n"
@@ -201,13 +257,7 @@ def _vision_script_from_clip(frames, title_hint, category_hint, keys):
             except Exception as e:
                 log(f"   (vision script {mdl} skip: {str(e)[:70]})", show=False)
 
-    try:
-        import ai
-        data = ai.ask_json(gkey, [prompt + f"\n(No images attached — base script on: {title_hint})"], temperature=0.4)
-        if isinstance(data, dict) and isinstance(data.get("lines"), list) and len(data["lines"]) >= 4:
-            return data
-    except Exception:
-        pass
+    # v6.3: bina frame dekhe sirf title se script KABHI nahi (isi se "hair studio" ki awaaz + jheel ki video bani thi)
 
     try:
         import free_ai as _fai
@@ -226,23 +276,9 @@ def _vision_script_from_clip(frames, title_hint, category_hint, keys):
     except Exception as _fve:
         log(f"   (viral_clip Groq vision backup skip: {_fve})", show=False)
 
-    return {
-        "title": (title_hint or "असली वायरल नज़ारा")[:32],
-        "location": "CAUGHT ON CAMERA",
-        "date_label": "VIRAL CLIP",
-        "has_baked_text_or_emojis": False,
-        "lines": [
-            "ज़रा इस असली कैमरे में कैद नज़ारे को ध्यान से देखिए, जो हुआ उसने सबको हिला दिया!",
-            "शुरुआत में सब कुछ बिल्कुल नॉर्मल लग रहा था, किसी को अंदाज़ा भी नहीं था।",
-            "लेकिन अगले ही पल ऐसा खेल पलटा कि देखने वालों के होश उड़ गए।",
-            "भाई, ऐसा कॉन्फिडेंस भी किस काम का जब किस्मत ही साथ छोड़ दे!",
-            "आपकी क्या राय है? कमेंट में ज़रूर बताइए और ऐसे असली वीडियो के लिए सब्सक्राइब करें!",
-        ],
-        "callouts": [
-            {"time_pct": 0.35, "type": "target_circle", "label": "LOOK HERE", "pos": "center"},
-            {"time_pct": 0.68, "type": "comic_pop", "label": "TWIST!", "pos": "right"},
-        ],
-    }
+    # v6.3: clip dekhe bina ratti-ratai generic lines wali video nahi – saaf wajah ke saath ruko
+    raise RuntimeError("Clip dekh ke script nahi ban payi (Gemini aur Groq/OpenRouter vision dono band/limit) – "
+                       "galat/generic video nahi banayi. Thodi der baad dobara try karo.")
 
 
 def _make_rounded_frame_overlay(W, H, vx, vy, vw, vh, radius, out_png):
@@ -448,7 +484,10 @@ def run_viral_clip_pipeline(clip_url, title_hint, category_hint, style, keys, wo
     log(f"🔥 Hindi Countdown Mode v6.0 shuru! Clip: {clip_url[:70]}")
 
     # 1. Download raw viral clip (muted for 100% copyright safety)
+    LAST_DL.update(url=clip_url, title=title_hint or "", category=category_hint or "", fail_reason="", backup=False)
     raw_clip = _download_viral_clip(clip_url, work / "viral_raw.mp4", keys=keys, fallback_query=(title_hint or category_hint or "amazing moment"))
+    if LAST_DL.get("backup"):                       # v6.3: backup clip aayi -> uska apna title/link
+        clip_url, title_hint = LAST_DL["url"], LAST_DL.get("title") or ""
     clip_dur = max(3.0, float(duration(raw_clip) or 15.0))
     log(f"   ✓ Raw viral clip ready ({clip_dur:.1f}s, original audio muted)")
 
