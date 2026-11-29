@@ -105,7 +105,7 @@ def stock_for(beat):
     return out
 
 
-def youtube_for(q, key):
+def youtube_for(q, key, cc_only=False, limit=4):
     """Creative Commons = asli video clip; baaki = screenshot (Content ID se bachav)."""
     out = []
     if not key:
@@ -113,8 +113,8 @@ def youtube_for(q, key):
     try:
         import yt_clips
         seen = set()
-        for lic in ("creativeCommon", "any"):
-            r = yt_clips._api("search", {"part": "snippet", "q": q, "type": "video", "maxResults": 4,
+        for lic in (("creativeCommon",) if cc_only else ("creativeCommon", "any")):
+            r = yt_clips._api("search", {"part": "snippet", "q": q, "type": "video", "maxResults": limit,
                                          "videoLicense": lic, "safeSearch": "moderate"}, key) or {}
             for it in r.get("items") or []:
                 vid = (it.get("id") or {}).get("videoId")
@@ -128,10 +128,10 @@ def youtube_for(q, key):
                 risk = lic != "creativeCommon" and yt_clips.is_copyright_risk(ch, ti)
                 out.append({"type": "image" if risk else "video", "yt": vid, "ss": 0,
                             "url": f"https://www.youtube.com/watch?v={vid}",
-                            "thumb": f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg",
+                            "thumb": f"https://i.ytimg.com/vi/{vid}/mqdefault.jpg",
                             "src": "youtube screenshot" if risk else "youtube",
                             "credit": f"YouTube: {ti[:70]} – {ch[:40]}", "beat": q[:60], "title": ti[:90]})
-            if len(out) >= 5:
+            if len(out) >= limit:
                 break
     except Exception as e:
         log(f"   (planner youtube skip: {str(e)[:80]})", show=False)
@@ -219,6 +219,116 @@ def map_for(text, beats):
              "thumb": "", "credit": "Map data: OpenStreetMap / satellite", "beat": f"map {place}"}]
 
 
+def clip_filter(cands, word):
+    """v6.8 AI AANKH: thumbnail me sach me `word` hai? Nahi to bahar. Bolta hua aadmi / text screen bhi bahar.
+    Return (kept, rejected_count, used_clip)."""
+    real = [c for c in cands if c.get("type") in ("video", "image") and c.get("thumb")]
+    other = [c for c in cands if c not in real]
+    if len(real) < 1:
+        return cands, 0, False
+    try:
+        import aankh
+        import sources
+        if not aankh.ready():
+            return cands, 0, False
+        with ThreadPoolExecutor(max_workers=6) as ex:
+            ims = list(ex.map(lambda c: sources._thumb_bytes(c["thumb"]), real))
+        idx = [k for k, b in enumerate(ims) if b]
+        if not idx:
+            return cands, 0, False
+        sim, neg = aankh.scores_batch([ims[k] for k in idx], [word])
+        best = float(sim[:, 0].max())
+        kept, rej = [], len(real) - len(idx)          # thumbnail hi na khule = bahar
+        for j, k in enumerate(idx):
+            sc, ng = float(sim[j, 0]), float(neg[j])
+            if sc >= max(0.205, best - 0.05) and sc > ng - 0.005:
+                kept.append(dict(real[k], clip=round(sc, 3)))
+            else:
+                rej += 1
+        kept.sort(key=lambda c: -c["clip"])
+        return other + kept, rej, True
+    except Exception as e:
+        log(f"   (aankh filter skip: {str(e)[:80]})", show=False)
+        return cands, 0, False
+
+
+def _srcs(cs):
+    from collections import Counter
+    c = Counter(str(x.get("src") or x.get("type")) for x in cs)
+    return ", ".join(f"{k} {v}" for k, v in c.most_common(5))
+
+
+def search_word(w, line, ykey, deadline, specific=""):
+    """Ek shabd (jaise 'airport' / 'Assam') ki saadi khoj + AI aankh se chhaant."""
+    en, kind = str(w.get("en") or "").strip(), str(w.get("kind") or "thing")
+    if not en or en == "number counter":
+        return [], {"word": w.get("hi") or en, "q": en, "found": 0, "kept": 0, "rej": 0, "src": "number – ✨ Explainer lo", "clip": False}
+    cands = []
+    if kind == "place":
+        cands.append({"type": "map", "place": en, "style": "zoom", "src": "map", "credit": "Map data: OpenStreetMap / satellite"})
+        try:
+            import sources
+            for c in (sources.wikimedia(en) or [])[:4]:
+                n = _norm(c, "wikimedia photo", en)
+                if n:
+                    cands.append(n)
+        except Exception:
+            pass
+        cands += stock_for(f"{en} landscape")
+    elif kind == "person":
+        try:
+            import sources
+            for c in (sources.wikimedia(en) or [])[:4]:
+                n = _norm(c, "wikimedia photo", en)
+                if n:
+                    cands.append(n)
+        except Exception:
+            pass
+        if time.time() < deadline:
+            cands += youtube_for(en, ykey, limit=3)
+    else:
+        cands += stock_for(en)
+        named = bool(re.search(r"\d|[A-Z]", w.get("hi") or "")) or bool(re.search(r"\d", en))
+        if time.time() < deadline:
+            cands += youtube_for(en, ykey, cc_only=not named, limit=3)
+    if specific and time.time() < deadline - 40:          # asli khabar wala footage: "Silchar airport" (YouTube/X/Pinterest)
+        cands += youtube_for(specific, ykey, limit=2)
+        cands += social_for(specific, min(deadline - 40, time.time() + 45))
+    found = len(cands)
+    kept, rej, used = clip_filter(cands, en)
+    for c in kept:
+        c["word"] = en
+    vids = [c for c in kept if c["type"] == "video"]
+    rest = [c for c in kept if c["type"] != "video"]
+    maps = [c for c in rest if c["type"] == "map"]
+    out = maps + vids[:6] + [c for c in rest if c["type"] != "map"][:4]
+    return out, {"word": w.get("hi") or en, "q": en + (f" + {specific}" if specific else ""), "found": found,
+                 "kept": len(out), "rej": rej, "src": _srcs(out), "clip": used}
+
+
+def search_line_words(line, ykey, deadline):
+    words = [w for w in (line.get("words") or []) if isinstance(w, dict) and w.get("en")][:4]
+    if not words:
+        return None
+    places = [w["en"] for w in words if w.get("kind") == "place"]
+    things = [w["en"] for w in words if w.get("kind") in ("thing", "action")]
+    specific = f"{places[0]} {things[0]}" if places and things else ""
+    cands, diag = [], []
+    for k, w in enumerate(words):
+        sp = specific if (specific and w.get("en") == things[0]) else ""
+        cs, dg = search_word(w, line, ykey, deadline, specific=sp)
+        cands += cs
+        diag.append(dg)
+    seen, uniq = set(), []
+    for c in cands:
+        key = str(c.get("yt") or c.get("url") or ("map:" + c.get("place", ""))).split("?")[0]
+        if key in seen:
+            continue
+        seen.add(key)
+        uniq.append(c)
+    return uniq[:30], diag
+
+
 def search_line(line, ykey, deadline):
     beats = [b for b in (line.get("beats") or []) if str(b).strip()][:3] or [line.get("text", "")[:40]]
     cands = []
@@ -267,15 +377,20 @@ def main(batch):
         deadline = time.time() + left
 
         def job(li):
-            return search_line(li, ykey, deadline)
-        with ThreadPoolExecutor(max_workers=4) as ex:
-            res = list(ex.map(job, lines))
+            r = search_line_words(li, ykey, deadline)      # v6.8: shabd-wise (saadi) khoj + AI aankh
+            if r is not None:
+                return r
+            return search_line(li, ykey, deadline), []
+        with ThreadPoolExecutor(max_workers=3) as ex:
+            res2 = list(ex.map(job, lines))
+        res = [r[0] for r in res2]
+        diags = [r[1] for r in res2]
         for cs in res:
             for c in cs:
                 tot[c["type"]] = tot.get(c["type"], 0) + 1
                 if c["src"] in ("youtube", "x", "pinterest"):
                     tot[c["src"]] += 1
-        ok = _post_worker({"batch_id": batch, "k": k, "lines": [{"cands": cs} for cs in res]})
+        ok = _post_worker({"batch_id": batch, "k": k, "lines": [{"cands": cs, "diag": dg} for cs, dg in zip(res, diags)]})
         log(f"   🔎 script {k + 1}/{len(scripts)}: {sum(len(c) for c in res)} visual ({'bheja ✓' if ok else 'bhejna FAIL'})")
     _post_worker({"batch_id": batch, "done": True, "n": len(scripts), "stats": tot})
     _tg(f"✅ Khoj poori ({round((time.time() - t0) / 60, 1)} min): {tot['video']} video "

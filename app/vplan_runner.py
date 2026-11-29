@@ -98,6 +98,10 @@ def prepare(script_path, style):
         if mood:
             VP["moods"][i] = mood
         beats = [str(b).strip() for b in (ln.get("beats") or []) if str(b).strip()]
+        wds = [str(w.get("en") or "").strip() for w in (ln.get("words") or []) if isinstance(w, dict)
+               and str(w.get("en") or "").strip() and w.get("en") != "number counter"]
+        if wds:                                   # v6.8: shabd-wise saadi khoj pehle (auto visual bhi line ke shabdon se)
+            beats = [" ".join(wds[:2])] + wds + beats
         hint = re.sub(r"[|/]+", " ", beats[0])[:80] if beats and not picks else ""
         if hint:
             VP["hints"][i] = beats

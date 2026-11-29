@@ -62,6 +62,24 @@ _QJUNK = re.compile(r"\b(cinematic|footage|stock|b-?roll|shot|shots|scene|camera
                     r"close-?up|wide|aerial view|drone|slow motion|establishing)\b", re.I)
 
 
+def _with_generic(q, show="", ai_p="", place="", who=""):
+    """v6.8: jagah / naam wali lambi query (Pixabay pe khaali) ke saath ek SAADI query bhi – 'silchar doloo airport'
+    -> 'airport'. q[1] pe rakhte hain kyunki beat_search q[0] + q[1] dono se Pixabay khojta hai."""
+    if not q:
+        return q
+    names = set()
+    for t in (place, who):
+        names |= {w.lower() for w in re.findall(r"[A-Za-z]+", t or "") if len(w) > 2}
+    for t in (show, ai_p):                       # vakya ke beech ke Capital shabd = naam (pehla shabd nahi)
+        names |= {m.group(1).lower() for m in re.finditer(r"(?<![.!?]\s)(?<!^)\b([A-Z][a-z]{2,})\b", (t or "").strip())}
+    names -= {"the", "and", "with", "airport", "river", "city", "temple", "fort", "bridge", "dam", "road", "station"}
+    gen = " ".join(w for w in str(q[0]).split() if w.lower() not in names)
+    gen = re.sub(r"\s{2,}", " ", gen).strip()
+    if gen and gen.lower() != str(q[0]).lower() and all(gen.lower() != str(x).lower() for x in q):
+        q = [q[0], gen] + q[1:]
+    return q[:4]
+
+
 def _clean_q(q):
     """v6.6: stock search me 'camera / footage / cinematic / shot' jaise shabd -> Pexels camera gear deta tha."""
     q2 = re.sub(r"\s{2,}", " ", _QJUNK.sub(" ", str(q or ""))).strip(" ,-")
@@ -182,7 +200,9 @@ For EVERY beat give:
          The beats of one line must be DIFFERENT shots (different subject, action, place or camera distance).
  "q": 3 English stock-VIDEO search queries, from exact to easy:
       [0] exact shot (3-5 words, e.g. "man throwing cigarette into dustbin"),
-      [1] simple version that surely exists on Pixabay/Archive/NASA/Wikimedia (2-3 words, e.g. "throwing cigarette"),
+      [1] simple version that surely exists on Pixabay/Archive/NASA/Wikimedia (1-3 words, e.g. "throwing cigarette"),
+          v6.8: [1] must be the GENERIC object WITHOUT any place / person / project name
+          ("silchar doloo airport runway" -> "airport runway", "airbus a320 silchar" -> "airbus a320"),
       [2] mood/close-up fallback (2-3 words, e.g. "trash can fire").
       Concrete nouns + action only. No abstract words, no text/infographic/sign words.
  "ai": a photorealistic scene for an AI photo generator (25-45 words): subject, action, setting, era, time of day,
@@ -284,6 +304,8 @@ def plan(sents, eng, spans, keys, main="", long_mode=False, chunk=8):
                         q = [f"{who}"] + q
                     if typ == "archive":
                         q = q + [f"{q[0]} archive footage"] if q else q
+                    if typ != "person":
+                        q = _with_generic(q, show, ai_p, _s(b.get("place"), 60), who)
                     bs.append({"show": show or (q[0] if q else ""), "q": (q or [show[:40]])[:4], "ai": ai_p,
                                "phrase": _s(b.get("phrase"), 40), "real": bool(b.get("real")) or typ == "person",
                                "type": typ, "place": _s(b.get("place"), 60), "who": who})
