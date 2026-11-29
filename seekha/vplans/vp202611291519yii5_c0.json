@@ -1,0 +1,473 @@
+{
+ "k": 0,
+ "lines": [
+  {
+   "cands": [
+    {
+     "type": "map",
+     "place": "Assam",
+     "style": "zoom",
+     "src": "map",
+     "beat": "",
+     "word": "Assam"
+    },
+    {
+     "type": "image",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Landscape_of_Goalpara_District_of_Assam_3012.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Landscape_of_Goalpara_District_of_Assam_3012.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "src": "wikimedia photo",
+     "credit": "Wikimedia Commons – By PP Yoonus – Public domain (https://commons.wikimedia.org/wiki/File:Landscape_of_Goalpara_District_of_Assam_3012.jpg)",
+     "beat": "Assam landscape",
+     "word": "Assam",
+     "clip": 0.301
+    },
+    {
+     "type": "image",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Landscape_of_our_village%2C_Assam_India.jpg/1920px-Landscape_of_our_village%2C_Assam_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Landscape_of_our_village%2C_Assam_India.jpg/1920px-Landscape_of_our_village%2C_Assam_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "src": "wikimedia photo",
+     "credit": "Wikimedia Commons – I'mhridoygoswami – CC0 (https://commons.wikimedia.org/wiki/File:Landscape_of_our_village,_Assam_India.jpg)",
+     "beat": "Assam landscape",
+     "word": "Assam",
+     "clip": 0.256
+    }
+   ],
+   "diag": [
+    {
+     "word": "असम",
+     "q": "Assam",
+     "found": 4,
+     "kept": 3,
+     "rej": 1,
+     "src": "wikimedia photo 2, map 1",
+     "clip": true
+    },
+    {
+     "word": "एयरपोर्ट",
+     "q": "airport + Assam airport",
+     "found": 0,
+     "kept": 0,
+     "rej": 0,
+     "src": "",
+     "clip": false
+    }
+   ]
+  },
+  {
+   "cands": [
+    {
+     "type": "video",
+     "url": "https://www.youtube.com/watch?v=rNhP1ObdGnE",
+     "thumb": "https://i.ytimg.com/vi/rNhP1ObdGnE/mqdefault.jpg",
+     "src": "youtube",
+     "credit": "YouTube: Money – Krishi Helpline",
+     "yt": "rNhP1ObdGnE",
+     "beat": "rupee money",
+     "title": "Money",
+     "word": "rupee money",
+     "clip": 0.284
+    },
+    {
+     "type": "image",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Indian_100_and_2000_rupee_notes_%2832190943222%29.jpg/1920px-Indian_100_and_2000_rupee_notes_%2832190943222%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Indian_100_and_2000_rupee_notes_%2832190943222%29.jpg/1920px-Indian_100_and_2000_rupee_notes_%2832190943222%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "src": "wikimedia photo",
+     "credit": "Wikimedia Commons – Monito - Money Transfer Comparison – CC BY 2.0 (https://commons.wikimedia.org/wiki/File:Indian_100_and_2000_rupee_notes_(32190943222).jpg)",
+     "beat": "rupee money",
+     "word": "rupee money",
+     "clip": 0.298
+    },
+    {
+     "type": "image",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/BUR-14-Burma-Japanese_Occupation-One_Rupee_ND_%281942%29.jpg/1920px-BUR-14-Burma-Japanese_Occupation-One_Rupee_ND_%281942%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/BUR-14-Burma-Japanese_Occupation-One_Rupee_ND_%281942%29.jpg/1920px-BUR-14-Burma-Japanese_Occupation-One_Rupee_ND_%281942%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "src": "wikimedia photo",
+     "credit": "Wikimedia Commons – National Museum of American History – Public domain (https://commons.wikimedia.org/wiki/File:BUR-14-Burma-Japanese_Occupation-One_Rupee_ND_(",
+     "beat": "rupee money",
+     "word": "rupee money",
+     "clip": 0.271
+    }
+   ],
+   "diag": [
+    {
+     "word": "₹2,014 करोड़",
+     "q": "rupee money",
+     "found": 5,
+     "kept": 3,
+     "rej": 2,
+     "src": "wikimedia photo 2, youtube 1",
+     "clip": true
+    }
+   ]
+  },
+  {
+   "cands": [
+    {
+     "type": "map",
+     "place": "Silchar",
+     "style": "zoom",
+     "src": "map",
+     "beat": "",
+     "word": "Silchar"
+    },
+    {
+     "type": "map",
+     "place": "Doloo",
+     "style": "zoom",
+     "src": "map",
+     "beat": "",
+     "word": "Doloo"
+    }
+   ],
+   "diag": [
+    {
+     "word": "सिलचर",
+     "q": "Silchar",
+     "found": 1,
+     "kept": 1,
+     "rej": 0,
+     "src": "map 1",
+     "clip": false
+    },
+    {
+     "word": "डोलू",
+     "q": "Doloo",
+     "found": 1,
+     "kept": 1,
+     "rej": 0,
+     "src": "map 1",
+     "clip": false
+    }
+   ]
+  },
+  {
+   "cands": [
+    {
+     "type": "map",
+     "place": "Government Building",
+     "style": "zoom",
+     "src": "map",
+     "beat": "",
+     "word": "Government Building"
+    },
+    {
+     "type": "image",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Evening_at_Government_Buildings%2C_Merrion_Square%2C_01.jpg/1920px-Evening_at_Government_Buildings%2C_Merrion_Square%2C_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Evening_at_Government_Buildings%2C_Merrion_Square%2C_01.jpg/1920px-Evening_at_Government_Buildings%2C_Merrion_Square%2C_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "src": "wikimedia photo",
+     "credit": "Wikimedia Commons – David Kernan – CC BY 4.0 (https://commons.wikimedia.org/wiki/File:Evening_at_Government_Buildings,_Merrion_Square,_01.jpg)",
+     "beat": "Government Building",
+     "word": "Government Building",
+     "clip": 0.282
+    },
+    {
+     "type": "image",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Evening_at_Government_Buildings%2C_Merrion_Square_%28Main_facade%29.jpg/1920px-Evening_at_Government_Buildings%2C_Merrion_Square_%28Main_facade%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Evening_at_Government_Buildings%2C_Merrion_Square_%28Main_facade%29.jpg/1920px-Evening_at_Government_Buildings%2C_Merrion_Square_%28Main_facade%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "src": "wikimedia photo",
+     "credit": "Wikimedia Commons – David Kernan – CC BY 4.0 (https://commons.wikimedia.org/wiki/File:Evening_at_Government_Buildings,_Merrion_Square_(Main_facade).jpg)",
+     "beat": "Government Building",
+     "word": "Government Building",
+     "clip": 0.277
+    },
+    {
+     "type": "image",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Government_Buildings%2C_Dublin_2018-08-08.jpg/1920px-Government_Buildings%2C_Dublin_2018-08-08.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Government_Buildings%2C_Dublin_2018-08-08.jpg/1920px-Government_Buildings%2C_Dublin_2018-08-08.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "src": "wikimedia photo",
+     "credit": "Wikimedia Commons – August Schwerdfeger – CC BY 4.0 (https://commons.wikimedia.org/wiki/File:Government_Buildings,_Dublin_2018-08-08.jpg)",
+     "beat": "Government Building",
+     "word": "Government Building",
+     "clip": 0.264
+    }
+   ],
+   "diag": [
+    {
+     "word": "केंद्र सरकार",
+     "q": "Government Building",
+     "found": 9,
+     "kept": 4,
+     "rej": 5,
+     "src": "wikimedia photo 3, map 1",
+     "clip": true
+    }
+   ]
+  },
+  {
+   "cands": [],
+   "diag": [
+    {
+     "word": "ग्रीनफील्ड एयरपोर्ट",
+     "q": "airport construction",
+     "found": 0,
+     "kept": 0,
+     "rej": 0,
+     "src": "",
+     "clip": false
+    }
+   ]
+  },
+  {
+   "cands": [],
+   "diag": [
+    {
+     "word": "पुराने एयरपोर्ट",
+     "q": "airport terminal",
+     "found": 0,
+     "kept": 0,
+     "rej": 0,
+     "src": "",
+     "clip": false
+    }
+   ]
+  },
+  {
+   "cands": [],
+   "diag": [
+    {
+     "word": "टर्मिनल",
+     "q": "airport terminal",
+     "found": 0,
+     "kept": 0,
+     "rej": 0,
+     "src": "",
+     "clip": false
+    },
+    {
+     "word": "12,351 वर्ग मीटर",
+     "q": "square meters",
+     "found": 0,
+     "kept": 0,
+     "rej": 0,
+     "src": "",
+     "clip": false
+    }
+   ]
+  },
+  {
+   "cands": [],
+   "diag": [
+    {
+     "word": "यात्री",
+     "q": "airport passengers",
+     "found": 0,
+     "kept": 0,
+     "rej": 0,
+     "src": "",
+     "clip": false
+    }
+   ]
+  },
+  {
+   "cands": [],
+   "diag": [
+    {
+     "word": "रनवे",
+     "q": "runway",
+     "found": 0,
+     "kept": 0,
+     "rej": 0,
+     "src": "",
+     "clip": false
+    },
+    {
+     "word": "2,705 मीटर",
+     "q": "meters length",
+     "found": 0,
+     "kept": 0,
+     "rej": 0,
+     "src": "",
+     "clip": false
+    }
+   ]
+  },
+  {
+   "cands": [],
+   "diag": [
+    {
+     "word": "Airbus A320",
+     "q": "airbus a320",
+     "found": 0,
+     "kept": 0,
+     "rej": 0,
+     "src": "",
+     "clip": false
+    },
+    {
+     "word": "विमान",
+     "q": "airplane",
+     "found": 0,
+     "kept": 0,
+     "rej": 0,
+     "src": "",
+     "clip": false
+    }
+   ]
+  },
+  {
+   "cands": [],
+   "diag": [
+    {
+     "word": "विमानों",
+     "q": "airplanes",
+     "found": 0,
+     "kept": 0,
+     "rej": 0,
+     "src": "",
+     "clip": false
+    },
+    {
+     "word": "पार्किंग",
+     "q": "parking apron",
+     "found": 0,
+     "kept": 0,
+     "rej": 0,
+     "src": "",
+     "clip": false
+    }
+   ]
+  },
+  {
+   "cands": [
+    {
+     "type": "map",
+     "place": "Assam",
+     "style": "zoom",
+     "src": "map",
+     "beat": "",
+     "word": "Assam"
+    },
+    {
+     "type": "image",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Landscape_of_Goalpara_District_of_Assam_3012.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Landscape_of_Goalpara_District_of_Assam_3012.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "src": "wikimedia photo",
+     "credit": "Wikimedia Commons – By PP Yoonus – Public domain (https://commons.wikimedia.org/wiki/File:Landscape_of_Goalpara_District_of_Assam_3012.jpg)",
+     "beat": "Assam landscape",
+     "word": "Assam",
+     "clip": 0.301
+    },
+    {
+     "type": "image",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Landscape_of_our_village%2C_Assam_India.jpg/1920px-Landscape_of_our_village%2C_Assam_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Landscape_of_our_village%2C_Assam_India.jpg/1920px-Landscape_of_our_village%2C_Assam_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "src": "wikimedia photo",
+     "credit": "Wikimedia Commons – I'mhridoygoswami – CC0 (https://commons.wikimedia.org/wiki/File:Landscape_of_our_village,_Assam_India.jpg)",
+     "beat": "Assam landscape",
+     "word": "Assam",
+     "clip": 0.256
+    }
+   ],
+   "diag": [
+    {
+     "word": "दक्षिण असम",
+     "q": "Assam",
+     "found": 4,
+     "kept": 3,
+     "rej": 1,
+     "src": "wikimedia photo 2, map 1",
+     "clip": true
+    },
+    {
+     "word": "कनेक्टिविटी",
+     "q": "highway transport + Assam highway transport",
+     "found": 0,
+     "kept": 0,
+     "rej": 0,
+     "src": "",
+     "clip": false
+    }
+   ]
+  },
+  {
+   "cands": [],
+   "diag": [
+    {
+     "word": "व्यापार",
+     "q": "business market",
+     "found": 0,
+     "kept": 0,
+     "rej": 0,
+     "src": "",
+     "clip": false
+    },
+    {
+     "word": "पर्यटन",
+     "q": "tourism landscape",
+     "found": 0,
+     "kept": 0,
+     "rej": 0,
+     "src": "",
+     "clip": false
+    }
+   ]
+  },
+  {
+   "cands": [
+    {
+     "type": "map",
+     "place": "River Valley",
+     "style": "zoom",
+     "src": "map",
+     "beat": "",
+     "word": "River Valley"
+    }
+   ],
+   "diag": [
+    {
+     "word": "बराक वैली",
+     "q": "River Valley",
+     "found": 1,
+     "kept": 1,
+     "rej": 0,
+     "src": "map 1",
+     "clip": false
+    },
+    {
+     "word": "उम्मीद",
+     "q": "sunset landscape + River Valley sunset landscape",
+     "found": 0,
+     "kept": 0,
+     "rej": 0,
+     "src": "",
+     "clip": false
+    }
+   ]
+  },
+  {
+   "cands": [
+    {
+     "type": "image",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/1/1f/Follow_Button_%2835075355691%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "thumb": "https://upload.wikimedia.org/wikipedia/commons/1/1f/Follow_Button_%2835075355691%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "src": "wikimedia photo",
+     "credit": "Wikimedia Commons – Exey Panteleev from Moscow, Russia – CC BY 2.0 (https://commons.wikimedia.org/wiki/File:Follow_Button_(35075355691).jpg)",
+     "beat": "subscribe button",
+     "word": "subscribe button",
+     "clip": 0.235
+    }
+   ],
+   "diag": [
+    {
+     "word": "सब्सक्राइब",
+     "q": "subscribe button",
+     "found": 2,
+     "kept": 1,
+     "rej": 1,
+     "src": "wikimedia photo 1",
+     "clip": true
+    },
+    {
+     "word": "वीडियो",
+     "q": "video player",
+     "found": 0,
+     "kept": 0,
+     "rej": 0,
+     "src": "",
+     "clip": false
+    }
+   ]
+  }
+ ],
+ "t": 1795965870687
+}
