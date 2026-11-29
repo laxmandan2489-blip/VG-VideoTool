@@ -1,0 +1,324 @@
+{
+ "batch_id": "vp202611291519yii5",
+ "saved": 1795965548315,
+ "scripts": [
+  {
+   "title": "",
+   "mode": "news",
+   "fmt": "short",
+   "lines": [
+    {
+     "text": "असम में बनने जा रहा है एक बड़ा एयरपोर्ट!",
+     "mood": "engaging",
+     "beats": [
+      "silchar doloo assam airport",
+      "Assam landscape",
+      "airport construction site"
+     ],
+     "words": [
+      {
+       "hi": "असम",
+       "en": "Assam",
+       "kind": "place"
+      },
+      {
+       "hi": "एयरपोर्ट",
+       "en": "airport",
+       "kind": "thing"
+      }
+     ],
+     "picks": []
+    },
+    {
+     "text": "इस प्रोजेक्ट पर ₹2,014 करोड़ खर्च होंगे।",
+     "mood": "normal",
+     "beats": [
+      "doloo greenfield airport assam",
+      "rupee money",
+      "construction budget counting"
+     ],
+     "words": [
+      {
+       "hi": "₹2,014 करोड़",
+       "en": "rupee money",
+       "kind": "number"
+      }
+     ],
+     "picks": []
+    },
+    {
+     "text": "यह एयरपोर्ट सिलचर के डोलू इलाके में बनेगा।",
+     "mood": "normal",
+     "beats": [
+      "doloo cachar silchar assam",
+      "silchar landscape",
+      "doloo assam tea garden"
+     ],
+     "words": [
+      {
+       "hi": "सिलचर",
+       "en": "Silchar",
+       "kind": "place"
+      },
+      {
+       "hi": "डोलू",
+       "en": "Doloo",
+       "kind": "place"
+      }
+     ],
+     "picks": []
+    },
+    {
+     "text": "इसकी मंजूरी केंद्र सरकार ने दे दी है।",
+     "mood": "normal",
+     "beats": [
+      "india cabinet airport approval",
+      "india government building",
+      "cabinet meeting official"
+     ],
+     "words": [
+      {
+       "hi": "केंद्र सरकार",
+       "en": "Government Building",
+       "kind": "place"
+      }
+     ],
+     "picks": []
+    },
+    {
+     "text": "इसे ग्रीनफील्ड एयरपोर्ट के रूप में बनाया जाएगा।",
+     "mood": "normal",
+     "beats": [
+      "doloo greenfield airport construction",
+      "greenfield airport",
+      "construction machinery"
+     ],
+     "words": [
+      {
+       "hi": "ग्रीनफील्ड एयरपोर्ट",
+       "en": "airport construction",
+       "kind": "thing"
+      }
+     ],
+     "picks": []
+    },
+    {
+     "text": "इसका मकसद पुराने एयरपोर्ट की सीमाएं हटाना है।",
+     "mood": "normal",
+     "beats": [
+      "silchar airport assam aerial view",
+      "old airport terminal",
+      "aerial view airport"
+     ],
+     "words": [
+      {
+       "hi": "पुराने एयरपोर्ट",
+       "en": "airport terminal",
+       "kind": "thing"
+      }
+     ],
+     "picks": []
+    },
+    {
+     "text": "नया टर्मिनल 12,351 वर्ग मीटर का होगा।",
+     "mood": "normal",
+     "beats": [
+      "doloo airport terminal architectural design",
+      "architectural blueprint",
+      "terminal building design"
+     ],
+     "words": [
+      {
+       "hi": "टर्मिनल",
+       "en": "airport terminal",
+       "kind": "thing"
+      },
+      {
+       "hi": "12,351 वर्ग मीटर",
+       "en": "square meters",
+       "kind": "number"
+      }
+     ],
+     "picks": []
+    },
+    {
+     "text": "यहां एक घंटे में 800 यात्री संभाले जा सकेंगे।",
+     "mood": "normal",
+     "beats": [
+      "silchar airport passenger terminal",
+      "airport passengers waiting",
+      "crowded terminal hall"
+     ],
+     "words": [
+      {
+       "hi": "यात्री",
+       "en": "airport passengers",
+       "kind": "person"
+      }
+     ],
+     "picks": []
+    },
+    {
+     "text": "इसका रनवे 2,705 मीटर लंबा बनाया जाएगा।",
+     "mood": "normal",
+     "beats": [
+      "doloo airport runway assam construction",
+      "airport runway",
+      "asphalt paving machine"
+     ],
+     "words": [
+      {
+       "hi": "रनवे",
+       "en": "runway",
+       "kind": "thing"
+      },
+      {
+       "hi": "2,705 मीटर",
+       "en": "meters length",
+       "kind": "number"
+      }
+     ],
+     "picks": []
+    },
+    {
+     "text": "यहां Airbus A320 विमान उतर सकेंगे।",
+     "mood": "normal",
+     "beats": [
+      "airbus a320 silchar assam airport",
+      "airbus a320 landing",
+      "airplane on tarmac"
+     ],
+     "words": [
+      {
+       "hi": "Airbus A320",
+       "en": "airbus a320",
+       "kind": "thing"
+      },
+      {
+       "hi": "विमान",
+       "en": "airplane",
+       "kind": "thing"
+      }
+     ],
+     "picks": []
+    },
+    {
+     "text": "एयरपोर्ट पर 6 विमानों की पार्किंग होगी।",
+     "mood": "normal",
+     "beats": [
+      "silchar airport aircraft parking apron",
+      "aircraft parking apron",
+      "airplanes parked airport"
+     ],
+     "words": [
+      {
+       "hi": "विमानों",
+       "en": "airplanes",
+       "kind": "thing"
+      },
+      {
+       "hi": "पार्किंग",
+       "en": "parking apron",
+       "kind": "thing"
+      }
+     ],
+     "picks": []
+    },
+    {
+     "text": "इससे दक्षिण असम की कनेक्टिविटी बेहतर होगी।",
+     "mood": "normal",
+     "beats": [
+      "assam barak valley aerial transport",
+      "south assam landscape",
+      "highway transport aerial"
+     ],
+     "words": [
+      {
+       "hi": "दक्षिण असम",
+       "en": "Assam",
+       "kind": "place"
+      },
+      {
+       "hi": "कनेक्टिविटी",
+       "en": "highway transport",
+       "kind": "thing"
+      }
+     ],
+     "picks": []
+    },
+    {
+     "text": "व्यापार और पर्यटन को भी फायदा मिल सकता है।",
+     "mood": "normal",
+     "beats": [
+      "silchar assam tourism tea gardens",
+      "tea gardens assam",
+      "market trade business"
+     ],
+     "words": [
+      {
+       "hi": "व्यापार",
+       "en": "business market",
+       "kind": "thing"
+      },
+      {
+       "hi": "पर्यटन",
+       "en": "tourism landscape",
+       "kind": "thing"
+      }
+     ],
+     "picks": []
+    },
+    {
+     "text": "इससे पूरे बराक वैली को नई उम्मीद मिलेगी।",
+     "mood": "engaging",
+     "beats": [
+      "barak valley assam aerial landscape",
+      "barak valley aerial",
+      "river valley landscape"
+     ],
+     "words": [
+      {
+       "hi": "बराक वैली",
+       "en": "River Valley",
+       "kind": "place"
+      },
+      {
+       "hi": "उम्मीद",
+       "en": "sunset landscape",
+       "kind": "thing"
+      }
+     ],
+     "picks": []
+    },
+    {
+     "text": "ऐसे ही चौंकाने वाले फैक्ट्स के लिए अभी सब्सक्राइब करें और अगली वीडियो देखना मत भूलना।",
+     "mood": "engaging",
+     "beats": [
+      "doloo silchar assam airport aerial view",
+      "subscribe button animation",
+      "doloo silchar airport aerial"
+     ],
+     "words": [
+      {
+       "hi": "सब्सक्राइब",
+       "en": "subscribe button",
+       "kind": "action"
+      },
+      {
+       "hi": "वीडियो",
+       "en": "video player",
+       "kind": "thing"
+      }
+     ],
+     "picks": []
+    }
+   ],
+   "thumb": {
+    "bg": null,
+    "text": "",
+    "subject": "",
+    "arrow": true
+   }
+  }
+ ]
+}
