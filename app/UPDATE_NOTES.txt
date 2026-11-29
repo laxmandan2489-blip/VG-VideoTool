@@ -1,3 +1,14 @@
+VG-VideoTool v6.3.7 — Visual Deadlock + Repeat Clips + 6-Bug Full Fix
+=====================================================================
+- Director CLIP deadlock fix: Gemini Vision fail hone par ab Cloudflare Workers AI Vision 3rd backup chalega
+  (CLIP pe girna band). Agar kabhi CLIP pe gire bhi, to 5.0+ asli clips aur AI photos 5.5 < 6.0 ki wajah se
+  100% reject nahi hongi (style.txt switch: visual_fix_v637 = nahi se band).
+- Silent fail logs band: Gemini/backup/CF judge aur AI photo fail ki asli wajah ab log.txt me dikhegi.
+- Repeat clips fix: fallback topic_broll ab pehle use ho chuki files ko skip karke nayi clip chunega.
+- "anjaan insaan" false reject fix: bujurg/doctor/patient/log/aadmi wali lines pe sahi human clips reject nahi honge.
+- Model + service cleanup: ai.py & cloudflare_worker.js me gemini-flash-latest priority; bina key dead Pollinations band;
+  Cloudflare 429 vs 4006 (daily limit) message alag kiya.
+
 VG-VideoTool v6.3.6 — viral clip ka ASLI source link video ke saath
 =====================================================================
 - Pehle: bot shuru me YouTube link/title batata tha, par YouTube clip fail/kamzor hone pe X ya Reddit ki clip lag jaati

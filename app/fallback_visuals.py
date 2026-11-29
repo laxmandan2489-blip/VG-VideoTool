@@ -194,9 +194,9 @@ def fill(found, sents, spans, scenes, style, keys, work, W, H, fps=30, keyw=None
             except Exception as e:
                 log(f"   (Blender line {i+1} skip: {e})", show=False)
         if item is None and yes(style.get("topic_broll", "haan")):
-            # v3.9: TEXT CARD SE PEHLE topic ka B-roll (film -> camera / film set / green screen ...).
-            # 15 Nov Yash video: 7/9 line pe sirf text card aaya tha – user: "na video, na image".
-            item = topic_broll(i, sents, keys, style, scenes)
+            # v3.9 / v6.3.7: TEXT CARD SE PEHLE topic ka B-roll – duplicate file avoid karke
+            _used_fb = {str(x.get("path")) for arr, _ in (found or {}).values() for x in (arr or []) if isinstance(x, dict) and x.get("path")}
+            item = topic_broll(i, sents, keys, style, scenes, avoid_paths=_used_fb)
             if item: log(f"   line {i+1}: topic B-roll lagaya ({item.get('src')})", show=False)
         if item is None and n_cards[0] >= int(num(style, "text_card_max", 0, 10) if style.get("text_card_max") else 1):
             item = _neighbour(found, i)                 # v3.9: text card max 1 – baaki pe paas wali line ki footage (alag hissa)
@@ -225,7 +225,7 @@ def fill(found, sents, spans, scenes, style, keys, work, W, H, fps=30, keyw=None
 
 
 # ------------------------------------------------------------------ v3.9
-def topic_broll(i, sents, keys, style, scenes=None):
+def topic_broll(i, sents, keys, style, scenes=None, avoid_paths=None):
     """Line ke topic (film / space / cricket ...) ka asli B-roll – Pixabay/Pexels/Wikimedia se, AI aankh jaanch ke saath."""
     try:
         import sources, identity_lock as IL
@@ -242,9 +242,13 @@ def topic_broll(i, sents, keys, style, scenes=None):
             qs += IL.DOMAIN_ALLOWED.get(d, [])[-5:]
         qs = [q for q in dict.fromkeys(qs) if q][:6]
         if not qs: return None
-        r = sources.find_visuals(i, qs[0], [qs[0]], 1, keys, extra_queries=qs, line=sents[i].get("script") or sents[i]["text"])
+        r = sources.find_visuals(i, qs[0], [qs[0]], 3, keys, extra_queries=qs, line=sents[i].get("script") or sents[i]["text"])
         its = r[0] if isinstance(r, tuple) else r
         its = [x for x in (its or []) if x.get("kind") in ("video", "image")]
+        if avoid_paths:
+            fresh = [x for x in its if str(x.get("path") or "") not in avoid_paths]
+            if fresh:
+                its = fresh
         return dict(its[0], src=f"topic B-roll: {its[0].get('src', '')}") if its else None
     except Exception as e:
         log(f"   (topic B-roll skip line {i+1}: {e})", show=False)

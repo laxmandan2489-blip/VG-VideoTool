@@ -542,7 +542,12 @@ def _junk_check(cands, idx, ims, sc, texts):
         if lum < (6 if _dark_ok else 28) or (lum < 22 and cstd < 14):
             cands[j]["_junk"] = f"andhera / dhundhla frame (roshni {lum:.0f}, contrast {cstd:.0f})"
     labels += list(getattr(CTX, "neg", []) or [])            # v3.17: brand ka galat matlab (Copilot -> hawai jahaz)
-    anon = TOPIC["lock"] or bool(getattr(CTX, "no_person", False))
+    _human_words = bool(re.search(
+        r"(बुजुर्ग|डॉक्टर|मरीज|मरीज़|इंसान|आदमी|लोग|बच्च|महिला|औरत|युवा|छात्र|पुलिस|किसान|मजदूर|परिवार|व्यक्ति|शरीर|दिल|"
+        r"\b(?:patient|doctor|cardiologist|elderly|senior|people|person|man|men|woman|women|human|child|student|crowd|family|worker|police|walker)\b)",
+        tl, re.I
+    ))
+    anon = TOPIC["lock"] or (bool(getattr(CTX, "no_person", False)) and not _human_words)
     if not labels and not anon:
         return
     texts_l = [d for _, d in labels] + ([PERSON_LABEL] if anon else [])

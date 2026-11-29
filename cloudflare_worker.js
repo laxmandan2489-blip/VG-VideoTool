@@ -1440,7 +1440,7 @@ async function discoverGeminiModels(gKey) {
     "gemini-3.7-flash",
     "gemini-3.7-flash-lite",
     "gemini-3.6-flash",
-    "gemini-2.5-flash",
+    "gemini-flash-latest",
   ];
   if (!gKey) return defaults;
   try {

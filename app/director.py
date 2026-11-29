@@ -459,7 +459,7 @@ def _judge_gemini(key, rows):
         STATE["gemini_fail"] = 0
         return _parse_judge(parse_json(txt), rows)
     except Exception as e:
-        log(f"   (director gemini judge: {str(e)[:90]})", show=False)
+        log(f"   ⚠️ director gemini judge fail: {str(e)[:120]}")
         return {}
 
 
@@ -481,7 +481,61 @@ def _judge_backup(keys, rows):
                 from ai import parse_json
                 out.update(_parse_judge(parse_json(txt), ch))
     except Exception as e:
-        log(f"   (director backup judge: {str(e)[:90]})", show=False)
+        log(f"   ⚠️ director backup judge fail: {str(e)[:120]}")
+    return out
+
+
+def _judge_cf(keys, rows):
+    """v6.3.7: Cloudflare Workers AI vision backup (llama-4-scout / mistral-small) – CLIP se pehle asli aankh."""
+    out = {}
+    import base64, os, requests
+    tok = ((keys or {}).get("CF_API_TOKEN") or os.environ.get("CF_API_TOKEN") or os.environ.get("CLOUDFLARE_API_TOKEN") or "").strip()
+    if not tok or STATE.get("cf_judge_dead"):
+        return out
+    acc = ((keys or {}).get("CF_ACCOUNT_ID") or os.environ.get("CF_ACCOUNT_ID") or os.environ.get("CLOUDFLARE_ACCOUNT_ID")
+           or "79108b20de09ead3bfff43e738f1b8b9").strip()
+    from ai import parse_json
+    for a in range(0, len(rows), 3):
+        ch = rows[a:a + 3]
+        content = [{"type": "text", "text": JUDGE_PROMPT.format(topic=STATE.get("topic") or "see lines") +
+                    "\nThe images are attached in the SAME order as the candidates.\n" +
+                    "\n".join(_row_text(n, r) for n, r in enumerate(ch, 1)) + "\nReply with JSON only."}]
+        for r_item in ch:
+            content.append({"type": "image_url", "image_url": {
+                "url": "data:image/jpeg;base64," + base64.b64encode(_jpg(r_item[4])).decode()}})
+        got = None
+        for mdl in ("@cf/meta/llama-4-scout-17b-16e-instruct", "@cf/mistralai/mistral-small-3.1-24b-instruct"):
+            for attempt in range(2):
+                try:
+                    resp = requests.post(
+                        f"https://api.cloudflare.com/client/v4/accounts/{acc}/ai/run/{mdl}",
+                        headers={"Authorization": f"Bearer {tok}"}, timeout=90,
+                        json={"messages": [{"role": "user", "content": content}], "max_tokens": 1200, "temperature": 0.1}
+                    )
+                    if resp.status_code == 429 and attempt == 0 and "4006" not in (resp.text or ""):
+                        time.sleep(5)
+                        continue
+                    if resp.status_code != 200:
+                        if "4006" in (resp.text or "") or "daily free allocation" in (resp.text or "").lower():
+                            STATE["cf_judge_dead"] = True
+                            log("   ⚠️ Cloudflare vision judge: roz ki free limit (4006) khatam")
+                            return out
+                        log(f"   ⚠️ CF vision judge {mdl.split('/')[-1][:18]}: HTTP {resp.status_code}")
+                        break
+                    rj = (resp.json() or {}).get("result") or {}
+                    txt = rj.get("response") if isinstance(rj, dict) else ""
+                    if isinstance(txt, dict):
+                        txt = json.dumps(txt)
+                    parsed = _parse_judge(parse_json(txt), ch)
+                    if parsed:
+                        got = parsed
+                        break
+                except Exception as e:
+                    log(f"   ⚠️ CF vision judge fail: {str(e)[:100]}")
+                    break
+            if got:
+                out.update(got)
+                break
     return out
 
 
@@ -531,6 +585,11 @@ def judge(rows, keys, batch=10, threads=2):
         r = _judge_backup(keys, miss)
         if r:
             res.update(r); who.add("groq/openrouter")
+    miss = [r for r in rows if r[0] not in res]
+    if miss and STATE.get("cf_vision_on", True):
+        r = _judge_cf(keys, miss)
+        if r:
+            res.update(r); who.add("cf-vision")
     miss = [r for r in rows if r[0] not in res]
     if miss:
         r = _clip_judge(miss)
@@ -598,7 +657,7 @@ def _ai_image(prompt, work, W, H, keys, topic, seed):
                                                variation=seed, raw=True)
         return Path(p) if p and Path(p).exists() else None
     except Exception as e:
-        log(f"   (director AI photo fail: {str(e)[:80]})", show=False)
+        log(f"   ⚠️ director AI photo fail: {str(e)[:120]}")
         return None
 
 
@@ -626,6 +685,8 @@ def judge_and_fill(found, sents, eng, keys, work, W, H, topic="", skip_lines=(),
     def _on(k, d="haan"):
         return str(_st.get(k, d)).strip().lower() not in ("nahi", "no", "off", "0", "false", "band")
     REAL_FIRST = _on("asli_pehle")        # v6.3: asli visual 6/10+ ho to AI nahi
+    V637_FIX = _on("visual_fix_v637")     # v6.3.7: CLIP deadlock fix + CF vision backup (style.txt switch)
+    STATE["cf_vision_on"] = V637_FIX
     STATE["face_rej"] = 0; STATE["beat_search"] = {}
     if topic and not STATE.get("topic"):
         STATE["topic"] = _s(topic, 80)
@@ -901,9 +962,11 @@ def judge_and_fill(found, sents, eng, keys, work, W, H, topic="", skip_lines=(),
                     + (0.3 if str(c["it"].get("src", "")).startswith("library") else 0.0)
                 if eff > best_eff:
                     best, best_eff = c, eff
+            _clip_ok = V637_FIX and best is not None and "clip andaza" in str(best.get("why")) and best["s"] >= 5.0
             if best is not None and (best["s"] >= PASS or (beats[j].get("real") and best["s"] >= 5.0)
                                      or (REAL_FIRST and best.get("judged") and best["s"] >= MIN_USE
-                                         and "clip andaza" not in str(best.get("why")))):
+                                         and "clip andaza" not in str(best.get("why")))
+                                     or _clip_ok):
                 # v6.3: asli visual 6/10+ (AI aankh ne jaancha) -> wahi; AI photo sirf jab asli na mile
                 used.add(best["cid"])
                 it = dict(best["it"], dir=True, vscore=best["s"] if best.get("judged") else None, vwhy=best["why"], beat=j)
@@ -995,15 +1058,17 @@ def judge_and_fill(found, sents, eng, keys, work, W, H, topic="", skip_lines=(),
                 continue
             ai = best_ai.get((i, j))
             st = best_by.get((i, j))
-            ai_ok = bool(ai) and (not ai[3] or ai[0] >= AI_OK)     # v6.3: jaanchi hui AI photo 6 se kam -> kabhi nahi
+            _ai_clip_only = bool(ai) and V637_FIX and "clip andaza" in str(ai[2] or "")
+            ai_ok = bool(ai) and (not ai[3] or ai[0] >= (4.5 if _ai_clip_only else AI_OK))  # v6.3.7: CLIP cap 5.5 pe AI reject nahi
             real_ok = st is not None and st["s"] >= MIN_USE and "clip andaza" not in str(st.get("why"))
+            _st_clip_ok = V637_FIX and st is not None and "clip andaza" in str(st.get("why")) and st["s"] >= 5.0
             if ai_ok and (st is None or ai[0] >= st["s"] - 0.5) and not (REAL_FIRST and real_ok):
                 it = {"kind": "image", "path": Path(ai[1]), "credit": "", "src": "cloud flux (director)",
                       "fullbleed": True, "score": 0.36, "dir": True, "vscore": ai[0] if AJ else None,
                       "vwhy": ai[2], "beat": j}
                 chosen[j] = it
                 if guard: guard.register(it)
-            elif st is not None and st["s"] >= MIN_USE and not (guard and guard.is_duplicate(st["it"])):
+            elif st is not None and (st["s"] >= MIN_USE or _st_clip_ok) and not (guard and guard.is_duplicate(st["it"])):
                 it = dict(st["it"], dir=True, vscore=st["s"] if st.get("judged") else None, vwhy=st["why"], beat=j)
                 chosen[j] = it
                 if guard: guard.register(it)

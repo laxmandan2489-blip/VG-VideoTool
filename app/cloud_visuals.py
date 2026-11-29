@@ -29,8 +29,10 @@ ERRS = {}          # v5.3: har engine ki aakhri galti alag (pehle sirf aakhri wa
 
 def _why(code, text=""):
     t = str(text or "")
-    if code == 429 or "4006" in t or "daily free allocation" in t.lower():
+    if "4006" in t or "daily free allocation" in t.lower():
         return "aaj ki free limit khatam (kal subah ~5:30 IST reset)"
+    if code == 429:
+        return "temporary rate limit (429) – ruk ke retry karega"
     if code in (401, 403):
         return "token galat / permission nahi (CF_API_TOKEN me Workers AI permission chahiye)"
     if code == 410:
@@ -354,7 +356,7 @@ def generate_scene_image(scene_desc, out_dir, topic="", W=1080, H=1920, keys=Non
 
     # 3. Pollinations (gen.pollinations.ai if free key present + legacy fallback)
     pol_key = (keys.get("POLLINATIONS_API_KEY") or os.environ.get("POLLINATIONS_API_KEY") or "").strip()
-    if "pollinations" not in _DEAD:                     # v5.3: bina key ab 402 (paid) – ek baar fail to is video me dobara nahi
+    if pol_key and "pollinations" not in _DEAD:                     # v5.3: bina key ab 402 (paid) – ek baar fail to is video me dobara nahi
         try:
             res = _try_pollinations(prompt, out_path, W=W, H=H, api_key=pol_key)
             if res:
