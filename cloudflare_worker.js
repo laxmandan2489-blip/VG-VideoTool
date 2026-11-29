@@ -24,6 +24,8 @@ const BOT_COMMANDS = [
   { command: "viralclips", description: "🎬 Auto Hindi Countdown Viral Clips (Animals/Chor/Science/News)" },
   { command: "planner", description: "📈 Auto-Pilot Winner Category & Views Tracker" },
   { command: "republish", description: "📂 Last 10 videos (Cover+Story) 1-tap Re-Upload" },
+  { command: "autopilot", description: "🤖 Auto-Pilot 3/din (on / off / status)" },
+  { command: "timing", description: "⏰ Kis ghante pe sabse zyada views" },
   { command: "schedule", description: "📅 Smart 3/Day Auto-Publish Schedule Queue (IST)" },
   { command: "publish", description: "📤 Purani 20-200MB video catbox link se publish" },
   { command: "log", description: "📜 Last video ki downloadable log + Visual Report" },
@@ -209,6 +211,9 @@ export default {
       if (cdata.startsWith("tr:")) {
         const p = handleTrendCallback(env, update.callback_query);
         if (ctx && ctx.waitUntil) ctx.waitUntil(p); else await p;
+      } else if (cdata.startsWith("ap:")) {
+        const p = handleAp2Callback(env, update.callback_query);
+        if (ctx && ctx.waitUntil) ctx.waitUntil(p); else await p;
       } else if (cdata.startsWith("pub:")) {
         const p = handlePublishCallback(env, update.callback_query);
         if (ctx && ctx.waitUntil) ctx.waitUntil(p); else await p;
@@ -301,7 +306,7 @@ export default {
     if (tl === "/start" || tl === "/menu") {
       await tgApi(env, "setMyCommands", { commands: BOT_COMMANDS });
       await tgReply(env.TG_TOKEN, chatId,
-        "☁️ VideoTool Cloud v6.2 (6/Day Auto-Pilot + Sequential Queue + 20-Day Winner Brain + Nitish/HC) LIVE hai!\n✅ Short/Long alag Trends, Influencer category, Full-Screen Shorts aur Realistic Newspaper sab active hain:", true);
+        "☁️ VideoTool Cloud v6.3 (Auto-Pilot 3/din + approval + timing brain) LIVE hai!\n✅ Short/Long alag Trends, Influencer category, Full-Screen Shorts aur Realistic Newspaper sab active hain:", true);
       return new Response("ok", { status: 200 });
     }
     if (tl === "/guide" || text.includes("/guide")) {
@@ -369,6 +374,19 @@ export default {
       return new Response("ok", { status: 200 });
     }
 
+    // v6.3 Auto-Pilot v2 commands
+    if (tl === "/autopilot" || tl.startsWith("/autopilot ")) {
+      await handleAutopilotCommand(env, chatId, text);
+      return new Response("ok");
+    }
+    if (tl === "/timing" || tl.startsWith("/timing ")) {
+      await tgReply(env.TG_TOKEN, chatId, await ap2TimingText(env), true);
+      return new Response("ok");
+    }
+    if (tl === "/ytchannel" || tl.startsWith("/ytchannel ")) {
+      await handleYtChannelCommand(env, chatId, text);
+      return new Response("ok");
+    }
     // 5b.4) v4.34 Smart 3/Day Publish Schedule Queue (/schedule)
     if (tl === "/schedule" || tl.startsWith("/schedule ") || text.includes("/schedule")) {
       await showScheduleQueue(env, chatId);
@@ -474,11 +492,12 @@ export default {
   //   30 11 * * 0,2,4  -> Tue/Thu/Sun 5:00 PM IST (5 Viral Long 5-6 min 16:9 topics!)
   async scheduled(event, env, ctx) {
     const cr = event && event.cron ? event.cron : "";
-    const p = Promise.allSettled([
-      drainRenderQueue(env),
-      runScheduledPublishes(env),
-      runDaily6AutoPilot(env, cr),
-    ]);
+    // v6.3: ek ke baad ek (pehle sab saath chalte the -> queue check me race, 2 render ek saath)
+    const p = (async () => {
+      try { await drainRenderQueue(env); } catch (e) {}
+      try { await runScheduledPublishes(env); } catch (e) {}
+      try { await runAutoPilotV2(env); } catch (e) {}
+    })();
     if (ctx && ctx.waitUntil) ctx.waitUntil(p); else await p;
   },
 };
@@ -2048,6 +2067,7 @@ async function registerPublishCard(env, payload) {
   };
   await writeGhJson(env, PUB_PATH, store, cur.sha, `register publish ${id}`);
 
+  if (await ap2AttachVideo(env, chatId, id, store[id])) return;   // v6.3: Auto-Pilot slot ki video -> approval card
   const isLong = mode === "LONG";
   const kb = buildPublishKeyboard(id, isLong);
 
@@ -2442,7 +2462,9 @@ async function handlePublishCallback(env, cq) {
       return;
     }
     if (action === "regen") {
-      await handleRegenSameCategory(env, chatId, msgId, item);
+      // v6.3 FIX: pehle 'item' neeche (const) bana tha -> yahan ReferenceError, Change Karo button kabhi nahi chala
+      const storeR = await readGhJson(env, PUB_PATH, {});
+      await handleRegenSameCategory(env, chatId, msgId, (storeR.data && storeR.data[id]) || {});
       return;
     }
     if (action === "skip") {
@@ -2740,7 +2762,7 @@ async function handleVmodeCallback(env, cq) {
 function buildPublishKeyboard(id, isLong) {
   return isLong ? {
     inline_keyboard: [
-      [{ text: "📅 Auto-Schedule (6/Day After 9AM IST ⭐)", callback_data: `pub:${id}:auto_sched` }],
+      [{ text: "📅 Auto-Schedule (agla khaali slot ⭐)", callback_data: `pub:${id}:auto_sched` }],
       [{ text: "⏱️ YT 25m Auto-Public + FB Page (Turant)", callback_data: `pub:${id}:all_sched` }],
       [{ text: "🚀 YT Instant PUBLIC + FB Page", callback_data: `pub:${id}:all_pub` }],
       [{ text: "⏱️ YT 25m Auto-Public", callback_data: `pub:${id}:yt_sched` }, { text: "🔒 YT Unlisted", callback_data: `pub:${id}:yt` }],
@@ -2749,7 +2771,7 @@ function buildPublishKeyboard(id, isLong) {
     ],
   } : {
     inline_keyboard: [
-      [{ text: "📅 Auto-Schedule (6/Day After 9AM IST ⭐)", callback_data: `pub:${id}:auto_sched` }],
+      [{ text: "📅 Auto-Schedule (agla khaali slot ⭐)", callback_data: `pub:${id}:auto_sched` }],
       [{ text: "⏱️ Sab Par (YT 25m Auto-Public + FB + IG ⭐)", callback_data: `pub:${id}:all_sched` }],
       [{ text: "🚀 Sab Par Instant PUBLIC (YT + FB + IG)", callback_data: `pub:${id}:all_pub` }],
       [{ text: "⏱️ YT 25m Auto-Public", callback_data: `pub:${id}:yt_sched` }, { text: "🔒 YT Unlisted", callback_data: `pub:${id}:yt` }],
@@ -2969,17 +2991,18 @@ async function handlePlannerCommand(env, chatId, rawText) {
 
   const apCur = await readGhJson(env, AUTOPILOT_6DAY_PATH, { enabled: true, date: "", done_slots: [], part_counts: {} });
   const apSt = apCur.data || { enabled: true };
+  const ap2s = (await ap2Read(env)).ap;
   const rqCur = await readGhJson(env, RENDER_QUEUE_PATH, []);
   const rqLen = Array.isArray(rqCur.data) ? rqCur.data.length : 0;
   lines.push(
     "",
-    `🤖 6/Day Auto-Pilot (9:30 AM – 9:30 PM IST): ${apSt.enabled ? "✅ ON" : "⏸️ OFF"} | Aaj ready: ${(apSt.done_slots || []).length}/6`,
+    `🤖 Auto-Pilot v2 (3/din, approval ke saath): ${ap2s.enabled ? "✅ ON" : "⏸️ OFF"} — /autopilot • /timing`,
     `⏳ Sequential Queue: ${rqLen} waiting (Strict 1-at-a-time ✓)`,
     `🏆 Viral Sub-Type Winner (20d): ${apSt.viral_winner || "Auto-testing (crime/animals/science)"}`
   );
   const kb = {
     inline_keyboard: [
-      [{ text: apSt.enabled ? "⏸️ 6/Day Auto-Pilot BAND Karo" : "✅ 6/Day Auto-Pilot CHALU Karo", callback_data: "pl:auto6" }],
+      [{ text: ap2s.enabled ? "⏸️ Auto-Pilot (3/din) BAND Karo" : "✅ Auto-Pilot (3/din) CHALU Karo", callback_data: "pl:auto6" }],
       [{ text: "⚡ Abhi 1 Auto Video Banao", callback_data: "pl:run1" }, { text: "🔄 Sync 20-Day YT Views", callback_data: "pl:sync20" }],
       [{ text: "🏆 Lock Facts/Science", callback_data: "pl:lock:facts" }, { text: "🔓 Auto Mode", callback_data: "pl:unlock" }],
     ],
@@ -3010,6 +3033,11 @@ async function handlePlannerCallback(env, cq) {
     return;
   }
   if (act === "auto6") {
+    const a2 = await ap2Read(env);
+    await handleAutopilotCommand(env, chatId, a2.ap.enabled ? "/autopilot off" : "/autopilot on");
+    return;
+  }
+  if (act === "auto6_old") {
     const cur = await readGhJson(env, AUTOPILOT_6DAY_PATH, { enabled: true, date: "", done_slots: [], part_counts: {} });
     const st = cur.data || { enabled: true, date: "", done_slots: [], part_counts: {} };
     st.enabled = !st.enabled;
@@ -3054,7 +3082,7 @@ async function runAutoPilotCron(env, cronExpr, overrideChatId = "") {
 // =========================================================================
 const SCHED_PUB_PATH = "seekha/publish_schedule.json";
 const IST_OFFSET_MS = 5.5 * 3600 * 1000;
-const DAILY_SLOTS_IST = [
+let DAILY_SLOTS_IST = [
   { h: 9,  m: 30, label: "9:30 AM IST",  kind: "fact",  cat: "facts" },
   { h: 12, m: 0,  label: "12:00 PM IST", kind: "viral", cat: "crime" },
   { h: 14, m: 30, label: "2:30 PM IST",  kind: "fact",  cat: "business" },
@@ -3108,6 +3136,10 @@ async function scheduleVideoAuto(env, chatId, msgId, id) {
     if (msgId) await tgApi(env, "editMessageText", { chat_id: chatId, message_id: msgId, text: `📅 Ye video pehle se scheduled hai!\n⏰ ${already.slot_ist}\n🎬 ${String(item.title || "").slice(0, 75)}` });
     return;
   }
+  try {                                          // v6.3: manual Auto-Schedule bhi wahi 3 (seekhe hue) slot
+    const a2 = (await ap2Read(env)).ap;
+    DAILY_SLOTS_IST = (a2.slots || AP2_DEFAULT_SLOTS).map(x => ({ h: x.h, m: x.m, label: ap2Label(x.h, x.m) }));
+  } catch (e) {}
   const slot = findNextFreeIstSlot(pending, Date.now());
   const entry = {
     id: item.id,
@@ -3137,7 +3169,7 @@ async function scheduleVideoAuto(env, chatId, msgId, id) {
     `🎬 ${entry.title}\n` +
     `⏰ Publish Time: ${slot.slot_ist}\n` +
     `📣 Platforms: ${plats}\n\n` +
-    `(Roz 6 best slots: 9:30 AM • 12:00 PM • 2:30 PM • 5:00 PM • 7:30 PM • 9:30 PM IST — poora schedule dekhne ke liye /schedule dabaein.)`;
+    `(Roz ke 3 slot /timing me dikhte hain — poora schedule: /schedule)`;
   if (msgId) await tgApi(env, "editMessageText", { chat_id: chatId, message_id: msgId, text: txt });
   else await tgReply(env.TG_TOKEN, chatId, txt, true);
 }
@@ -3147,7 +3179,7 @@ async function showScheduleQueue(env, chatId) {
   const queue = Array.isArray(qCur.data) ? qCur.data : [];
   const pending = queue.filter(x => x && x.status === "pending").sort((a, b) => Number(a.slot_utc_ms) - Number(b.slot_utc_ms));
   if (!pending.length) {
-    await tgReply(env.TG_TOKEN, chatId, "📅 Abhi koi video schedule queue mein nahi hai.\n\nKisi bhi ready video par '📅 Auto-Schedule (6/Day After 9AM IST ⭐)' dabaein — roz 9:30 AM, 12:00 PM, 2:30 PM, 5:00 PM, 7:30 PM aur 9:30 PM IST par apne aap publish hoti jayegi!", true);
+    await tgReply(env.TG_TOKEN, chatId, "📅 Abhi koi video schedule queue mein nahi hai.\n\nKisi bhi ready video par '📅 Auto-Schedule (agla khaali slot ⭐)' dabaein — roz 9:30 AM, 12:00 PM, 2:30 PM, 5:00 PM, 7:30 PM aur 9:30 PM IST par apne aap publish hoti jayegi!", true);
     return;
   }
   const lines = [`📅 Scheduled Videos Queue (${pending.length} pending — 3/Day IST):`, ""];
@@ -3183,37 +3215,52 @@ async function runScheduledPublishes(env) {
     const qCur = await readGhJson(env, SCHED_PUB_PATH, []);
     const queue = Array.isArray(qCur.data) ? qCur.data : [];
     const nowMs = Date.now();
-    const dueIdx = queue.findIndex(x => x && x.status === "pending" && Number(x.slot_utc_ms || 0) <= nowMs + 2 * 60 * 1000);
-    if (dueIdx < 0) return;
-    const item = queue[dueIdx];
-    const isLong = String(item.mode || "SHORT").toUpperCase() === "LONG";
-    let ytVideoUrl = item.video_url
-      ? (item.tg_file_id ? `${item.video_url}#vg_tg=${item.tg_file_id}` : item.video_url)
-      : (item.tg_file_id ? `tgfile://${item.tg_file_id}` : "");
-    if (item.cover_tg_file_id) ytVideoUrl += `#vg_th_tg=${item.cover_tg_file_id}`;
-    if (item.cover_url) ytVideoUrl += `#vg_th_url=${encodeURIComponent(item.cover_url)}`;
+    // v6.3: SAARE due items (pehle har 15-min cron me sirf 1)
+    // pehle sab due ko "done" likh do (taaki timeout/dobara cron pe 2 baar publish na ho), phir publish
+    const dueList = [];
+    for (let k = 0; k < queue.length; k++) {
+      const x = queue[k];
+      if (x && x.status === "pending" && Number(x.slot_utc_ms || 0) <= nowMs + 2 * 60 * 1000) {
+        dueList.push({ ...x });
+        queue[k] = { ...x, status: "done", done_at: Date.now() };
+      }
+    }
+    if (!dueList.length) return;
+    await writeGhJson(env, SCHED_PUB_PATH, queue, qCur.sha, `publishing ${dueList.length} scheduled item(s)`);
+    for (const item of dueList) {
+      const isLong = String(item.mode || "SHORT").toUpperCase() === "LONG";
+      let ytVideoUrl = item.video_url
+        ? (item.tg_file_id ? `${item.video_url}#vg_tg=${item.tg_file_id}` : item.video_url)
+        : (item.tg_file_id ? `tgfile://${item.tg_file_id}` : "");
+      if (item.cover_tg_file_id) ytVideoUrl += `#vg_th_tg=${item.cover_tg_file_id}`;
+      if (item.cover_url) ytVideoUrl += `#vg_th_url=${encodeURIComponent(item.cover_url)}`;
 
-    const ytTask = dispatchGH(env, "publish_video.yml", {
-      video_url: ytVideoUrl, title: item.title, description: item.description,
-      tags: item.tags, mode: item.mode, category: item.category, privacy: "scheduled",
-    });
-    const fbTask = publishFacebookPage(env, item);
-    const igTask = !isLong ? publishInstagramReelAndStory(env, item) : Promise.resolve({ ok: true, msg: "ℹ️ Long video: IG skip" });
-    const [ytOk, fbRes, igRes] = await Promise.all([ytTask, fbTask, igTask]);
+      const ytTask = dispatchGH(env, "publish_video.yml", {
+        video_url: ytVideoUrl, title: item.title, description: item.description,
+        tags: item.tags, mode: item.mode, category: item.category, privacy: "scheduled",
+      });
+      const fbTask = publishFacebookPage(env, item);
+      const igTask = !isLong ? publishInstagramReelAndStory(env, item) : Promise.resolve({ ok: true, msg: "ℹ️ Long video: IG skip" });
+      const [ytOk, fbRes, igRes] = await Promise.all([ytTask, fbTask, igTask]);
 
-    queue[dueIdx] = { ...item, status: "done", done_at: Date.now() };
-    await writeGhJson(env, SCHED_PUB_PATH, queue, qCur.sha, `published scheduled ${item.id}`);
+      if (item.ap_slot) {
+        try {
+          const a2 = await ap2Read(env);
+          if (a2.ap.day && a2.ap.day[item.ap_slot]) { a2.ap.day[item.ap_slot].status = "published"; await ap2Write(env, a2.ap, a2.sha, `autopilot published ${item.ap_slot}`); }
+        } catch (e) {}
+      }
 
-    const chatId = String(env.ALLOWED_CHAT_ID || env.TG_CHAT_ID || "").trim();
-    if (chatId) {
-      const msg =
-        `⏰ Scheduled Auto-Publish Triggered!\n` +
-        `🎬 ${item.title}\n` +
-        `🗓️ Slot: ${item.slot_ist}\n` +
-        `▶️ YouTube: ${ytOk ? "25m Auto-Public shuru ✓" : "fail"}\n` +
-        `${fbRes ? fbRes.msg : ""}\n` +
-        `${igRes ? igRes.msg : ""}`.trim();
-      await tgReply(env.TG_TOKEN, chatId, msg, true);
+      const chatId = String(env.ALLOWED_CHAT_ID || env.TG_CHAT_ID || "").trim();
+      if (chatId) {
+        const msg =
+          `⏰ Scheduled Auto-Publish Triggered!\n` +
+          `🎬 ${item.title}\n` +
+          `🗓️ Slot: ${item.slot_ist}\n` +
+          `▶️ YouTube: ${ytOk ? "25m Auto-Public shuru ✓" : "fail"}\n` +
+          `${fbRes ? fbRes.msg : ""}\n` +
+          `${igRes ? igRes.msg : ""}`.trim();
+        await tgReply(env.TG_TOKEN, chatId, msg, true);
+      }
     }
   } catch (e) {
     console.log("runScheduledPublishes err:", e);
@@ -3742,5 +3789,397 @@ async function runDaily6AutoPilot(env, cronExpr = "") {
     }
   } catch (e) {
     console.log("runDaily6AutoPilot err:", e);
+  }
+}
+
+// ============================================================================
+// v6.3 AUTO-PILOT v2 – 3 video/din + aapki approval + apne views se best timing
+//   - Har slot se ~60 min pehle render shuru -> video ready hote hi card: ✅ Publish / 🔄 Doosra / ⏭ Skip
+//   - Jawab na mile to INTEZAAR (kabhi apne aap publish nahi) + har ghante reminder (din me max 3)
+//   - Timing brain: channel ki uploads (playlistItems = 1 unit) + views (videos.list = 1 unit) ->
+//     jis ghante pe sabse zyada views, slot wahan khisakta hai. /timing se dekho, /ytchannel @handle se jodo.
+// ============================================================================
+const AP2_PATH = "seekha/autopilot_v2.json";
+const AP2_DEFAULT_SLOTS = [
+  { h: 12, m: 30, kind: "fact", cat: "facts" },
+  { h: 18, m: 30, kind: "fact", cat: "science" },
+  { h: 21, m: 0,  kind: "fact", cat: "tech" },
+];
+const AP2_EXPLORE_MIN = [0, -90, 90];        // naye ghante bhi aazmao (data aane tak)
+
+function ap2Default() {
+  return { enabled: false, slots: AP2_DEFAULT_SLOTS.map(s => ({ ...s })), date: "", day: {}, reminders_today: 0,
+           yt_channel: "", timing: {}, timing_day: "", history: [], minutes_warn_day: "", mix_viral: false };
+}
+
+function ap2Label(h, m) {
+  const hh = ((h + 11) % 12) + 1;
+  return `${hh}:${String(m).padStart(2, "0")} ${h < 12 ? "AM" : "PM"} IST`;
+}
+
+function ap2IstNow(nowMs = Date.now()) {
+  const ist = new Date(nowMs + IST_OFFSET_MS);
+  return { ist, today: ist.toISOString().slice(0, 10), nowMin: ist.getUTCHours() * 60 + ist.getUTCMinutes() };
+}
+
+// aaj ke slots (exploration ke saath: har din ek slot ±90 min khiskta hai jab tak timing data kam ho)
+function ap2TodaySlots(ap, today) {
+  const base = (Array.isArray(ap.slots) && ap.slots.length ? ap.slots : AP2_DEFAULT_SLOTS).slice(0, 3);
+  const samples = Object.values(ap.timing || {}).reduce((a, t) => a + Number((t && t.n) || 0), 0);
+  const dayNum = Math.floor(Date.parse(today + "T00:00:00Z") / 86400000);
+  const baseMins = base.map(s => s.h * 60 + s.m);
+  return base.map((s, idx) => {
+    let mins = baseMins[idx];
+    if (samples < 30 && idx === dayNum % 3) {
+      const off = AP2_EXPLORE_MIN[Math.floor(dayNum / 3) % 3];
+      for (const o of [off, -off]) {                 // padosi slot se 2 ghante ki doori rahe
+        const t = Math.max(9 * 60, Math.min(22 * 60 + 30, baseMins[idx] + o));
+        if (baseMins.every((b, k) => k === idx || Math.abs(b - t) >= 120)) { mins = t; break; }
+      }
+    }
+    mins = Math.max(9 * 60, Math.min(22 * 60 + 30, mins));
+    const h = Math.floor(mins / 60), m = mins % 60;
+    const kind = (ap.mix_viral && idx === 1) ? "viral" : (s.kind || "fact");
+    return { idx, h, m, label: ap2Label(h, m), kind, cat: kind === "viral" ? "crime" : (s.cat || "facts") };
+  });
+}
+
+function ap2SlotUtcMs(today, h, m) {
+  const [Y, M, D] = today.split("-").map(Number);
+  return Date.UTC(Y, M - 1, D, h, m, 0, 0) - IST_OFFSET_MS;
+}
+
+async function ap2Read(env) {
+  const cur = await readGhJson(env, AP2_PATH, ap2Default());
+  const ap = Object.assign(ap2Default(), cur.data || {});
+  return { ap, sha: cur.sha };
+}
+
+async function ap2Write(env, ap, sha, msg) {
+  let ok = await writeGhJson(env, AP2_PATH, ap, sha, msg);
+  if (!ok) {                                   // sha purana (kisi aur ne likha) -> taaza padh ke dobara
+    const fresh = await readGhJson(env, AP2_PATH, ap2Default());
+    ok = await writeGhJson(env, AP2_PATH, ap, fresh.sha, msg + " (retry)");
+  }
+  return ok;
+}
+
+function ap2CardKb(id) {
+  return { inline_keyboard: [
+    [{ text: "✅ Publish karo (slot time pe)", callback_data: `ap:ok:${id}` }],
+    [{ text: "🔄 Doosra banao", callback_data: `ap:re:${id}` }, { text: "⏭ Skip", callback_data: `ap:sk:${id}` }],
+    [{ text: "📋 Poora publish menu", callback_data: `pub:${id}:card` }],
+  ] };
+}
+
+// registerPublishCard se: kya ye video kisi autopilot slot ki hai? -> haan to approval card
+async function ap2AttachVideo(env, chatId, id, item) {
+  try {
+    const { ap, sha } = await ap2Read(env);
+    const { today } = ap2IstNow();
+    if (ap.date !== today || !ap.day) return false;
+    const now = Date.now();
+    let best = null;
+    for (const [lab, st] of Object.entries(ap.day)) {
+      if (!st || st.status !== "rendering" || now - Number(st.started_ms || 0) > 4 * 3600e3) continue;
+      const catOk = String(item.category || "").toLowerCase() === String(st.cat || "").toLowerCase();
+      const score = (catOk ? 0 : 1e13) + Number(st.started_ms || 0);
+      if (!best || score < best.score) best = { lab, st, score };
+    }
+    if (!best) return false;
+    best.st.status = "ready"; best.st.pub_id = id; best.st.ready_ms = now; best.st.reminded = 0;
+    ap.history = [{ title: String(item.title || "").slice(0, 90), cat: item.category || "", slot: best.lab, ts: now },
+                  ...(ap.history || [])].slice(0, 80);
+    await ap2Write(env, ap, sha, `autopilot: video ready for ${best.lab}`);
+    const slotMs = ap2SlotUtcMs(today, best.st.h, best.st.m);
+    const late = slotMs < now;
+    await tgApi(env, "sendMessage", {
+      chat_id: chatId,
+      text: (`🤖 Auto-Pilot video READY — slot ${best.lab}${best.st.tries ? ` (koshish #${best.st.tries + 1})` : ""}\n\n` +
+             `🎬 ${String(item.title || "").slice(0, 95)}\n📂 ${item.category || "-"}\n\n` +
+             (late ? "⏰ Slot ka time nikal chuka hai – ✅ dabate hi turant publish hogi." :
+                     "✅ dabao to slot ke time pe publish hogi. Kuch nahi dabaya to video INTEZAAR karegi (apne aap publish nahi).")).slice(0, 3900),
+      reply_markup: ap2CardKb(id),
+    });
+    return true;
+  } catch (e) {
+    console.log("ap2AttachVideo err:", e);
+    return false;
+  }
+}
+
+async function ap2FindByPub(ap, id) {
+  for (const [lab, st] of Object.entries(ap.day || {})) {
+    if (st && st.pub_id === id) return { lab, st };
+  }
+  return null;
+}
+
+async function handleAp2Callback(env, cq) {
+  const chatId = String(cq.message && cq.message.chat ? cq.message.chat.id : "");
+  const msgId = cq.message ? cq.message.message_id : null;
+  try {
+    await tgApi(env, "answerCallbackQuery", { callback_query_id: cq.id });
+    if (env.ALLOWED_CHAT_ID && chatId !== String(env.ALLOWED_CHAT_ID).trim()) return;
+    const [, act, id] = String(cq.data || "").split(":");
+    const { ap, sha } = await ap2Read(env);
+    const hit = await ap2FindByPub(ap, id);
+    const edit = async (t) => { if (msgId) await tgApi(env, "editMessageText", { chat_id: chatId, message_id: msgId, text: t.slice(0, 3900) }); };
+    if (!hit) { await edit("⚠️ Ye Auto-Pilot card purana ho gaya (din badal gaya). /republish se video mil jayegi."); return; }
+    const { lab, st } = hit;
+    if (act === "sk") {
+      st.status = "skipped";
+      await ap2Write(env, ap, sha, `autopilot skip ${lab}`);
+      await edit(`⏭ Slot ${lab} skip. Video /republish me saved hai.`);
+      return;
+    }
+    if (act === "re") {
+      st.status = "rendering"; st.pub_id = ""; st.tries = Number(st.tries || 0) + 1; st.started_ms = Date.now();
+      await ap2Write(env, ap, sha, `autopilot regen ${lab}`);
+      await edit(`🔄 Theek hai — slot ${lab} ke liye DOOSRI video ban rahi hai (~15 min). Ready hote hi naya card aayega.`);
+      const ok = await triggerSingleAutoPilotSlot(env, chatId, { label: lab, kind: st.kind || "fact", cat: st.cat || "facts" }, true);
+      if (!ok) {
+        const again = await ap2Read(env);
+        const s2 = (again.ap.day || {})[lab];
+        if (s2) { s2.status = "failed"; await ap2Write(env, again.ap, again.sha, `autopilot regen fail ${lab}`); }
+        await tgReply(env.TG_TOKEN, chatId, "⚠️ Naya topic abhi nahi mila. /planner → '⚡ Abhi 1 Auto Video Banao' se try karo.", false);
+      }
+      return;
+    }
+    if (act === "ok") {
+      const store = await readGhJson(env, PUB_PATH, {});
+      const item = store.data && store.data[id];
+      if (!item || (!item.video_url && !item.tg_file_id)) { await edit("⚠️ Video vault me nahi mili (sirf aakhri 10 saved rehti hain)."); return; }
+      const { today } = ap2IstNow();
+      const slotMs = Math.max(ap2SlotUtcMs(ap.date || today, st.h, st.m), Date.now() + 60 * 1000);
+      const qCur = await readGhJson(env, SCHED_PUB_PATH, []);
+      const queue = Array.isArray(qCur.data) ? qCur.data : [];
+      if (!queue.find(x => x && x.id === id && x.status === "pending")) {
+        queue.push({
+          id: item.id, title: String(item.title || "The Viral Gyaan").slice(0, 100), description: String(item.description || "").slice(0, 2000),
+          tags: item.tags || "", mode: item.mode || "SHORT", category: item.category || "general",
+          video_url: item.video_url || "", tg_file_id: item.tg_file_id || "", cover_tg_file_id: item.cover_tg_file_id || "",
+          cover_url: item.cover_url || "", story_tg_file_id: item.story_tg_file_id || "", story_url: item.story_url || "",
+          slot_utc_ms: slotMs, slot_ist: `Aaj — ${lab}`, status: "pending", queued_at: Date.now(), ap_slot: lab,
+        });
+        const keep = queue.filter(x => x && (x.status === "pending" || (Date.now() - Number(x.done_at || 0)) < 7 * 86400000));
+        await writeGhJson(env, SCHED_PUB_PATH, keep, qCur.sha, `autopilot approve ${lab}`);
+      }
+      st.status = "approved"; st.approved_ms = Date.now();
+      await ap2Write(env, ap, sha, `autopilot approved ${lab}`);
+      const mins = Math.max(0, Math.round((slotMs - Date.now()) / 60000));
+      await edit(`✅ Approved! "${String(item.title || "").slice(0, 70)}"\n⏰ ${mins <= 2 ? "Agle ~15 min me publish" : `${lab} pe publish (~${mins} min baad)`} — YouTube + FB${String(item.mode).toUpperCase() === "LONG" ? "" : " + IG"}.`);
+      return;
+    }
+  } catch (e) {
+    console.log("handleAp2Callback err:", e);
+  }
+}
+
+// ------------------------------------------------------------------ timing brain
+async function ap2ResolveChannel(env, arg) {
+  const key = env.YOUTUBE_KEY || env.YOUTUBE_API_KEY || "";
+  if (!key) return { err: "YOUTUBE_KEY Cloudflare me set nahi hai." };
+  let a = String(arg || "").trim();
+  const m = a.match(/(UC[\w-]{20,})/);
+  if (m) return { id: m[1] };
+  a = a.replace(/^https?:\/\/(www\.)?youtube\.com\//i, "").replace(/^@?/, "@").split(/[/?#\s]/)[0];
+  const r = await fetch(`https://www.googleapis.com/youtube/v3/channels?part=id,snippet&forHandle=${encodeURIComponent(a)}&key=${encodeURIComponent(key)}`);
+  if (!r.ok) return { err: `YouTube API HTTP ${r.status}` };
+  const j = await r.json();
+  const it = (j.items || [])[0];
+  return it ? { id: it.id, name: (it.snippet || {}).title || "" } : { err: `Channel ${a} nahi mila.` };
+}
+
+async function ap2SyncTiming(env, ap) {
+  const key = env.YOUTUBE_KEY || env.YOUTUBE_API_KEY || "";
+  if (!key || !ap.yt_channel) return "";
+  const pl = "UU" + ap.yt_channel.slice(2);
+  const r = await fetch(`https://www.googleapis.com/youtube/v3/playlistItems?part=contentDetails&maxResults=50&playlistId=${pl}&key=${encodeURIComponent(key)}`);
+  if (!r.ok) return `⚠️ timing sync: playlist HTTP ${r.status}`;
+  const ids = ((await r.json()).items || []).map(x => x.contentDetails && x.contentDetails.videoId).filter(Boolean);
+  if (!ids.length) return "";
+  const v = await fetch(`https://www.googleapis.com/youtube/v3/videos?part=statistics,snippet&id=${ids.join(",")}&key=${encodeURIComponent(key)}`);
+  if (!v.ok) return `⚠️ timing sync: videos HTTP ${v.status}`;
+  const vids = (await v.json()).items || [];
+  const now = Date.now();
+  const byHour = {};
+  const rows = [];
+  for (const x of vids) {
+    const pub = Date.parse((x.snippet || {}).publishedAt || "");
+    if (!pub || now - pub < 48 * 3600e3 || now - pub > 30 * 86400e3) continue;   // 48 ghante se purani, 30 din tak
+    const views = Number((x.statistics || {}).viewCount || 0);
+    const hr = new Date(pub + IST_OFFSET_MS).getUTCHours();
+    (byHour[hr] = byHour[hr] || []).push(views);
+    rows.push({ title: (x.snippet || {}).title || "", views, ts: pub, id: x.id });
+  }
+  const timing = {};
+  for (const [hr, arr] of Object.entries(byHour)) {
+    const s = [...arr].sort((a, b) => a - b);
+    timing[hr] = { n: s.length, median: s[Math.floor(s.length / 2)] };
+  }
+  ap.timing = timing;
+  // 3 sabse achhe ghante (kam se kam 3 video wale), 3 ghante ki doori; baaki purane slot hi
+  const good = Object.entries(timing).filter(([, t]) => t.n >= 3)
+    .map(([h, t]) => ({ h: Number(h), med: t.median })).filter(x => x.h >= 9 && x.h <= 22).sort((a, b) => b.med - a.med);
+  const pick = [];
+  for (const g of good) {
+    if (pick.every(p => Math.abs(p - g.h) >= 3)) pick.push(g.h);
+    if (pick.length >= 3) break;
+  }
+  if (pick.length) {
+    const cur = (ap.slots || AP2_DEFAULT_SLOTS).map(s => ({ ...s }));
+    const newSlots = [...pick.map(h => ({ h, m: 0 }))];
+    for (const s of cur) {
+      if (newSlots.length >= 3) break;
+      if (newSlots.every(n => Math.abs(n.h - s.h) >= 3)) newSlots.push({ h: s.h, m: s.m });
+    }
+    newSlots.sort((a, b) => a.h * 60 + a.m - (b.h * 60 + b.m));
+    ap.slots = newSlots.slice(0, 3).map((s, i) => ({ ...s, kind: (cur[i] || {}).kind || "fact", cat: (cur[i] || {}).cat || "facts" }));
+  }
+  // winner brain ko bhi asli views (title se category milao)
+  try {
+    const pCur = await readGhJson(env, PLANNER_PATH, { entries: [], manualLock: "" });
+    const pData = pCur.data || { entries: [], manualLock: "" };
+    const hist = ap.history || [];
+    let added = 0;
+    for (const row of rows) {
+      const h = hist.find(x => x.title && row.title && (row.title.startsWith(x.title.slice(0, 40)) || x.title.startsWith(row.title.slice(0, 40))));
+      if (!h || !h.cat) continue;
+      pData.entries = (pData.entries || []).filter(e => e.yt_video_id !== row.id);
+      pData.entries.push({ cat: String(h.cat).toLowerCase(), platform: "yt_short", views: row.views, ts: row.ts, yt_video_id: row.id });
+      added++;
+    }
+    if (added) {
+      pData.entries = pData.entries.slice(-150);
+      await writeGhJson(env, PLANNER_PATH, pData, pCur.sha, "autopilot v2: real youtube views");
+    }
+  } catch (e) {}
+  return "";
+}
+
+async function ap2TimingText(env) {
+  const { ap } = await ap2Read(env);
+  const { today } = ap2IstNow();
+  const lines = [`⏰ Auto-Pilot Timing (${ap.enabled ? "✅ ON" : "⏸ OFF"})`, ""];
+  lines.push("Aaj ke slot: " + ap2TodaySlots(ap, today).map(s => s.label).join(" • "));
+  if (!ap.yt_channel) {
+    lines.push("", "📺 Channel abhi juda nahi. Bhejo: /ytchannel @aapka_handle  (ya UC... channel id)");
+  }
+  const t = Object.entries(ap.timing || {}).sort((a, b) => Number(a[0]) - Number(b[0]));
+  if (t.length) {
+    lines.push("", "Ghanta → videos → median views (48 ghante+ purani):");
+    for (const [h, x] of t) lines.push(`${ap2Label(Number(h), 0).replace(":00", "")}: ${x.n} video • ${fmtViews(x.median)} views${x.n < 3 ? " (data kam)" : ""}`);
+  } else {
+    lines.push("", "Abhi views ka data nahi hai — 2-3 hafte publish ke baad tool khud best ghante chunega.");
+  }
+  return lines.join("\n");
+}
+
+async function handleAutopilotCommand(env, chatId, text) {
+  const arg = String(text || "").replace(/.*\/autopilot/i, "").trim().toLowerCase();
+  const { ap, sha } = await ap2Read(env);
+  if (arg === "on" || arg === "off") {
+    ap.enabled = arg === "on";
+    await ap2Write(env, ap, sha, `autopilot ${arg}`);
+    const sl = ap2TodaySlots(ap, ap2IstNow().today).map(s => s.label).join(" • ");
+    await tgReply(env.TG_TOKEN, chatId, ap.enabled
+      ? `✅ Auto-Pilot CHALU (3 video/din): ${sl}\nHar slot se ~1 ghanta pehle video banegi, ~30 min pehle card aayega. Aapke ✅ ke bina kuch publish nahi hoga.`
+      : "⏸ Auto-Pilot BAND.", true);
+    return;
+  }
+  if (arg === "mix" || arg === "viral") {
+    ap.mix_viral = !ap.mix_viral;
+    await ap2Write(env, ap, sha, "autopilot mix toggle");
+    await tgReply(env.TG_TOKEN, chatId, ap.mix_viral
+      ? "🎬 Beech wala slot ab Viral Clip hoga. (Dhyan: dusre ki clip pe copyright/reused-content ka khatra rehta hai.)"
+      : "📚 Teeno slot ab Fact video.", true);
+    return;
+  }
+  const { today } = ap2IstNow();
+  const lines = [`🤖 Auto-Pilot v2: ${ap.enabled ? "✅ ON" : "⏸ OFF"} (3 video/din, aapki approval ke saath)`, ""];
+  for (const s of ap2TodaySlots(ap, today)) {
+    const st = (ap.date === today && ap.day && ap.day[s.label]) || null;
+    const stTxt = !st ? "⏳ baad me" : ({ rendering: "🎞 ban rahi", ready: "📩 aapke jawab ka intezaar", approved: "✅ approved",
+      published: "🚀 publish", skipped: "⏭ skip", failed: "⚠️ nahi bani" }[st.status] || st.status);
+    lines.push(`${s.label} (${s.kind === "viral" ? "viral clip" : "fact"}): ${stTxt}`);
+  }
+  lines.push("", "/autopilot on | off • /autopilot mix (beech me viral clip) • /timing • /ytchannel @handle");
+  await tgReply(env.TG_TOKEN, chatId, lines.join("\n"), true);
+}
+
+async function handleYtChannelCommand(env, chatId, text) {
+  const arg = String(text || "").replace(/.*\/ytchannel/i, "").trim();
+  if (!arg) { await tgReply(env.TG_TOKEN, chatId, "Aise bhejo: /ytchannel @TheViralGyaan  (apna asli handle)", true); return; }
+  const res = await ap2ResolveChannel(env, arg);
+  if (res.err) { await tgReply(env.TG_TOKEN, chatId, `⚠️ ${res.err}`, true); return; }
+  const { ap, sha } = await ap2Read(env);
+  ap.yt_channel = res.id; ap.timing_day = "";
+  await ap2Write(env, ap, sha, "autopilot: yt channel set");
+  await tgReply(env.TG_TOKEN, chatId, `✅ Channel juda: ${res.name || res.id}\nAb roz subah views padh ke best timing seekhega. /timing se dekho.`, true);
+}
+
+// ------------------------------------------------------------------ cron (har 15 min)
+async function runAutoPilotV2(env) {
+  try {
+    const chatId = String(env.ALLOWED_CHAT_ID || env.TG_CHAT_ID || "").trim();
+    if (!chatId || !env.TG_TOKEN || !env.GH_TOKEN) return;
+    const { ap, sha } = await ap2Read(env);
+    const { today, nowMin } = ap2IstNow();
+    let dirty = false;
+    // roz subah 8 baje: timing seekho
+    if (ap.yt_channel && ap.timing_day !== today && nowMin >= 8 * 60) {
+      await ap2SyncTiming(env, ap);
+      ap.timing_day = today; dirty = true;
+    }
+    if (!ap.enabled) { if (dirty) await ap2Write(env, ap, sha, "autopilot timing sync"); return; }
+    if (ap.date !== today) { ap.date = today; ap.day = {}; ap.reminders_today = 0; dirty = true; }
+    // minute guard (din me ek baar)
+    if (ap.minutes_warn_day !== today && nowMin >= 9 * 60) {
+      ap.minutes_warn_day = today; dirty = true;
+      try {
+        const used = await monthMinutes(env);
+        if (used !== null && 2000 - used < 300) {
+          await tgReply(env.TG_TOKEN, chatId, `⚠️ GitHub ke sirf ~${Math.max(0, 2000 - used)} minute bache hain is mahine. ` +
+            (2000 - used < 100 ? "Auto-Pilot ruk gaya (/autopilot on se phir chalu)." : "Kam 'Doosra banao' dabana."), true);
+          if (2000 - used < 100) { ap.enabled = false; await ap2Write(env, ap, sha, "autopilot paused: minutes"); return; }
+        }
+      } catch (e) {}
+    }
+    const nowMs = Date.now();
+    let triggered = false;
+    for (const s of ap2TodaySlots(ap, today)) {
+      const st = ap.day[s.label];
+      const lead = s.h * 60 + s.m - nowMin;
+      if (!st && !triggered && lead <= 60 && lead >= -45) {
+        ap.day[s.label] = { status: "rendering", started_ms: nowMs, h: s.h, m: s.m, kind: s.kind, cat: s.cat, tries: 0 };
+        dirty = true; triggered = true;          // ek cron me ek hi render (queue bhi sequential hai)
+        await ap2Write(env, ap, sha, `autopilot start ${s.label}`);
+        const ok = await triggerSingleAutoPilotSlot(env, chatId, { label: s.label, kind: s.kind, cat: s.cat }, false);
+        const again = await ap2Read(env);
+        if (!ok && again.ap.day && again.ap.day[s.label]) {
+          again.ap.day[s.label].status = "failed";
+          await ap2Write(env, again.ap, again.sha, `autopilot fail ${s.label}`);
+          await tgReply(env.TG_TOKEN, chatId, `⚠️ Auto-Pilot ${s.label}: topic/render shuru nahi ho paya. /planner se manual try karo.`, false);
+        }
+        return;                                  // state dobara likhi ja chuki
+      }
+      if (st && st.status === "rendering" && nowMs - Number(st.started_ms || 0) > 100 * 60e3 && !st.late_warned) {
+        st.late_warned = true; dirty = true;
+        await tgReply(env.TG_TOKEN, chatId, `⏳ ${s.label} wali video 100 min se ban rahi hai — /status se dekho (queue me ho sakti hai).`, false);
+      }
+      if (st && st.status === "ready" && ap.reminders_today < 3) {
+        const slotMs = ap2SlotUtcMs(today, s.h, s.m);
+        const lastR = Number(st.reminded_ms || 0);
+        if (nowMs >= slotMs && (!lastR || nowMs - lastR >= 60 * 60e3)) {
+          st.reminded_ms = nowMs; ap.reminders_today = Number(ap.reminders_today || 0) + 1; dirty = true;
+          await tgApi(env, "sendMessage", { chat_id: chatId,
+            text: `🔔 Yaad dila raha hoon: ${s.label} wali video aapke jawab ka intezaar kar rahi hai.`, reply_markup: ap2CardKb(st.pub_id) });
+        }
+      }
+    }
+    if (dirty) await ap2Write(env, ap, sha, "autopilot tick");
+  } catch (e) {
+    console.log("runAutoPilotV2 err:", e);
   }
 }

@@ -812,12 +812,17 @@ def improve(i, found, eng, line, keys, need, lock=None, film=None, shot=None):
             # is hisse ke liye ek bhi achha nahi -> sabse kam-bura (sirf tab; warna achhi clip ka alag hissa chalega)
             order = [c for c in vids if c["_score"] < ON["min"]] + [c for c in imgs if c["_score"] < ON["min"]]
         # v3.80 AI VISION JUDGE: verify top 3 candidates with free Groq/Gemini vision before downloading
-        if order and len(order) >= 2:
+        try:                                       # v6.3: Director chalu -> wahi har clip jaanchta hai (Gemini quota double na ho)
+            import director as _dvj
+            _dir_on = bool(_dvj.STATE.get("on"))
+        except Exception:
+            _dir_on = False
+        if order and len(order) >= 2 and not _dir_on:
             try:
                 import vision_judge as _vj, visual_brain as _vb_vj
                 _ms = (_vb_vj.PLAN.get(i) or {}).get("must_show") or _kw(parts[pi], main) or full_kw
                 _em = _vb_vj.emotion_for(i)
-                order = _vj.judge(order, _thumb_bytes, line or eng, _ms, avoid=avoid, emotion=_em, keys=keys)
+                order = _vj.judge(order, sources._thumb_bytes, line or eng, _ms, avoid=avoid, emotion=_em, keys=keys)
             except Exception:
                 pass
         got = None

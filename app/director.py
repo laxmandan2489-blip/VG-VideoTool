@@ -27,7 +27,7 @@ from common import log
 PASS = 7.0          # is se upar = beat sahi (Gemini 0-10)
 MIN_USE = 6.0       # v5.3: is se kam number wala stock KABHI nahi lagta (pehle AI na bane to 3/10 bhi lag jaata tha)
 CLIP_MAX = 5.5      # v5.3: CLIP (kamzor aankh) akela kisi visual ko PASS nahi kara sakta
-AI_CAP = {"short": 12, "long": 26}   # v5.3: ek video me max AI photo (Cloudflare ki roz ki free limit bachao)
+AI_CAP = {"short": 5, "long": 10}    # v6.3: ASLI pehle – AI sirf aakhri raasta (pehle 12/26)
 EXPLAIN_CAP = {"short": 2, "long": 4}
 AI_OK = 6.0         # AI photo is se kam -> ek baar dobara
 VIDEO_BONUS = 1.1   # barabar ho to chalti video, photo se pehle
@@ -35,7 +35,10 @@ STATE = {"on": False, "beats": {}, "lock": {}, "report": {}, "judge": "none", "p
 _LOCK = threading.Lock()
 
 SKIP_SRC = ("aapki footage", "aapka link", "chehra", "ai explainer", "blender", "film trailer", "my_clips")
-CARD_SRC = ("map", "news card", "tweet card")      # v5.1: poori line ka card nahi – sirf pehla beat, baaki asli footage
+CARD_SRC = ("map", "news card", "tweet card")
+NEWS_RE = re.compile(r"(रिपोर्ट|खबर|ख़बर|अखबार|अख़बार|कोर्ट|अदालत|सुप्रीम|सरकार|घोषणा|ऐलान|ब्रेकिंग|फैसला|फ़ैसला|आदेश|"
+                     r"मंत्रालय|पुलिस ने|के मुताबिक|के अनुसार|सर्वे|रिसर्च|स्टडी|अध्ययन|दावा|report|news|court|"
+                     r"government|announced|ruling|verdict|survey|study|according to|official)", re.I)      # v5.1: poori line ka card nahi – sirf pehla beat, baaki asli footage
 
 
 # ------------------------------------------------------------------ helpers
@@ -43,7 +46,7 @@ def _s(x, n=300):
     return re.sub(r"\s+", " ", str(x or "")).strip()[:n]
 
 
-def _ask_json(key, parts, temperature=0.2, timeout=25):
+def _ask_json(key, parts, temperature=0.2, timeout=90):
     try:
         from ai import ask_json
         return ask_json(key, parts, temperature=temperature, timeout=timeout)
@@ -226,7 +229,7 @@ def plan(sents, eng, spans, keys, main="", long_mode=False, chunk=8):
             for _try in range(2):
                 if data or not key:
                     break
-                data = _ask_json(key, [_pp], temperature=0.35, timeout=25)
+                data = _ask_json(key, [_pp], temperature=0.35, timeout=90)   # v6.3: 25s me 8 line ka plan aksar poora nahi hota tha
                 if isinstance(data, dict) and isinstance(data.get("lines"), list):
                     STATE["planner"] = "gemini/backup"
                     break
@@ -355,15 +358,23 @@ def _jpg(im):
 
 
 # ------------------------------------------------------------------ 2) judge (Gemini Vision, sab ke sab)
+_WIKI_HINT = {}
+
+
 def _wiki_face_hint(name):
-    """v5.4: Free Wikipedia summary check for real named person verification."""
+    """v5.4: Free Wikipedia summary check for real named person verification. v6.3: cache (har row pe network nahi)."""
+    k = str(name or "").strip().lower()
+    if k in _WIKI_HINT:
+        return _WIKI_HINT[k]
+    _WIKI_HINT[k] = ""
     try:
         import requests, urllib.parse
         u = "https://en.wikipedia.org/api/rest_v1/page/summary/" + urllib.parse.quote(str(name).strip().replace(" ", "_"))
         r = requests.get(u, timeout=4, headers={"User-Agent": "VG-VideoTool/5.4"})
         if r.status_code == 200:
             d = r.json()
-            return (d.get("description") or "")[:90]
+            _WIKI_HINT[k] = (d.get("description") or "")[:90]
+            return _WIKI_HINT[k]
     except Exception:
         pass
     return ""
@@ -438,10 +449,14 @@ def _judge_gemini(key, rows):
         parts += [_row_text(n, row), {"jpg": _jpg(row[4])}]
     try:
         from ai import _ask_gemini, parse_json        # sirf Gemini (backup Groq 5 photo se zyada nahi le sakta)
-        txt = _ask_gemini(key, parts, True, False, 0.1, 25, 1, 35)
+        txt = _ask_gemini(key, parts, True, False, 0.1, 60, 2, 120)
         if not txt:
-            STATE["gemini_dead"] = True
+            # v6.3: ek baar ki hichki pe poori video ke liye band nahi – 2 baar lagatar fail tab band
+            STATE["gemini_fail"] = int(STATE.get("gemini_fail") or 0) + 1
+            if STATE["gemini_fail"] >= 2:
+                STATE["gemini_dead"] = True
             return {}
+        STATE["gemini_fail"] = 0
         return _parse_judge(parse_json(txt), rows)
     except Exception as e:
         log(f"   (director gemini judge: {str(e)[:90]})", show=False)
@@ -606,6 +621,12 @@ def judge_and_fill(found, sents, eng, keys, work, W, H, topic="", skip_lines=(),
         time_budget_s = 900   # v5.4.3: 15-min budget for 5-6 min Long videos (no 2nd-half cutoff!)
     user_ai = user_ai or {}
     STATE["judge"] = "none"; STATE["ai_fail"] = 0
+    STATE["gemini_fail"] = 0; STATE["gemini_dead"] = False
+    _st = style or {}
+    def _on(k, d="haan"):
+        return str(_st.get(k, d)).strip().lower() not in ("nahi", "no", "off", "0", "false", "band")
+    REAL_FIRST = _on("asli_pehle")        # v6.3: asli visual 6/10+ ho to AI nahi
+    STATE["face_rej"] = 0; STATE["beat_search"] = {}
     if topic and not STATE.get("topic"):
         STATE["topic"] = _s(topic, 80)
     vertical = H > W
@@ -619,6 +640,11 @@ def judge_and_fill(found, sents, eng, keys, work, W, H, topic="", skip_lines=(),
         if any(str(x.get("src", "")).lower().startswith(CARD_SRC) for x in its) and \
                 not any(str(x.get("src", "")).lower().startswith(SKIP_SRC) or x.get("face") for x in its):
             card = next(x for x in its if str(x.get("src", "")).lower().startswith(CARD_SRC))
+            if str(card.get("src", "")).lower().startswith("news") and not NEWS_RE.search(_line_text(sents[i])):
+                # v6.3: line me koi khabar/report/faisla nahi -> akhbaar wala card filler nahi (cyclone wali galti)
+                log(f"   📰 line {i + 1}: news card hataya (line khabar ki nahi) – asli footage khojenge", show=False)
+                found[i] = ([x for x in its if not str(x.get("src", "")).lower().startswith("news")], found[i][1])
+                continue
             cards[i] = dict(card, whole=False, ss=0.0, dir=True, vscore=None, vwhy="card", beat=0)
             found[i] = ([], found[i][1])
     if cards and search_fn is not None:
@@ -674,6 +700,30 @@ def judge_and_fill(found, sents, eng, keys, work, W, H, topic="", skip_lines=(),
                 log(f"   📚 Library: pichhli videos ki {len(got)} pass hui clips bhi muqable me")
     except Exception as _le:
         log(f"   (library skip: {str(_le)[:80]})", show=False)
+    # v6.3: HAR BEAT KI APNI ASLI KHOJ (Pixabay / Wikimedia / NASA / Archive) – judge ke saamne zyada asli maal
+    if _on("asli_khoj"):
+        try:
+            import beat_search as _bsr
+            _bl = {}
+            for i in range(len(found)):
+                if i in skip_lines or i in face_lines or i in cards or not STATE["beats"].get(i):
+                    continue
+                if any(x.get("face") or x.get("whole") or str(x.get("src", "")).lower().startswith(SKIP_SRC)
+                       for x in (found[i][0] or [])):
+                    continue
+                if i in user_ai and user_ai.get(i):
+                    continue                              # aapne "|| AI:" likha hai -> wahi
+                _bl[i] = STATE["beats"][i]
+            _have = [x.get("url") for i in range(len(found)) for x in (found[i][0] or [])]
+            _bud = 420 if long_mode else 240
+            _got = _bsr.search_all(_bl, keys, _have, per_beat=3, max_dl=(110 if long_mode else 60), budget_s=_bud)
+            for i, its in _got.items():
+                found[i] = (list(found[i][0] or []) + its, found[i][1])
+            STATE["beat_search"] = dict(_bsr.STATS)
+            log(f"   🔎 Beat khoj: {_bsr.STATS['beats']} beat, {_bsr.STATS['found']} asli mile, "
+                f"{_bsr.STATS['dl']} download -> judge ke saamne ({_bsr.STATS['secs']}s)")
+        except Exception as _bse:
+            log(f"   (beat khoj skip: {str(_bse)[:100]})", show=False)
     try:
         import visual_brain as _vb
     except Exception:
@@ -706,6 +756,31 @@ def judge_and_fill(found, sents, eng, keys, work, W, H, topic="", skip_lines=(),
                 rows.append((cid, _line_text(sents[i]), _s(eng[i] if i < len(eng) else "", 220), beat_texts(i), im))
     log(f"   🎯 Director: {len(rows)} mili clips/photos AI aankh (GitHub/Gemini) se jaanch raha hoon ({len(lines_todo)} lines)...")
     J = judge(rows, keys)
+    # v6.3: ASLI CHEHRA CHECK – person beat wali line pe galat insaan ka frame reject
+    if _on("chehra_check"):
+        try:
+            import face_check as _fc
+            who_by_line = {}
+            for i in lines_todo:
+                ws = [b.get("who") for b in (STATE["beats"].get(i) or []) if b.get("type") == "person" and b.get("who")]
+                if ws:
+                    who_by_line[i] = ws[0]
+            if who_by_line and _fc.ready():
+                for cid, i_, et_, bts_, im_ in [(r[0], cmap[r[0]][0], r[2], r[3], r[4]) for r in rows]:
+                    if i_ not in who_by_line:
+                        continue
+                    ok = _fc.check(im_, who_by_line[i_])
+                    if ok is False:
+                        old = J.get(cid) or (5.0, 0, "")
+                        J[cid] = (min(2.0, float(old[0])), old[1], f"galat chehra (ye {who_by_line[i_]} nahi)")
+                        STATE["face_rej"] += 1
+                    elif ok is True and cid in J:
+                        old = J[cid]
+                        J[cid] = (min(10.0, float(old[0]) + 1.0), old[1], (old[2] + " • chehra mila").strip(" •"))
+                if STATE["face_rej"]:
+                    log(f"   🧑 Chehra check: {STATE['face_rej']} frame me galat insaan tha – hata diye")
+        except Exception as _fce:
+            log(f"   (chehra check skip: {str(_fce)[:80]})", show=False)
     # --- a2) Planner ne jahan "map" kaha (aur line sach me jagah ki baat kare) -> asli satellite map (Google Earth jaisa)
     map_items = {}
     if map_fn is not None and max_maps > 0:
@@ -826,7 +901,10 @@ def judge_and_fill(found, sents, eng, keys, work, W, H, topic="", skip_lines=(),
                     + (0.3 if str(c["it"].get("src", "")).startswith("library") else 0.0)
                 if eff > best_eff:
                     best, best_eff = c, eff
-            if best is not None and (best["s"] >= PASS or (beats[j].get("real") and best["s"] >= 5.0)):
+            if best is not None and (best["s"] >= PASS or (beats[j].get("real") and best["s"] >= 5.0)
+                                     or (REAL_FIRST and best.get("judged") and best["s"] >= MIN_USE
+                                         and "clip andaza" not in str(best.get("why")))):
+                # v6.3: asli visual 6/10+ (AI aankh ne jaancha) -> wahi; AI photo sirf jab asli na mile
                 used.add(best["cid"])
                 it = dict(best["it"], dir=True, vscore=best["s"] if best.get("judged") else None, vwhy=best["why"], beat=j)
                 chosen[j] = it
@@ -908,7 +986,7 @@ def judge_and_fill(found, sents, eng, keys, work, W, H, topic="", skip_lines=(),
         s = (AJ.get(cid) or (None,))[0]
         s = 5.0 if s is None else s                     # jaanch na ho payi -> neutral (score me nahi gina jaata)
         if (i, j) not in best_ai or s > best_ai[(i, j)][0]:
-            best_ai[(i, j)] = (s, p, (AJ.get(cid) or (0, 0, ""))[2])
+            best_ai[(i, j)] = (s, p, (AJ.get(cid) or (0, 0, ""))[2], cid in AJ)
     # --- e) final: har beat bharo
     for i in lines_todo:
         chosen = plan_out[i]
@@ -917,7 +995,9 @@ def judge_and_fill(found, sents, eng, keys, work, W, H, topic="", skip_lines=(),
                 continue
             ai = best_ai.get((i, j))
             st = best_by.get((i, j))
-            if ai and (st is None or ai[0] >= st["s"] - 0.5):
+            ai_ok = bool(ai) and (not ai[3] or ai[0] >= AI_OK)     # v6.3: jaanchi hui AI photo 6 se kam -> kabhi nahi
+            real_ok = st is not None and st["s"] >= MIN_USE and "clip andaza" not in str(st.get("why"))
+            if ai_ok and (st is None or ai[0] >= st["s"] - 0.5) and not (REAL_FIRST and real_ok):
                 it = {"kind": "image", "path": Path(ai[1]), "credit": "", "src": "cloud flux (director)",
                       "fullbleed": True, "score": 0.36, "dir": True, "vscore": ai[0] if AJ else None,
                       "vwhy": ai[2], "beat": j}
@@ -997,7 +1077,8 @@ def judge_and_fill(found, sents, eng, keys, work, W, H, topic="", skip_lines=(),
                        "ai_why": ai_why if STATE["ai_fail"] else "",
                        "beats": len(sc), "lines": per_line, "weak_lines": weak,
                        "ai_shots": n_ai, "video_shots": n_vid, "special_lines": n - len(lines_todo),
-                       "seconds": round(time.time() - t0)}
+                       "seconds": round(time.time() - t0),
+                       "beat_search": STATE.get("beat_search") or {}, "face_rej": STATE.get("face_rej", 0)}
     if STATE["ai_fail"]:
         try:
             import cloud_visuals as _cvl
@@ -1015,7 +1096,9 @@ def report_md(sents=None, found=None):
     Ye file Gemini / kisi editor ko seedhe de sakte ho."""
     r = STATE.get("report") or {}
     out = [f"# Visual Script – {r.get('score', '?')}/100", "",
-           f"Topic: {STATE.get('topic') or '-'} | Plan: {STATE.get('planner')} | Jaanch: {r.get('judge', '-')}", ""]
+           f"Topic: {STATE.get('topic') or '-'} | Plan: {STATE.get('planner')} | Jaanch: {r.get('judge', '-')}",
+           f"Asli khoj (v6.3): {(r.get('beat_search') or {}).get('dl', 0)} beat-clips judge ke saamne | "
+           f"AI photo: {r.get('ai_shots', 0)} | asli video: {r.get('video_shots', 0)} | galat chehra hataye: {r.get('face_rej', 0)}", ""]
     n = len(sents) if sents else (max(STATE["beats"]) + 1 if STATE["beats"] else 0)
     for i in range(n):
         bs = STATE["beats"].get(i) or []

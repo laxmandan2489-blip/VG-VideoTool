@@ -1276,6 +1276,13 @@ def main():
                 except Exception as _twe:
                     log(f"   (tweet card fallback: {str(_twe)[:70]})", show=False)
             if name == "news" and val and yes(style.get("news_card", "haan")):
+                try:                                     # v6.3: akhbaar card sirf khabar/report wali line pe
+                    import director as _dnw
+                    if not _dnw.NEWS_RE.search(str(lines[i] if i < len(lines) else "")):
+                        log(f"   line {i+1}: [news:] tag skip – line khabar ki nahi (asli footage chalegi)", show=False)
+                        continue
+                except Exception:
+                    pass
                 head, _, srcn = val.partition("|")
                 out = work / "shots" / f"news_{i:02d}.mp4"
                 log(f"   line {i+1}: realistic news proof card bana raha hoon")

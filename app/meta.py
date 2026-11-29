@@ -516,7 +516,7 @@ def make_reel_cover_and_story(video, meta, out_base, work, srcs=(), category="")
         if cta_line:
             try:
                 _a = ass.read_text(encoding="utf-8")
-                _a += f"Dialogue: 2,0:00:00.00,0:00:05.00,Sub,,0,0,0,,{{\an2\pos({W//2},{H-140})\fs38\b1\c&H00D4FF&\bord4\shad2}}{cta_line}\n"
+                _a += f"Dialogue: 2,0:00:00.00,0:00:05.00,Sub,,0,0,0,,{{\\an2\\pos({W//2},{H-140})\\fs38\\b1\\c&H00D4FF&\\bord4\\shad2}}{cta_line}\n"
                 ass.write_text(_a, encoding="utf-8")
             except Exception:
                 pass

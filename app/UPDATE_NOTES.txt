@@ -1,3 +1,38 @@
+VG-VideoTool v6.3 — ASLI VISUAL PEHLE + CHEHRA CHECK + AUTO-PILOT v2 (3/din, aapki approval) + TIMING BRAIN
+==========================================================================================================
+Matching (planner prompt, judge, PASS=7, beat logic) BILKUL NAHI CHHUA – sirf zyada asli maal + galtiyan theek.
+
+1. ASLI VISUAL ZYADA, AI KAM (app/beat_search.py NAYA, app/director.py)
+   - Har beat ki apni query se alag asli khoj: Pixabay video/photo, Wikimedia, NASA (toofan/space), Archive.org (itihaas/yudh).
+   - Ye sirf judge ke saamne zyada asli candidates rakhta hai – faisla wahi purana judge karta hai.
+   - Asli visual 6/10+ (AI aankh ne jaancha) -> wahi lagega, AI photo nahi.  style: asli_pehle = nahi -> band
+   - AI photo limit 12 -> 5 (Short), 26 -> 10 (Long). Jaanchi hui AI photo 6 se kam -> kabhi nahi.
+   - style: asli_khoj = nahi -> beat khoj band.
+2. ASLI CHEHRA CHECK (app/face_check.py NAYA, OpenCV YuNet + SFace, free)
+   - Person beat pe Wikipedia ki photo se chehra milata hai; frame me chehre hain par wo insaan nahi -> reject.
+   - Model na mile / Wikipedia photo na mile -> check skip (video nahi rukti).  style: chehra_check = nahi -> band
+3. BUG FIX
+   - Planner timeout 25s -> 90s (25s me plan adhoora -> purana kamzor plan lagta tha).
+   - Gemini judge ek hichki pe poori video ke liye band nahi – 2 baar lagatar fail tab.
+   - [news:] tag / news card sirf khabar-report wali line pe (cyclone wali akhbaar galti).
+   - meta.py: story CTA caption ke \an2 \b1 tag Python me toot rahe the – theek.
+   - visual_pick.py: _thumb_bytes NameError theek (Director chalu ho to dobara Gemini jaanch nahi – quota bachao).
+   - Worker: "Change Karo" button ReferenceError se kabhi chalta hi nahi tha – theek.
+   - Worker: scheduled publish ab saare due items ek saath + pehle "done" likhta hai (2 baar publish nahi).
+   - Worker cron: queue / publish / autopilot ab ek ke baad ek (pehle race -> 2 render ek saath ho sakte the).
+4. AUTO-PILOT v2 (cloudflare_worker.js) – DEFAULT BAND, /autopilot on se chalu
+   - 3 slot/din (shuru: 12:30 PM, 6:30 PM, 9:00 PM IST). Slot se ~1 ghanta pehle render, ready hote hi card:
+     ✅ Publish (slot time pe) / 🔄 Doosra banao / ⏭ Skip.  Jawab nahi -> INTEZAAR (apne aap publish kabhi nahi),
+     slot ke baad har ghante reminder (din me max 3).
+   - /autopilot (status) • /autopilot on|off • /autopilot mix (beech wala slot viral clip) • /timing • /ytchannel @handle
+   - GitHub minute guard: 300 se kam -> chetavani, 100 se kam -> autopilot ruk jata hai.
+5. TIMING BRAIN
+   - /ytchannel @handle ek baar -> roz subah channel ki uploads + views (sirf 2 YouTube unit/din).
+   - 48 ghante+ purani videos ke views ghante ke hisaab se -> 3 sabse achhe ghante (3+ video wale) pe slot khiskte hain.
+   - Data aane tak har din ek slot ±90 min aazmata hai (naye ghante bhi test hon).
+   - Wahi views planner_stats me bhi -> category winner brain ab asli data pe.
+
+
 VG-VideoTool v6.2 — 6/DAY AUTO-PILOT + STRICT 1-BY-1 QUEUE + 20-DAY WINNER BRAIN + CHANGE KARO
 =================================================================================================
 1. STRICT 1-AT-A-TIME SEQUENTIAL RENDER QUEUE (`cloudflare_worker.js`):
