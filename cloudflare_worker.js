@@ -3628,7 +3628,7 @@ async function handleViralClipCallback(env, cq) {
     await writeGhJson(env, VIRAL_CLIP_STATE_PATH, st, sha, "record picked viral clip");
     const ok = await launchViralClipRender(env, clip.url, clip.title, clip.catKey, clip.views !== undefined ? clip.views : null);
     const txt = ok
-      ? `🚀 *Hindi Countdown Short shuru!*\n📂 ${clip.catLabel}\n🎬 ${clip.title}\n⏱ ${clip.dur}s raw clip (Audio Muted + Vision Script + PNG Popups)\n\nBante hi preview + 1-Tap Publish/Schedule card yahin aayega!`
+      ? `🚀 *Hindi Countdown Short shuru!*\n📂 ${clip.catLabel}\n🎬 Pehla option (YouTube): ${clip.title}\n⚖️ Ye X ki best clip se bhi milaya jayega – jo behtar/chalne wali hogi wahi lagegi.\n📌 Asli clip ka link video ke saath aayega.`
       : "❌ Cloud render trigger fail ho gaya.";
     if (msgId) await tgApi(env, "editMessageText", { chat_id: chatId, message_id: msgId, text: txt, parse_mode: "Markdown" });
     else await tgReply(env.TG_TOKEN, chatId, txt, true);

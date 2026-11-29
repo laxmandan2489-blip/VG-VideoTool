@@ -766,7 +766,7 @@ def run_viral_clip_pipeline(clip_url, title_hint, category_hint, style, keys, wo
     log(f"🔥 Hindi Countdown Mode v6.0 shuru! Clip: {clip_url[:70]}")
 
     # 1. Download raw viral clip (muted for 100% copyright safety)
-    LAST_DL.update(url=clip_url, title=title_hint or "", category=category_hint or "", fail_reason="", backup=False)
+    LAST_DL.update(url=clip_url, title=title_hint or "", category=category_hint or "", fail_reason="", backup=False, note="", author="")
     out_raw = work / "viral_raw.mp4"
     out_raw.parent.mkdir(parents=True, exist_ok=True)
     if str(clip_url).lower().startswith("xsearch:"):   # v6.3.2: X/Twitter se khud dhoondho
@@ -782,6 +782,7 @@ def run_viral_clip_pipeline(clip_url, title_hint, category_hint, style, keys, wo
             x_err = str(e)[:120]
         x_best = xc[0]["views"] if xc else -1
         log(f"   ⚖️ YouTube ({yt_views:,} views) vs X ({'~' + format(x_best, ',') + ' views' if xc else 'nahi: ' + x_err})")
+        _yt_link = clip_url
         order = ["x", "yt"] if xc and x_best > yt_views else ["yt", "x"]
         raw_clip, errs = None, []
         for src in order:
@@ -799,11 +800,19 @@ def run_viral_clip_pipeline(clip_url, title_hint, category_hint, style, keys, wo
         if not raw_clip:
             raw_clip = _reddit_backup(out_raw, category_hint or "")
         if not raw_clip:
-            raise RuntimeError("Na YouTube, na X, na Reddit se HD clip mili – " + " | ".join(errs)[:300])
+            raise RuntimeError("Na YouTube, na X, na Reddit se saaf clip mili – " + " | ".join(errs)[:300])
+        _used = "X" if "x.com/" in str(LAST_DL.get("url")) else ("Reddit" if LAST_DL.get("backup") else "YouTube")
+        if _used != "YouTube":
+            _r = ("X pe zyada views the" if (_used == "X" and order[0] == "x") else
+                  ("YouTube wali nahi chali: " + (errs[0].split(": ", 1)[-1] if errs else "")))
+            LAST_DL["note"] = f"Bot ne pehle jo YouTube link bataya tha ({_yt_link[:60]}) wo NAHI lagi – {_used} clip li ({_r[:90]})"
+            log("   ↪️ " + LAST_DL["note"])
     else:
         raw_clip = _download_viral_clip(clip_url, out_raw, keys=keys,
                                         fallback_query=(title_hint or category_hint or "amazing moment"))
     if LAST_DL.get("backup"):                       # v6.3: backup clip aayi -> uska apna title/link
+        if not LAST_DL.get("note"):
+            LAST_DL["note"] = f"Pehla link ({str(clip_url)[:60]}) nahi chala ({LAST_DL.get('fail_reason', '')[:80]}) – Reddit clip li"
         clip_url, title_hint = LAST_DL["url"], LAST_DL.get("title") or ""
     clip_dur = max(3.0, float(duration(raw_clip) or 15.0))
     log(f"   ✓ Raw viral clip ready ({clip_dur:.1f}s, original audio muted)")
@@ -1005,6 +1014,8 @@ def run_viral_clip_pipeline(clip_url, title_hint, category_hint, style, keys, wo
                 "video": str(out_mp4),
                 "meta": md if isinstance(locals().get("md"), dict) else {"titles": [hook_title], "title": hook_title},
                 "category": category_hint or "viral",
+                "source_url": clip_url,
+                "source_note": LAST_DL.get("note") or "",
                 "reel_cover": str(_rc_jpg) if _rc_jpg.exists() else "",
                 "ig_story": str(_st_jpg) if _st_jpg.exists() else "",
             }, ensure_ascii=False), encoding="utf-8")

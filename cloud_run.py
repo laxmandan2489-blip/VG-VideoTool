@@ -636,6 +636,9 @@ def main():
             reel_cover_p = data.get("reel_cover")
             ig_story_p = data.get("ig_story")
             vid_cat = data.get("category") or "general"
+            if data.get("source_url"):                 # v6.3.6: viral clip asal me kahan se aayi (YouTube/X/Reddit)
+                first_line = ("🎬 Asli clip: " + str(data["source_url"])[:120] +
+                              (f"\n↪️ {data['source_note']}" if data.get("source_note") else ""))
             if cand and Path(cand).exists():
                 out_mp4 = Path(cand)
         except Exception as e:

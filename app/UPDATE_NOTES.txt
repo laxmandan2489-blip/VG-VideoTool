@@ -1,3 +1,10 @@
+VG-VideoTool v6.3.6 — viral clip ka ASLI source link video ke saath
+=====================================================================
+- Pehle: bot shuru me YouTube link/title batata tha, par YouTube clip fail/kamzor hone pe X ya Reddit ki clip lag jaati
+  thi -> video kuch aur, bataya link kuch aur. Ab video ke caption me "🎬 Asli clip: <link>" + wajah
+  (jaise "YouTube wali nahi chali: low quality" / "X pe zyada views the").
+- Shuru ka message bhi saaf: "Pehla option (YouTube) ... X se milaya jayega, asli link video ke saath aayega".
+
 VG-VideoTool v6.3.5 — 480p bhi chalega (sirf saaf ho)
 =====================================================
 - Quality gate: kam se kam 480p (pehle 720p zaroori tha). 360p ya usse kam = reject. Blur/dhundhli = ab bhi reject.
