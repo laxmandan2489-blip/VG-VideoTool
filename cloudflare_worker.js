@@ -3375,7 +3375,7 @@ async function fetchViralClipForCategory(env, catKey, usedIds = []) {
       try {
         const apiUrl =
           `https://www.googleapis.com/youtube/v3/search?part=snippet&type=video` +
-          `&videoLicense=creativeCommon&videoDefinition=high&videoEmbeddable=true&safeSearch=moderate` +
+          `&videoLicense=creativeCommon&videoEmbeddable=true&safeSearch=moderate` +   // v6.3.5: 480p bhi chalega (blur check Python me)
           `&publishedAfter=${encodeURIComponent(after)}&maxResults=25&order=viewCount` +
           `&q=${encodeURIComponent(q)}&key=${encodeURIComponent(ytKey)}`;
         const res = await fetchWithTimeout(apiUrl, {}, 9000);
@@ -3410,7 +3410,7 @@ async function fetchViralClipForCategory(env, catKey, usedIds = []) {
           title: best.title.slice(0, 140),
           url: `https://www.youtube.com/watch?v=${best.vid}`,
           mediaUrl: `https://www.youtube.com/watch?v=${best.vid}`,
-          sub: "YouTube CC BY (HD, 1 saal)",
+          sub: "YouTube CC BY (1 saal)",
           score: best.views || 1000,
           views: best.views || 0,
           dur: Math.min(55, best.dur || 35),

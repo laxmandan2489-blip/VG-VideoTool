@@ -1,3 +1,18 @@
+VG-VideoTool v6.3.5 — 480p bhi chalega (sirf saaf ho)
+=====================================================
+- Quality gate: kam se kam 480p (pehle 720p zaroori tha). 360p ya usse kam = reject. Blur/dhundhli = ab bhi reject.
+- HD mile to wahi pehle (yt-dlp best chunta hai). YouTube search se "sirf HD" filter hataya -> zyada clips milengi.
+
+VG-VideoTool v6.3.4 — VIRAL CLIP: Gemini model fix + khadi Shorts HD fix (v6.3–6.3.3 bhi isi ZIP me)
+=====================================================================================================
+- Google ne gemini-2.5-flash / flash-lite "naye users ke liye band" kar diye (HTTP 404). viral_clip_maker me naam
+  hardcoded tha -> ab ai.py ki list se jo model CHALU hai wahi (baaki tool pehle se aise hi chunta tha).
+- YouTube khadi (vertical) Shorts: "height<=1080" filter se 1080x1920/720x1280 kat ke 480x854 aati thi -> reject.
+  Ab yt-dlp '-S res:1080' (chhoti side 1080 tak ki best, H.264 pehle). Reddit backup bhi.
+- Groq/OpenRouter ka jawab markdown/thoda alag JSON me ho to bhi padh liya jaata hai; fail ho to model naam log me.
+- Cloudflare vision: native endpoint, thodi der ka 429 -> ruk ke 2 baar dobara; "roz ki limit" (4006) alag dikhta;
+  doosra model mistral-small-3.1 (gemma ka 403 hataya).
+
 VG-VideoTool v6.3.3 — VIRAL CLIPS: YouTube + X dono me se BEST, sirf HD, 1 saal tak ki (v6.3–6.3.2 bhi isi ZIP me)
 =========================================================================================================
 - YouTube (CC BY): ab sirf HD (720p+), pichhle 1 saal ki, sabse zyada VIEWS wali (pehle: relevance, koi bhi purani/SD).

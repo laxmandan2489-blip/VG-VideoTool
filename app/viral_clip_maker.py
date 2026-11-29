@@ -21,6 +21,7 @@ import math
 import os
 import re
 import subprocess
+import time
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
@@ -128,7 +129,7 @@ def _reddit_backup(out_mp4, category):
                 break
             link = "https://www.reddit.com" + str(p.get("permalink") or "")
             try:
-                subprocess.run(["yt-dlp", "--no-playlist", "--no-warnings", "-f", "bv*[height<=1080]+ba/b",
+                subprocess.run(["yt-dlp", "--no-playlist", "--no-warnings", "-f", "bv*+ba/b", "-S", "res:1080,vcodec:h264",
                                 "--merge-output-format", "mp4", "-o", str(out_mp4), link],
                                capture_output=True, text=True, timeout=90)
             except Exception:
@@ -223,7 +224,7 @@ def _x_candidates(spec, days=30, min_faves=2000):
         tid = str(md.get("tweet_id") or md.get("id") or "")
         if not tid or tid in _x_used():
             continue
-        if md.get("width") and md.get("height") and min(int(md["width"]), int(md["height"])) < 700:
+        if md.get("width") and md.get("height") and min(int(md["width"]), int(md["height"])) < 460:
             continue                                   # low quality pehle hi chhod do
         au = md.get("author") or md.get("user") or {}
         au = au.get("name") if isinstance(au, dict) else str(au)
@@ -304,9 +305,9 @@ def _download_viral_clip(url, out_mp4, keys=None, fallback_query="", reddit_back
     for extra_args in attempts:
         cmd = [
             "yt-dlp", "--no-playlist", "--no-warnings", *extra_args,
-            "-f", ("bestvideo[height<=1080][height>=720][vcodec^=avc1]+bestaudio[ext=m4a]/"
-                   "bestvideo[height<=1080][height>=720][ext=mp4]+bestaudio[ext=m4a]/"
-                   "bestvideo[height<=1080][ext=mp4]+bestaudio[ext=m4a]/best[height<=1080][ext=mp4]/best"),
+            # v6.3.4: pehle height<=1080 -> khadi (vertical) Shorts ki 1080x1920/720x1280 kat jaati, 480x854 aati thi.
+            # Ab 'res' = chhoti side: 1080 tak ki sabse achhi, H.264 pehle
+            "-f", "bv*+ba/b", "-S", "res:1080,vcodec:h264,ext:mp4:m4a",
             "--merge-output-format", "mp4",
             "-o", str(out_mp4),
             url,
@@ -342,15 +343,16 @@ def _download_viral_clip(url, out_mp4, keys=None, fallback_query="", reddit_back
 
 
 def _quality(mp4_path):
-    """v6.3.3: (ok, kaaran). Chhoti side >= 720 px (HD) aur blur nahi (OpenCV Laplacian)."""
+    """v6.3.5: (ok, kaaran). Chhoti side >= 480 px (480p bhi chalega) aur blur/dhundhli nahi (OpenCV Laplacian).
+    HD mile to wahi pehle (yt-dlp best chunta hai) – par 480p saaf ho to reject nahi."""
     try:
         pr = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height",
                              "-of", "csv=p=0", str(mp4_path)], capture_output=True, text=True, timeout=20)
         w, h = [int(x) for x in (pr.stdout.strip().split("\n")[0] or "0,0").split(",")[:2]]
     except Exception:
         return True, "size pata nahi"
-    if min(w, h) < 700:
-        return False, f"low quality {w}x{h} (HD 720p+ chahiye)"
+    if min(w, h) < 460:
+        return False, f"bahut low quality {w}x{h} (kam se kam 480p chahiye)"
     try:
         import cv2
         d = max(2.0, float(duration(mp4_path) or 10))
@@ -370,7 +372,7 @@ def _quality(mp4_path):
                 return False, f"dhundhli/blur video (sharpness {med:.0f})"
     except Exception:
         pass
-    return True, f"{w}x{h} HD"
+    return True, f"{w}x{h}{' HD' if min(w, h) >= 700 else ' saaf'}"
 
 
 def _trim_55s(mp4_path):
@@ -415,8 +417,33 @@ def _extract_keyframes(mp4_path, kf_dir, count=6):
     return frames
 
 
+def _parse_script_json(txt):
+    """Model ka jawab -> {"lines": [...], ...} (markdown/extra text ke saath bhi)."""
+    if not txt:
+        return None
+    t = re.sub(r"```(?:json)?", "", str(txt))
+    m = re.search(r"\{[\s\S]*\}", t)
+    if not m:
+        return None
+    for cand in (m.group(0), re.sub(r",\s*([}\]])", r"\1", m.group(0))):
+        try:
+            d = json.loads(cand)
+        except Exception:
+            continue
+        if isinstance(d, dict):
+            if not isinstance(d.get("lines"), list):
+                for k in ("script", "script_lines", "hindi_lines"):
+                    if isinstance(d.get(k), list):
+                        d["lines"] = d[k]
+                        break
+            if isinstance(d.get("lines"), list) and len([x for x in d["lines"] if str(x).strip()]) >= 4:
+                d["lines"] = [x if isinstance(x, str) else str((x or {}).get("text") or x) for x in d["lines"]]
+                return d
+    return None
+
+
 def _cf_vision(prompt, frames, keys, why):
-    """Cloudflare Workers AI (OpenAI jaisa endpoint) vision model. dict ya None."""
+    """Cloudflare Workers AI vision (native /ai/run). dict ya None."""
     import requests
     tok = ((keys or {}).get("CF_API_TOKEN") or os.environ.get("CF_API_TOKEN") or os.environ.get("CLOUDFLARE_API_TOKEN") or "").strip()
     if not tok:
@@ -427,23 +454,33 @@ def _cf_vision(prompt, frames, keys, why):
     content = [{"type": "text", "text": prompt}] + [
         {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + base64.b64encode(Path(f).read_bytes()).decode()}}
         for f in frames]
-    for mdl in ("@cf/meta/llama-4-scout-17b-16e-instruct", "@cf/google/gemma-3-12b-it"):
-        try:
-            r = requests.post(f"https://api.cloudflare.com/client/v4/accounts/{acc}/ai/v1/chat/completions",
-                              headers={"Authorization": f"Bearer {tok}"}, timeout=90,
-                              json={"model": mdl, "messages": [{"role": "user", "content": content}],
-                                    "max_tokens": 1400, "temperature": 0.4})
-            if r.status_code != 200:
-                why.append(f"CF {mdl.split('/')[-1]}: HTTP {r.status_code}")
-                continue
-            txt = ((r.json().get("choices") or [{}])[0].get("message") or {}).get("content") or ""
-            m = re.search(r"\{[\s\S]*\}", txt)
-            d = json.loads(m.group(0)) if m else None
-            if isinstance(d, dict) and isinstance(d.get("lines"), list) and len(d["lines"]) >= 4:
-                return d
-            why.append(f"CF {mdl.split('/')[-1]}: JSON nahi")
-        except Exception as e:
-            why.append(f"CF {mdl.split('/')[-1]}: {str(e)[:50]}")
+    for mdl in ("@cf/meta/llama-4-scout-17b-16e-instruct", "@cf/mistralai/mistral-small-3.1-24b-instruct"):
+        for attempt in range(3):
+            try:
+                r = requests.post(f"https://api.cloudflare.com/client/v4/accounts/{acc}/ai/run/{mdl}",
+                                  headers={"Authorization": f"Bearer {tok}"}, timeout=120,
+                                  json={"messages": [{"role": "user", "content": content}],
+                                        "max_tokens": 1500, "temperature": 0.4})
+                if r.status_code == 429 and attempt < 2 and "4006" not in r.text:
+                    time.sleep(6 + attempt * 8)                 # thodi der busy -> ruk ke dobara
+                    continue
+                if r.status_code != 200:
+                    code = re.search(r'"code":\s*(\d+)', r.text or "")
+                    why.append(f"CF {mdl.split('/')[-1][:18]}: HTTP {r.status_code}"
+                               + (" (roz ki free limit khatam)" if "4006" in (r.text or "") else (f" code {code.group(1)}" if code else "")))
+                    break
+                res = (r.json() or {}).get("result") or {}
+                txt = res.get("response") if isinstance(res, dict) else ""
+                if isinstance(txt, dict):
+                    txt = json.dumps(txt)
+                d = _parse_script_json(txt)
+                if d:
+                    return d
+                why.append(f"CF {mdl.split('/')[-1][:18]}: JSON nahi")
+                break
+            except Exception as e:
+                why.append(f"CF {mdl.split('/')[-1][:18]}: {str(e)[:50]}")
+                break
     return None
 
 
@@ -476,34 +513,22 @@ def _vision_script_from_clip(frames, title_hint, category_hint, keys):
     if not gkey:
         why.append("Gemini key nahi")
     if gkey and frames:
-        parts = [{"text": prompt}]
-        for fp in frames[:6]:
-            b64 = base64.b64encode(fp.read_bytes()).decode("ascii")
-            parts.append({"inline_data": {"mime_type": "image/jpeg", "data": b64}})
-        for mdl in ("gemini-2.5-flash", "gemini-2.5-flash-lite"):
-            try:
-                r = requests.post(
-                    f"https://generativelanguage.googleapis.com/v1beta/models/{mdl}:generateContent",
-                    params={"key": gkey},
-                    json={"contents": [{"parts": parts}], "generationConfig": {"temperature": 0.4, "responseMimeType": "application/json"}},
-                    timeout=55,
-                )
-                if r.status_code == 200:
-                    raw = r.json()["candidates"][0]["content"]["parts"][0]["text"]
-                    data = json.loads(re.sub(r"^```[a-zA-Z]*|```$", "", raw.strip()).strip())
-                    if isinstance(data, dict) and isinstance(data.get("lines"), list) and len(data["lines"]) >= 4:
-                        log(f"   ✓ Clip dekh ke script: Gemini ({mdl})")
-                        return data
-                    why.append(f"{mdl}: JSON adhoora")
-                else:
-                    msg = ""
-                    try:
-                        msg = (r.json().get("error") or {}).get("message", "")[:70]
-                    except Exception:
-                        pass
-                    why.append(f"{mdl}: HTTP {r.status_code}{' (roz ki free limit khatam)' if r.status_code == 429 else ''} {msg}".strip())
-            except Exception as e:
-                why.append(f"{mdl}: {str(e)[:60]}")
+        # v6.3.4: model naam hardcode nahi (gemini-2.5-flash "naye users ke liye band" -> 404). ai.py khud chalu model chunta hai
+        try:
+            import ai as _ai
+            parts = [prompt] + [{"jpg": Path(fp).read_bytes()} for fp in frames[:6]]
+            raw = _ai._ask_gemini(gkey, parts, True, False, 0.4, 60, 3, 150)
+            if raw:
+                data = _parse_script_json(raw)
+                if data:
+                    log("   ✓ Clip dekh ke script: Gemini")
+                    return data
+                why.append("Gemini: JSON adhoora")
+            else:
+                why.append("Gemini: jawab nahi" + (" (aaj ki limit khatam)" if getattr(_ai, "QUOTA", {}).get("out") else "") +
+                           f" [models: {', '.join(_ai.models(gkey)[:3]) or 'koi nahi'}]")
+        except Exception as e:
+            why.append(f"Gemini: {str(e)[:60]}")
 
     # v6.3: bina frame dekhe sirf title se script KABHI nahi (isi se "hair studio" ki awaaz + jheel ki video bani thi)
 
@@ -515,15 +540,13 @@ def _vision_script_from_clip(frames, title_hint, category_hint, keys):
         if _bk and frames:
             _imgs = [Path(fp).read_bytes() for fp in frames[:3] if Path(fp).exists()]
             if _imgs:
-                _ftxt, _fwho = _fai.ask_vision(_bk, prompt + "\nReply with valid JSON only.", _imgs)
-                if _ftxt:
-                    _fm = re.search(r"\{[\s\S]*\}", _ftxt)
-                    if _fm:
-                        _fd = json.loads(_fm.group(0))
-                        if isinstance(_fd.get("lines"), list) and len(_fd["lines"]) >= 4:
-                            log(f"   ✓ Clip dekh ke script: {_fwho} (backup)")
-                            return _fd
-                why.append(f"{_fwho or 'Groq/OpenRouter'}: jawab nahi/adhoora")
+                _ftxt, _fwho = _fai.ask_vision(_bk, prompt + "\nReply with valid JSON only. No markdown.", _imgs, 0.4, 90)
+                _fd = _parse_script_json(_ftxt) if _ftxt else None
+                if _fd:
+                    log(f"   ✓ Clip dekh ke script: {_fwho} (backup)")
+                    return _fd
+                why.append(f"{_fwho or 'Groq/OpenRouter'}: " + ("JSON adhoora" if _ftxt else
+                           f"jawab nahi (models: {', '.join(sum([_fai.models(k, v)[:2] for k, v in _bk.items()], []))[:80] or 'koi nahi'})"))
     except Exception as _fve:
         why.append(f"Groq/OpenRouter: {str(_fve)[:60]}")
 
