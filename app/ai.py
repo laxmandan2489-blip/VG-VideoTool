@@ -195,9 +195,9 @@ def _ask_gemini(key, parts, json_mode=False, search=False, temperature=0.7, time
     # agle 10 min Gemini ko poochho hi mat (seedha backup AI / offline) – video atke nahi
     if TIMEOUTS["n"] >= 3 and time.time() - TIMEOUTS["t"] < 600:
         return None
-    _deep = _deep_fallback_on()                                     # v6.9: style.txt switch gemini_deep_fallback
-    _m_limit = 5 if _deep else 3
-    _max_calls = max(MAX_TRY["n"], _m_limit) if _deep else MAX_TRY["n"]
+    _deep = _deep_fallback_on()                                     # v6.9/v6.10: style.txt switch gemini_deep_fallback
+    _m_limit = 8 if _deep else 3
+    _max_calls = max(MAX_TRY["n"], 12) if _deep else MAX_TRY["n"]
     deadline = time.time() + budget
     rnd = 0; calls = 0
     while time.time() < deadline and calls < _max_calls:            # v2.15b + v6.9: 5 models tak fallback
@@ -232,13 +232,14 @@ def _ask_gemini(key, parts, json_mode=False, search=False, temperature=0.7, time
                         QUOTA["out"] = True; break
                     continue
                 log(f"  gemini {model}: {r.status_code} busy", show=False); continue
-            busy_round = False
             if r.status_code == 404:
-                _dead.add(model); calls -= 1                  # purana model naam – ginti me nahi
+                _dead.add(model); calls -= 1                  # v6.10 FIX: 404 ko busy_round=False mat maano (503 retry na ruke)
+                log(f"  gemini {model}: 404 band (skip)", show=False)
                 hint = _re.search(r"use models/([\w.\-]+)", r.text)
                 if hint and hint.group(1) not in _models.get("text", []):
                     _models.setdefault("text", []).insert(0, hint.group(1))
                 continue
+            busy_round = False
             if r.status_code != 200:
                 log(f"  gemini {model}: {r.status_code} {r.text[:300]}", show=False); continue
             try:

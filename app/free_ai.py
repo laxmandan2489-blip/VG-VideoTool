@@ -15,6 +15,42 @@ PROVIDERS = {
     "OPENROUTER": {"base": "https://openrouter.ai/api/v1", "max_img": 8},
 }
 GROQ_LIKE = ("llama-4", "scout", "maverick", "vision", "-vl", "vl-", "gemma-3", "llava", "pixtral", "qwen2.5-vl", "qwen3-vl")
+FALLBACK_VISION = {
+    "GROQ": ["meta-llama/llama-4-scout-17b-16e-instruct", "meta-llama/llama-4-maverick-17b-128e-instruct"],
+    "OPENROUTER": ["google/gemma-3-27b-it:free", "qwen/qwen2.5-vl-72b-instruct:free", "meta-llama/llama-4-scout:free"],
+}
+_FB_VIS_CACHE = {"v": None}
+
+
+def _vision_fallback_on():
+    """v6.10: style.txt switch free_ai_vision_fallback (default haan; nahi se purana behavior)."""
+    if _FB_VIS_CACHE["v"] is not None:
+        return _FB_VIS_CACHE["v"]
+    val = True
+    try:
+        import os
+        from common import TOOL, yes
+        _env = os.environ.get("VG_STYLE_JSON")
+        if _env:
+            _ej = json.loads(_env)
+            if isinstance(_ej, dict) and "free_ai_vision_fallback" in _ej:
+                val = yes(_ej.get("free_ai_vision_fallback", "haan"))
+                _FB_VIS_CACHE["v"] = val
+                return val
+        _sp = TOOL / "style.txt"
+        if _sp.exists():
+            for _raw in _sp.read_text(encoding="utf-8-sig", errors="ignore").splitlines():
+                _ln = _raw.strip()
+                if not _ln or _ln.startswith("#") or "=" not in _ln:
+                    continue
+                _k, _v = _ln.split("=", 1)
+                if _k.strip().lower() == "free_ai_vision_fallback":
+                    val = yes(_v.split("(")[0].split("#")[0].strip())
+                    break
+    except Exception as _fse:
+        log(f"   ⚠️ free_ai_vision_fallback switch err: {_fse}", show=True)
+    _FB_VIS_CACHE["v"] = val
+    return val
 
 
 def _session():
@@ -39,7 +75,9 @@ def models(prov, key, style=None):
             else:
                 if any(k in mid.lower() for k in GROQ_LIKE) and m.get("active", True): out.append(mid)
     except Exception as e:
-        log(f"   ({prov} models list nahi mili: {e})", show=False)
+        log(f"   ⚠️ {prov} models list nahi mili: {e}", show=True)
+    if not out and _vision_fallback_on():
+        out = [m for m in FALLBACK_VISION.get(prov, []) if m not in _DEAD]
 
     def rank(n):
         n = n.lower()

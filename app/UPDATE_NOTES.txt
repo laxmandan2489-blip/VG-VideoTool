@@ -1,3 +1,15 @@
+VG-VideoTool v6.10 — Gemini 503+404 Early-Abort Fix + Groq/OpenRouter Vision Fallback
+=====================================================================================
+Kyun fail ho raha tha:
+1) Gemini me 3.8/3.7/3.6/3.5 par 503 busy aane ke baad 5ve model (gemini-2.5-flash) par 404 aaya, aur app/ai.py me
+   busy_round = False pehle set ho jaane se poora 150s retry loop sirf 13 second me toot jaata tha (na round 2 chala,
+   na flash-latest / flash-lite try hue).
+2) Groq/OpenRouter ki /models list khaali aane par free_ai.py koi fallback vision model try nahi karta tha.
+- app/ai.py (_ask_gemini): 404 check ab busy_round=False se PEHLE hota hai, aur gemini_deep_fallback = haan me 8 models
+  (flash-latest / flash-lite sahit) + 12 calls tak retry chalta hai.
+- app/free_ai.py (_vision_fallback_on, models): /models khaali hone par active Groq/OpenRouter free vision models ka
+  fallback list use hota hai (switch: free_ai_vision_fallback = haan).
+
 VG-VideoTool v6.9 — Gemini Deep Model Fallback (3.8/3.7/3.6 busy/timeout par 3.5/2.5 tak try)
 ==============================================================================================
 Kyun ruk raha tha: Gemini ke top 3 models (gemini-3.8-flash, 3.7-flash, 3.6-flash) 503 busy ya timeout hone par
