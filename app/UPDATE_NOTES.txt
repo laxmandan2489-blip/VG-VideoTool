@@ -1,3 +1,34 @@
+v6.5 (Complete Upgrade: Premium AI Explainer + Category Series + Ref Editing Engine):
+- Module A (app/cine/ai_explainer.py): Cloudflare FLUX dark-studio realistic base image + embedded Mukta-ExtraBold Devanagari font + strict 3-zone zero-overlap layout (bottom 28% subtitle-safe). Switch: premium_explainer = nahi.
+- Module B (app/series_maker.py, app/make_video.py, cloudflare_worker.js, cloud_run.py): /series Telegram menu (5 categories, Auto-Pilot OFF default), 5-6 min 16:9 pure black rounded-corner countdown (#8->#1, Part N), <5 clips Hindi safety stop, per-clip @creator + source URL credits. Switch: series_mode = nahi.
+- Module C (assets/style_specs/*.json, app/cine/transitions.py, app/edit_style.py, app/writer.py): Measured Nitish Rajput & Hindi Countdown JSON editing specs, non-repeating TransitionRotator across all 38 mere_transitions + xfade, and 5 rotating Nitish/Dhruv Long investigative script frameworks. Switches: ref_edit_specs = nahi, long_fresh_scripts = nahi.
+
+VG-VideoTool v6.4.2 — Subject-Locked Thumbnail Callouts + Clean 9:16 Short Framing
+==================================================================================
+- Zero blind arrows/circles: red curved arrow, dotted circle aur zoom-ring ab SIRF Vision-verified
+  exact subject bounding box (truck/person/object jo line me emphasized hai) par hi lagenge.
+  Agar exact subject box nahi mila to koi random arrow/circle nahi lagega.
+- 9:16 Short thumbnail fix: 16:9 frame ko over-zoom karke kaatne ke bajaye clean dark blurred
+  cinema backdrop + sharp center-safe hero framing (1080x1080 safe zone me).
+- Band karne ke liye: style.txt me thumb_subject_lock = nahi (ya thumb_templates = nahi).
+
+VG-VideoTool v6.4.1 — Pro Thumbnail Graphics + Free Cloudflare FLUX Cinema BG
+==============================================================================
+- app/meta.py upgrade: seedhe arrow ki jagah real curved red Bezier arrow + white border + drop-shadow.
+- Glowing yellow tilted divider, rounded yellow boxes with drop-shadow, high-contrast/warm cinema color grade,
+  bottom dark gradient (taaki gold/white title clear pop kare).
+- Gemini AI thumb fail hone par free Cloudflare FLUX cinema background fallback.
+- Band karne ke liye: style.txt me thumb_templates = nahi.
+
+VG-VideoTool v6.4 — Thumbnail Templates (Fact Short/Long, Viral Short, Series Long)
+===================================================================================
+- 4 measured template.json files: assets/thumb_templates/{fact_short,fact_long,viral_short,series_long}/template.json
+  (Nitish dramatic, Nitish zoom-ring, Fact yellow-banner split, Hindi Countdown tilted before/after split + Part N badge).
+- Har video me alag variant rotation (copy-paste nahi), 2-4 shabd bold Devanagari (Mukta-ExtraBold via libass – matra na toote),
+  Long 1280x720 me bottom-right 100% khaali, Short 1080x1920 me sab zaroori cheez center 1080x1080 safe box me.
+- app/meta.py ke make_thumbs() me joda (function naam/arguments wahi) + cloud_run.py me Telegram pe thumbnail video ke saath bheja jayega.
+- Band karne ke liye: style.txt me thumb_templates = nahi.
+
 VG-VideoTool v6.3.7 — Visual Deadlock + Repeat Clips + 6-Bug Full Fix
 =====================================================================
 - Director CLIP deadlock fix: Gemini Vision fail hone par ab Cloudflare Workers AI Vision 3rd backup chalega

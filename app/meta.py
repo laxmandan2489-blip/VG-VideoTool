@@ -145,9 +145,11 @@ def _gemini_pick(key, ims, text, topic=""):
                  "topic: the actual subject clearly visible, big, sharp, dramatic, emotional or curious. "
                  "STRICTLY REJECT frames that are blurry, pitch-dark silhouettes/hoodies, generic filler (random sky/landscape/crowds), or text/logos. The chosen frame MUST visibly show the exact concrete subject/object/person named in the Video topic so the thumbnail background matches the title 100%.\n"
                  "Prefer a frame where the main person's FACE is clearly visible (not cut off).\n"
-                 "Also give the bounding box of the main subject in that frame (0-1000). If the subject is a person, "
-                 "the box must tightly cover the person's FACE / HEAD only (not the body or clothes).\n"
-                 'Return ONLY JSON {"best": number, "box": [x0, y0, x1, y1]}']
+                 "Also give the EXACT tight bounding box (0-1000) of ONLY the primary subject emphasized by the topic/text "
+                 "(example: if the text emphasizes a truck, box ONLY the truck, NOT a random bystander/object nearby; "
+                 "if the text emphasizes a specific person/thief/leader, box ONLY that person). "
+                 "If no specific object/person is clearly visible, set box to null.\n"
+                 'Return ONLY JSON {"best": number, "box": [x0, y0, x1, y1] or null}']
         for i, im in enumerate(ims):
             b = io.BytesIO(); x = im.copy(); x.thumbnail((384, 384)); x.save(b, "JPEG", quality=78)
             parts += [f"Frame {i}:", {"jpg": b.getvalue()}]
@@ -273,6 +275,383 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """ + "\n".join(ev) + "\n", encoding="utf-8")
 
 
+
+# ------------------------------------------------------------------ v6.4 Thumbnail Template Engine
+def _load_thumb_template(ttype):
+    import json
+    try:
+        from common import ASSETS
+        tp = ASSETS / "thumb_templates" / ttype / "template.json"
+        if tp.exists():
+            return json.loads(tp.read_text(encoding="utf-8"))
+    except Exception as e:
+        log(f"   ⚠️ thumb template load fail ({ttype}): {e}")
+    return None
+
+
+def _pick_thumb_type(kind, style, topic, text):
+    st = style or {}
+    is_long = (kind == "16x9")
+    is_series = bool(st.get("series_part")) or bool(re.search(r"\bpart\s*[-#]?\s*\d+", f"{topic} {text}", re.I))
+    is_viral = bool(st.get("viral_clip")) or "viral" in str(st.get("mode", "")).lower() or "countdown" in str(st.get("style", "")).lower()
+    if is_long:
+        return "series_long" if (is_series or is_viral) else "fact_long"
+    return "viral_short" if (is_viral or is_series) else "fact_short"
+
+
+def _draw_red_arrow(img, x1, y1, x2, y2, bend=0.28):
+    """v6.4.1 PRO curved red arrow with crisp white outline + soft drop-shadow (Fact/HC thumbnail style)."""
+    from PIL import Image, ImageDraw, ImageFilter
+    import math
+    w, h = img.size
+    layer = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(layer, "RGBA")
+    mx, my = (x1 + x2) / 2.0, (y1 + y2) / 2.0
+    dx, dy = x2 - x1, y2 - y1
+    dist = max(1.0, math.hypot(dx, dy))
+    nx, ny = -dy / dist, dx / dist
+    cx, cy = mx + nx * dist * bend, my + ny * dist * bend
+    # Sample quadratic Bezier curve
+    steps = 18
+    pts = []
+    for i in range(steps + 1):
+        t = i / steps
+        px = (1 - t) ** 2 * x1 + 2 * (1 - t) * t * cx + t ** 2 * x2
+        py = (1 - t) ** 2 * y1 + 2 * (1 - t) * t * cy + t ** 2 * y2
+        pts.append((px, py))
+    # Tapered ribbon polygon along curve + sharp arrowhead
+    hl = max(42, int(min(w, h) * 0.085))
+    hw = int(hl * 0.72)
+    ang = math.atan2(pts[-1][1] - pts[-3][1], pts[-1][0] - pts[-3][0])
+    # Trim curve back by arrowhead length
+    body_pts = [p for p in pts if math.hypot(p[0] - x2, p[1] - y2) > hl * 0.72] or pts[:2]
+    left_edge, right_edge = [], []
+    for idx, (px, py) in enumerate(body_pts):
+        nxt = body_pts[min(idx + 1, len(body_pts) - 1)]
+        prv = body_pts[max(idx - 1, 0)]
+        tx, ty = nxt[0] - prv[0], nxt[1] - prv[1]
+        tl = max(1.0, math.hypot(tx, ty))
+        onx, ony = -ty / tl, tx / tl
+        frac = idx / max(1, len(body_pts) - 1)
+        sw = max(8, int(hl * (0.14 + 0.24 * frac)))
+        left_edge.append((px + onx * sw, py + ony * sw))
+        right_edge.append((px - onx * sw, py - ony * sw))
+    bx, by = x2 - hl * math.cos(ang), y2 - hl * math.sin(ang)
+    hnx, hny = -math.sin(ang), math.cos(ang)
+    poly = left_edge + [(bx + hnx * hw, by + hny * hw), (x2, y2), (bx - hnx * hw, by - hny * hw)] + list(reversed(right_edge))
+    # Soft dark drop-shadow
+    sh = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    ImageDraw.Draw(sh).polygon([(x + 6, y + 8) for x, y in poly], fill=(0, 0, 0, 175))
+    sh = sh.filter(ImageFilter.GaussianBlur(7))
+    img.paste(sh, (0, 0), sh)
+    # Crisp white border + vibrant red fill
+    for ox, oy in ((-5, 0), (5, 0), (0, -5), (0, 5), (-4, -4), (4, 4), (-4, 4), (4, -4)):
+        d.polygon([(x + ox, y + oy) for x, y in poly], fill=(255, 255, 255, 255))
+    d.polygon(poly, fill=(235, 20, 20, 255))
+    img.paste(layer, (0, 0), layer)
+
+
+def _draw_dotted_circle(img, cx, cy, r):
+    """Red dotted highlight circle (Hindi Countdown thumbnail style)."""
+    from PIL import ImageDraw
+    import math
+    d = ImageDraw.Draw(img, "RGBA")
+    n = 28
+    dot_r = max(5, int(r * 0.065))
+    for k in range(n):
+        a = 2 * math.pi * k / n
+        x = cx + r * math.cos(a)
+        y = cy + r * math.sin(a)
+        d.ellipse((x - dot_r - 2, y - dot_r - 2, x + dot_r + 2, y + dot_r + 2), fill=(255, 255, 255, 230))
+        d.ellipse((x - dot_r, y - dot_r, x + dot_r, y + dot_r), fill=(235, 20, 20, 255))
+
+
+def _draw_zoom_ring(img, src_im, cx, cy, diam):
+    """White-bordered circular zoom-in callout (Nitish Rajput thumbnail style)."""
+    from PIL import Image, ImageDraw
+    r = diam // 2
+    # Crop zoomed region from src center
+    sw, sh = src_im.size
+    crop_s = max(60, int(min(sw, sh) * 0.35))
+    lx = max(0, (sw - crop_s) // 2)
+    ty = max(0, (sh - crop_s) // 2)
+    z = src_im.crop((lx, ty, lx + crop_s, ty + crop_s)).resize((diam, diam), Image.LANCZOS).convert("RGBA")
+    mask = Image.new("L", (diam, diam), 0)
+    ImageDraw.Draw(mask).ellipse((0, 0, diam, diam), fill=255)
+    img.paste(z, (cx - r, cy - r), mask)
+    d = ImageDraw.Draw(img, "RGBA")
+    d.ellipse((cx - r, cy - r, cx + r, cy + r), outline=(255, 255, 255, 255), width=7)
+
+
+def _crop_fill(im, tw, th):
+    img, _ = _crop_fill_map(im, tw, th)
+    return img
+
+
+def _crop_fill_map(im, tw, th, focus=None):
+    """Crop-fill to (tw, th) and return (img, mapper(box)->(x1,y1,x2,y2) in output px)."""
+    from PIL import Image
+    r = max(tw / max(1, im.width), th / max(1, im.height))
+    nw, nh = int(im.width * r), int(im.height * r)
+    rs = im.resize((nw, nh), Image.LANCZOS)
+    if focus:
+        fx, fy = focus
+        l = int(min(max(0, fx * nw - tw * 0.5), max(0, nw - tw)))
+        t = int(min(max(0, fy * nh - th * 0.5), max(0, nh - th)))
+    else:
+        l = max(0, (nw - tw) // 2)
+        t = max(0, (nh - th) // 2)
+    out = rs.crop((l, t, l + tw, t + th)).convert("RGB")
+    def _map(bx):
+        if not bx or len(bx) != 4:
+            return None
+        x1 = bx[0] * nw - l; y1 = bx[1] * nh - t
+        x2 = bx[2] * nw - l; y2 = bx[3] * nh - t
+        if x2 <= 10 or y2 <= 10 or x1 >= tw - 10 or y1 >= th - 10:
+            return None
+        return (max(0, x1), max(0, y1), min(tw, x2), min(th, y2))
+    return out, _map
+
+
+def _compose_short_safe(im, tw, th):
+    """v6.4.2: Clean 9:16 Short framing — never chops 16:9 subjects; keeps sharp frame inside 1080x1080 center safe zone."""
+    from PIL import Image, ImageFilter, ImageEnhance
+    if im.height >= im.width * 1.1:
+        return _crop_fill_map(im, tw, th)
+    # Dark blurred cinema backdrop + crisp un-cropped hero panel centered at y: 560..1460
+    bg = _crop_fill(im, tw, th).filter(ImageFilter.GaussianBlur(26))
+    bg = ImageEnhance.Brightness(bg).enhance(0.32)
+    slot_w = tw
+    slot_h = min(int(th * 0.46), int(slot_w * im.height / max(1, im.width)))
+    hero = im.resize((slot_w, slot_h), Image.LANCZOS).convert("RGB")
+    y0 = int(th * 0.56) - slot_h // 2   # cleanly below center-top headline, inside 420..1500 safe box
+    # Soft top/bottom feather so hero blends cinematically into dark backdrop
+    mask = Image.new("L", (slot_w, slot_h), 255)
+    m_arr = np.asarray(mask, dtype=np.float32).copy()
+    fh = max(18, int(slot_h * 0.08))
+    m_arr[:fh, :] *= np.linspace(0.0, 1.0, fh)[:, None]
+    m_arr[-fh:, :] *= np.linspace(1.0, 0.0, fh)[:, None]
+    bg.paste(hero, (0, y0), Image.fromarray(m_arr.astype(np.uint8)))
+    def _map(bx):
+        if not bx or len(bx) != 4:
+            return None
+        return (bx[0] * slot_w, y0 + bx[1] * slot_h, bx[2] * slot_w, y0 + bx[3] * slot_h)
+    return bg, _map
+
+
+def _thumb_template_ass(path, W, H, text, var, is_short=False, part_num=None):
+    """Render 2-4 word Devanagari/English headline via libass (zero broken matras, readable at 320px)."""
+    words = [w for w in re.split(r"\s+", (text or "").strip()) if w][:4]
+    if not words:
+        words = ["BIG", "FACT"]
+    has_dev = bool(re.search(r"[\u0900-\u097F]", " ".join(words)))
+    font = "Mukta ExtraBold" if has_dev else "Anton"
+    tpos = var.get("text_pos", "bottom_center")
+    fsz = int(var.get("text_size", 96))
+    tcol = var.get("text_color", "#FFFFFF")
+    # Convert #RRGGBB -> ASS &H00BBGGRR
+    def _ass_c(hx):
+        hx = hx.lstrip("#")
+        return f"&H00{hx[4:6]}{hx[2:4]}{hx[0:2]}"
+    pc = _ass_c(tcol)
+    ac = _ass_c(var.get("accent_color", "#F5C542"))
+    bord = int(var.get("stroke_px", 8))
+    shad = 4 if bord > 0 else 0
+    ev = []
+    if tpos == "top_dual_boxes" and len(words) >= 2:
+        mid = max(1, len(words) // 2)
+        left_t = " ".join(words[:mid]).replace("{", "").replace("}", "")
+        right_t = " ".join(words[mid:]).replace("{", "").replace("}", "")
+        y_box = int(H * 0.13)
+        ev.append(f"Dialogue: 0,0:00:00.00,0:00:05.00,Main,,0,0,0,,{{\\an5\\pos({int(W*0.26)},{y_box})\\fs{fsz}\\c{pc}\\bord0\\shad0}}{left_t}")
+        ev.append(f"Dialogue: 0,0:00:00.00,0:00:05.00,Main,,0,0,0,,{{\\an5\\pos({int(W*0.74)},{y_box})\\fs{fsz}\\c{pc}\\bord0\\shad0}}{right_t}")
+    elif tpos in ("top_banner", "top_box"):
+        line = " ".join(words).replace("{", "").replace("}", "")
+        y_box = int(H * (0.105 if tpos == "top_banner" else 0.12))
+        ev.append(f"Dialogue: 0,0:00:00.00,0:00:05.00,Main,,0,0,0,,{{\\an5\\pos({int(W*0.50)},{y_box})\\fs{fsz}\\c{pc}\\bord0\\shad0}}{line}")
+    elif tpos == "center_top_box_safe":
+        line = " ".join(words).replace("{", "").replace("}", "")
+        y_box = int(H * 0.285)   # inside center 1080x1080 safe box (y: 420..1500 -> 547px)
+        ev.append(f"Dialogue: 0,0:00:00.00,0:00:05.00,Main,,0,0,0,,{{\\an5\\pos({int(W*0.50)},{y_box})\\fs{fsz}\\c{pc}\\bord0\\shad0}}{line}")
+    elif tpos == "center_top_safe":
+        mid = max(1, len(words) // 2)
+        l1 = " ".join(words[:mid]).replace("{", "").replace("}", "")
+        l2 = " ".join(words[mid:]).replace("{", "").replace("}", "")
+        ev.append(f"Dialogue: 0,0:00:00.00,0:00:05.00,Main,,0,0,0,,{{\\an5\\pos({int(W*0.50)},{int(H*0.29)})\\fs{fsz}\\c{pc}\\bord{bord}\\shad{shad}}}{l1}")
+        if l2:
+            ev.append(f"Dialogue: 0,0:00:00.00,0:00:05.00,Main,,0,0,0,,{{\\an5\\pos({int(W*0.50)},{int(H*0.355)})\\fs{int(fsz*1.06)}\\c{ac}\\bord{bord}\\shad{shad}}}{l2}")
+    elif tpos == "top_full":
+        line = " ".join(words).replace("{", "").replace("}", "").upper() if not has_dev else " ".join(words)
+        ev.append(f"Dialogue: 0,0:00:00.00,0:00:05.00,Main,,0,0,0,,{{\\an5\\pos({int(W*0.50)},{int(H*0.14)})\\fs{fsz}\\c{pc}\\bord{bord}\\shad{shad}}}{line}")
+    else:
+        # bottom_center (Nitish dramatic — bottom-right stays clear!)
+        mid = max(1, len(words) // 2)
+        l1 = " ".join(words[:mid]).replace("{", "").replace("}", "")
+        l2 = " ".join(words[mid:]).replace("{", "").replace("}", "")
+        if not has_dev:
+            l1, l2 = l1.upper(), l2.upper()
+        ev.append(f"Dialogue: 0,0:00:00.00,0:00:05.00,Main,,0,0,0,,{{\\an5\\pos({int(W*0.44)},{int(H*0.72)})\\fs{fsz}\\c{pc}\\bord{bord}\\shad{shad}}}{l1}")
+        if l2:
+            ev.append(f"Dialogue: 0,0:00:00.00,0:00:05.00,Main,,0,0,0,,{{\\an5\\pos({int(W*0.44)},{int(H*0.87)})\\fs{int(fsz*1.05)}\\c{ac}\\bord{bord}\\shad{shad}}}{l2}")
+    if part_num:
+        p_txt = f"PART {part_num}"
+        ev.append(f"Dialogue: 0,0:00:00.00,0:00:05.00,Main,,0,0,0,,{{\\an5\\pos({int(W*0.13)},{int(H*0.89)})\\fnAnton\\fs48\\c&H00FFFFFF\\bord0\\shad0}}{p_txt}")
+    ass_text = (
+        "[Script Info]\nScriptType: v4.00+\n"
+        f"PlayResX: {W}\nPlayResY: {H}\nScaledBorderAndShadow: yes\n\n"
+        "[V4+ Styles]\n"
+        "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, "
+        "Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\n"
+        f"Style: Main,{font},{fsz},{pc},&H000000FF,&H00000000,&H96000000,-1,0,0,0,100,100,0,0,1,{bord},{shad},5,20,20,20,1\n\n"
+        "[Events]\n"
+        "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n"
+        + "\n".join(ev) + "\n"
+    )
+    Path(path).write_text(ass_text, encoding="utf-8")
+
+
+def _render_template_thumb(src, src2, tw, th, text, ttype, topic, style, logo, work, out_path, box=None):
+    """v6.4: Render thumbnail from assets/thumb_templates/<ttype>/template.json with rotating variants."""
+    from PIL import Image, ImageDraw
+    import hashlib
+    spec = _load_thumb_template(ttype)
+    if not spec or not spec.get("variants"):
+        return False
+    variants = spec["variants"]
+    v_idx = int(hashlib.md5(f"{topic}|{text}|{ttype}".encode("utf-8")).hexdigest()[:8], 16) % len(variants)
+    var = variants[v_idx]
+    layout = var.get("layout", "single_dramatic")
+    is_short = (th > tw)
+
+    # 1) Compose base image (single or 2-panel split) + exact subject coordinate mapper
+    focus = ((box[0] + box[2]) / 2.0, (box[1] + box[3]) / 2.0) if (box and len(box) == 4) else None
+    sub_box = None
+    if layout in ("split_vertical", "split_tilted"):
+        base = Image.new("RGB", (tw, th), (12, 12, 14))
+        left_im, map_l = _crop_fill_map(src, tw // 2, th, focus=focus)
+        right_im = _crop_fill(src2 if src2 is not None else src, tw - tw // 2, th)
+        base.paste(left_im, (0, 0))
+        base.paste(right_im, (tw // 2, 0))
+        sub_box = map_l(box)
+        d = ImageDraw.Draw(base, "RGBA")
+        dc = tuple(int(var.get("divider_color", "#FFEE00").lstrip("#")[i:i+2], 16) for i in (0, 2, 4)) + (255,)
+        dw = int(var.get("divider_px", 10))
+        # v6.4.1: Pro contrast/color punch + glowing yellow/white divider
+        from PIL import ImageEnhance, ImageFilter
+        base = ImageEnhance.Contrast(base).enhance(1.16)
+        base = ImageEnhance.Color(base).enhance(1.18)
+        base = ImageEnhance.Sharpness(base).enhance(1.25)
+        glow_l = Image.new("RGBA", (tw, th), (0, 0, 0, 0))
+        gd = ImageDraw.Draw(glow_l, "RGBA")
+        coords = (int(tw * 0.52), 0, int(tw * 0.48), th) if layout == "split_tilted" else (tw // 2, 0, tw // 2, th)
+        gd.line(coords, fill=dc[:3] + (160,), width=dw + 14)
+        glow_l = glow_l.filter(ImageFilter.GaussianBlur(7))
+        base.paste(glow_l, (0, 0), glow_l)
+        d = ImageDraw.Draw(base, "RGBA")
+        d.line(coords, fill=dc, width=dw)
+    else:
+        if is_short:
+            base, map_s = _compose_short_safe(src, tw, th)
+        else:
+            base, map_s = _crop_fill_map(src, tw, th, focus=focus)
+        sub_box = map_s(box)
+        from PIL import ImageEnhance
+        base = ImageEnhance.Contrast(base).enhance(1.18)
+        base = ImageEnhance.Color(base).enhance(1.16)
+        base = ImageEnhance.Sharpness(base).enhance(1.25)
+        if var.get("vignette"):
+            arr = np.asarray(base, dtype=np.float32)
+            yy, xx = np.ogrid[:th, :tw]
+            r = np.sqrt(((xx - tw / 2.0) / (tw / 2.0)) ** 2 + ((yy - th / 2.0) / (th / 2.0)) ** 2)
+            vm = np.clip(1.0 - float(var["vignette"]) * (r ** 1.65), 0.16, 1.0)[:, :, None]
+            if var.get("warm_tint"):
+                arr[:, :, 0] = np.clip(arr[:, :, 0] * 1.16, 0, 255)
+                arr[:, :, 1] = np.clip(arr[:, :, 1] * 1.03, 0, 255)
+                arr[:, :, 2] = np.clip(arr[:, :, 2] * 0.84, 0, 255)
+            # Bottom dark gradient so gold/white title pops like Nitish Rajput thumbnails
+            gy = np.linspace(0.0, 1.0, th)[:, None, None]
+            bgrad = np.where(gy > 0.55, 1.0 - (gy - 0.55) * 1.35, 1.0)
+            base = Image.fromarray(np.clip(arr * vm * np.clip(bgrad, 0.28, 1.0), 0, 255).astype(np.uint8))
+
+    d = ImageDraw.Draw(base, "RGBA")
+    tpos = var.get("text_pos", "bottom_center")
+    # 2) Top banner / yellow boxes
+    if tpos == "top_banner":
+        bh = int(th * float(var.get("banner_height_pct", 0.21)))
+        d.rectangle((0, 0, tw, bh), fill=(255, 238, 0, 255))
+    elif tpos == "top_dual_boxes":
+        for bx1, by1, bx2, by2 in [(int(tw * 0.05), int(th * 0.04), int(tw * 0.465), int(th * 0.22)),
+                                   (int(tw * 0.535), int(th * 0.04), int(tw * 0.95), int(th * 0.22))]:
+            d.rounded_rectangle((bx1 + 6, by1 + 8, bx2 + 6, by2 + 8), radius=10, fill=(0, 0, 0, 170))
+            d.rounded_rectangle((bx1, by1, bx2, by2), radius=10, fill=(255, 238, 0, 255), outline=(0, 0, 0, 255), width=6)
+    elif tpos == "top_box":
+        bx1, by1, bx2, by2 = int(tw * 0.07), int(th * 0.04), int(tw * 0.93), int(th * 0.21)
+        d.rounded_rectangle((bx1 + 6, by1 + 8, bx2 + 6, by2 + 8), radius=12, fill=(0, 0, 0, 170))
+        d.rounded_rectangle((bx1, by1, bx2, by2), radius=12, fill=(255, 238, 0, 255), outline=(0, 0, 0, 255), width=6)
+    elif tpos == "center_top_box_safe":
+        # Inside center 1080x1080 safe box (y: 420..1500)
+        bx1, by1, bx2, by2 = int(tw * 0.06), int(th * 0.235), int(tw * 0.94), int(th * 0.335)
+        d.rounded_rectangle((bx1 + 6, by1 + 8, bx2 + 6, by2 + 8), radius=12, fill=(0, 0, 0, 170))
+        d.rounded_rectangle((bx1, by1, bx2, by2), radius=12, fill=(255, 238, 0, 255), outline=(0, 0, 0, 255), width=7)
+
+    # 3) v6.4.2 Subject-Locked Callouts: draw ONLY on verified Vision subject box (ZERO blind/random arrows!)
+    callout = var.get("callout", "none")
+    lock_sub = yes((style or {}).get("thumb_subject_lock", "haan"))
+    if callout != "none" and sub_box is not None and lock_sub:
+        sx1, sy1, sx2, sy2 = sub_box
+        cx, cy = int((sx1 + sx2) / 2.0), int((sy1 + sy2) / 2.0)
+        bw, bh = max(40, int(sx2 - sx1)), max(40, int(sy2 - sy1))
+        rad = int(min(max(bw, bh) * 0.58, min(tw, th) * 0.22))
+        # Keep arrow origin cleanly away from subject edge & clear of Long bottom-right
+        ox = cx - int(rad * 1.9) if cx > tw * 0.42 else cx + int(rad * 1.9)
+        oy = cy - int(rad * 1.1) if cy > th * 0.45 else cy + int(rad * 1.1)
+        ox = max(40, min(tw - 40, ox))
+        oy = max(int(th * 0.26), min(int(th * (0.76 if is_short else 0.80)), oy))
+        tx = int(cx + (-rad * 0.75 if ox < cx else rad * 0.75))
+        ty = int(cy + (-rad * 0.45 if oy < cy else rad * 0.45))
+        if callout == "red_arrow":
+            _draw_red_arrow(base, ox, oy, tx, ty)
+        elif callout == "arrow_and_dotted_circle":
+            _draw_dotted_circle(base, cx, cy, rad)
+            _draw_red_arrow(base, ox, oy, tx, ty)
+        elif callout == "white_zoom_ring":
+            _draw_zoom_ring(base, src, cx, cy, min(int(min(tw, th) * 0.30), max(140, rad * 2)))
+
+    # 4) Part N badge (Series Long — bottom-left so bottom-right stays 100% empty!)
+    part_num = (style or {}).get("series_part")
+    if not part_num:
+        pm = re.search(r"\bpart\s*[-#]?\s*(\d+)", f"{topic} {text}", re.I)
+        if pm:
+            part_num = pm.group(1)
+    if part_num and var.get("part_badge"):
+        d = ImageDraw.Draw(base, "RGBA")
+        d.rounded_rectangle((int(tw * 0.03), int(th * 0.83), int(tw * 0.23), int(th * 0.95)), radius=10, fill=(230, 25, 25, 250), outline=(255, 255, 255, 255), width=4)
+
+    # 5) Logo top-left only (never bottom-right!)
+    lpos = var.get("logo_pos", "top_left")
+    if logo is not None and lpos != "none":
+        s_ = int(min(tw, th) * 0.11)
+        lg = logo.copy(); lg.thumbnail((s_, s_))
+        lx = int(tw * 0.03)
+        ly = int(th * 0.235) if lpos == "safe_top_left" else int(th * 0.03)
+        base.paste(lg, (lx, ly), lg)
+
+    bp = Path(work) / f"thumb_tpl_{ttype}.png"
+    base.save(bp)
+    ass = Path(work) / f"thumb_tpl_{ttype}.ass"
+    _thumb_template_ass(ass, tw, th, text, var, is_short=is_short, part_num=part_num if var.get("part_badge") else None)
+    # Ensure fontsdir exists inside work
+    fdir = Path(work) / "fonts"
+    if not fdir.exists():
+        try:
+            from common import ASSETS
+            fdir = ASSETS / "fonts"
+        except Exception:
+            pass
+    run(["ffmpeg", "-y", "-v", "error", "-i", str(bp.resolve()), "-vf", f"ass={ass.name}:fontsdir={str(fdir.resolve())}", "-q:v", "2",
+         str(Path(out_path).resolve())], cwd=work)
+    return Path(out_path).exists()
+
 def make_thumbs(video, text, out_base, work, W=1080, H=1920, srcs=(), key=None, topic="", style=None):
     """v2.15 PRO thumbnail: hook wali footage ka sabse saaf frame jo TOPIC dikhaye (AI aankh + Gemini chunte hain),
     subject pe crop, laal gola + arrow, bada text (2nd line laal dabbe me), logo. Chaaho to Gemini AI photo wala bhi."""
@@ -312,7 +691,20 @@ def make_thumbs(video, text, out_base, work, W=1080, H=1920, srcs=(), key=None, 
                     variants.append(("_ai", aim, None))
                     log("   Gemini ne AI thumbnail bhi banaya ✓")
         except Exception as e:
-            log(f"   (AI thumbnail skip: {str(e)[:80]})", show=False)
+            log(f"   ⚠️ Gemini AI thumb skip, trying free Cloudflare FLUX: {str(e)[:90]}")
+            try:
+                import cloud_visuals
+                _cf_p = cloud_visuals.generate_scene_image(
+                    f"Ultra-dramatic photorealistic cinema documentary thumbnail background for: {topic or text}. "
+                    "High contrast golden-orange rim lighting, moody dark cinematic shadows, sharp focus, 35mm film. "
+                    "ZERO text, ZERO letters, ZERO logos.",
+                    Path(work) / "thumb_flux", topic=topic, W=1280, H=720, raw=True
+                )
+                if _cf_p and Path(_cf_p).exists():
+                    variants.append(("_ai", Image.open(_cf_p).convert("RGB"), None))
+                    log("   Cloudflare FLUX ne cinema thumbnail BG banaya ✓")
+            except Exception as _cfe:
+                log(f"   ⚠️ Cloudflare FLUX thumb skip: {str(_cfe)[:90]}")
     logo = None
     try:
         from common import ASSETS
@@ -321,9 +713,17 @@ def make_thumbs(video, text, out_base, work, W=1080, H=1920, srcs=(), key=None, 
     except Exception:
         pass
     done = []
+    src_alt = top[1] if len(top) > 1 else best
+    use_tpl = yes(style.get("thumb_templates", "haan"))
     for tag, src, bx in variants:
         for kind, (tw, th), side in (("short", (W, H), "top"), ("16x9", (1280, 720), "left")):
             try:
+                out = Path(f"{out_base}_thumbnail{tag}_{kind}.jpg")
+                if use_tpl and tag == "":
+                    ttype = _pick_thumb_type(kind, style, topic, text)
+                    if _render_template_thumb(src, src_alt, tw, th, text, ttype, topic, style, logo, work, out, box=bx):
+                        done.append(out)
+                        continue
                 focus = ((bx[0] + bx[2]) / 2, (bx[1] + bx[3]) / 2) if bx else None
                 base, _ = _compose(src, tw, th, side, focus)
                 if bx and yes(style.get("thumb_gola", "haan")):
@@ -337,7 +737,7 @@ def make_thumbs(video, text, out_base, work, W=1080, H=1920, srcs=(), key=None, 
                         _gola(base, bp_)
                 if logo is not None:
                     s_ = int(min(tw, th) * 0.13); lg = logo.copy(); lg.thumbnail((s_, s_))
-                    base.paste(lg, (tw - lg.width - int(tw * 0.03), th - lg.height - int(th * 0.03)), lg)
+                    base.paste(lg, (int(tw * 0.03), int(th * 0.03)), lg)
                 bp = work / f"thumb_base_{kind}{tag}.png"; base.save(bp)
                 ass = work / f"thumb_{kind}{tag}.ass"; _thumb_text_ass(ass, tw, th, text, side)
                 out = Path(f"{out_base}_thumbnail{tag}_{kind}.jpg")

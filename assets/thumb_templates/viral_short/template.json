@@ -1,0 +1,44 @@
+{
+  "type": "viral_short",
+  "size": [
+    1080,
+    1920
+  ],
+  "safe_center_box": [
+    0,
+    420,
+    1080,
+    1500
+  ],
+  "max_words": 4,
+  "font_hi": "Mukta ExtraBold",
+  "font_en": "Anton",
+  "variants": [
+    {
+      "name": "hc_viral_short_box",
+      "layout": "single_top_box",
+      "box_fill": "#FFEE00",
+      "box_border": "#000000",
+      "text_pos": "center_top_box_safe",
+      "text_size": 86,
+      "text_color": "#0A0A0A",
+      "stroke_px": 0,
+      "callout": "arrow_and_dotted_circle",
+      "logo_pos": "none"
+    },
+    {
+      "name": "hc_viral_short_split",
+      "layout": "split_vertical",
+      "divider_color": "#FFEE00",
+      "divider_px": 10,
+      "banner_fill": "#FFEE00",
+      "banner_height_pct": 0.12,
+      "text_pos": "center_top_box_safe",
+      "text_size": 82,
+      "text_color": "#0A0A0A",
+      "stroke_px": 0,
+      "callout": "red_arrow",
+      "logo_pos": "none"
+    }
+  ]
+}

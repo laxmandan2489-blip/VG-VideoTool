@@ -222,3 +222,20 @@ def layer_ok(name, style):
 
 def fx_blocked(style):
     return {k for k in str(style.get("_fx_block") or "").split(",") if k}
+
+
+def load_style_spec(mode="nitish_fact", style=None):
+    """v6.5: Load measured JSON editing spec (assets/style_specs/<mode>.json).
+    Respects style.txt switch: ref_edit_specs = nahi (returns {})."""
+    import json as _json
+    from pathlib import Path as _Path
+    if style and str(style.get("ref_edit_specs", "haan")).strip().lower() in ("nahi", "no", "off", "0", "false"):
+        return {}
+    safe_mode = re.sub(r"[^a-z0-9_]+", "", str(mode or "nitish_fact").strip().lower())
+    spec_path = _Path(__file__).resolve().parent.parent / "assets" / "style_specs" / f"{safe_mode}.json"
+    if not spec_path.exists():
+        return {}
+    try:
+        return _json.loads(spec_path.read_text(encoding="utf-8"))
+    except Exception:
+        return {}

@@ -412,12 +412,38 @@ def main():
     except Exception as _vce:
         if "VIRAL_CLIP" in (_raw_sc if "_raw_sc" in locals() else ""):
             fail(f"Hindi Countdown viral clip render fail: {_vce}")
+    # v6.5: Category-wise 5-6 Min Long Series Parts (SERIES_MODE: chori_kaand / police_kaand / ...)
+    try:
+        _raw_sc2 = sp.read_text(encoding="utf-8", errors="ignore")
+        _ser_m = re.search(r"(?im)^\s*SERIES_MODE\s*:\s*([a-z0-9_\-]+)", _raw_sc2)
+        if _ser_m:
+            if not yes(style.get("series_mode", "haan")):
+                fail("series_mode style.txt me band hai (series_mode = nahi).")
+            _ser_key = _ser_m.group(1).strip().lower()
+            style["format"] = "long"
+            style["category"] = _ser_key
+            _ser_work = WORK / ("series_" + _ser_key + "_" + datetime.datetime.now().strftime("%Y%m%d_%H%M%S"))
+            import series_maker
+            _ser_out = series_maker.run_series_pipeline(_ser_key, style, keys, _ser_work)
+            log(f"\n✅ DONE (Series Long Video): {_ser_out} ({time.time()-t0:.1f}s)")
+            return
+    except SystemExit:
+        raise
+    except Exception as _sere:
+        if "SERIES_MODE" in (_raw_sc2 if "_raw_sc2" in locals() else ""):
+            fail(f"Series video render fail: {_sere}")
     # v2.6: script.txt me "TOPIC: ..." ho to Gemini poori script likhega
     import writer
     script_data = None
-    topic = writer.read_topic(sp)
+    _raw_ld = sp.read_text(encoding="utf-8", errors="ignore")
+    _ld_m = re.search(r"(?im)^\s*LONG_DOC\s*:\s*(.+)", _raw_ld)
+    topic = _ld_m.group(1).strip() if _ld_m else writer.read_topic(sp)
     if topic:
-        script_data = writer.write_script(topic, keys.get("GEMINI"), sp)
+        _use_long_doc = bool(_ld_m) or (str(style.get("format", "")).lower() == "long" and yes(style.get("long_fresh_scripts", "haan")))
+        if _use_long_doc:
+            script_data = writer.write_long_investigative_script(topic, keys.get("GEMINI"), sp)
+        else:
+            script_data = writer.write_script(topic, keys.get("GEMINI"), sp)
         if not script_data:
             fail("Script nahi ban payi. Gemini key check karo ya thodi der baad chalao.")
         if yes(style.get("script_pehle_dikhao", "nahi")):

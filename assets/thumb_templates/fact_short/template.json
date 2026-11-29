@@ -1,0 +1,43 @@
+{
+  "type": "fact_short",
+  "size": [
+    1080,
+    1920
+  ],
+  "safe_center_box": [
+    0,
+    420,
+    1080,
+    1500
+  ],
+  "max_words": 4,
+  "font_hi": "Mukta ExtraBold",
+  "font_en": "Anton",
+  "variants": [
+    {
+      "name": "nitish_short_dramatic",
+      "layout": "single_dramatic",
+      "vignette": 0.68,
+      "warm_tint": true,
+      "text_pos": "center_top_safe",
+      "text_size": 96,
+      "text_color": "#FFFFFF",
+      "accent_color": "#F5C542",
+      "stroke_px": 10,
+      "callout": "white_zoom_ring",
+      "logo_pos": "safe_top_left"
+    },
+    {
+      "name": "fact_short_yellow_banner",
+      "layout": "single_top_box",
+      "box_fill": "#FFEE00",
+      "box_border": "#000000",
+      "text_pos": "center_top_box_safe",
+      "text_size": 86,
+      "text_color": "#0A0A0A",
+      "stroke_px": 0,
+      "callout": "red_arrow",
+      "logo_pos": "none"
+    }
+  ]
+}

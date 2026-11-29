@@ -141,6 +141,73 @@ class _CDPClient:
             pass
 
 
+
+def _mukta_font_css():
+    """Embed local assets/fonts/Mukta-ExtraBold.ttf as offline-safe @font-face for crisp Hindi."""
+    try:
+        import base64 as _b64
+        root_dir = Path(__file__).resolve().parent.parent.parent
+        font_p = root_dir / "assets" / "fonts" / "Mukta-ExtraBold.ttf"
+        if not font_p.exists():
+            return ""
+        b64 = _b64.b64encode(font_p.read_bytes()).decode("ascii")
+        return (
+            "@font-face{font-family:'MuktaLocal';"
+            f"src:url(data:font/ttf;base64,{b64}) format('truetype');"
+            "font-weight:800;font-style:normal;}"
+        )
+    except Exception:
+        return ""
+
+
+def _make_realistic_base_b64(scene_desc, W, H, keys):
+    """v6.5: Generate realistic dark-studio no-text base visual via Cloudflare FLUX (base64 JPEG)."""
+    try:
+        import base64 as _b64, tempfile as _tf
+        import cloud_visuals
+        prompt = (
+            f"Photorealistic dark broadcast studio documentary photography of {scene_desc}, "
+            "cinematic rim lighting, deep navy slate background, shallow depth of field, "
+            "editorial National Geographic Vox style, ultra sharp, strictly NO text, NO letters, "
+            "NO words, NO watermark, NO cartoon, NO UI boxes"
+        )
+        with _tf.TemporaryDirectory(prefix="vg_exp_base_") as td:
+            out_img = Path(td) / "base.jpg"
+            res = cloud_visuals.generate_scene_image(prompt, out_img, W, H, keys or {})
+            if not res or not Path(res).exists():
+                return ""
+            with Image.open(res) as im:
+                im = im.convert("RGB")
+                im.thumbnail((min(int(W), 1280), min(int(H), 1280)))
+                buf = io.BytesIO()
+                im.save(buf, format="JPEG", quality=82, optimize=True)
+            return "data:image/jpeg;base64," + _b64.b64encode(buf.getvalue()).decode("ascii")
+    except Exception as e:
+        log(f"   (ai_explainer realistic base skip: {str(e)[:90]})", show=True)
+        return ""
+
+
+_PREMIUM_SYSTEM_PROMPT = """You are a Senior Broadcast Motion-Graphics Director for Nitish Rajput, Dhruv Rathee, and Vox.
+Write a COMPLETE, SELF-CONTAINED HTML5 file that renders a REALISTIC, PREMIUM 30fps animated documentary explainer for the given scene.
+
+STRICT TECHNICAL REQUIREMENTS:
+1. Viewport is EXACTLY {W}x{H} pixels (`overflow:hidden; margin:0; background:#070b14; font-family:'MuktaLocal',system-ui,sans-serif;`).
+2. Include `<style>__FONT_CSS__</style>` inside `<head>` so Devanagari Hindi renders crisp offline.
+3. ZERO external URLs, ZERO CDN scripts, ZERO external fonts or images!
+   - If a realistic studio base visual is provided (`__HAS_BASE__`), render `<img id="bgBase" src="__BASE_IMG__" ...>` as a full-bleed subtle Ken-Burns background layer (opacity 0.42–0.55) underneath a dark editorial vignette gradient so the explainer looks photorealistic, NOT like a cheap flat cartoon!
+4. MUST define a global deterministic function:
+     window.renderAt = function(t) {{ ... }};
+   where `t` is elapsed time in seconds from `0.0` to `{DUR:.2f}`. Call `window.renderAt(0)` once on load.
+5. STRICT 3-ZONE ZERO-OVERLAP LAYOUT (CRITICAL — ZERO TEXT COLLISIONS!):
+   - ZONE 1 (TOP 8% to 20% height): ONE short crisp headline (max 4-5 Hindi/Hinglish words, >=44px bold, centered, dark glass pill).
+   - ZONE 2 (MIDDLE 23% to 68% height): Clear cause-effect visual flow or realistic spotlight diagram (STRICTLY MAX 3 short nodes/steps with clean animated Bezier arrows, glowing active highlight, or crisp stat bar). Every node box must have generous padding and >=24px gap so NO text or label EVER overlaps another element!
+   - ZONE 3 (BOTTOM 72% to 100% height): 100% EMPTY SAFE ZONE FOR SUBTITLES! Draw NOTHING below 70% height!
+6. REALISTIC EDITORIAL CLARITY (ANTI-CARTOON RULE):
+   - NEVER draw crude cartoon people, cartoon ships, stick figures, cluttered 6-box grids, or paragraphs.
+   - Use simple Hindi/Hinglish cause-effect labels (2-4 words each) that make a viewer understand the exact point in 2 seconds.
+   - STRICT FACTUAL LOCK: Use ONLY numbers, dates, and names present in the narration/scene — never invent fake stats.
+7. Return ONLY raw HTML starting with `<!DOCTYPE html>` and ending with `</html>` (no markdown fences)."""
+
 # ------------------------------------------------------------------ AI Dynamic HTML5 Motion-Graphics Generator
 _SYSTEM_PROMPT = """You are a Senior Broadcast Motion-Graphics Director for Nitish Rajput, Dhruv Rathee, Vox, and MagnatesMedia.
 Write a COMPLETE, SELF-CONTAINED HTML5 file that renders a CINEMA-GRADE, VISUALLY RICH 30fps animated documentary explainer for the given scene.
@@ -172,7 +239,7 @@ STRICT TECHNICAL REQUIREMENTS:
 5. Return ONLY raw HTML starting with `<!DOCTYPE html>` and ending with `</html>` (no markdown fences, no commentary)."""
 
 
-def generate_html_scene(scene_desc, hindi_line, W, H, dur, keys):
+def generate_html_scene(scene_desc, hindi_line, W, H, dur, keys, style=None):
     """Ask Gemini / Groq to write a brand-new zero-template HTML5 animated explainer for this exact line."""
     try:
         import ai
@@ -184,11 +251,16 @@ def generate_html_scene(scene_desc, hindi_line, W, H, dur, keys):
             _dgh = None; _gh_ok = False
         if not key and not _gh_ok and not (ai.BACKUP["keys"].get("GROQ") or ai.BACKUP["keys"].get("OPENROUTER")):
             return None
+        _prem_on = str((style or {}).get("premium_explainer", "haan")).strip().lower() not in ("nahi", "no", "off", "0", "false")
+        base_b64 = _make_realistic_base_b64(scene_desc, W, H, keys) if _prem_on else ""
+        font_css = _mukta_font_css() if _prem_on else ""
+        sys_p = _PREMIUM_SYSTEM_PROMPT if _prem_on else _SYSTEM_PROMPT
         prompt = (
-            _SYSTEM_PROMPT.format(W=W, H=H, DUR=float(dur))
+            sys_p.format(W=W, H=H, DUR=float(dur))
+            .replace("__HAS_BASE__", "YES" if base_b64 else "NO")
             + f"\n\nSCENE TO ANIMATE IN DETAIL: {scene_desc}\n"
             + (f"NARRATION CONTEXT (Hindi): {hindi_line}\n" if hindi_line else "")
-            + "\nBuild a vivid, clear, step-by-step animated visual explanation that makes a viewer instantly understand this exact concept!"
+            + "\nBuild a crisp, realistic, zero-overlap cause-effect visual explanation in simple Hindi/Hinglish!"
         )
         raw = _dgh.gh_text(prompt, "openai/gpt-4.1", 4000, 120) if _gh_ok else None   # v5.3: GitHub Models pehle
         if not raw:
@@ -203,9 +275,15 @@ def generate_html_scene(scene_desc, hindi_line, W, H, dur, keys):
         html = m.group(1)
         if "renderAt" not in html:
             return None
+        if _prem_on:
+            html = html.replace("__FONT_CSS__", font_css)
+            if base_b64:
+                html = html.replace("__BASE_IMG__", base_b64)
+            else:
+                html = re.sub(r'<img[^>]*__BASE_IMG__[^>]*>', '', html, flags=re.I)
         return html
     except Exception as e:
-        log(f"   (ai_explainer HTML gen skip: {str(e)[:80]})", show=False)
+        log(f"   (ai_explainer HTML gen skip: {str(e)[:100]})", show=True)
         return None
 
 
@@ -357,7 +435,7 @@ def render_html_to_mp4(html_str, out_mp4, W, H, dur, style=None, fps=30):
 
 def render_explainer(scene_desc, hindi_line, dur, out_mp4, W, H, style, keys, fps=30):
     """End-to-end zero-template dynamic AI HTML5 30fps explainer -> MP4 (returns path or None)."""
-    html = generate_html_scene(scene_desc, hindi_line, W, H, dur, keys)
+    html = generate_html_scene(scene_desc, hindi_line, W, H, dur, keys, style=style)
     if not html:
         return None
     res = render_html_to_mp4(html, out_mp4, W, H, dur, style=style, fps=fps)

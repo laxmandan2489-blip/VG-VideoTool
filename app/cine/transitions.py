@@ -104,3 +104,58 @@ def join(files, durs, xf, out, work, run, enc, fps=30):
         except Exception:
             pass
     return _concat(files, durs, out, work, run)
+
+
+# ------------------------------------------------------------------ v6.5: Non-Repeating TransitionRotator
+class TransitionRotator:
+    """Cycles through all mere_transitions/*.mp4 overlays + FFmpeg xfade effects with ZERO adjacent repeats."""
+
+    def __init__(self, mode="nitish_fact", root_dir=None, seed=None):
+        import random as _rnd
+        self.mode = str(mode or "nitish_fact").strip().lower()
+        self._rng = _rnd.Random(seed)
+        self._root = Path(root_dir) if root_dir else Path(__file__).resolve().parent.parent.parent
+        self._last = None
+        self._pool = self._build_pool()
+        self._deck = []
+
+    def _build_pool(self):
+        pool = []
+        tr_dir = self._root / "mere_transitions"
+        if tr_dir.exists():
+            for p in sorted(tr_dir.glob("*.mp4")):
+                pool.append({"kind": "overlay", "name": p.stem, "path": str(p)})
+        xf_list = ["fadewhite", "smoothleft", "zoomin", "hblur", "dissolve", "smoothright", "slideleft", "smoothup"]
+        for name in xf_list:
+            pool.append({"kind": "xfade", "name": name, "duration": dur_of(name)})
+        return pool
+
+    def next(self, prefer_kind=None):
+        """Return next transition dict guaranteed != previous transition."""
+        candidates = [x for x in self._pool if (not prefer_kind or x["kind"] == prefer_kind)]
+        if not candidates:
+            candidates = list(self._pool)
+        if not candidates:
+            return {"kind": "xfade", "name": "dissolve", "duration": 0.35}
+        if not self._deck:
+            self._deck = list(candidates)
+            self._rng.shuffle(self._deck)
+            if len(self._deck) > 1 and self._last and self._deck[0]["name"] == self._last:
+                self._deck[0], self._deck[-1] = self._deck[-1], self._deck[0]
+        pick = self._deck.pop(0)
+        if len(candidates) > 1 and self._last and pick["name"] == self._last:
+            alt = [x for x in candidates if x["name"] != self._last]
+            pick = self._rng.choice(alt)
+        self._last = pick["name"]
+        return dict(pick)
+
+
+_ROTATORS = {}
+
+
+def pick_next_transition(mode="nitish_fact", prefer_kind=None):
+    """Module-level helper returning next non-repeating transition for the given editing mode."""
+    key = str(mode or "nitish_fact").strip().lower()
+    if key not in _ROTATORS:
+        _ROTATORS[key] = TransitionRotator(mode=key)
+    return _ROTATORS[key].next(prefer_kind=prefer_kind)

@@ -639,6 +639,17 @@ def main():
             if data.get("source_url"):                 # v6.3.6: viral clip asal me kahan se aayi (YouTube/X/Reddit)
                 first_line = ("🎬 Asli clip: " + str(data["source_url"])[:120] +
                               (f"\n↪️ {data['source_note']}" if data.get("source_note") else ""))
+            if data.get("series_credits"):             # v6.5: Series per-clip @creator + source URLs
+                _sc_lines = []
+                for _ci in data["series_credits"][:12]:
+                    _num = _ci.get("rank") or ""
+                    _cr = _ci.get("creator") or "@creator"
+                    _su = _ci.get("url") or ""
+                    _sc_lines.append(f"#{_num} {_cr} — {_su}".strip())
+                if _sc_lines:
+                    _cred_blk = "\n\n📌 Clip Credits:\n" + "\n".join(_sc_lines)
+                    vid_meta["description"] = (vid_meta.get("description") or "") + _cred_blk
+                    first_line = f"📺 {data.get('series_title') or 'Series Part'} ({len(_sc_lines)} clips + credits)"
             if cand and Path(cand).exists():
                 out_mp4 = Path(cand)
         except Exception as e:
@@ -743,10 +754,17 @@ def main():
             story_url = None
             cover_tg_fid = ""
             story_tg_fid = ""
+            _yt_th_kind = "16x9" if video_mode == "LONG" else "short"
+            _yt_th_p = out_mp4.parent / f"{out_mp4.stem}_thumbnail_{_yt_th_kind}.jpg"
+            if _yt_th_p.exists():
+                tg_send_photo(tg_token, tg_chat, _yt_th_p, f"🖼️ YouTube Thumbnail ({_yt_th_kind}) — Template Style")
+                cover_tg_fid = str(globals().get("_LAST_TG_PHOTO_FILE_ID") or "")
+                cover_url, _ = public_link(_yt_th_p)
             if reel_cover_p and Path(reel_cover_p).exists():
                 tg_send_photo(tg_token, tg_chat, reel_cover_p, "🖼️ Reel Cover Photo (IG Grid Center-Safe)")
-                cover_tg_fid = str(globals().get("_LAST_TG_PHOTO_FILE_ID") or "")
-                cover_url, _ = public_link(reel_cover_p)
+                if not cover_tg_fid:
+                    cover_tg_fid = str(globals().get("_LAST_TG_PHOTO_FILE_ID") or "")
+                    cover_url, _ = public_link(reel_cover_p)
             if ig_story_p and Path(ig_story_p).exists():
                 tg_send_photo(tg_token, tg_chat, ig_story_p, "✨ Designer Instagram Story (Curiosity Hook)")
                 story_tg_fid = str(globals().get("_LAST_TG_PHOTO_FILE_ID") or "")

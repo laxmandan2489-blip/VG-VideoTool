@@ -1,0 +1,66 @@
+{
+  "id": "hindi_countdown",
+  "name": "Hindi Countdown Viral Compilation",
+  "version": "6.5",
+  "fps": 30,
+  "aspect": "16:9",
+  "pacing": {
+    "hook_median_cut_sec": 0.8,
+    "main_median_cut_sec": 4.21,
+    "main_p25_cut_sec": 0.9,
+    "main_p75_cut_sec": 7.35
+  },
+  "framing": {
+    "canvas_bg_hex": "#000000",
+    "blur_bars": false,
+    "corner_radius_px_1080p": 36,
+    "vertical_clip_width_ratio": 0.44,
+    "horizontal_clip_width_ratio": 0.75
+  },
+  "audio": {
+    "original_clip_audio_muted": true,
+    "program_mean_db": -20.2,
+    "program_max_db": 0.0,
+    "bgm_db": -22.0,
+    "ducking_db": -6.0
+  },
+  "transitions": {
+    "duration_min_sec": 0.33,
+    "duration_max_sec": 0.5,
+    "no_adjacent_repeat": true,
+    "preferred_xfade": [
+      "smoothup",
+      "slideleft",
+      "pixelize",
+      "fadewhite",
+      "smoothleft",
+      "radial"
+    ],
+    "preferred_overlay_keywords": [
+      "film",
+      "glitch",
+      "ink",
+      "shutter",
+      "leak",
+      "flash",
+      "roll",
+      "whip"
+    ]
+  },
+  "graphics": {
+    "part_title_card": {
+      "ransom_torn_paper": true
+    },
+    "lower_third": {
+      "accent_bar_hex": "#FF6B00",
+      "text_color": "#FFFFFF",
+      "uppercase": true
+    },
+    "callouts": {
+      "red_tracking_box": "#EF4444",
+      "curved_red_arrow": true,
+      "red_dotted_circle": true
+    }
+  },
+  "style_switch": "ref_edit_specs"
+}

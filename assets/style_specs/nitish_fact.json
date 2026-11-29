@@ -1,0 +1,77 @@
+{
+  "id": "nitish_fact",
+  "name": "Nitish Rajput Investigative Documentary",
+  "version": "6.5",
+  "fps": 30,
+  "aspect": "16:9",
+  "pacing": {
+    "hook_duration_sec": 28.0,
+    "hook_median_cut_sec": 1.1,
+    "hook_cuts_first_15s": 11,
+    "main_median_cut_sec": 2.2,
+    "main_p25_cut_sec": 0.8,
+    "main_p75_cut_sec": 4.4
+  },
+  "color_grade": {
+    "avg_saturation": 113.3,
+    "avg_value": 88.1,
+    "warm_rgb_balance": [
+      83.1,
+      66.1,
+      62.4
+    ],
+    "vignette": "heavy",
+    "backdrop_hex": "#090D16"
+  },
+  "audio": {
+    "voice_target_lufs": -14.0,
+    "program_mean_db": -20.1,
+    "program_max_db": -5.4,
+    "bgm_db": -24.0,
+    "ducking_db": -6.0
+  },
+  "transitions": {
+    "duration_min_sec": 0.27,
+    "duration_max_sec": 0.4,
+    "no_adjacent_repeat": true,
+    "preferred_xfade": [
+      "fadewhite",
+      "smoothleft",
+      "zoomin",
+      "hblur",
+      "dissolve",
+      "smoothright"
+    ],
+    "preferred_overlay_keywords": [
+      "flash",
+      "burn",
+      "leak",
+      "whip",
+      "paper",
+      "tear",
+      "zoom",
+      "film"
+    ]
+  },
+  "graphics": {
+    "news_card": {
+      "torn_paper": true,
+      "yellow_highlighter": "#FACC15",
+      "red_circle": "#EF4444"
+    },
+    "timeline": {
+      "position": "bottom",
+      "active_pill": "#EF4444"
+    },
+    "map": {
+      "style": "dark_satellite",
+      "border_glow": "#EF4444",
+      "dotted_route": true
+    },
+    "flowchart": {
+      "max_options": 3,
+      "zero_overlap_zones": true
+    }
+  },
+  "style_switch": "ref_edit_specs"
+}

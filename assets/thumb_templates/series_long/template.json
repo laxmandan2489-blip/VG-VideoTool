@@ -1,0 +1,56 @@
+{
+  "type": "series_long",
+  "size": [
+    1280,
+    720
+  ],
+  "safe_empty": {
+    "bottom_right": [
+      1030,
+      620,
+      1280,
+      720
+    ]
+  },
+  "max_words": 4,
+  "font_hi": "Mukta ExtraBold",
+  "font_en": "Anton",
+  "variants": [
+    {
+      "name": "hc_before_after_split",
+      "layout": "split_tilted",
+      "divider_color": "#FFEE00",
+      "divider_px": 10,
+      "box_fill": "#FFEE00",
+      "box_border": "#000000",
+      "text_pos": "top_dual_boxes",
+      "text_size": 66,
+      "text_color": "#0A0A0A",
+      "stroke_px": 0,
+      "callout": "arrow_and_dotted_circle",
+      "part_badge": {
+        "fill": "#E61919",
+        "text_color": "#FFFFFF",
+        "pos": "bottom_left"
+      },
+      "logo_pos": "none"
+    },
+    {
+      "name": "hc_single_action_callout",
+      "layout": "single_top_box",
+      "box_fill": "#FFEE00",
+      "box_border": "#000000",
+      "text_pos": "top_box",
+      "text_size": 78,
+      "text_color": "#0A0A0A",
+      "stroke_px": 0,
+      "callout": "arrow_and_dotted_circle",
+      "part_badge": {
+        "fill": "#E61919",
+        "text_color": "#FFFFFF",
+        "pos": "bottom_left"
+      },
+      "logo_pos": "top_left"
+    }
+  ]
+}

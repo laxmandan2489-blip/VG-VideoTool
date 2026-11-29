@@ -1,0 +1,60 @@
+{
+  "type": "fact_long",
+  "size": [
+    1280,
+    720
+  ],
+  "safe_empty": {
+    "bottom_right": [
+      1030,
+      620,
+      1280,
+      720
+    ]
+  },
+  "max_words": 4,
+  "font_hi": "Mukta ExtraBold",
+  "font_en": "Anton",
+  "variants": [
+    {
+      "name": "nitish_dramatic",
+      "layout": "single_dramatic",
+      "vignette": 0.72,
+      "warm_tint": true,
+      "text_pos": "bottom_center",
+      "text_size": 108,
+      "text_color": "#FFFFFF",
+      "accent_color": "#F5C542",
+      "stroke_px": 9,
+      "callout": "none",
+      "logo_pos": "top_left"
+    },
+    {
+      "name": "nitish_zoom_callout",
+      "layout": "single_top_headline",
+      "vignette": 0.55,
+      "warm_tint": false,
+      "text_pos": "top_full",
+      "text_size": 112,
+      "text_color": "#FFFFFF",
+      "accent_color": "#FFEE00",
+      "stroke_px": 9,
+      "callout": "white_zoom_ring",
+      "logo_pos": "top_left"
+    },
+    {
+      "name": "fact_split_curiosity",
+      "layout": "split_vertical",
+      "divider_color": "#FFFFFF",
+      "divider_px": 8,
+      "banner_fill": "#FFEE00",
+      "banner_height_pct": 0.21,
+      "text_pos": "top_banner",
+      "text_size": 74,
+      "text_color": "#0A0A0A",
+      "stroke_px": 0,
+      "callout": "red_arrow",
+      "logo_pos": "none"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+VG-VideoTool Asset Licenses & Attribution Policy (v6.5)
+======================================================
+
+1. Bundled Fonts (assets/fonts/):
+   - Mukta-ExtraBold.ttf: SIL Open Font License 1.1 (OFL-1.1) — Ek Type / Google Fonts
+   - Anton-Regular.ttf: SIL Open Font License 1.1 (OFL-1.1) — Vernon Adams / Google Fonts
+   - BebasNeue-Regular.ttf: SIL Open Font License 1.1 (OFL-1.1) — Ryoichi Tsunekawa / Dharma Type
+   - Poppins-ExtraBold.ttf: SIL Open Font License 1.1 (OFL-1.1) — Indian Type Foundry / Google Fonts
+
+2. Sound Effects & Overlays:
+   - assets/sfx/*.wav: Royalty-free / CC0 procedural & studio SFX bundled for video editing.
+   - mere_transitions/, mere_sounds/, mere_layers/, mere_motion/: User-supplied creator editing library.
+
+3. Reference Editing Specifications (assets/style_specs/):
+   - nitish_fact.json & hindi_countdown.json contain purely numerical pacing, color-grade, framing,
+     and audio-level parameters (zero copyrighted footage, audio, logos, or text copied).
+
+4. Viral Clip & Series Fair-Use / Copyright-Safety Rules:
+   - Original clip audio is 100% muted (replaced by original Hindi commentary + royalty-free BGM).
+   - Every clip included in a Series video records its original source URL and @creator credit
+     in result.json and the Telegram/YouTube description.

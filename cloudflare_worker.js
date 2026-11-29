@@ -22,6 +22,7 @@ const KEYBOARD = {
 const BOT_COMMANDS = [
   { command: "trends", description: "🔥 SHORT & LONG viral topics (YouTube + X/IG/FB News + Influencer)" },
   { command: "viralclips", description: "🎬 Auto Hindi Countdown Viral Clips (Animals/Chor/Science/News)" },
+  { command: "series", description: "📺 5-6 Min Long Series Parts (Chori/Police/Karma/Shocking/Janwar)" },
   { command: "planner", description: "📈 Auto-Pilot Winner Category & Views Tracker" },
   { command: "republish", description: "📂 Last 10 videos (Cover+Story) 1-tap Re-Upload" },
   { command: "autopilot", description: "🤖 Auto-Pilot 3/din (on / off / status)" },
@@ -38,6 +39,14 @@ const BOT_COMMANDS = [
   { command: "purana", description: "⏪ Pichhle version par rollback" },
   { command: "start", description: "🔄 Menu & Commands refresh karein" },
 ];
+
+const SERIES_CATALOG = {
+  chori_kaand: { label: "🕵️ Chori Kaand", desc: "Chori & CCTV fails countdown" },
+  police_kaand: { label: "🚔 Police Kaand", desc: "Police chase & arrest moments" },
+  instant_karma: { label: "⚡ Instant Karma", desc: "Turant badla / karma clips" },
+  shocking_moments: { label: "😱 Shocking Moments", desc: "Asli hairan karne wale pal" },
+  janwar_kaand: { label: "🐾 Janwar Kaand", desc: "Wildlife & clever animal clips" },
+};
 
 const SHORTS_PROMPT = `MERA TOPIC (1 se 5 topic likho, ya "AUTO" rehne do to 5 alag-alag viral trending topics khud chuno):
 <<< AUTO >>>
@@ -232,6 +241,9 @@ export default {
       } else if (cdata.startsWith("vc:") || cdata.startsWith("vclink:")) {
         const p = handleViralClipCallback(env, update.callback_query);
         if (ctx && ctx.waitUntil) ctx.waitUntil(p); else await p;
+      } else if (cdata.startsWith("series:")) {
+        const p = handleSeriesCallback(env, update.callback_query);
+        if (ctx && ctx.waitUntil) ctx.waitUntil(p); else await p;
       } else if (cdata.startsWith("rb:")) {
         await handleRollbackConfirm(env, update.callback_query);
       } else {
@@ -324,6 +336,12 @@ export default {
     // 2b.5) v5.4: 🎬 /viralclips (100% Automatic Hindi Countdown Viral Clips Menu + Auto-Hunt 3-4/Day)
     if (tl === "/viralclips" || tl.startsWith("/viralclips ") || text.includes("/viralclips")) {
       const p = handleViralClipsCommand(env, chatId);
+      if (ctx && ctx.waitUntil) ctx.waitUntil(p); else await p;
+      return new Response("ok", { status: 200 });
+    }
+    // 2b.6) v6.5: 📺 /series (Category-wise 5-6 Min Long Countdown Parts — Manual Default, Auto-Pilot OFF)
+    if (tl === "/series" || tl.startsWith("/series ") || text.includes("/series")) {
+      const p = handleSeriesCommand(env, chatId);
       if (ctx && ctx.waitUntil) ctx.waitUntil(p); else await p;
       return new Response("ok", { status: 200 });
     }
@@ -4233,5 +4251,68 @@ async function runAutoPilotV2(env) {
     if (dirty) await ap2Write(env, ap, sha, "autopilot tick");
   } catch (e) {
     console.log("runAutoPilotV2 err:", e);
+  }
+}
+
+
+// ============================================================================
+// v6.5: /series — Category-wise 5-6 Min Long Countdown Parts (Auto-Pilot OFF by default)
+// ============================================================================
+async function handleSeriesCommand(env, chatId) {
+  const txt =
+    `📺 *Category-wise Long Series Parts (v6.5)*\n\n` +
+    `• 5–6 min 16:9 Pure Black + Rounded Corners (Hindi Countdown Look)\n` +
+    `• Automatic Part N numbering + #8 → #1 countdown + per-clip @creator credits\n` +
+    `• Safety Stop: <5 clips mile to render ruk kar Hindi me wajah batayega\n` +
+    `• Auto-Pilot: *🔴 OFF (Default)* — neeche se 1-tap manual shuru karein:`;
+
+  await tgApi(env, "sendMessage", {
+    chat_id: chatId,
+    text: txt,
+    parse_mode: "Markdown",
+    reply_markup: {
+      inline_keyboard: [
+        [
+          { text: SERIES_CATALOG.chori_kaand.label, callback_data: "series:chori_kaand" },
+          { text: SERIES_CATALOG.police_kaand.label, callback_data: "series:police_kaand" },
+        ],
+        [
+          { text: SERIES_CATALOG.instant_karma.label, callback_data: "series:instant_karma" },
+          { text: SERIES_CATALOG.shocking_moments.label, callback_data: "series:shocking_moments" },
+        ],
+        [
+          { text: SERIES_CATALOG.janwar_kaand.label, callback_data: "series:janwar_kaand" },
+        ],
+      ],
+    },
+  });
+}
+
+async function handleSeriesCallback(env, cq) {
+  const chatId = String((cq.message && cq.message.chat && cq.message.chat.id) || env.ALLOWED_CHAT_ID || "");
+  const msgId = cq.message && cq.message.message_id;
+  const data = String(cq.data || "");
+  await tgApi(env, "answerCallbackQuery", { callback_query_id: cq.id });
+
+  const key = data.replace(/^series:/, "").trim().toLowerCase();
+  const item = SERIES_CATALOG[key];
+  if (!item) {
+    await tgReply(env.TG_TOKEN, chatId, "⚠️ Galat series category. /series dobara kholein.", true);
+    return;
+  }
+  const sc = `SERIES_MODE: ${key}`;
+  const ok = await enqueueOrStart(env, [{ script: sc, mode: "LONG" }]);
+  const msg = ok
+    ? `🚀 *${item.label}* — Agla Long Part (16:9) ${LAST_GH_QUEUED ? "Queue mein add ho gaya" : "Cloud render shuru ho gaya"}!\nBante hi video + thumbnail + clip credits yahin aayenge.`
+    : "❌ Cloud render trigger fail ho gaya. Thodi der baad try karein.";
+  if (msgId) {
+    await tgApi(env, "editMessageText", {
+      chat_id: chatId,
+      message_id: msgId,
+      text: msg,
+      parse_mode: "Markdown",
+    });
+  } else {
+    await tgReply(env.TG_TOKEN, chatId, msg, true);
   }
 }

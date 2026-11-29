@@ -99,3 +99,133 @@ def read_topic(path):
     except Exception:
         pass
     return None
+
+
+LONG_INVESTIGATIVE_FRAMEWORKS = [
+    {
+        "id": "mystery_dossier",
+        "name": "Mystery Dossier & Evidence Unfold",
+        "beats": "Cold-open shocking incident -> Unanswered question -> 3 verified evidence layers -> Turning point -> Impact on common Indian viewer",
+    },
+    {
+        "id": "timeline_forensics",
+        "name": "Date-by-Date Timeline Forensics",
+        "beats": "Exact date & location hook -> How it started -> 3 chronological turning points with dates -> Hidden systemic flaw -> Present status",
+    },
+    {
+        "id": "follow_the_money",
+        "name": "Follow The Money & Power Breakdown",
+        "beats": "Eye-opening rupee/dollar figure hook -> Who benefited -> How the mechanism worked step-by-step -> Real-world fallout -> Takeaway",
+    },
+    {
+        "id": "geopolitics_chessboard",
+        "name": "Geopolitics & Strategic Chessboard",
+        "beats": "Map/border tension hook -> Historical root -> 3 competing sides/options -> India's strategic stake -> Future outlook",
+    },
+    {
+        "id": "myth_vs_reality",
+        "name": "Viral Claim vs Official Data Investigation",
+        "beats": "What everyone believes hook -> First crack in the narrative -> Official reports/journals check -> What actually happened -> Key lesson",
+    },
+]
+
+
+def _pick_next_long_framework(history_path=None):
+    """Rotate across all 5 Nitish/Dhruv documentary frameworks without repeating the last used one."""
+    from pathlib import Path as _Path
+    hp = _Path(history_path) if history_path else (_Path(__file__).resolve().parent.parent / "seekha" / "long_script_angles.json")
+    used = []
+    try:
+        if hp.exists():
+            used = json.loads(hp.read_text(encoding="utf-8")).get("recent", [])
+    except Exception:
+        used = []
+    last_id = used[-1] if used else ""
+    recent_set = set(used[-4:])
+    chosen = None
+    for fw in LONG_INVESTIGATIVE_FRAMEWORKS:
+        if fw["id"] not in recent_set:
+            chosen = fw
+            break
+    if not chosen:
+        for fw in LONG_INVESTIGATIVE_FRAMEWORKS:
+            if fw["id"] != last_id:
+                chosen = fw
+                break
+    chosen = chosen or LONG_INVESTIGATIVE_FRAMEWORKS[0]
+    try:
+        hp.parent.mkdir(parents=True, exist_ok=True)
+        used = (used + [chosen["id"]])[-20:]
+        hp.write_text(json.dumps({"recent": used, "last_updated": datetime.datetime.now().isoformat()}, indent=2), encoding="utf-8")
+    except Exception:
+        pass
+    return chosen
+
+
+def write_long_investigative_script(topic, key, out_path, history_path=None):
+    """v6.5: Generate a fresh 5-6 min Nitish Rajput / Dhruv Rathee style Hindi investigative Long script."""
+    if not key:
+        log("   LONG_DOC ke liye Gemini key chahiye (api keys.txt me GEMINI=...)")
+        return None
+    fw = _pick_next_long_framework(history_path=history_path)
+    log(f"0) Long investigative script [{fw['id']}]: {topic}")
+    long_prompt = f"""You are India's #1 investigative Hindi documentary scriptwriter (Nitish Rajput / Dhruv Rathee standard).
+Write a 5 to 6 minute (45 to 58 punchy spoken Hindi lines) documentary script on the TOPIC below.
+
+REQUIRED STORY FRAMEWORK FOR THIS VIDEO (DO NOT USE GENERIC TEMPLATES):
+- Angle: {fw['name']} ({fw['id']})
+- Structure: {fw['beats']}
+
+STRICT RULES:
+- Natural spoken Hindi in Devanagari (conversational, zero robotic shuddh Hindi, zero "दोस्तों/आइए जानते हैं").
+- Line 1-4 = High-tension 25-second Hook (exact date/place/fact, curiosity gap, rapid cuts).
+- Every single number, date, and claim MUST be real and verified via Google Search — never invent statistics.
+- For each line provide "visual" (2-5 literal English stock/documentary words) and optional "fx" (map:/label:/news:/gola).
+Return ONLY valid JSON:
+{{"title_hindi": ["top line 1", "top line 2"],
+  "framework": "{fw['id']}",
+  "lines": [{{"text": "...", "visual": "...", "fx": ""}}],
+  "yt_title": "Compelling Hindi title under 70 chars",
+  "yt_description": "4-5 natural Hindi lines summarizing the documentary",
+  "hashtags": ["#TheViralGyaan", "#HindiDocumentary"],
+  "thumb_text": "2-4 word Hindi thumbnail hook",
+  "sources": ["source name - url"]}}
+
+TOPIC: {topic}
+"""
+    data = parse_json(ask(key, [long_prompt], search=True, temperature=0.75, timeout=150))
+    if not (isinstance(data, dict) and data.get("lines")):
+        data = parse_json(ask(key, [long_prompt], json_mode=True, temperature=0.75, timeout=150))
+    if not (isinstance(data, dict) and data.get("lines")):
+        log("   Long investigative script nahi ban payi (Gemini limit/internet).")
+        return None
+    lines = []
+    for l in data["lines"]:
+        t = (l.get("text") if isinstance(l, dict) else str(l)) or ""
+        t = re.sub(r"\s+", " ", t).strip()
+        if not t:
+            continue
+        v = (l.get("visual") if isinstance(l, dict) else "") or ""
+        f_ = str((l.get("fx") if isinstance(l, dict) else "") or "").strip().strip("[]")
+        if f_ and re.match(r"^(map|label|news|gola|bubble|list)\b", f_, re.I):
+            t += f" [{f_}]"
+        lines.append(t + (f" || {v.strip()}" if v.strip() else ""))
+    title = data.get("title_hindi") or []
+    if isinstance(title, str):
+        title = [title]
+    body = [
+        f"# LONG_DOC ({fw['id']}): {topic}",
+        f"# Gemini investigative script - {datetime.datetime.now():%d %b %Y %H:%M}",
+        "",
+    ]
+    if title:
+        body.append("TITLE: " + " | ".join(x.strip() for x in title[:2] if x.strip()))
+    body += lines
+    srcs = data.get("sources") or []
+    if srcs:
+        body += ["", "# FACT CHECK SOURCES:"] + [f"# - {s}" for s in srcs]
+    out_path.write_text("\n".join(body) + "\n", encoding="utf-8")
+    log(f"   long script ready [{fw['id']}]: {len(lines)} lines ✓")
+    data["_topic"] = topic
+    data["_framework"] = fw["id"]
+    return data
