@@ -25,6 +25,7 @@ const BOT_COMMANDS = [
   { command: "planner", description: "📈 Auto-Pilot Winner Category & Views Tracker" },
   { command: "republish", description: "📂 Last 10 videos (Cover+Story) 1-tap Re-Upload" },
   { command: "autopilot", description: "🤖 Auto-Pilot 3/din (on / off / status)" },
+  { command: "xclip", description: "🐦 X/Twitter keyword se viral clip Short" },
   { command: "timing", description: "⏰ Kis ghante pe sabse zyada views" },
   { command: "schedule", description: "📅 Smart 3/Day Auto-Publish Schedule Queue (IST)" },
   { command: "publish", description: "📤 Purani 20-200MB video catbox link se publish" },
@@ -377,6 +378,16 @@ export default {
     // v6.3 Auto-Pilot v2 commands
     if (tl === "/autopilot" || tl.startsWith("/autopilot ")) {
       await handleAutopilotCommand(env, chatId, text);
+      return new Response("ok");
+    }
+    if (tl === "/xclip" || tl.startsWith("/xclip ")) {     // v6.3.2: /xclip <keyword> -> X search se viral Short
+      const kw = text.replace(/^\/xclip/i, "").trim();
+      if (!kw) {
+        await tgReply(env.TG_TOKEN, chatId, "Aise bhejo: /xclip elephant rescue  (X pe us shabd ki top viral video se Short banega)", true);
+      } else {
+        const ok = await launchViralClipRender(env, `xsearch:q=${kw.replace(/[\r\n]+/g, " ").slice(0, 80)}`, "", "news");
+        await tgReply(env.TG_TOKEN, chatId, ok ? `🐦 X pe "${kw.slice(0, 50)}" ki top viral video dhoond raha hoon...` : "❌ Render shuru nahi hua.", true);
+      }
       return new Response("ok");
     }
     if (tl === "/timing" || tl.startsWith("/timing ")) {
@@ -3485,6 +3496,14 @@ async function handleViralClipsCommand(env, chatId) {
         ],
         [{ text: "🏛️ Rare & Unbelievable", callback_data: "vc:pick:history" }],
         [
+          { text: "🐦 X: Animals", callback_data: "vc:x:animals" },
+          { text: "🐦 X: Chor/Karma", callback_data: "vc:x:crime" },
+        ],
+        [
+          { text: "🐦 X: Shocking", callback_data: "vc:x:news" },
+          { text: "🐦 X: Desi/India", callback_data: "vc:x:desi" },
+        ],
+        [
           { text: st.enabled ? "⏸️ Auto-Hunt Band Karo" : "▶️ Auto-Hunt Chalu Karo", callback_data: "vc:toggle" },
           { text: `🎯 Limit: ${st.daily_limit}/Day (Badlo)`, callback_data: "vc:limit" },
         ],
@@ -3552,6 +3571,16 @@ async function handleViralClipCallback(env, cq) {
     st.daily_limit = st.daily_limit === 3 ? 4 : (st.daily_limit === 4 ? 2 : 3);
     await writeGhJson(env, VIRAL_CLIP_STATE_PATH, st, sha, "update viral clips daily limit");
     await tgReply(env.TG_TOKEN, chatId, `🎯 Daily Auto-Hunt limit ab *${st.daily_limit} Shorts/day* set ho gayi hai!`, true);
+    return;
+  }
+
+  if (data.startsWith("vc:x:")) {                 // v6.3.2: X/Twitter se top viral video (GitHub pe gallery-dl + X_COOKIES)
+    const xc = data.slice(5) || "news";
+    const ok = await launchViralClipRender(env, `xsearch:${xc}`, "", xc === "desi" ? "news" : xc);
+    const txt = ok
+      ? `🐦 X/Twitter se ${xc} ki top viral video dhoond ke Short bana raha hoon (~10-15 min)...\nDhyan: GitHub secret X_COOKIES zaroori hai.`
+      : `❌ Render shuru nahi hua (${LAST_GH_DISPATCH_ERR || "GitHub error"}).`;
+    if (msgId) await tgApi(env, "editMessageText", { chat_id: chatId, message_id: msgId, text: txt });
     return;
   }
 

@@ -74,6 +74,9 @@ def _why_fail(kind, err):
         return f"{kind} ne GitHub server ko 'bot' samajh ke roka – {kind.upper()} cookies naye chahiye"
     if "login" in e or "cookies" in e or "authentication" in e or "nsfw" in e:
         return f"{kind} login maang raha hai – {('X_COOKIES' if kind == 'x' else 'YT_COOKIES')} secret purana/khaali hai"
+    if "isn’t available" in e or "isn't available" in e or "not available" in e:
+        return (f"{kind} ne kaha 'content available nahi' – ya video hat gayi, ya GitHub server ko roka "
+                f"(zyada sambhav: {('X_COOKIES' if kind == 'x' else 'YT_COOKIES')} khaali/purani)")
     if "private" in e or "unavailable" in e or "removed" in e or "404" in e:
         return "video hata di gayi / private hai"
     if "no video" in e:
@@ -81,24 +84,48 @@ def _why_fail(kind, err):
     return (str(err or "pata nahi")[:120]).strip()
 
 
-def _reddit_backup(out_mp4, category):
-    """Same category ki Reddit video (PullPush mirror). Return path ya None. Title LAST_DL me."""
+def _reddit_posts(sub, why):
+    """Reddit ki apni list, phir PullPush mirror. Har raaste ki wajah 'why' me."""
     import requests
+    hdr = {"User-Agent": "Mozilla/5.0 (VG-VideoTool/6.3; personal tool)"}
+    try:
+        r = requests.get(f"https://www.reddit.com/r/{sub}/top.json", params={"t": "week", "limit": 40}, headers=hdr, timeout=12)
+        if r.status_code == 200:
+            posts = [c.get("data") or {} for c in ((r.json() or {}).get("data") or {}).get("children") or []]
+            if posts:
+                return posts
+            why.append(f"reddit r/{sub}: 0 post")
+        else:
+            why.append(f"reddit r/{sub}: HTTP {r.status_code}")
+    except Exception as e:
+        why.append(f"reddit r/{sub}: {str(e)[:40]}")
+    try:
+        r = requests.get("https://api.pullpush.io/reddit/search/submission/",
+                         params={"subreddit": sub, "size": 25, "sort": "desc"}, headers=hdr, timeout=12)
+        posts = ((r.json() or {}).get("data") or []) if r.status_code == 200 else []
+        if not posts:
+            why.append(f"pullpush r/{sub}: {'0 post' if r.status_code == 200 else 'HTTP ' + str(r.status_code)}")
+        return posts
+    except Exception as e:
+        why.append(f"pullpush r/{sub}: {str(e)[:40]}")
+    return []
+
+
+def _reddit_backup(out_mp4, category):
+    """Same category ki Reddit video. Return path ya None. Title/link LAST_DL me."""
     subs = _REDDIT_SUBS.get(str(category or "").lower()) or _REDDIT_SUBS["news"]
+    why = []
+    tried = 0
     for sub in subs:
-        try:
-            r = requests.get("https://api.pullpush.io/reddit/search/submission/",
-                             params={"subreddit": sub, "size": 25, "sort": "desc"},
-                             headers={"User-Agent": "VG-VideoTool/6.3"}, timeout=12)
-            posts = (r.json() or {}).get("data") or [] if r.status_code == 200 else []
-        except Exception:
-            posts = []
-        for p in posts:
-            rv = ((p or {}).get("media") or {}).get("reddit_video") or {}
+        for p in _reddit_posts(sub, why):
+            rv = ((p or {}).get("media") or (p or {}).get("secure_media") or {}).get("reddit_video") or {}
             if p.get("over_18") or not p.get("is_video") or not rv.get("fallback_url"):
                 continue
             if not (6 <= float(rv.get("duration") or 0) <= 90):
                 continue
+            tried += 1
+            if tried > 4:
+                break
             link = "https://www.reddit.com" + str(p.get("permalink") or "")
             try:
                 subprocess.run(["yt-dlp", "--no-playlist", "--no-warnings", "-f", "bv*[height<=1080]+ba/b",
@@ -116,7 +143,109 @@ def _reddit_backup(out_mp4, category):
                 LAST_DL.update(url=link, title=str(p.get("title") or "")[:140], backup=True)
                 log(f"   ↪️ Backup: same category ki Reddit clip li (r/{sub}) – script ISI clip ke frames se banegi")
                 return _trim_55s(out_mp4)
+            why.append(f"r/{sub}: download fail")
+    log(f"   ↪️ Reddit backup nahi mila: {'; '.join(why[:6]) or 'koi video post nahi'}")
     return None
+
+
+X_QUERIES = {
+    "animals": '(animal OR dog OR cat OR wildlife OR elephant OR monkey)',
+    "crime": '("caught on camera" OR thief OR robbery OR karma OR police)',
+    "science": '("how it works" OR engineering OR satisfying OR invention OR machine)',
+    "news": '(shocking OR unbelievable OR insane OR "close call" OR "never seen")',
+    "history": '(rare OR "old footage" OR historic OR vintage)',
+    "desi": '(india OR desi OR jugaad OR mumbai OR delhi)',
+}
+X_USED = None
+
+
+def _x_used_file():
+    d = Path(TOOL) / "clip_library"
+    d.mkdir(parents=True, exist_ok=True)
+    return d / "x_used.json"
+
+
+def _x_used():
+    global X_USED
+    if X_USED is None:
+        try:
+            X_USED = set(json.loads(_x_used_file().read_text(encoding="utf-8")))
+        except Exception:
+            X_USED = set()
+    return X_USED
+
+
+def _x_mark(tid):
+    u = _x_used()
+    u.add(str(tid))
+    try:
+        _x_used_file().write_text(json.dumps(sorted(u)[-2000:]), encoding="utf-8")
+    except Exception:
+        pass
+
+
+def _x_search(spec, out_mp4):
+    """spec = 'xsearch:<category>' ya 'xsearch:q=<keyword>'. X search (gallery-dl + X_COOKIES) -> top video tweet.
+    Return path; LAST_DL me tweet link/text/author. Login cookies zaroori (X bina login search nahi deta)."""
+    import datetime as _dt
+    import cookie_jar
+    ck = cookie_jar.path("x")
+    if not ck:
+        raise RuntimeError("X search ke liye X_COOKIES GitHub secret chahiye (spare X account se cookies.txt)")
+    body = spec.split(":", 1)[1].strip() if ":" in spec else ""
+    if body.lower().startswith("q="):
+        core = body[2:].strip() or "viral"
+        cat = LAST_DL.get("category") or "viral"
+    else:
+        cat = body.lower() or "news"
+        core = X_QUERIES.get(cat, X_QUERIES["news"])
+    since = (_dt.datetime.utcnow() - _dt.timedelta(days=10)).strftime("%Y-%m-%d")
+    import urllib.parse
+    q = f"{core} filter:native_video min_faves:1500 -filter:replies since:{since}"
+    url = "https://x.com/search?q=" + urllib.parse.quote(q) + "&f=top"
+    log(f"   🐦 X search: {core[:60]} (top, 10 din, 1500+ likes)")
+    try:
+        r = subprocess.run(["gallery-dl", "--cookies", str(ck), "-j", "--range", "1-60", url],
+                           capture_output=True, text=True, timeout=150)
+        msgs = json.loads(r.stdout or "[]")
+    except Exception as e:
+        raise RuntimeError(f"X search nahi chala (gallery-dl): {str(e)[:100]}")
+    cands = []
+    for m in msgs if isinstance(msgs, list) else []:
+        if not (isinstance(m, list) and len(m) >= 3 and m[0] == 3):
+            continue
+        murl, md = m[1], (m[2] if isinstance(m[2], dict) else {})
+        if str(md.get("extension") or "").lower() != "mp4" and ".mp4" not in str(murl):
+            continue
+        tid = str(md.get("tweet_id") or md.get("id") or "")
+        if not tid or tid in _x_used():
+            continue
+        au = md.get("author") or md.get("user") or {}
+        au = au.get("name") if isinstance(au, dict) else str(au)
+        cands.append({"murl": murl, "tid": tid, "text": str(md.get("content") or "")[:200],
+                      "author": str(au or ""), "likes": int(md.get("favorite_count") or 0)})
+    if not cands:
+        err = (r.stderr or "")[-160:].replace("\n", " ")
+        raise RuntimeError("X pe nayi video nahi mili" + (f" ({err})" if err.strip() else "") +
+                           " – X_COOKIES purani ho sakti hain ya query me kuch nahi aaya")
+    cands.sort(key=lambda c: -c["likes"])
+    for c in cands[:6]:
+        try:
+            if out_mp4.exists():
+                out_mp4.unlink()
+            run(["ffmpeg", "-y", "-v", "error", "-i", c["murl"], "-t", "60", "-c:v", "libx264", "-preset", "veryfast",
+                 "-an", str(out_mp4)])
+        except Exception:
+            continue
+        d = float(duration(out_mp4) or 0) if out_mp4.exists() else 0
+        if out_mp4.exists() and out_mp4.stat().st_size > 20000 and 6 <= d <= 90:
+            _x_mark(c["tid"])
+            link = f"https://x.com/{c['author'] or 'i'}/status/{c['tid']}"
+            LAST_DL.update(url=link, title=c["text"], backup=False, author=c["author"])
+            log(f"   🐦 X clip: @{c['author']} ({c['likes']} likes, {d:.0f}s) – {c['text'][:60]}")
+            return _trim_55s(out_mp4)
+        _x_mark(c["tid"])                            # chhoti/lambi/tooti -> dobara mat uthao
+    raise RuntimeError("X ki top videos download nahi hui (6-90 sec wali nahi mili)")
 
 
 def _download_viral_clip(url, out_mp4, keys=None, fallback_query=""):
@@ -140,6 +269,7 @@ def _download_viral_clip(url, out_mp4, keys=None, fallback_query=""):
     try:
         import cookie_jar
         cj_args = list(cookie_jar.args(kind) or [])
+        log(f"   🍪 {kind} cookies: {'HAIN ✓' if '--cookies' in cj_args else 'NAHI (GitHub secret khaali)'}")
     except Exception:
         cj_args = []
 
@@ -485,7 +615,12 @@ def run_viral_clip_pipeline(clip_url, title_hint, category_hint, style, keys, wo
 
     # 1. Download raw viral clip (muted for 100% copyright safety)
     LAST_DL.update(url=clip_url, title=title_hint or "", category=category_hint or "", fail_reason="", backup=False)
-    raw_clip = _download_viral_clip(clip_url, work / "viral_raw.mp4", keys=keys, fallback_query=(title_hint or category_hint or "amazing moment"))
+    if str(clip_url).lower().startswith("xsearch:"):   # v6.3.2: X/Twitter se khud dhoondho
+        raw_clip = _x_search(clip_url, work / "viral_raw.mp4")
+        clip_url, title_hint = LAST_DL["url"], LAST_DL.get("title") or title_hint
+    else:
+        raw_clip = _download_viral_clip(clip_url, work / "viral_raw.mp4", keys=keys,
+                                        fallback_query=(title_hint or category_hint or "amazing moment"))
     if LAST_DL.get("backup"):                       # v6.3: backup clip aayi -> uska apna title/link
         clip_url, title_hint = LAST_DL["url"], LAST_DL.get("title") or ""
     clip_dur = max(3.0, float(duration(raw_clip) or 15.0))
@@ -660,7 +795,7 @@ def run_viral_clip_pipeline(clip_url, title_hint, category_hint, style, keys, wo
             }
         tsrc = [(str(raw_clip), "video")]
         meta.upload_kit(
-            out_mp4, md, [f"Source clip: {clip_url}"], style, work,
+            out_mp4, md, [f"Source clip: {clip_url}" + (f" (credit: @{LAST_DL['author']})" if LAST_DL.get("author") else "")], style, work,
             ai_voice=True, frame_src=out_mp4, chapters=[],
             srcs=tsrc, key=keys.get("GEMINI"), topic=hook_title,
         )

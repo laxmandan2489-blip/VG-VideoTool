@@ -1,3 +1,14 @@
+VG-VideoTool v6.3.2 — X/TWITTER VIRAL CLIPS + SAAF WAJAH WALE LOG (v6.3 + v6.3.1 bhi isi ZIP me)
+=================================================================================================
+- /viralclips me naye button: 🐦 X: Animals / Chor-Karma / Shocking / Desi-India
+  -> X pe pichhle 10 din ki 1500+ likes wali native videos (top) me se sabse zyada likes wali nayi video.
+- /xclip <shabd> -> us shabd ki X pe top viral video se Short. (X link paste karna bhi chalta hai.)
+- Ek baar li gayi X video dobara nahi (clip_library/x_used.json, GitHub cache me yaad).
+- Description me source link + @creator credit apne aap.
+- Zaroori: GitHub secret X_COOKIES (spare X account ki cookies.txt). gallery-dl requirements me joda.
+- Log me ab: "🍪 youtube cookies: HAIN / NAHI", "content available nahi" ka Hindi matlab,
+  Reddit backup ke dono raaste (reddit.com + PullPush) aur har fail ki wajah.
+
 VG-VideoTool v6.3.1 — VIRAL CLIP FIX (galat video kabhi nahi)
 ==============================================================
 - PEHLE: YouTube/X se clip download fail -> Pixabay ki KOI BHI video (jheel/pahad) + title se andaaze wali script
