@@ -873,7 +873,8 @@ def run_viral_clip_pipeline(clip_url, title_hint, category_hint, style, keys, wo
         "top": ("(W-w)/2", f"{vy + 60}"),
         "center": ("(W-w)/2", f"{vy + max(60, (vh - 420) // 2)}"),
     }
-    for pi, pop in enumerate(callouts[:2]):
+    _vc_clean = yes((style or {}).get("viral_clip_clean", "haan"))   # v6.11: default haan = bina sticker/emoji popups
+    for pi, pop in enumerate([] if _vc_clean else callouts[:2]):
         try:
             tpct = max(0.20, min(0.82, float(pop.get("time_pct") or (0.32 + pi * 0.32))))
             t_start = round(total * tpct, 2)
