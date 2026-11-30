@@ -1,3 +1,20 @@
+VG-VideoTool v6.14 — /nightbatch Button Save Fix (/contents/ Path + Active Checkmark)
+=====================================================================================
+Kyun 5+5+2 button dabane par save nahi ho raha tha: NB_STATE_PATH me "/contents/" prefix missing tha, isliye
+GitHub API par seekha/night_batch.json write 404 fail ho raha tha.
+- cloudflare_worker.js (NB_STATE_PATH, nbPanelKb, handleNightBatchCallback): Path "/contents/seekha/night_batch.json"
+  fix kiya, active preset par ✅ checkmark aur toast/fallback sendMessage joda.
+
+VG-VideoTool v6.13 — /trends Live 10K+ Small & Big Channel Breakout Outlier Radar
+=================================================================================
+Kyun purane/fixed topics aa rahe the: /trends pehle sirf 12 fixed bade channels scan karta tha, isliye 2-3 baar
+dabane par wahi purane videos recycle ho jaate the.
+- cloudflare_worker.js (discoverFreshOutliers, scanCompetitorTrends, runTrendsForCategory):
+  Ab YouTube par live search se 10,000+ subscribers se lekar bade sabhi Hindi Fact channels ke pichhle 21 din ke
+  fresh videos scan hote hain, har channel ke normal average views se compare karke sirf >= 2.0x breakout outliers
+  (jaise 10K channel pe 1-2L views ya 10L channel pe 12L+ views) chune jaate hain, aur har refresh par naye queries
+  rotate hote hain. Card me channel subs + avg views + outlier multiplier (🔥 Nx) saaf dikhta hai.
+
 VG-VideoTool v6.12 — Reference-Quality Polish (Clean 9:16 Framing, No Glitch Layers, Photo-Backed Explainer & Stat)
 ====================================================================================================================
 - app/render.py (_fit): Naya style.txt switch clean_shorts_frame = haan (default haan) — 9:16 Shorts me 16:9 clips ab

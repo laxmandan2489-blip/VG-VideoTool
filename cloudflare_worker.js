@@ -1180,6 +1180,135 @@ async function scanSocialNewsTrends(env, excludeIds = [], fmt = "SHORT") {
   return { items: uniq.slice(0, 5), recycled: false };
 }
 
+// v6.13: Live 10K+ to 10M+ Hindi Fact Channel Outlier Discovery (chhote aur bade dono channels ke breakout videos)
+const OUTLIER_QUERIES = {
+  facts: [
+    "amazing facts in hindi shorts", "shocking facts hindi", "rochak tathya hindi",
+    "unknown facts india hindi", "science facts hindi shorts", "mystery facts hindi",
+    "space facts hindi shorts", "wildlife facts hindi", "history facts hindi shorts",
+  ],
+  business: [
+    "business case study hindi", "indian company success story hindi",
+    "startup facts hindi", "history documentary hindi", "scam explained hindi",
+  ],
+  tech: [
+    "ai facts hindi", "future technology hindi shorts", "tech facts hindi",
+  ],
+  mix: [
+    "viral facts hindi", "unbelievable facts hindi", "india facts hindi shorts",
+    "mystery explained hindi", "science documentary hindi",
+  ],
+};
+
+async function discoverFreshOutliers(env, catKey, excludeIds, isLongFmt) {
+  const ytKey = env.YOUTUBE_KEY;
+  if (!ytKey) return [];
+  try {
+    const qPool = OUTLIER_QUERIES[catKey] || OUTLIER_QUERIES.facts;
+    // Rotate 2 fresh queries each call so /trends NEVER gets stuck on fixed channels
+    const seed = Math.floor(Date.now() / 60000) + (excludeIds ? excludeIds.length : 0);
+    const q1 = qPool[seed % qPool.length];
+    const q2 = qPool[(seed + 3) % qPool.length];
+    const queries = q1 === q2 ? [q1] : [q1, q2];
+    const afterIso = new Date(Date.now() - 21 * 86400000).toISOString();
+    const durParam = isLongFmt ? "medium" : "short";
+    const seenSet = new Set((excludeIds || []).map(String));
+
+    // 1) Live search across ALL YouTube channels (small 10K+ & big)
+    const sTasks = queries.map(async (q) => {
+      try {
+        const u = `https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&order=viewCount` +
+          `&regionCode=IN&relevanceLanguage=hi&videoDuration=${durParam}&publishedAfter=${encodeURIComponent(afterIso)}` +
+          `&maxResults=25&q=${encodeURIComponent(q)}&key=${encodeURIComponent(ytKey)}`;
+        const r = await fetchWithTimeout(u, {}, 6500);
+        if (!r.ok) return [];
+        const j = await r.json();
+        return (j.items || []).map(x => ({
+          id: x.id && x.id.videoId,
+          channelId: x.snippet && x.snippet.channelId,
+          channel: (x.snippet && x.snippet.channelTitle) || "",
+        })).filter(x => x.id && x.channelId && !seenSet.has(x.id));
+      } catch (e) { console.log("discoverFreshOutliers search err:", e); return []; }
+    });
+    const foundRaw = (await Promise.all(sTasks)).flat();
+    const vMap = new Map();
+    for (const x of foundRaw) if (!vMap.has(x.id)) vMap.set(x.id, x);
+    const vIds = Array.from(vMap.keys()).slice(0, 50);
+    if (!vIds.length) return [];
+
+    // 2) Batch video stats + duration (1 quota unit)
+    const vr = await fetchWithTimeout(
+      `https://www.googleapis.com/youtube/v3/videos?part=snippet,statistics,contentDetails&id=${vIds.join(",")}&key=${encodeURIComponent(ytKey)}`,
+      {}, 7000
+    );
+    if (!vr.ok) return [];
+    const vItems = (await vr.json()).items || [];
+
+    // 3) Batch channel stats (subscriberCount + uploads playlist -> real channel baseline, 1 quota unit!)
+    const chIds = Array.from(new Set(vItems.map(v => v.snippet && v.snippet.channelId).filter(Boolean))).slice(0, 50);
+    const chMap = new Map();
+    if (chIds.length) {
+      const cr = await fetchWithTimeout(
+        `https://www.googleapis.com/youtube/v3/channels?part=statistics,snippet&id=${chIds.join(",")}&key=${encodeURIComponent(ytKey)}`,
+        {}, 7000
+      );
+      if (cr.ok) {
+        for (const c of ((await cr.json()).items || [])) {
+          const subs = Number((c.statistics && c.statistics.subscriberCount) || 0);
+          const totalV = Number((c.statistics && c.statistics.viewCount) || 0);
+          const vidCnt = Math.max(1, Number((c.statistics && c.statistics.videoCount) || 1));
+          const avgPerVid = Math.max(1500, Math.round(totalV / vidCnt));
+          // Normal expected views = lower of avgPerVid and sub-based baseline (captures both 10K & 10L channels!)
+          const baseline = Math.max(1500, Math.min(avgPerVid, Math.max(2500, Math.round(subs * 0.45))));
+          chMap.set(c.id, { subs, avgPerVid, baseline, name: (c.snippet && c.snippet.title) || "" });
+        }
+      }
+    }
+
+    const now = Date.now();
+    const out = [];
+    for (const v of vItems) {
+      const cid = v.snippet && v.snippet.channelId;
+      const ch = chMap.get(cid);
+      if (!ch || ch.subs < 10000) continue;           // User rule: 10,000+ subscribers wale sabhi fact channels
+      const dur = parseIsoDurationSec(v.contentDetails && v.contentDetails.duration);
+      if (isLongFmt ? (dur < 180 || dur > 2400) : (dur < 12 || dur > 120)) continue;
+      const vTitle = (v.snippet && v.snippet.title) || "Untitled";
+      if (isBoringVlogTitle(vTitle)) continue;
+      const views = Number((v.statistics && v.statistics.viewCount) || 0);
+      const mult = views / Math.max(1500, ch.baseline);
+      if (mult < 2.0) continue;                       // Sirf asli breakout outliers (>= 2.0x normal views!)
+      const pubMs = Date.parse((v.snippet && v.snippet.publishedAt) || "");
+      const ageH = Math.max(6, (now - (pubMs || now)) / 3600000);
+      const ageDays = Math.round(ageH / 24);
+      const multWeight = Math.pow(Math.min(18.0, mult), 1.65);
+      const scaleBoost = Math.log10(Math.max(1000, views));
+      const recencyBoost = ageDays <= 7 ? 1.35 : (ageDays <= 14 ? 1.1 : 0.75);
+      out.push({
+        id: v.id,
+        title: vTitle,
+        channel: ch.name || (v.snippet && v.snippet.channelTitle) || "",
+        handle: "",
+        subs: ch.subs,
+        baseline: ch.baseline,
+        catKey,
+        fmt: isLongFmt ? "LONG" : "SHORT",
+        views,
+        dur,
+        ageDays,
+        outlierMult: Number(mult.toFixed(1)),
+        viralRating: Math.min(9.9, Math.max(6.0, Number((5.4 + Math.log2(mult + 0.5) * 1.85).toFixed(1)))),
+        score: multWeight * scaleBoost * recencyBoost * 1.15, // slight fresh-discovery preference over old fixed pool
+        url: `https://www.youtube.com/watch?v=${v.id}`,
+      });
+    }
+    return out;
+  } catch (e) {
+    console.log("discoverFreshOutliers err:", e);
+    return [];
+  }
+}
+
 async function scanCompetitorTrends(env, catKey = "facts", excludeIds = [], fmt = "SHORT") {
   const ytKey = (env.YOUTUBE_KEY || "").trim();
   if (!ytKey) return { items: [], recycled: false };
@@ -1308,6 +1437,20 @@ async function scanCompetitorTrends(env, catKey = "facts", excludeIds = [], fmt 
     x.score = multWeight * scaleBoost * recencyBoost;
   }
 
+  // 4b) v6.13: Merge live 10K+ to 10M+ fresh breakout outliers across YouTube (small & big fact channels!)
+  try {
+    const liveOut = await discoverFreshOutliers(env, catKey, excludeIds, isLongFmt);
+    const haveIds = new Set(all.map(x => x.id));
+    for (const lv of liveOut) {
+      if (!haveIds.has(lv.id)) {
+        all.push(lv);
+        haveIds.add(lv.id);
+      }
+    }
+  } catch (e) {
+    console.log("liveOutliers merge skip:", e);
+  }
+
   // 5) STRICT 15-DAY FRESH + BREAKOUT MULTIPLIER TIERS (v4.19)
   // Tier 1: Last 15 days AND >= 2.0x breakout (Gold!)
   // Tier 2: Last 15 days AND >= 1.3x strong performer (only if Tier 1 < 5)
@@ -1432,8 +1575,10 @@ async function runTrendsForCategory(env, chatId, catKey = "facts", isRefresh = f
     `🔥 [${fmtLabel}] ${cat.label} — Top 5 ${isRefresh ? "NAYE " : ""}15-Day Breakout Topics${scan.recycled ? " (Pool reset ✓)" : ""}:\n`,
   ];
   trends.forEach((v, i) => {
-    const badge = v.outlierMult ? ` • 🔥 ${v.outlierMult}x (${v.viralRating}/10)` : "";
-    lines.push(`${i + 1}️⃣ ${v.title.slice(0, 72)}\n   📺 ${v.channel} • 👁 ${fmtViews(v.views)} (${v.ageDays}d)${badge}\n   🔗 ${v.url}`);
+    const subTag = v.subs ? ` (${fmtViews(v.subs)} subs)` : "";
+    const avgTag = v.baseline ? ` vs avg ${fmtViews(v.baseline)}` : "";
+    const badge = v.outlierMult ? ` • 🔥 ${v.outlierMult}x${avgTag} (${v.viralRating}/10)` : "";
+    lines.push(`${i + 1}️⃣ ${v.title.slice(0, 72)}\n   📺 ${v.channel}${subTag} • 👁 ${fmtViews(v.views)} (${v.ageDays}d)${badge}\n   🔗 ${v.url}`);
   });
   lines.push(isLongFmt
     ? "\n👇 Number tap karo (STRICT 5–6 min Nitish/Dhruv style Hindi documentary script + realistic newspaper/maps hints banenge):"
@@ -5032,7 +5177,7 @@ if(ST.scripts.length)renderPlan();else renderInput();
 // ============================================================================
 // v6.11: NIGHT BATCH FACTORY (nb*) — Raat ko auto-generate, subah best publish
 // ============================================================================
-const NB_STATE_PATH = "seekha/night_batch.json";
+const NB_STATE_PATH = "/contents/seekha/night_batch.json";
 const NB_VIRAL_CATS = ["animals", "chor", "science", "news", "karma", "sports", "shocking", "space"];
 const NB_SERIES_KEYS = ["chori_kaand", "police_kaand", "instant_karma", "shocking_moments", "janwar_kaand"];
 const NB_FACT_POOL = [
@@ -5175,16 +5320,19 @@ function nbPanelText(nb) {
 }
 
 function nbPanelKb(nb) {
+  const isH = Number(nb.viral) === 10 && Number(nb.facts) === 10 && Number(nb.longs) === 3;
+  const isM = Number(nb.viral) === 5 && Number(nb.facts) === 5 && Number(nb.longs) === 2;
+  const isL = Number(nb.viral) === 3 && Number(nb.facts) === 3 && Number(nb.longs) === 2;
   return {
     inline_keyboard: [
       [
         { text: nb.enabled ? "⏸️ Night Batch BAND Karo" : "✅ Night Batch CHALU Karo", callback_data: "nb:toggle" },
         { text: "🚀 Abhi Chala Do", callback_data: "nb:runnow" },
       ],
-      [{ text: "📦 Heavy (10 Viral + 10 Fact + 3 Long)", callback_data: "nb:preset:10:10:3" }],
+      [{ text: `${isH ? "✅ " : "📦 "}Heavy (10 Viral + 10 Fact + 3 Long)`, callback_data: "nb:preset:10:10:3" }],
       [
-        { text: "⚖️ Medium (5+5+2)", callback_data: "nb:preset:5:5:2" },
-        { text: "⚡ Light (3+3+2)", callback_data: "nb:preset:3:3:2" },
+        { text: `${isM ? "✅ " : "⚖️ "}Medium (5+5+2)`, callback_data: "nb:preset:5:5:2" },
+        { text: `${isL ? "✅ " : "⚡ "}Light (3+3+2)`, callback_data: "nb:preset:3:3:2" },
       ],
     ],
   };
@@ -5204,19 +5352,23 @@ async function handleNightBatchCallback(env, cq) {
   const chatId = String((cq.message && cq.message.chat && cq.message.chat.id) || env.ALLOWED_CHAT_ID || "");
   const msgId = cq.message && cq.message.message_id;
   const data = String(cq.data || "");
-  await tgApi(env, "answerCallbackQuery", { callback_query_id: cq.id });
+  let toast = "✅ Updated";
 
   const { nb, sha } = await nbRead(env);
+  let savedOk = true;
   if (data === "nb:toggle") {
     nb.enabled = !nb.enabled;
-    await nbWrite(env, nb, sha, `night_batch toggle ${nb.enabled ? "on" : "off"}`);
+    savedOk = await nbWrite(env, nb, sha, `night_batch toggle ${nb.enabled ? "on" : "off"}`);
+    toast = nb.enabled ? "✅ Night Batch ON" : "⏸️ Night Batch OFF";
   } else if (data.startsWith("nb:preset:")) {
     const parts = data.split(":");
     nb.viral = Number(parts[2]) || 0;
     nb.facts = Number(parts[3]) || 0;
     nb.longs = Number(parts[4]) || 0;
-    await nbWrite(env, nb, sha, `night_batch preset ${nb.viral}/${nb.facts}/${nb.longs}`);
+    savedOk = await nbWrite(env, nb, sha, `night_batch preset ${nb.viral}/${nb.facts}/${nb.longs}`);
+    toast = `✅ Preset saved: ${nb.viral}+${nb.facts}+${nb.longs}`;
   } else if (data === "nb:runnow") {
+    await tgApi(env, "answerCallbackQuery", { callback_query_id: cq.id, text: "🚀 Night Batch shuru ho raha hai..." });
     const { today, dayNum } = nbIstNow();
     const res = await nbRunNow(env, chatId, nb, sha, today, dayNum, "manual");
     if (!res.ok) {
@@ -5224,13 +5376,19 @@ async function handleNightBatchCallback(env, cq) {
     }
     return;
   }
+  await tgApi(env, "answerCallbackQuery", { callback_query_id: cq.id, text: savedOk ? toast : "⚠️ Save fail (GH_TOKEN check karein)" });
+  const editPayload = {
+    chat_id: chatId,
+    text: nbPanelText(nb) + (savedOk ? "" : "
+
+⚠️ GitHub save fail hua — GH_TOKEN check karein."),
+    parse_mode: "Markdown",
+    reply_markup: nbPanelKb(nb),
+  };
   if (msgId) {
-    await tgApi(env, "editMessageText", {
-      chat_id: chatId,
-      message_id: msgId,
-      text: nbPanelText(nb),
-      parse_mode: "Markdown",
-      reply_markup: nbPanelKb(nb),
-    });
+    const er = await tgApi(env, "editMessageText", { ...editPayload, message_id: msgId });
+    if (!er.ok) await tgApi(env, "sendMessage", editPayload);
+  } else {
+    await tgApi(env, "sendMessage", editPayload);
   }
 }
