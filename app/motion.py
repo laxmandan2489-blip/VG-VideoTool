@@ -235,7 +235,7 @@ def build(events, style, W, H, FPS, total, work, first_input):
 
     # ---- layer (poori video pe)
     layer = None
-    if yes(style.get("layer", "haan")):
+    if yes(style.get("layer", "haan")) and not yes(style.get("no_glitch_layers", "haan")):
         lf = files("mere_layers")
         try:                                       # v3.16: vishay ke hisaab se layer (tyohaar pe purani film scratch nahi)
             import edit_style

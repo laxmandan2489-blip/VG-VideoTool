@@ -364,17 +364,32 @@ class PolaroidArchivalCard:
 
 # ------------------------------------------------------------------ 3. Pro Stat Counter + Stamp Slam
 class StatCounterProCard:
-    def __init__(self, value, label, W, H, pal, dur, sub="", stamp="", trend=""):
+    def __init__(self, value, label, W, H, pal, dur, sub="", stamp="", trend="", bg_path=None):
         self.W, self.H, self.pal, self.dur = W, H, pal, max(0.8, dur)
         _raw_v = re.sub(r"\s*(?:प्रतिशत|प्रतीशत|percent|per\s*cent|pratisht|pratishat)\b", "%", str(value or ""), flags=re.I)
         _raw_v = re.sub(r"\s+%", "%", _raw_v).strip()
         self.value = latin(_raw_v).upper()
         self.value = re.sub(r"\s*(?:PRATISHT|PRATISHAT|PERCENT)\b", "%", self.value).replace(" %", "%")
         self.label = latin(label or "").upper()
-        self.sub = latin(sub or "")
+        # v6.12 FIX: ₹ symbol serif font me '8' ban jaata tha ("₹50,000" -> "850,000"); Rs. har font me saaf dikhta hai
+        _sub_clean = str(sub or "").replace("₹", "Rs. ")
+        self.sub = latin(_sub_clean).replace("₹", "Rs. ")
         self.stamp = latin(stamp or "").upper()
         self.trend = (trend or "").lower()  # "up" | "down" | ""
-        self.bg = _grunge_bg(W, H, pal, seed=len(self.value) * 19 + 3, grid=True)
+        _bg_img = None
+        if bg_path and Path(str(bg_path)).exists():
+            try:
+                _im = Image.open(bg_path).convert("RGB")
+                _r = max(W / max(1, _im.width), H / max(1, _im.height))
+                _nw, _nh = max(W, int(_im.width * _r)), max(H, int(_im.height * _r))
+                _im = _im.resize((_nw, _nh), Image.Resampling.LANCZOS)
+                _im = _im.crop(((_nw - W) // 2, (_nh - H) // 2, (_nw - W) // 2 + W, (_nh - H) // 2 + H))
+                _im = _im.filter(ImageFilter.GaussianBlur(4))
+                _ov = Image.new("RGBA", (W, H), (6, 10, 18, 155))
+                _bg_img = Image.alpha_composite(_im.convert("RGBA"), _ov).convert("RGB")
+            except Exception as _bge:
+                log(f"   ⚠️ stat card bg_path skip: {_bge}", show=True)
+        self.bg = _bg_img if _bg_img is not None else _grunge_bg(W, H, pal, seed=len(self.value) * 19 + 3, grid=True)
         self.f_num = _fit_font("head", self.value or "0", W * 0.80, int(W * 0.24))
         self.f_lab = _fit_font("bold", self.label or "DATA", W * 0.84, int(W * 0.068))
         self.f_sub = _fit_font("serif", self.sub, W * 0.82, int(W * 0.045)) if self.sub else None
@@ -1015,9 +1030,10 @@ def render_polaroid_archival(img_path, caption, dur, out, W, H, style, pal, angl
     return fx._pipe_frames(lambda i: c.frame(i, fps), n, W, H, out, style, fps)
 
 
-def render_stat_pro(value, label, dur, out, W, H, style, pal, sub="", stamp="", trend="", fps=30):
+def render_stat_pro(value, label, dur, out, W, H, style, pal, sub="", stamp="", trend="", fps=30, bg_path=None):
     import fx
-    c = StatCounterProCard(value, label, W, H, pal, dur, sub, stamp, trend)
+    _use_bg = str((style or {}).get("stat_photo_bg", "haan")).strip().lower() not in ("nahi", "no", "off", "0", "false")
+    c = StatCounterProCard(value, label, W, H, pal, dur, sub, stamp, trend, bg_path=(bg_path if _use_bg else None))
     n = max(2, int(round(dur * fps)))
     return fx._pipe_frames(lambda i: c.frame(i, fps), n, W, H, out, style, fps)
 

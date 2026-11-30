@@ -220,7 +220,10 @@ def video_frame_vf(src, W, H, style):
                 f"[vg_fg]scale={pw}:{H}:force_original_aspect_ratio=decrease:flags=lanczos[vg_f];"
                 f"[vg_b][vg_f]overlay=(W-w)/2:(H-h)/2:shortest=1"
             )
-    if yes(style.get("smart_frame_fit", "haan")) and W < H and ar >= 1.15 and fit != "bhar":
+    if yes(style.get("clean_shorts_frame", "haan")) and W < H and fit != "poora":
+        # v6.12: Reference Shorts jaisa clean full-bleed 9:16 crop-fill (bina ugly blurred top/bottom bars)
+        fit = "bhar"
+    elif yes(style.get("smart_frame_fit", "haan")) and W < H and ar >= 1.15 and fit != "bhar":
         fit = "auto"
     elif yes(style.get("shorts_full_frame", "haan")) and W < H and fit != "poora":
         fit = "bhar"

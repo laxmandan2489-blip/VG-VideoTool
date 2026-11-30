@@ -168,8 +168,9 @@ def _make_realistic_base_b64(scene_desc, W, H, keys, img_path=None):
         import base64 as _b64, tempfile as _tf
         src = None
         td_obj = None
-        if img_path and Path(str(img_path)).exists():
-            src = str(img_path)
+        _fb_img = str(img_path) if (img_path and Path(str(img_path)).exists()) else None
+        if _fb_img and not keys:
+            src = _fb_img
         else:
             import cloud_visuals
             td_obj = _tf.TemporaryDirectory(prefix="vg_exp_base_")
@@ -177,6 +178,8 @@ def _make_realistic_base_b64(scene_desc, W, H, keys, img_path=None):
                       "calm empty area in the upper part of the frame")
             src = cloud_visuals.generate_scene_image(prompt, Path(td_obj.name), topic="", W=W, H=H, keys=keys or {},
                                                      variation=0, raw=True)
+            if (not src or not Path(src).exists()) and _fb_img:
+                src = _fb_img
         if not src or not Path(src).exists():
             return ""
         with Image.open(src) as im:
@@ -235,7 +238,7 @@ def _esc(t):
     return (str(t or "").replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;"))
 
 
-def template_html(spec, base_b64, W, H, dur, font_css=""):
+def template_html(spec, base_b64, W, H, dur, font_css="", ref_style=True):
     """Deterministic premium explainer: asli photo (Ken Burns) + upar headline + beech me 2-3 animated
     cause->effect cards + teer. Neeche 28% KHAALI (subtitles). window.renderAt(t) har frame."""
     vertical = H >= W
@@ -259,15 +262,20 @@ html,body{{margin:0;width:{W}px;height:{H}px;overflow:hidden;background:#090D16;
 .nobg{{background:radial-gradient(circle at 50% 40%,#1d2b4a,#05070d 70%)}}
 #shade{{position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,6,14,.80) 0%,rgba(3,6,14,.30) 26%,rgba(3,6,14,.38) 58%,rgba(3,6,14,.86) 100%)}}
 #vig{{position:absolute;inset:0;box-shadow:inset 0 0 {int(min(W,H)*0.25)}px rgba(0,0,0,.75)}}
-#head{{position:absolute;left:50%;top:{int(H*0.085)}px;transform:translateX(-50%);max-width:{int(W*0.86)}px;padding:{int(fs_head*0.32)}px {int(fs_head*0.7)}px;
-background:rgba(8,12,24,.72);border:2px solid rgba(250,204,21,.85);border-radius:{int(fs_head*0.5)}px;color:#fff;font-size:{fs_head}px;font-weight:800;
-text-align:center;line-height:1.25;box-shadow:0 10px 40px rgba(0,0,0,.55);backdrop-filter:blur(6px)}}
+#head{{position:absolute;left:50%;top:{int(H*0.08)}px;transform:translateX(-50%);max-width:{int(W*0.88)}px;padding:{int(fs_head*0.34)}px {int(fs_head*0.78)}px;
+background:{'rgba(10,14,22,.82)' if ref_style else 'rgba(8,12,24,.72)'};border:{'0' if ref_style else '2px solid rgba(250,204,21,.85)'};
+border-left:{'10px solid #FACC15' if ref_style else '2px solid rgba(250,204,21,.85)'};border-radius:{int(fs_head*0.24) if ref_style else int(fs_head*0.5)}px;
+color:#fff;font-size:{fs_head}px;font-weight:800;text-align:center;line-height:1.22;letter-spacing:0.3px;
+box-shadow:0 16px 48px rgba(0,0,0,.68);backdrop-filter:blur(10px)}}
 #bar{{position:absolute;left:50%;top:{int(H*0.085 + fs_head*1.9)}px;height:5px;background:#FACC15;transform:translateX(-50%);border-radius:3px;box-shadow:0 0 18px #FACC15}}
 #flow{{position:absolute;left:{int(W*0.07)}px;right:{int(W*0.07)}px;top:{int(H*0.25)}px;height:{int(H*0.42)}px;display:flex;flex-direction:{flow};
 align-items:center;justify-content:center;gap:{int(min(W,H)*0.018)}px}}
-.card{{display:flex;align-items:center;gap:{int(fs_step*0.45)}px;padding:{int(fs_step*0.42)}px {int(fs_step*0.7)}px;background:rgba(10,14,26,.80);
-border:2px solid rgba(255,255,255,.18);border-radius:{int(fs_step*0.45)}px;color:#fff;font-size:{fs_step}px;font-weight:800;line-height:1.2;
-box-shadow:0 12px 36px rgba(0,0,0,.6);max-width:{int(W*(0.84 if vertical else 0.27))}px;opacity:0}}
+.card{{display:flex;align-items:center;gap:{int(fs_step*0.45)}px;padding:{int(fs_step*0.46)}px {int(fs_step*0.78)}px;
+background:{'rgba(12,16,26,.86)' if ref_style else 'rgba(10,14,26,.80)'};
+border:{'1px solid rgba(255,255,255,.16)' if ref_style else '2px solid rgba(255,255,255,.18)'};
+border-left:{'8px solid #FACC15' if ref_style else '2px solid rgba(255,255,255,.18)'};
+border-radius:{int(fs_step*0.24) if ref_style else int(fs_step*0.45)}px;color:#fff;font-size:{fs_step}px;font-weight:800;line-height:1.22;
+box-shadow:0 16px 44px rgba(0,0,0,.65);backdrop-filter:blur(10px);width:{int(W*(0.84 if vertical else 0.27))}px;max-width:{int(W*(0.86 if vertical else 0.28))}px;opacity:0}}
 .num{{flex:0 0 auto;width:{int(fs_step*1.25)}px;height:{int(fs_step*1.25)}px;border-radius:50%;background:#FACC15;color:#111;display:flex;
 align-items:center;justify-content:center;font-size:{int(fs_step*0.75)}px}}
 .arrow{{width:{int(fs_step*1.3)}px;height:{int(fs_step*1.3)}px;transform:rotate({rot});opacity:0}}
@@ -305,7 +313,8 @@ def render_template_explainer(scene_desc, hindi_line, dur, out_mp4, W, H, style,
     """v6.6: premium realistic explainer – LLM ka HTML nahi chahiye (hamesha same quality, kabhi blank nahi)."""
     spec = spec or explain_spec(scene_desc, hindi_line, keys)
     base = _make_realistic_base_b64(spec.get("subject") or scene_desc, W, H, keys, img_path=bg_path)
-    html = template_html(spec, base, W, H, dur, _mukta_font_css())
+    _ref_st = str((style or {}).get("explainer_ref_style", "haan")).strip().lower() not in ("nahi", "no", "off", "0", "false")
+    html = template_html(spec, base, W, H, dur, _mukta_font_css(), ref_style=_ref_st)
     res = render_html_to_mp4(html, out_mp4, W, H, dur, style=style, fps=fps)
     if res:
         log(f"   ✨ premium explainer ({'asli photo' if base else 'bina photo'}): {spec.get('headline')} -> "
@@ -569,7 +578,7 @@ def render_html_to_mp4(html_str, out_mp4, W, H, dur, style=None, fps=30):
         shutil.rmtree(tmp_dir, ignore_errors=True)
 
 
-def render_explainer(scene_desc, hindi_line, dur, out_mp4, W, H, style, keys, fps=30):
+def render_explainer(scene_desc, hindi_line, dur, out_mp4, W, H, style, keys, fps=30, bg_path=None):
     """End-to-end 30fps explainer -> MP4 (returns path or None).
     v6.6: default engine = 'template' (asli photo + saaf Hindi cards, premium & hamesha bharosemand).
     style.txt: explainer_engine = llm  -> purana Gemini-HTML tareeka pehle."""
@@ -577,7 +586,7 @@ def render_explainer(scene_desc, hindi_line, dur, out_mp4, W, H, style, keys, fp
     prem = str((style or {}).get("premium_explainer", "haan")).strip().lower() not in ("nahi", "no", "off", "0", "false")
     if prem and eng_ != "llm":
         try:
-            r = render_template_explainer(scene_desc, hindi_line, dur, out_mp4, W, H, style, keys, fps=fps)
+            r = render_template_explainer(scene_desc, hindi_line, dur, out_mp4, W, H, style, keys, fps=fps, bg_path=bg_path)
             if r:
                 return r
         except Exception as e:

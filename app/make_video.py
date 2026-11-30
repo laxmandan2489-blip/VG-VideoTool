@@ -23,6 +23,31 @@ def log(msg, show=True):
     _log0(msg, show)
 
 
+def _pick_topic_bg(found_list, work_dir):
+    """v6.12: Video ke already-found asli topic visuals se 1 saaf photo/frame nikaalo (explainer/stat card pe khaali void rokne ke liye)."""
+    try:
+        for pair in (found_list or []):
+            its = pair[0] if isinstance(pair, (list, tuple)) and pair else (pair if isinstance(pair, list) else [])
+            for it in (its or []):
+                if not isinstance(it, dict) or it.get("face"):
+                    continue
+                p_ = Path(str(it.get("path") or ""))
+                if not p_.exists() or "card_" in p_.name:
+                    continue
+                if it.get("kind") == "image":
+                    return str(p_)
+                if it.get("kind") == "video":
+                    fr = Path(work_dir) / "shots" / "topic_bg_frame.jpg"
+                    if not fr.exists():
+                        fr.parent.mkdir(parents=True, exist_ok=True)
+                        run(["ffmpeg", "-y", "-v", "error", "-ss", "0.5", "-i", str(p_), "-frames:v", "1", "-q:v", "2", str(fr)])
+                    if fr.exists() and fr.stat().st_size > 4000:
+                        return str(fr)
+    except Exception as _tbe:
+        log(f"   ⚠️ topic bg frame skip: {_tbe}", show=True)
+    return None
+
+
 def _clean_title(t, default="KEY FACT"):
     """v3.84 FIX: Never render raw Python list string like ['CHANDRAYAAN...'] on video."""
     if isinstance(t, (list, tuple)):
@@ -1724,7 +1749,7 @@ def main():
                                         from cine import remotion_bridge as _rb
                                         _rem_ok = _rb.render_beat("stat_slam", {"value": _val_s[:18], "label": _safe_trim(_t_clean, 26), "sub": _sub_clean, "stamp": _stmp}, _dur_b, _bc, W, H, render.FPS)
                                     if not _rem_ok:
-                                        _dc.render_stat_pro(_val_s[:18], _safe_trim(_t_clean, 26), _dur_b, _bc, W, H, style, _pal_b,
+                                        _dc.render_stat_pro(_val_s[:18], _safe_trim(_t_clean, 26), _dur_b, _bc, W, H, style, _pal_b, bg_path=_pick_topic_bg(found, work),
                                                             sub=_sub_clean, stamp=_stmp, trend="up", fps=render.FPS)
                                 _doc_forced = {"kind": "video", "path": _bc, "credit": "", "src": "kinetic card", "ss": 0.0}
                                 _DOC_BEATS["stat"] += 1; _DOC_BEATS["last_line"] = i
@@ -1966,7 +1991,7 @@ def main():
                                     from cine import ai_explainer as _aiexp_fb
                                     _exp_prompt = (eng[i] if i < len(eng) and eng[i] else _txt_line)
                                     log(f"   ✨ line {i+1}: koi stock nahi mila -> auto 30fps AI Explainer bana raha hoon...")
-                                    if _aiexp_fb.render_explainer(str(_exp_prompt)[:160], _txt_line, _dur_k, kc, W, H, style, keys):
+                                    if _aiexp_fb.render_explainer(str(_exp_prompt)[:160], _txt_line, _dur_k, kc, W, H, style, keys, bg_path=_pick_topic_bg(found, work)):
                                         main._auto_exp_cnt = getattr(main, "_auto_exp_cnt", 0) + 1
                                         _auto_exp_done = True
                                 except Exception as _aefb:
@@ -1986,7 +2011,7 @@ def main():
                                 if re.search(r"\d", str(_kw)):
                                     _stmp = "ALERT" if re.search(r"(खतरनाक|danger|scam|बैन|ban)", _txt_line, re.I) else ""
                                     _dc.render_stat_pro(str(_kw), _clean_title(title, "KEY FACT")[:28], _dur_k, kc, W, H, style, _pal,
-                                                        sub=_txt_line[:52], stamp=_stmp, fps=render.FPS)
+                                                        sub=_txt_line[:52], stamp=_stmp, fps=render.FPS, bg_path=_pick_topic_bg(found, work))
                                 else:
                                     # v5.4: NEVER put fake newspaper card as filler on non-news lines — use clean broadcast card!
                                     if re.search(r"(रिपोर्ट|खबर|अखबार|कोर्ट|सरकार|ब्रेकिंग|report|news|court|study|announced)", _txt_line, re.I):

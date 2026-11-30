@@ -1,3 +1,26 @@
+VG-VideoTool v6.12 — Reference-Quality Polish (Clean 9:16 Framing, No Glitch Layers, Photo-Backed Explainer & Stat)
+====================================================================================================================
+- app/render.py (_fit): Naya style.txt switch clean_shorts_frame = haan (default haan) — 9:16 Shorts me 16:9 clips ab
+  ugly blurred top/bottom letterbox bars ke bina clean full-bleed crop-fill (smart_x tracking) me dikhengi.
+- app/motion.py (overlay): Naya style.txt switch no_glitch_layers = haan (default haan) — chamkile dust/bokeh/sparkle
+  mere_layers overlays band (clean reference look; no_glitch_layers = nahi se purana layer wapas).
+- app/cine/ai_explainer.py (_make_realistic_base_b64, template_html, render_template_explainer, render_explainer):
+  AI photo fail/429 hone par video ki asli topic photo (bg_path) fallback lagti hai (kabhi khaali dark void nahi), aur
+  explainer_ref_style = haan me bold left-accent editorial cards (neeche 28% khaali).
+- app/cine/doc_cards.py (StatCounterProCard, render_stat_pro): ₹ -> 8 font bug fix (Rs. clean rendering) + stat_photo_bg
+  = haan me bada number asli topic photo ke upar aata hai (khaali black grid nahi).
+- app/make_video.py (_pick_topic_bg): Explainer aur stat cards ko video ke already-found topic visuals se asli bg_path
+  pass kiya (search engine ko 0% chhua).
+
+VG-VideoTool v6.11 — Night Batch Factory (/nightbatch: 10 Viral + 10 Fact + 3 Long) + ViralClip Clean Mode
+===========================================================================================================
+- cloudflare_worker.js (nb* functions, scheduled, BOT_COMMANDS, KEYBOARD): Naya /nightbatch command aur raat 11:30 PM
+  IST auto-batch joda (default ON: 10 ViralClip Shorts + 10 Fact Shorts + 3 Long Videos; presets: 10+10+3 / 5+5+2 /
+  3+3+2 + 1-tap "Abhi Chala Do"). Sabhi videos Telegram approval/schedule cards ke saath aayengi (koi blind publish
+  nahi). Locked ap2*, enqueueOrStart, SERIES_CATALOG bilkul nahi chhue gaye.
+- app/viral_clip_maker.py (run_viral_clip_pipeline): Naya style.txt switch viral_clip_clean = haan (default haan =
+  bina sticker/emoji popups; viral_clip_clean = nahi se purane comic popups wapas).
+
 VG-VideoTool v6.10 — Gemini 503+404 Early-Abort Fix + Groq/OpenRouter Vision Fallback
 =====================================================================================
 Kyun fail ho raha tha:
