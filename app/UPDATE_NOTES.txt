@@ -1,3 +1,10 @@
+VG-VideoTool v6.15 — Cloudflare Worker SyntaxError Hotfix (handleNightBatchCallback)
+====================================================================================
+Kyun Cloudflare deploy skip ho raha tha (Error 10021): v6.14 me handleNightBatchCallback ke
+editPayload.text string me literal newline aa gaya tha, jisse JS parser SyntaxError de raha tha.
+- cloudflare_worker.js (handleNightBatchCallback): Literal newline ko escaped "\n\n" me fix kiya
+  taaki Cloudflare Worker deploy bina error ke pass ho.
+
 VG-VideoTool v6.14 — /nightbatch Button Save Fix (/contents/ Path + Active Checkmark)
 =====================================================================================
 Kyun 5+5+2 button dabane par save nahi ho raha tha: NB_STATE_PATH me "/contents/" prefix missing tha, isliye

@@ -5379,9 +5379,7 @@ async function handleNightBatchCallback(env, cq) {
   await tgApi(env, "answerCallbackQuery", { callback_query_id: cq.id, text: savedOk ? toast : "⚠️ Save fail (GH_TOKEN check karein)" });
   const editPayload = {
     chat_id: chatId,
-    text: nbPanelText(nb) + (savedOk ? "" : "
-
-⚠️ GitHub save fail hua — GH_TOKEN check karein."),
+    text: nbPanelText(nb) + (savedOk ? "" : "\n\n⚠️ GitHub save fail hua — GH_TOKEN check karein."),
     parse_mode: "Markdown",
     reply_markup: nbPanelKb(nb),
   };
