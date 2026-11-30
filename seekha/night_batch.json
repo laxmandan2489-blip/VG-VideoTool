@@ -1,0 +1,10 @@
+{
+ "enabled": true,
+ "viral": 5,
+ "facts": 5,
+ "longs": 2,
+ "hour_ist": 23,
+ "min_ist": 30,
+ "last_date": "",
+ "last_queued": 0
+}
