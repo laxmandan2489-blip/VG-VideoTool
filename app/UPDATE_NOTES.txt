@@ -1,3 +1,24 @@
+VG-VideoTool v6.20 — Video-First Multi-Subject Beat Engine
+==========================================================
+Photo kam aur asli moving HD videos zyada dikhane ke liye:
+- app/cine/scene_director.py (_fetch_subject_video, _build_video_first_items, choreograph_script):
+  Har spoken subject beat (e.g. Fort -> Ocean Waves, Cannons, etc.) par pehle Pixabay Videos /
+  Pexels Videos se real HD .mp4 clips download karta hai ("part": 1 ke saath sequential playback);
+  photo ya Remotion 3D scene sirf tab lagta hai jab us subject ka video na mile ya line data/proof/map ho.
+
+VG-VideoTool v6.19 — Multi-Subject Beat Sequence per Line + Zero Double-Overlay Clutter
+=======================================================================================
+Har script line ke sabhi main spoken subjects ko sequence me dikhana (e.g. Murud-Janjira Fort ->
+Khara Pani; Shivaji Maharaj -> British Forces) + double-stacking text clutter hatana:
+- remotion_studio/src/DynamicScene.tsx: Naya full-bleed "visual_beats" mode (1-3 spoken subjects
+  smooth 3D transition ke saath ek ke baad ek, sirf 1 clean corner label) + evidence_board/map_tactical
+  se faltu extra title/thumbnail/stamp piling hatayi.
+- app/cine/scene_director.py (_fetch_subject_photo, _build_choreo_prompt, render_line_scene,
+  choreograph_script): Har line se 1-3 concrete spoken subjects + English queries nikal kar
+  Wikimedia/Pixabay/Pexels se har beat ki alag asli photo fetch karta hai (har script/category ke liye).
+- app/make_video.py (main): ai_scene lines ko emotion_fx, keyword_text aur big-number ASS overlays
+  se exclude kiya taaki green "16" ya "SHIVAJI" DynamicScene ke upar double-stack na ho.
+
 VG-VideoTool v6.18 — Visual-First Fix (Zero Text-Only Kinetic/Dark-Void Screens)
 ================================================================================
 Kyun video me green kinetic text cards aur dark-void text boxes aa rahe the:
