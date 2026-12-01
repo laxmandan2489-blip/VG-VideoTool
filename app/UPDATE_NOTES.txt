@@ -1,3 +1,13 @@
+VG-VideoTool v6.24 — Multi-Engine Free AI Visual Keys (HF + Pollinations + ComfyUI + NVIDIA NIM + Fal)
+====================================================================================================
+Stable v6.23 pipeline ke upar 5 free AI image/GPU backup engines jode gaye taaki Cloudflare FLUX
+quota khatam hone par bhi realistic 35mm visuals kabhi na rukein:
+- app/cloud_visuals.py (_try_huggingface, _try_nvidia_nim, _try_fal, generate_scene_image):
+  HuggingFace router endpoint update kiya + NVIDIA NIM aur Fal.ai backup engines jode
+  (strip_camera_words aur _doc_prompt untouched).
+- cloud_run.py: HF_TOKEN, POLLINATIONS_API_KEY, COMFYUI_URL, NVIDIA_API_KEY, FAL_KEY ko
+  api keys.txt me auto-pass kiya.
+
 VG-VideoTool v6.23 — Clean Restore to Stable v6.14 Pipeline (+ v6.15 Cloudflare Fix)
 ===================================================================================
 v6.16-v6.22 ke experimental AI Scene Engine & AI Critic hooks hata kar wapas exact

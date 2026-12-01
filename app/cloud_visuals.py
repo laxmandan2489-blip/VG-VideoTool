@@ -308,16 +308,77 @@ def _try_pollinations(prompt, out_path, W=1080, H=1920, api_key="", timeout=45):
 
 def _try_huggingface(prompt, out_path, hf_token, W=1080, H=1920, timeout=60):
     import requests
-    url = "https://api-inference.huggingface.co/models/black-forest-labs/FLUX.1-schnell"
+    urls = [
+        "https://router.huggingface.co/hf-inference/models/black-forest-labs/FLUX.1-schnell",
+        "https://api-inference.huggingface.co/models/black-forest-labs/FLUX.1-schnell",
+    ]
+    last_code = 0
+    for url in urls:
+        try:
+            r = requests.post(
+                url,
+                headers={"Authorization": f"Bearer {hf_token}", "Content-Type": "application/json"},
+                json={"inputs": prompt},
+                timeout=timeout,
+            )
+            if r.status_code == 200 and len(r.content) > 8000:
+                return _save_resized(r.content, out_path, W, H)
+            last_code = r.status_code
+        except Exception:
+            continue
+    raise RuntimeError(f"HF HTTP {last_code}")
+
+
+def _try_nvidia_nim(prompt, out_path, nv_key, W=1080, H=1920, timeout=60):
+    """v6.24: Free NVIDIA NIM Visual API (build.nvidia.com, no card required)."""
+    import requests
+    endpoints = [
+        ("https://ai.api.nvidia.com/v1/genai/black-forest-labs/flux.1-schnell",
+         {"prompt": prompt, "width": 1024 if W >= H else 768, "height": 768 if W >= H else 1024, "steps": 4}),
+        ("https://ai.api.nvidia.com/v1/genai/stabilityai/stable-diffusion-xl",
+         {"text_prompts": [{"text": prompt, "weight": 1.0}], "cfg_scale": 5, "steps": 25,
+          "width": 1024 if W >= H else 768, "height": 768 if W >= H else 1024}),
+    ]
+    last_err = ""
+    for url, body in endpoints:
+        try:
+            r = requests.post(
+                url,
+                headers={"Authorization": f"Bearer {nv_key}", "Accept": "application/json", "Content-Type": "application/json"},
+                json=body,
+                timeout=timeout,
+            )
+            if r.status_code == 200:
+                j = r.json()
+                b64 = j.get("image") or ((j.get("artifacts") or [{}])[0].get("base64")) or ((j.get("data") or [{}])[0].get("b64_json"))
+                if b64:
+                    raw = base64.b64decode(b64)
+                    if len(raw) > 8000:
+                        return _save_resized(raw, out_path, W, H)
+            last_err = f"HTTP {r.status_code}"
+        except Exception as e:
+            last_err = str(e)[:60]
+    raise RuntimeError(f"NVIDIA NIM failed ({last_err})")
+
+
+def _try_fal(prompt, out_path, fal_key, W=1080, H=1920, timeout=60):
+    """v6.24: Fal.ai FLUX.1-schnell (free $10 starter credits)."""
+    import requests
+    sz = "landscape_16_9" if W >= H else "portrait_16_9"
     r = requests.post(
-        url,
-        headers={"Authorization": f"Bearer {hf_token}", "Content-Type": "application/json"},
-        json={"inputs": prompt},
+        "https://fal.run/fal-ai/flux/schnell",
+        headers={"Authorization": f"Key {fal_key}", "Content-Type": "application/json"},
+        json={"prompt": prompt, "image_size": sz, "num_inference_steps": 4},
         timeout=timeout,
     )
-    if r.status_code == 200 and len(r.content) > 8000:
-        return _save_resized(r.content, out_path, W, H)
-    raise RuntimeError(f"HF HTTP {r.status_code}")
+    if r.status_code == 200:
+        j = r.json()
+        img_u = ((j.get("images") or [{}])[0]).get("url")
+        if img_u:
+            ir = requests.get(img_u, timeout=30)
+            if ir.status_code == 200 and len(ir.content) > 8000:
+                return _save_resized(ir.content, out_path, W, H)
+    raise RuntimeError(f"Fal HTTP {r.status_code}")
 
 
 def generate_scene_image(scene_desc, out_dir, topic="", W=1080, H=1920, keys=None, variation=0, raw=False):
@@ -398,9 +459,32 @@ def generate_scene_image(scene_desc, out_dir, topic="", W=1080, H=1920, keys=Non
         try:
             res = _try_huggingface(prompt, out_path, hf_tok, W=W, H=H)
             if res:
+                log(f"   🎨 HuggingFace FLUX visual ready ✓ ({out_path.name})", show=False)
                 return res
         except Exception as e:
             errors.append(f"HF: {str(e)[:70]}")
+
+    # 5. Optional NVIDIA NIM Free API (v6.24)
+    nv_key = (keys.get("NVIDIA_API_KEY") or os.environ.get("NVIDIA_API_KEY") or "").strip()
+    if nv_key:
+        try:
+            res = _try_nvidia_nim(prompt, out_path, nv_key, W=W, H=H)
+            if res:
+                log(f"   🎨 NVIDIA NIM visual ready ✓ ({out_path.name})", show=False)
+                return res
+        except Exception as e:
+            errors.append(f"NVIDIA: {str(e)[:70]}")
+
+    # 6. Optional Fal.ai FLUX (v6.24)
+    fal_key = (keys.get("FAL_KEY") or os.environ.get("FAL_KEY") or "").strip()
+    if fal_key:
+        try:
+            res = _try_fal(prompt, out_path, fal_key, W=W, H=H)
+            if res:
+                log(f"   🎨 Fal.ai FLUX visual ready ✓ ({out_path.name})", show=False)
+                return res
+        except Exception as e:
+            errors.append(f"Fal: {str(e)[:70]}")
 
     # Loud diagnostic log ONCE so user immediately knows why AI fell back to Stock
     if not ERRS and errors:

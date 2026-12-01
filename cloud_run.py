@@ -435,6 +435,11 @@ def main():
         ("YOUTUBE_KEY", "YOUTUBE_API_KEY"),
         ("GROQ_KEY", "GROQ_API_KEY"),
         ("OPENROUTER_KEY", "OPENROUTER_API_KEY"),   # v3.66: Gemini limit khatam -> free backup AI
+        ("HF_TOKEN", "HF_TOKEN"),                   # v6.24: HuggingFace Free FLUX
+        ("POLLINATIONS_API_KEY", "POLLINATIONS_API_KEY"),   # v6.24: Pollinations Free Key
+        ("COMFYUI_URL", "COMFYUI_URL"),             # v6.24: Free GPU ComfyUI Tunnel
+        ("NVIDIA_API_KEY", "NVIDIA_API_KEY"),       # v6.24: NVIDIA NIM Free API
+        ("FAL_KEY", "FAL_KEY"),                     # v6.24: Fal.ai Free Starter Credits
         ("BRAVE_KEY", "BRAVE_API_KEY"),             # v3.66: optional extra video/photo search
     ]:
         if os.environ.get(env_k):
