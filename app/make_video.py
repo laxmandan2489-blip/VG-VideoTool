@@ -1468,6 +1468,38 @@ def main():
                                              sources.KEYW, last_follow_skip=True)
     except Exception as e:
         log(f"   (fallback visuals skip: {e})", show=False)
+    # v6.16: AI Scene Choreographer (Remotion DynamicScene) + Phase 1 Vision Critic
+    _AI_SCENE_REP = {}
+    _CRITIC_PRE_REP = {}
+    if yes(style.get("ai_scene_engine", "haan")):
+        try:
+            from cine import scene_director as _sdir
+            _sd_skip = set(user_assign) | set(face_lines)
+            _sd_topic = (LOCK or {}).get("main_subject") or (" ".join(topic_kw) if topic_kw else _clean_title(title, ""))
+            _AI_SCENE_REP = _sdir.choreograph_script(
+                sents, eng, found, keys, work, W, H, style,
+                topic=_sd_topic, skip_lines=_sd_skip, bg_path=_pick_topic_bg(found, work), fps=render.FPS,
+            )
+        except Exception as _sde:
+            log(f"   ⚠️ AI Scene Engine skip: {str(_sde)[:120]}", show=True)
+    if yes(style.get("ai_critic_agent", "haan")):
+        try:
+            import ai_critic as _aic
+            _ac_skip = set(user_assign) | set(face_lines)
+            _ac_topic = (LOCK or {}).get("main_subject") or (" ".join(topic_kw) if topic_kw else _clean_title(title, ""))
+            _ac_bg = _pick_topic_bg(found, work)
+            _CRITIC_PRE_REP = _aic.pre_render_critic(
+                found, sents, eng, keys, work, W, H, style,
+                topic=_ac_topic, skip_lines=_ac_skip, search_fn=job,
+                explain_fn=(lambda _d, _l, _du, _out: __import__("cine.ai_explainer", fromlist=["x"])
+                            .render_explainer(_d, _l, _du, _out, W, H, style, keys, fps=render.FPS, bg_path=_ac_bg))
+                if yes(style.get("ai_explainer", "haan")) else None,
+                stat_fn=(lambda _v, _lb, _du, _out: __import__("cine.doc_cards", fromlist=["x"])
+                         .render_stat_pro(_v, _lb, _du, _out, W, H, style, bg_path=_ac_bg)),
+                max_rounds=2, bg_path=_ac_bg, fps=render.FPS,
+            )
+        except Exception as _ace:
+            log(f"   ⚠️ AI Vision Critic (Phase 1) skip: {str(_ace)[:120]}", show=True)
     VREP = {}
     if LOCK and yes(style.get("visual_gate", "haan")) and not _DIR_DONE:   # v5.0: Director ne jaanch kar li to dobara nahi
         try:                                           # v3.2: PRE-RENDER VISUAL GATE (verify -> reject -> replace)
@@ -2541,6 +2573,22 @@ def main():
                 bad = {i: "video review: line se kam mel" for i in weak}
             except Exception as e:
                 log(f"   (quality loop skip: {e})", show=False); bad = None
+        _CRITIC_POST_FIXES = {}
+        if bad is None and qc_round < qc_rounds and yes(style.get("ai_critic_agent", "haan")) and yes(style.get("ai_critic_post_edit", "haan")):
+            try:
+                import ai_critic as _aic2
+                _ac2_skip = set(user_assign) | set(face_lines) | {
+                    i_ for i_ in range(len(found)) if found[i_][0] and found[i_][0][0].get("whole")
+                }
+                _ac2_topic = (LOCK or {}).get("main_subject") or (" ".join(topic_kw) if topic_kw else _clean_title(title, ""))
+                _CRITIC_POST_FIXES = _aic2.post_render_critic(
+                    out, sents, eng, keys, work, W, H, style, topic=_ac2_topic, skip_lines=_ac2_skip
+                )
+                _aic2.write_critic_report(work, name, _CRITIC_PRE_REP, _CRITIC_POST_FIXES)
+                if _CRITIC_POST_FIXES:
+                    bad = {i_: str(fx_.get("issue") or "post-render critic") for i_, fx_ in _CRITIC_POST_FIXES.items()}
+            except Exception as _ac2e:
+                log(f"   ⚠️ AI Vision Critic (Phase 2) skip: {str(_ac2e)[:120]}", show=True)
         if bad is None:
             if qc_round >= qc_rounds:
                 break
@@ -2563,6 +2611,24 @@ def main():
         changed = 0
         for i in bad:
             old_ = found[i]
+            if i in _CRITIC_POST_FIXES:
+                try:
+                    import ai_critic as _aic3
+                    _ac3_bg = _pick_topic_bg(found, work)
+                    if _aic3.apply_critic_fix(
+                        i, _CRITIC_POST_FIXES[i], found, sents, eng, keys, work, W, H, style,
+                        search_fn=job,
+                        explain_fn=(lambda _d, _l, _du, _out: __import__("cine.ai_explainer", fromlist=["x"])
+                                    .render_explainer(_d, _l, _du, _out, W, H, style, keys, fps=render.FPS, bg_path=_ac3_bg))
+                        if yes(style.get("ai_explainer", "haan")) else None,
+                        stat_fn=(lambda _v, _lb, _du, _out: __import__("cine.doc_cards", fromlist=["x"])
+                                 .render_stat_pro(_v, _lb, _du, _out, W, H, style, bg_path=_ac3_bg)),
+                        bg_path=_ac3_bg, fps=render.FPS,
+                    ):
+                        changed += 1
+                        continue
+                except Exception as _ac3e:
+                    log(f"   ⚠️ line {i+1}: critic fix fallback ({str(_ac3e)[:90]})", show=True)
             for it in found[i][0]:
                 if it.get("url"): sources._used.add(it["url"])
             try:

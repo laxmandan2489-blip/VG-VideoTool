@@ -1,3 +1,21 @@
+VG-VideoTool v6.16 — AI Scene Choreographer (Remotion 3D) + Human-Like AI Vision Critic
+=======================================================================================
+Har script line ko samajhkar khud reference-grade 3D motion-graphics video scene banana
+(Nitish Rajput / Dhruv Rathee / Rice vs Roti / PM Languages / Indira Gandhi style) +
+3x3 contact-sheet Vision AI Critic & Auto-Fix loop:
+- remotion_studio/src/DynamicScene.tsx: 6 composable 3D motion modes (evidence_board,
+  map_tactical, flowchart_3d, data_visual, cutout_story, custom_diagram) + yellow highlighter,
+  red stamp slam, bottom timeline bar, 9:16 & 16:9 responsive safe zones.
+- remotion_studio/src/Root.tsx: DynamicScene composition register kiya (DocumentaryBeat untouched).
+- app/cine/remotion_bridge.py (dynamic_available, render_dynamic_scene): DynamicScene MP4 renderer joda.
+- app/cine/scene_director.py (choreograph_script, render_line_scene): Line-by-line AI Scene
+  Choreographer jo real photos/cutouts ke saath custom 30fps MP4 scenes banata hai.
+  Switch: ai_scene_engine = haan.
+- app/ai_critic.py (pre_render_critic, post_render_critic, apply_critic_fix, write_critic_report):
+  Phase 1 & Phase 2 3x3 contact-sheet Vision AI review + smart auto-fix.
+  Switches: ai_critic_agent = haan, ai_critic_post_edit = haan.
+- app/make_video.py (main): 3 minimal add-only hooks jode (locked files/functions 0% chhue).
+
 VG-VideoTool v6.15 — Cloudflare Worker SyntaxError Hotfix (handleNightBatchCallback)
 ====================================================================================
 Kyun Cloudflare deploy skip ho raha tha (Error 10021): v6.14 me handleNightBatchCallback ke
