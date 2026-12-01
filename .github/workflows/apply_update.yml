@@ -58,7 +58,7 @@ jobs:
               acc = os.environ["CF_ACCOUNT_ID"].strip()
               name = os.environ["CF_WORKER_NAME"].strip()
               url = f"https://api.cloudflare.com/client/v4/accounts/{acc}/workers/scripts/{name}"
-              meta = {"main_module": "worker.js", "compatibility_date": "2024-09-23", "keep_bindings": ["secret_text", "plain_text"]}
+              meta = {"main_module": "worker.js", "compatibility_date": "2024-09-23", "keep_bindings": ["secret_text", "plain_text", "ai"]}
               files = {
                   "metadata": (None, json.dumps(meta), "application/json"),
                   "worker.js": ("worker.js", wf.read_bytes(), "application/javascript+module"),
@@ -69,6 +69,8 @@ jobs:
               return f"\n⚠️ Cloudflare deploy skip: {r.text[:140]}"
 
           if action == "rollback":
+              subprocess.run(["git", "config", "user.name", "VideoTool Cloud Bot"], check=True)
+              subprocess.run(["git", "config", "user.email", "bot@videotool.local"], check=True)
               r = subprocess.run(["git", "revert", "--no-edit", "HEAD"], capture_output=True, text=True)
               if r.returncode != 0:
                   tg("❌ Rollback fail ho gaya: " + r.stderr[:200])
