@@ -1501,6 +1501,13 @@ def main():
             )
         except Exception as _ace:
             log(f"   ⚠️ AI Vision Critic (Phase 1) skip: {str(_ace)[:120]}", show=True)
+    if yes(style.get("ai_scene_engine", "haan")) and found:
+        # v6.21: Never show green kinetic text-dump cards (including on CTA line); keep real visuals only
+        for _ki in range(len(found)):
+            _kits, _kkw = found[_ki]
+            if _kits and all("kinetic" in str(x.get("src") or "").lower() for x in _kits):
+                found[_ki] = ([], _kkw)
+                FALLBACK_SRC.pop(_ki, None)
     VREP = {}
     if LOCK and yes(style.get("visual_gate", "haan")) and not _DIR_DONE:   # v5.0: Director ne jaanch kar li to dobara nahi
         try:                                           # v3.2: PRE-RENDER VISUAL GATE (verify -> reject -> replace)
@@ -2418,7 +2425,7 @@ def main():
         try:
             if yes(style.get("emotion_memes", "nahi")) and (not LONG or yes(style.get("long_memes", "nahi"))):
                 import emotion_fx as _efx
-                _efx.plan_emotion_overlays(sents, total, work, busy=[(s_["start"], s_["end"]) for s_ in sents if any(str(x.get("src", "")).startswith(("kinetic", "map", "blender", "name card")) for x in (found[sents.index(s_)][0] if sents.index(s_) < len(found) else []))])
+                _efx.plan_emotion_overlays(sents, total, work, busy=[(s_["start"], s_["end"]) for s_ in sents if any(str(x.get("src", "")).startswith(("kinetic", "map", "blender", "name card", "ai_scene")) for x in (found[sents.index(s_)][0] if sents.index(s_) < len(found) else []))])
         except Exception as _efe:
             log(f"   (emotion fx skip: {_efe})", show=False)
         fx_ev = build_fx(sents, events, eng, total, W, H, style, work, joined, keys.get("GEMINI"), INK, PRO)
@@ -2427,7 +2434,7 @@ def main():
                 from cine import kinetic
                 own = set()                         # jin lines ka visual khud text dikhata hai -> wahan keyword nahi
                 for i_, (its_, _k) in enumerate(found):
-                    if any(str(x.get("src", "")).startswith(("kinetic card", "name card", "map", "blender3d"))
+                    if any(str(x.get("src", "")).startswith(("kinetic card", "name card", "map", "blender3d", "ai_scene")) or x.get("ai_scene")
                            or x.get("role") == "logo" for x in its_):
                         own.add(i_)
                 own |= KW_BEHIND
@@ -2448,7 +2455,7 @@ def main():
                 for _pa, _pb, _pit in plan:
                     _psrc = str((_pit or {}).get("src") or "").lower()
                     _ppath = str((_pit or {}).get("path") or "").lower()
-                    if any(k in _psrc or k in _ppath for k in ("kinetic", "doc_", "kcard_", "remotion", "blender", "polaroid", "news", "stat", "card_")):
+                    if any(k in _psrc or k in _ppath for k in ("kinetic", "doc_", "kcard_", "remotion", "blender", "polaroid", "news", "stat", "card_", "ai_scene")):
                         busy_k.append((max(0.0, _pa - 0.15), _pb + 0.15))
                 GENERIC = {"WORLD", "DUNIYA", "SHOCKING", "AMAZING", "BIG", "BADA", "BADI", "HUGE", "NEW", "REAL", "TRUTH",
                            "SACH", "SECRET", "MYSTERY", "FACT", "FACTS", "INTERNET", "VIDEO", "PEOPLE", "LOG", "THING",

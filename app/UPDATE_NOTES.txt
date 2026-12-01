@@ -1,3 +1,15 @@
+VG-VideoTool v6.21 — CLIP-Verified Spoken-Order Visual Beats + Zero Text-Dump Cards
+==================================================================================
+Kyun v6.20 me kuch animals (Nilgai, Barasingha, Giant Squirrel, Yak) ki jagah wrong videos
+ya text cards aa rahe the:
+1) _fetch_subject_video me CLIP (aankh.match) check nahi tha -> galat flower/snow clips pass ho rahe the.
+2) ai_critic aur fallback_visuals text-only cards (Identify Your..., Subscribe kinetic card) laga rahe the.
+- app/cine/scene_director.py (_clip_ok, _fetch_subject_video, _fetch_subject_photo,
+  _build_video_first_items): Har video/photo par CLIP >= 0.20 gate + iNaturalist animal lookup +
+  video na milne par verified photo se Remotion 3D animated beat (plain static image/text box nahi).
+- app/ai_critic.py (_critic_prompt, apply_critic_fix): Text-only cards band, sirf visual_beats.
+- app/make_video.py (main): ai_scene_engine active hone par green kinetic text cards strip kiye.
+
 VG-VideoTool v6.20 — Video-First Multi-Subject Beat Engine
 ==========================================================
 Photo kam aur asli moving HD videos zyada dikhane ke liye:

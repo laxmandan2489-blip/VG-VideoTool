@@ -163,7 +163,7 @@ For EVERY tile, score 1-10:
 - 1-6: Weak/bad (irrelevant, blurry, watermark, blank/dark void, ugly crop, caption clash).
 
 For any tile with score < 7, provide the BEST fix `action`:
-- "ai_scene": custom 3D motion-graphics scene (include `scene_spec` with mode: "evidence_board"|"map_tactical"|"flowchart_3d"|"data_visual"|"cutout_story", headline, highlight, items)
+- "ai_scene": custom 3D visual scene (include `scene_spec` with mode: "visual_beats"|"cutout_story"|"map_tactical"|"data_visual" and `beats`: [{{"label": "...", "query": "..."}}]; NEVER put text-only Hindi boxes or "Identify Your..." cards!)
 - "research": targeted real visual search (include `new_query` in English)
 - "ai_explainer": photorealistic AI editorial visual (include `ai_prompt`)
 - "stat_card": photo-backed stat card (include `stat_value` and `stat_label`)
@@ -212,7 +212,7 @@ def apply_critic_fix(i, fix, found, sents, eng, keys, work, W, H, style,
     if action == "ai_scene":
         try:
             from cine import scene_director
-            spec = fix.get("scene_spec") or {"mode": "evidence_board", "headline": line_txt[:72]}
+            spec = fix.get("scene_spec") or {"mode": "visual_beats", "beats": [{"label": (eng[i] if i < len(eng) else "Scene")[:32], "query": (eng[i] if i < len(eng) else line_txt)[:80]}]}
             mp4 = scene_director.render_line_scene(i, spec, dur, work, W, H, fps=fps, found_items=old_items, bg_path=bg_path)
             if mp4:
                 found[i] = ([{"kind": "video", "type": "video", "path": mp4, "src": "ai_critic_scene", "credit": "", "score": 0.95, "ai_scene": True}], "critic:ai_scene")

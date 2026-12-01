@@ -1,16 +1,17 @@
-"""v6.20 AI SCENE CHOREOGRAPHER — Video-First Multi-Subject Beat Engine.
+"""v6.21 AI SCENE CHOREOGRAPHER — CLIP-Verified Video-First + 3D Remotion Beat Engine.
 
-Reads EVERY script line in full, extracts its 1-3 concrete spoken subjects in exact order
-(e.g. Line 1: Murud-Janjira Fort -> Arabian Sea salt water; Line 4: Shivaji Maharaj -> British forces),
-fetches REAL HD VIDEO CLIPS FIRST (Pixabay Video -> Pexels Video) for EACH spoken beat,
-falling back to real photos (Wikimedia/Pixabay/Pexels) or Remotion 3D motion graphics only
-when a live video clip isn't available or when data/evidence/map visuals fit best.
+Reads EVERY script line in full, extracts its 1-3 concrete spoken subjects in exact order,
+fetches REAL HD VIDEO CLIPS FIRST (Pixabay Video -> Pexels Video) verified by local CLIP (aankh),
+and when a real video isn't available (e.g. Nilgai, Barasingha, Giant Squirrel, Yak),
+fetches a CLIP-verified real photo (iNaturalist -> Wikimedia -> Pixabay -> Pexels) and renders
+a 3D animated Remotion DynamicScene beat — ZERO wrong stock clips, ZERO Hindi text-dump cards.
 Switch: style.txt -> ai_scene_engine = haan (default "haan", "= nahi" to disable).
 """
 import base64
 import io
 import json
 import re
+import subprocess
 import time
 import urllib.parse
 import urllib.request
@@ -32,7 +33,7 @@ VALID_MODES = {
 }
 VALID_STAGES = {"dark_cinema", "cutting_mat", "wood_desk", "blueprint", "vintage_paper"}
 _FAKE_VID_TOKENS = ("kinetic", "explainer", "fallback", "card", "text", "slide", "blender", "stat")
-_UA = "VGVideoTool/6.20 (https://github.com/laxmandan2489-blip/VG-VideoTool)"
+_UA = "VGVideoTool/6.21 (https://github.com/laxmandan2489-blip/VG-VideoTool)"
 
 
 def _is_real_video(it):
@@ -48,6 +49,51 @@ def _is_real_video(it):
     if name.startswith(("explain_", "kinetic_", "card_", "stat_")):
         return False
     return True
+
+
+def _clip_ok(media_path, query, is_video=False, min_score=0.20):
+    """v6.21: Verify downloaded video/photo actually matches the spoken subject via CLIP (aankh)."""
+    if not media_path or not query:
+        return True
+    try:
+        import aankh
+        if not aankh.ready():
+            return True
+    except Exception:
+        return True
+
+    img_obj = None
+    p = Path(str(media_path))
+    if not p.exists():
+        return False
+    if is_video:
+        try:
+            cmd = [
+                "ffmpeg", "-nostdin", "-ss", "1.2", "-i", str(p),
+                "-frames:v", "1", "-vf", "scale=384:-2",
+                "-f", "image2pipe", "-vcodec", "mjpeg", "-",
+            ]
+            r = subprocess.run(cmd, capture_output=True, timeout=18, stdin=subprocess.DEVNULL)
+            if r.returncode == 0 and r.stdout:
+                img_obj = Image.open(io.BytesIO(r.stdout)).convert("RGB")
+        except Exception:
+            return True
+    else:
+        try:
+            with Image.open(p) as im:
+                img_obj = im.convert("RGB")
+        except Exception:
+            return False
+
+    if img_obj is None:
+        return True
+    try:
+        sc = aankh.match(img_obj, str(query))
+        if sc is None:
+            return True
+        return float(sc) >= float(min_score)
+    except Exception:
+        return True
 
 
 def _img_to_data_uri(path, max_side=860, quality=84):
@@ -101,104 +147,147 @@ def _download_image(url, dst_path, timeout=16):
     return str(dst_path)
 
 
-def _fetch_subject_video(query, work, keys, tag="beat", used_urls=None, is_vertical=True):
-    """v6.20: Video-first fetcher for an exact spoken subject (Pixabay Videos -> Pexels Videos)."""
+def _fetch_subject_video(query, work, keys, tag="beat", used_urls=None, is_vertical=True, label=""):
+    """v6.21: CLIP-verified video-first fetcher (Pixabay Videos -> Pexels Videos)."""
     q = re.sub(r"\s+", " ", str(query or "").strip())
     if not q or len(q) < 3:
         return ""
     used = used_urls if used_urls is not None else set()
     dst = Path(work) / "ai_scenes" / "assets" / f"{tag}.mp4"
+    clip_target = f"{label} {q}".strip() if label else q
     if dst.exists() and dst.stat().st_size > 40000:
-        return str(dst)
+        if _clip_ok(dst, clip_target, is_video=True):
+            return str(dst)
+        dst.unlink(missing_ok=True)
+
+    queries = [q]
+    short_q = " ".join(q.split()[:3])
+    if short_q and short_q.lower() != q.lower():
+        queries.append(short_q)
 
     # 1. Pixabay Videos API
     pkey = (keys or {}).get("PIXABAY")
     if pkey:
-        try:
-            purl = (
-                "https://pixabay.com/api/videos/?key="
-                f"{urllib.parse.quote(str(pkey))}&q={urllib.parse.quote(q)}"
-                "&safesearch=true&per_page=8"
-            )
-            data = _http_get_json(purl)
-            for hit in (data or {}).get("hits") or []:
-                vids = hit.get("videos") or {}
-                cand = vids.get("medium") or vids.get("large") or vids.get("small") or {}
-                v_url = cand.get("url") or ""
-                if not v_url or v_url in used:
-                    continue
-                p = _download_video(v_url, dst)
-                if p:
-                    used.add(v_url)
-                    return p
-        except Exception:
-            pass
-
-    # 2. Pexels Videos API
-    pxkey = (keys or {}).get("PEXELS")
-    if pxkey:
-        try:
-            orient = "portrait" if is_vertical else "landscape"
-            xurl = f"https://api.pexels.com/videos/search?query={urllib.parse.quote(q)}&orientation={orient}&per_page=6"
-            data = _http_get_json(xurl, headers={"Authorization": str(pxkey), "User-Agent": _UA})
-            for vid in (data or {}).get("videos") or []:
-                files = sorted(
-                    [f for f in (vid.get("video_files") or []) if f.get("link") and (f.get("width") or 0) >= 640],
-                    key=lambda f: abs((f.get("width") or 720) - 720),
+        for q_try in queries:
+            try:
+                purl = (
+                    "https://pixabay.com/api/videos/?key="
+                    f"{urllib.parse.quote(str(pkey))}&q={urllib.parse.quote(q_try)}"
+                    "&safesearch=true&per_page=6"
                 )
-                for vf in files:
-                    v_url = vf.get("link") or ""
+                data = _http_get_json(purl)
+                for hit in (data or {}).get("hits") or []:
+                    vids = hit.get("videos") or {}
+                    cand = vids.get("medium") or vids.get("large") or vids.get("small") or {}
+                    v_url = cand.get("url") or ""
                     if not v_url or v_url in used:
                         continue
                     p = _download_video(v_url, dst)
                     if p:
                         used.add(v_url)
-                        return p
-        except Exception:
-            pass
+                        if _clip_ok(p, clip_target, is_video=True):
+                            return p
+                        Path(p).unlink(missing_ok=True)
+            except Exception:
+                pass
+
+    # 2. Pexels Videos API
+    pxkey = (keys or {}).get("PEXELS")
+    if pxkey:
+        orient = "portrait" if is_vertical else "landscape"
+        for q_try in queries:
+            try:
+                xurl = f"https://api.pexels.com/videos/search?query={urllib.parse.quote(q_try)}&orientation={orient}&per_page=5"
+                data = _http_get_json(xurl, headers={"Authorization": str(pxkey), "User-Agent": _UA})
+                for vid in (data or {}).get("videos") or []:
+                    files = sorted(
+                        [f for f in (vid.get("video_files") or []) if f.get("link") and (f.get("width") or 0) >= 640],
+                        key=lambda f: abs((f.get("width") or 720) - 720),
+                    )
+                    for vf in files:
+                        v_url = vf.get("link") or ""
+                        if not v_url or v_url in used:
+                            continue
+                        p = _download_video(v_url, dst)
+                        if p:
+                            used.add(v_url)
+                            if _clip_ok(p, clip_target, is_video=True):
+                                return p
+                            Path(p).unlink(missing_ok=True)
+                        break
+            except Exception:
+                pass
 
     return ""
 
 
-def _fetch_subject_photo(query, work, keys, tag="beat", used_urls=None, return_path=False):
-    """v6.19: Fetch a real photo for an exact spoken subject (Wikimedia -> Pixabay -> Pexels)."""
+def _fetch_subject_photo(query, work, keys, tag="beat", used_urls=None, return_path=False, label=""):
+    """v6.21: CLIP-verified photo fetcher (iNaturalist -> Wikimedia -> Pixabay -> Pexels)."""
     q = re.sub(r"\s+", " ", str(query or "").strip())
     if not q or len(q) < 3:
         return ""
     used = used_urls if used_urls is not None else set()
     dst = Path(work) / "ai_scenes" / "assets" / f"{tag}.jpg"
-    if dst.exists() and dst.stat().st_size > 8000:
+    clip_target = f"{label} {q}".strip() if label else q
+    if dst.exists() and dst.stat().st_size > 8000 and _clip_ok(dst, clip_target, is_video=False, min_score=0.18):
         return str(dst) if return_path else _img_to_data_uri(dst)
 
-    # 1. Wikimedia Commons (best for real historical people, Indian forts, places, events)
-    try:
-        wurl = (
-            "https://commons.wikimedia.org/w/api.php?action=query&format=json"
-            "&generator=search&gsrnamespace=6&gsrlimit=6"
-            f"&gsrsearch={urllib.parse.quote(q)}"
-            "&prop=imageinfo&iiprop=url|mime|size&iiurlwidth=1200"
-        )
-        data = _http_get_json(wurl)
-        pages = list(((data or {}).get("query") or {}).get("pages", {}).values())
-        for pg in pages:
-            infos = pg.get("imageinfo") or []
-            if not infos:
-                continue
-            ii = infos[0]
-            mime = str(ii.get("mime") or "").lower()
-            if mime not in ("image/jpeg", "image/png", "image/webp"):
-                continue
-            img_u = ii.get("thumburl") or ii.get("url") or ""
-            if not img_u or img_u in used:
-                continue
-            p = _download_image(img_u, dst)
-            if p:
-                used.add(img_u)
-                return str(p) if return_path else _img_to_data_uri(p)
-    except Exception:
-        pass
+    # 1. iNaturalist Taxa API (best for authentic Indian/world wildlife: Nilgai, Barasingha, Giant Squirrel, Yak)
+    inat_q = label or " ".join(q.split()[:3])
+    if inat_q:
+        try:
+            iurl = f"https://api.inaturalist.org/v1/taxa?q={urllib.parse.quote(inat_q)}&per_page=4"
+            data = _http_get_json(iurl)
+            for tx in (data or {}).get("results") or []:
+                dp = tx.get("default_photo") or {}
+                img_u = dp.get("medium_url") or dp.get("url") or ""
+                if img_u:
+                    img_u = img_u.replace("/medium.", "/large.").replace("/square.", "/large.")
+                if not img_u or img_u in used:
+                    continue
+                p = _download_image(img_u, dst)
+                if p:
+                    used.add(img_u)
+                    if _clip_ok(p, clip_target, is_video=False, min_score=0.18):
+                        return str(p) if return_path else _img_to_data_uri(p)
+                    Path(p).unlink(missing_ok=True)
+        except Exception:
+            pass
 
-    # 2. Pixabay Photos
+    # 2. Wikimedia Commons (historical people, Indian forts, places, animals)
+    for w_try in (q, inat_q):
+        if not w_try:
+            continue
+        try:
+            wurl = (
+                "https://commons.wikimedia.org/w/api.php?action=query&format=json"
+                "&generator=search&gsrnamespace=6&gsrlimit=6"
+                f"&gsrsearch={urllib.parse.quote(w_try)}"
+                "&prop=imageinfo&iiprop=url|mime|size&iiurlwidth=1200"
+            )
+            data = _http_get_json(wurl)
+            pages = list(((data or {}).get("query") or {}).get("pages", {}).values())
+            for pg in pages:
+                infos = pg.get("imageinfo") or []
+                if not infos:
+                    continue
+                ii = infos[0]
+                mime = str(ii.get("mime") or "").lower()
+                if mime not in ("image/jpeg", "image/png", "image/webp"):
+                    continue
+                img_u = ii.get("thumburl") or ii.get("url") or ""
+                if not img_u or img_u in used:
+                    continue
+                p = _download_image(img_u, dst)
+                if p:
+                    used.add(img_u)
+                    if _clip_ok(p, clip_target, is_video=False, min_score=0.18):
+                        return str(p) if return_path else _img_to_data_uri(p)
+                    Path(p).unlink(missing_ok=True)
+        except Exception:
+            pass
+
+    # 3. Pixabay Photos
     pkey = (keys or {}).get("PIXABAY")
     if pkey:
         try:
@@ -215,11 +304,13 @@ def _fetch_subject_photo(query, work, keys, tag="beat", used_urls=None, return_p
                 p = _download_image(img_u, dst)
                 if p:
                     used.add(img_u)
-                    return str(p) if return_path else _img_to_data_uri(p)
+                    if _clip_ok(p, clip_target, is_video=False, min_score=0.18):
+                        return str(p) if return_path else _img_to_data_uri(p)
+                    Path(p).unlink(missing_ok=True)
         except Exception:
             pass
 
-    # 3. Pexels Photos
+    # 4. Pexels Photos
     pxkey = (keys or {}).get("PEXELS")
     if pxkey:
         try:
@@ -232,7 +323,9 @@ def _fetch_subject_photo(query, work, keys, tag="beat", used_urls=None, return_p
                 p = _download_image(img_u, dst)
                 if p:
                     used.add(img_u)
-                    return str(p) if return_path else _img_to_data_uri(p)
+                    if _clip_ok(p, clip_target, is_video=False, min_score=0.18):
+                        return str(p) if return_path else _img_to_data_uri(p)
+                    Path(p).unlink(missing_ok=True)
         except Exception:
             pass
 
@@ -320,35 +413,39 @@ def _build_choreo_prompt(chunk_rows, topic, is_vertical):
 Topic: {topic or 'General Fact'}
 Format: {fmt}
 
-CRITICAL MISSION — VIDEO-FIRST MULTI-SUBJECT BREAKDOWN (FOR EVERY SCRIPT & CATEGORY):
+CRITICAL MISSION — PURE VISUAL STORYTELLING IN EXACT SPOKEN ORDER:
 Read EVERY script line in full and extract the 1 to 3 EXACT main concrete subjects spoken in that line, in the EXACT ORDER they are spoken!
 Example 1: "महाराष्ट्र के मुरुड-जंजीरा किले को चारों तरफ से खारे पानी ने घेरा है।"
   -> beats: [
-       {{"label": "Murud-Janjira Fort", "query": "ancient stone sea fort aerial"}},
-       {{"label": "Khara Pani", "query": "ocean waves crashing rocky coast"}}
+       {{"label": "Murud-Janjira Fort", "query": "ancient stone sea fort"}},
+       {{"label": "Khara Pani", "query": "ocean waves crashing rocks"}}
      ]
-Example 2: "शिवाजी महाराज और ब्रिटिश दोनों ने इस पर कई बार जोरदार हमले किए।"
+Example 2: "बिहार और उत्तर प्रदेश के खेतों के पास आपको भारी-भरकम नीलगाय आसानी से दिख जाएगी।"
   -> beats: [
-       {{"label": "Shivaji Maharaj", "query": "Chhatrapati Shivaji Maharaj historical"}},
-       {{"label": "British Forces", "query": "historical wooden warships cannon fire"}}
+       {{"label": "Bihar & UP Farms", "query": "green agricultural farm field India"}},
+       {{"label": "Nilgai Antelope", "query": "Nilgai blue bull antelope"}}
+     ]
+Example 3: "महाराष्ट्र के सह्याद्री पहाड़ों में विशालकाय भारतीय गिलहरी पेड़ों पर फुदकती है।"
+  -> beats: [
+       {{"label": "Sahyadri Hills", "query": "Sahyadri green mountain hills"}},
+       {{"label": "Giant Squirrel", "query": "Malabar giant squirrel Ratufa indica"}}
      ]
 
 Choose the cleanest `mode` per line:
-1. "visual_beats" (DEFAULT & PREFERRED for 75%+ of lines!): Video-first real HD clips (or photo fallback if historical) for EACH spoken subject beat in sequence. ZERO clutter!
-2. "data_visual" (ONLY when the line has a concrete number/stat like 51 cannons, $105, 25%): `layout`: "bars" or "table", `items`: [{{label, value, highlight}}].
-3. "evidence_board" (ONLY for 1-2 historical record/date/news proof lines): clean newspaper cutout (`source`, short `headline`, `highlight`, `circleWord`).
-4. "map_tactical" (ONLY for explicit map/route/border geography lines): `layout`: "split"|"route"|"zones", `items`.
-5. "keep_video" decision: ONLY if has_real_video=True AND the line has only 1 simple visual subject.
+1. "visual_beats" (DEFAULT & PREFERRED for 85%+ of lines!): Video-first real HD clips (or 3D Remotion scene of verified photo) for EACH spoken subject beat in exact order. ZERO text-dumps!
+2. "data_visual" (ONLY when the line has a concrete numeric stat like 51 cannons, $105, 25%): `layout`: "bars" or "table", `items`: [{{label, value, highlight}}].
+3. "map_tactical" (ONLY for explicit map/route/border geography lines): `layout`: "split"|"route"|"zones", `items`.
+4. NEVER use text-only cards or put Hindi sentences/questions on screen! For engagement/comment lines ("क्या आपको पता है..."), use "visual_beats" with relevant visual subjects from the topic!
 
 Rules:
-- NEVER write full Hindi sentences on screen. Keep `label` to 2-3 words max.
-- Every `query` MUST be a crisp, visual English phrase that works great on stock VIDEO search (e.g. "ocean waves crashing cliff", "ancient fort stone walls", "iron cannon firing smoke", "fresh water spring rocks") AND Wikimedia/photo search for named people/places.
+- NEVER write Hindi sentences or paragraphs on screen. Keep `label` to 2-3 words max (e.g. "Nilgai Antelope", "Arunachal Yak").
+- Every `query` MUST be a crisp English search phrase naming the exact animal/person/place/object (no generic filler).
 - Never use '₹' — use 'Rs.' or 'INR'.
 - Return ONLY a valid JSON array:
 [
   {{
     "line": 1,
-    "decision": "render_scene" | "keep_video",
+    "decision": "render_scene",
     "mode": "visual_beats",
     "stage": "dark_cinema",
     "layout": "bars",
@@ -361,7 +458,7 @@ Rules:
     "stamp": "",
     "timelineDate": "",
     "accentColor": "#ef4444",
-    "beats": [{{"label": "Murud-Janjira Fort", "query": "ancient stone sea fort aerial"}}],
+    "beats": [{{"label": "Asiatic Lion", "query": "Asiatic lion walking forest"}}],
     "items": []
   }}
 ]
@@ -406,16 +503,22 @@ def _sanitize_spec(raw, text_line):
     return spec
 
 
-def _build_video_first_items(i, beats, work, keys, found_items, bg_path, all_found, used_urls, is_vertical):
-    """v6.20: For each spoken beat, fetch REAL HD VIDEO first; fallback to real photo only if needed."""
+def _build_video_first_items(i, beats, dur, work, W, H, fps, keys, found_items, bg_path, all_found, used_urls, is_vertical):
+    """v6.21: For each spoken beat, get CLIP-verified real video OR Remotion 3D animated beat of CLIP-verified photo."""
+    valid_beats = [b for b in (beats or [])[:3] if isinstance(b, dict)]
+    if not valid_beats:
+        return None
+    beat_dur = max(1.8, float(dur or 3.5) / len(valid_beats))
+    remotion_ok = remotion_bridge.dynamic_available()
     seq = []
-    for b_idx, b in enumerate((beats or [])[:3]):
-        if not isinstance(b, dict):
-            continue
-        lbl = str(b.get("label") or "").replace("₹", "Rs.").strip()[:40]
+
+    for b_idx, b in enumerate(valid_beats):
+        lbl = str(b.get("label") or "").replace("₹", "Rs.").strip()[:36]
         q = str(b.get("query") or lbl).strip()
         tag = f"l{i + 1:02d}_b{b_idx + 1}"
-        v_path = _fetch_subject_video(q, work, keys, tag=tag, used_urls=used_urls, is_vertical=is_vertical)
+
+        # 1. Try CLIP-verified REAL HD VIDEO first
+        v_path = _fetch_subject_video(q, work, keys, tag=tag, used_urls=used_urls, is_vertical=is_vertical, label=lbl)
         if v_path:
             seq.append({
                 "kind": "video",
@@ -428,8 +531,33 @@ def _build_video_first_items(i, beats, work, keys, found_items, bg_path, all_fou
                 "beat_label": lbl,
             })
             continue
-        # Fallback: real photo (Wikimedia / Pixabay / Pexels)
-        p_path = _fetch_subject_photo(q, work, keys, tag=tag, used_urls=used_urls, return_path=True)
+
+        # 2. Fallback: CLIP-verified real photo -> render as Remotion 3D animated beat (not a static image!)
+        p_path = _fetch_subject_photo(q, work, keys, tag=tag, used_urls=used_urls, return_path=True, label=lbl)
+        if p_path and remotion_ok:
+            uri = _img_to_data_uri(p_path)
+            if uri:
+                beat_spec = {
+                    "mode": "cutout_story" if b_idx % 2 == 1 else "visual_beats",
+                    "stage": "dark_cinema",
+                    "subjectImage": uri,
+                    "bgImage": _img_to_data_uri(bg_path, max_side=720, quality=76) if bg_path else uri,
+                    "items": [{"label": lbl, "image": uri, "highlight": True}],
+                }
+                out_mp4 = Path(work) / "ai_scenes" / f"beat_{i + 1:03d}_{b_idx + 1}.mp4"
+                mp4_3d = remotion_bridge.render_dynamic_scene(beat_spec, beat_dur, out_mp4, W=W, H=H, fps=fps)
+                if mp4_3d:
+                    seq.append({
+                        "kind": "video",
+                        "type": "video",
+                        "path": mp4_3d,
+                        "src": "ai_scene_3d_beat",
+                        "credit": "",
+                        "score": 0.95,
+                        "part": 1,
+                        "beat_label": lbl,
+                    })
+                    continue
         if p_path:
             seq.append({
                 "kind": "image",
@@ -441,10 +569,8 @@ def _build_video_first_items(i, beats, work, keys, found_items, bg_path, all_fou
                 "part": 1,
                 "beat_label": lbl,
             })
-    # If we got at least one real video or mixed sequence, return it directly for native video editing
-    if seq and any(x["kind"] == "video" for x in seq):
-        return seq
-    return None
+
+    return seq if seq else None
 
 
 def render_line_scene(i, scene_spec, dur, work, W, H, fps=30, found_items=None, bg_path=None, all_found=None, keys=None, used_urls=None):
@@ -461,7 +587,7 @@ def render_line_scene(i, scene_spec, dur, work, W, H, fps=30, found_items=None, 
                 continue
             lbl = str(b.get("label") or "").replace("₹", "Rs.").strip()[:40]
             q = str(b.get("query") or lbl).strip()
-            img_uri = _fetch_subject_photo(q, work, keys, tag=f"l{i + 1:02d}_b{b_idx + 1}", used_urls=used_urls)
+            img_uri = _fetch_subject_photo(q, work, keys, tag=f"l{i + 1:02d}_b{b_idx + 1}", used_urls=used_urls, label=lbl)
             if not img_uri:
                 img_uri = _pick_line_image(found_items, bg_path, all_found=all_found, line_idx=i)
             built_items.append({"label": lbl, "image": img_uri})
@@ -484,7 +610,7 @@ def render_line_scene(i, scene_spec, dur, work, W, H, fps=30, found_items=None, 
 
 
 def choreograph_script(sents, eng, found, keys, work, W, H, style, topic="", skip_lines=(), bg_path=None, fps=30):
-    """v6.20: Video-first multi-subject beat choreography + Remotion 3D MP4 for graphics/stats/evidence."""
+    """v6.21: CLIP-verified Video-First + 3D Remotion beat choreography across the script."""
     rep = {"enabled": False, "planned": 0, "rendered": 0, "video_beats": 0, "kept_video": 0, "lines": {}}
     if not yes((style or {}).get("ai_scene_engine", "haan")):
         return rep
@@ -492,7 +618,7 @@ def choreograph_script(sents, eng, found, keys, work, W, H, style, topic="", ski
     rep["enabled"] = True
     t_start = time.time()
     is_vertical = int(H) > int(W)
-    budget_s = float(num(style, "ai_scene_time_s", 120, 3600)) if (style or {}).get("ai_scene_time_s") else (720.0 if is_vertical else 1800.0)
+    budget_s = float(num(style, "ai_scene_time_s", 120, 3600)) if (style or {}).get("ai_scene_time_s") else (900.0 if is_vertical else 2100.0)
     skip_set = set(skip_lines or ())
     used_urls = set()
 
@@ -520,7 +646,7 @@ def choreograph_script(sents, eng, found, keys, work, W, H, style, topic="", ski
     if not rows:
         return rep
 
-    log(f"   🎬 AI Scene Engine (v6.20 Video-First): {len(rows)} lines ke multi-subject video beats plan ho rahe hain...", show=True)
+    log(f"   🎬 AI Scene Engine (v6.21 CLIP-Verified): {len(rows)} lines ke spoken beats plan ho rahe hain...", show=True)
     plan_by_idx = {}
     chunk_sz = 10
     for off in range(0, len(rows), chunk_sz):
@@ -557,7 +683,6 @@ def choreograph_script(sents, eng, found, keys, work, W, H, style, topic="", ski
         beats_list = entry.get("beats") if isinstance(entry.get("beats"), list) else []
         spec_mode = _sanitize_spec(entry, r["text"])["mode"]
 
-        # Keep existing real HD video clip when single-subject
         if dec == "keep_video" and r["has_video"] and len(beats_list) <= 1:
             rep["kept_video"] += 1
             rep["lines"][idx + 1] = "keep_video"
@@ -565,15 +690,15 @@ def choreograph_script(sents, eng, found, keys, work, W, H, style, topic="", ski
 
         its = (found[idx][0] if idx < len(found) and found[idx] else []) or []
 
-        # v6.20: For visual_beats, ALWAYS try real HD video clips per beat FIRST!
         if spec_mode == "visual_beats" and beats_list:
-            vseq = _build_video_first_items(idx, beats_list, work, keys, its, bg_path, found, used_urls, is_vertical)
+            vseq = _build_video_first_items(
+                idx, beats_list, r["dur"], work, W, H, fps, keys, its, bg_path, found, used_urls, is_vertical
+            )
             if vseq:
                 found[idx] = (vseq, f"ai_scene_videos:{len(vseq)}beats")
                 rep["video_beats"] += 1
                 rep["lines"][idx + 1] = f"video_beats({len(vseq)})"
                 continue
-            # If line already had real HD video(s) from visual_pick/director, keep them instead of replacing with photos
             real_vids = [x for x in its if _is_real_video(x)]
             if real_vids:
                 found[idx] = (real_vids, "kept_real_videos")
@@ -597,7 +722,7 @@ def choreograph_script(sents, eng, found, keys, work, W, H, style, topic="", ski
             rep["lines"][idx + 1] = f"rendered:{spec_mode}({len(beats_list)}beats)"
 
     log(
-        f"   🎬 AI Scene Engine (v6.20) complete: {rep['video_beats']} video-beat lines, "
+        f"   🎬 AI Scene Engine (v6.21) complete: {rep['video_beats']} verified beat-lines, "
         f"{rep['rendered']} 3D motion scenes, {rep['kept_video']} real clips kept ({int(time.time() - t_start)}s).",
         show=True,
     )
