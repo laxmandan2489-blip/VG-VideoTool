@@ -156,7 +156,7 @@ const GUIDE_TEXT = `📖 VIRAL GYAAN CLOUD BOT (24×7)
 • 📂 /republish: Aakhri 10 videos (Cover+Story sahit) 1-tap dobara upload.
 • 📤 Video bhejo (<20MB) ya /publish <catbox_link> | <Title> (20-200MB).
 • 🎬 /vmode: AI Cinematic Mode (100% script-matched realistic visuals) vs Purana Stock Search.
-• 📘 /fb off | /fb on: Facebook auto-post band/chalu.\n• 🎨 /vfilter: Visual Quality Filter ON/OFF.\n• 🗂 /vplan: Visual Planner – har line ke visual (1/2/3 tap), mood, AI Explainer aur Thumbnail khud chuno, phir Render All.
+• 📘 /fb off | /fb on: Facebook auto-post band/chalu.\n• 🎨 /textcard off | on: Hindi text cards band (visual-first) / chalu.\n• 🎨 /vfilter: Visual Quality Filter ON/OFF.\n• 🗂 /vplan: Visual Planner – har line ke visual (1/2/3 tap), mood, AI Explainer aur Thumbnail khud chuno, phir Render All.
 • 📦 Update: Koi bhi nayi .zip file caption "update" ke saath bhejo -> cloud 30 sec me update!
 • ⏪ /purana: Pichhle version par wapas jaane ke liye.`;
 
@@ -550,6 +550,25 @@ export default {
       }
       return new Response("ok", { status: 200 });
     }
+    // v6.29: /textcard on | off -> Hindi text cards wapas / band (default band = visual-first)
+    if (tl === "/textcard" || tl.startsWith("/textcard ")) {
+      const arg = tl.replace("/textcard", "").trim();
+      const cur = await readGhJson(env, SETTINGS_PATH, []);
+      const arr = Array.isArray(cur.data) ? cur.data : [];
+      let on = arr.includes("textcards_on");
+      if (arg === "on" || arg === "chalu" || arg === "1") on = true;
+      else if (arg === "off" || arg === "band" || arg === "0") on = false;
+      if (arg) {
+        const next = arr.filter(x => x !== "textcards_on");
+        if (on) next.push("textcards_on");
+        await writeGhJson(env, SETTINGS_PATH, next, cur.sha, `textcards ${on ? "on" : "off"}`);
+      }
+      await tgReply(env.TG_TOKEN, chatId, on
+        ? "📝 Text cards CHALU (purana style: number / saal / news / keyword ke dabbe).\nVisual-first wapas: /textcard off"
+        : "🎨 VISUAL-FIRST chalu: Hindi text ke dabbe band, har line visuals + motion se.\nPurane text cards: /textcard on", false);
+      return new Response("ok", { status: 200 });
+    }
+
     // v6.27: /fb on | /fb off -> Facebook auto-post chalu/band
     if (tl === "/fb" || tl.startsWith("/fb ")) {
       const arg = tl.replace("/fb", "").trim();

@@ -1,3 +1,14 @@
+v6.30: VISUAL STORY + kahin-kahin text  [v6.27 + v6.28 ke saare fix bhi isme]
+- director.py: har line ek chhoti visual kahani (kaun -> kya kar raha -> kya hua -> kaisa mehsoos hua), har hissa
+  usi shabd par. "cast": ek kirdaar ka ek hi roop (umar, kapde) har AI photo me.
+- cine/ai_explainer.py: explainer me bhi same kirdaar, same kapde.
+- render.py: har full-screen photo par 3D depth motion (Long 16:9 me bhi), lagatar photos ka move baari-baari
+  push-in / pan / pull-out.
+- make_video.py VISUAL-FIRST (default): text card sirf kahin-kahin – Short me max 1, Long me max 3, sirf bada
+  number / saal / full-form; achhi asli footage par kabhi nahi; bolne wali Hindi line card par nahi.
+  Bada keyword typography band. Explicit [news:] / [tweet:] tag chalte rahenge.
+- cloudflare_worker.js: /textcard on (purana: har jagah text cards) | /textcard off (visual-first).
+
 v6.28: VISUAL EXPLAINER (Hindi text ke dabbe band) + awaaz-visual sync fix  [v6.27 ke saare fix bhi isme hain]
 - cine/ai_explainer.py: Explainer ab line ki har cheez ko usi kram me 1-3 AI photos se dikhata hai (cause -> effect),
   har photo ka alag camera move (push-in / pull-out / pan), focus-pull transition, light sweep, step progress bar.

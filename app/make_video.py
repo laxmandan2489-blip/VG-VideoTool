@@ -534,6 +534,22 @@ def main():
         edit_style.apply_ref_spec(style, LONG, log)
     except Exception as _rse:
         log(f"   (ref editing spec skip: {_rse})", show=False)
+    # v6.29 VISUAL-FIRST (default ON): screen par likhe Hindi text cards band – har line ka matlab visuals se.
+    # Band: zabardasti lagne wale stat/saal/news/full-form/keyword dabbe + bada keyword typography + news/tweet card.
+    # Chalu rehte hain: subtitles, shuru ka hook title, explainer me sirf number (40%, ₹500).
+    # Telegram: /textcard on -> purane text cards wapas | /textcard off -> visual-first
+    try:
+        _vf_sf = Path(__file__).resolve().parent.parent / "seekha" / "aapki_settings.json"
+        _vf_set = json.loads(_vf_sf.read_text(encoding="utf-8", errors="ignore") or "[]") if _vf_sf.exists() else []
+        _vf_on = "textcards_on" not in (_vf_set if isinstance(_vf_set, list) else [])
+    except Exception:
+        _vf_on = True
+    if _vf_on and yes(style.get("visual_first", "haan")):
+        # v6.29b: text card KAHIN-KAHIN: Short me max 1, Long me max 3 – sirf bada number / saal / full-form wali
+        # line pe, jahan achhi asli footage NA ho; bolne wali Hindi line card par nahi. Bada keyword typography band.
+        style["keyword_text"] = "nahi"
+        style["_vf"] = "haan"
+        log("   🎨 VISUAL-FIRST: har line visuals + 3D motion se; text card sirf kahin-kahin (/textcard on = purana)")
     FB = None
     if PREV and os.environ.get("VG_FEEDBACK"):
         import feedback
@@ -1688,7 +1704,13 @@ def main():
                     r"(?:^|[\s,।])([A-Z]{2,6}|आरएसी|टीटीई|आईआरसीटीसी|पीएनआर|जीडीपी|यूपीआई|नासा|इसरो|एआई|डीएनए|जीएसटी|आरबीआई|सेबी|सीबीआई|एनसीईआरटी|एटीएम|ओटीपी)\s*(?:यानी|मतलब|का\s+मतलब|का\s+फुल\s+फॉर्म|stands\s+for|full\s+form\s+hai)\s+([^।,!?]{6,68})",
                     _ltxt_ff, re.I
                 )
-                if (_ff_m and yes(style.get("documentary_mode", "haan")) and not _has_whole_tag
+                _vf_m = yes(style.get("_vf", "nahi"))
+                _vf_good = bool(items and items[0].get("kind") == "video" and items[0].get("dir")
+                                and float(items[0].get("vscore") or 0) >= 6.0)   # achhi asli footage -> card nahi
+                _vf_cap = 3 if LONG else 1
+                _vf_used = sum(v_ for k_, v_ in _DOC_BEATS.items() if k_ in ("stat", "year", "news", "parallax", "fullform"))
+                _vf_block = _vf_m and (_vf_good or _vf_used >= _vf_cap)
+                if (_ff_m and not _vf_block and yes(style.get("documentary_mode", "haan")) and not _has_whole_tag
                         and _DOC_BEATS["fullform"] < (3 if LONG else 2)
                         and ((i == 0 and j == k - 1 and k >= 2) or (i >= 1 and j == 0))
                         and not _DOC_BEATS.get(f"ff_line_{i}")):
@@ -1706,7 +1728,7 @@ def main():
                         _bc_ff = work / "shots" / f"doc_ff_{i:02d}_{j}.mp4"
                         if not _bc_ff.exists():
                             _pal_ff = _bib_ff.build(lines, eng, style)["palette"]
-                            _dc_ff.render_fullform_card(_acr, _ff_clean, _safe_trim(_ltxt_ff, 64),
+                            _dc_ff.render_fullform_card(_acr, _ff_clean, "" if _vf_m else _safe_trim(_ltxt_ff, 64),
                                                         max(1.8, pts[j + 1] - pts[j] + 0.15),
                                                         _bc_ff, W, H, style, _pal_ff, fps=render.FPS)
                         if _bc_ff.exists() and _bc_ff.stat().st_size > 6000:
@@ -1717,7 +1739,10 @@ def main():
                     except Exception as _ffe:
                         log(f"   (fullform beat skip: {_ffe})", show=False)
 
-                if (_doc_forced is None and yes(style.get("documentary_mode", "haan")) and not _has_whole_tag and j == 0
+                if _vf_m and _doc_forced is not None:
+                    _vf_used += 1
+                    _vf_block = _vf_used >= _vf_cap
+                if (_doc_forced is None and not _vf_block and yes(style.get("documentary_mode", "haan")) and not _has_whole_tag and j == 0
                         and 1 <= i <= len(sents) - 2 and (i - _DOC_BEATS["last_line"]) >= _min_beat_gap):
                     _ltxt = str(s.get("script") or s["text"] or "")
                     _kw_i = str(sources.KEYW.get(i) or "")
@@ -1733,6 +1758,8 @@ def main():
                         if items and items[0].get("dir") and (items[0].get("vscore") is None or
                                                               float(items[0].get("vscore") or 0) >= 6.5):
                             _news_cap = 0; _px_cap = 0   # v5.1: jaancha hua sahi shot ko text/parallax card se nahi dhakna
+                        if _vf_m:
+                            _news_cap = 0; _px_cap = 0   # v6.29b: visual-first – sirf number / saal card (kahin-kahin)
                         _stat_pat = r"(?:[₹$€]\s*\d[\d,.]*\s*(?:करोड़|लाख|अरब|हजार|Cr|Crore|Lakh|Million|Billion|K|M|B)?|\d[\d,.]*\s*(?:%|प्रतिशत|लाख|करोड़|अरब|मिलियन|बिलियन|हजार|फीट|किलोमीटर|°C|डिग्री|Cr\b|Crore|Lakh|Million|Billion))"
                         _yr_m = re.search(r"\b(19[4-9]\d|20[0-2]\d)\b", _ltxt)
                         # Beat A: Big number / money / percent -> StatCounterProCard
@@ -1747,6 +1774,7 @@ def main():
                                     _rem_ok = None
                                     _t_clean = _clean_title(title, "KEY FACT")
                                     _sub_clean = _ltxt[:56].rsplit(" ", 1)[0] if len(_ltxt) > 56 else _ltxt
+                                    if _vf_m: _sub_clean = ""          # v6.29b: bolne wali line card par nahi
                                     if yes(style.get("remotion_beats", "haan")):
                                         from cine import remotion_bridge as _rb
                                         _rem_ok = _rb.render_beat("stat_slam", {"value": _val_s[:18], "label": _safe_trim(_t_clean, 26), "sub": _sub_clean, "stamp": _stmp}, _dur_b, _bc, W, H, render.FPS)
@@ -1762,6 +1790,7 @@ def main():
                             _bc = work / "shots" / f"doc_year_{i:02d}.mp4"
                             if not _bc.exists():
                                 _ysub = _ltxt[:76].rsplit(" ", 1)[0] if len(_ltxt) > 76 else _ltxt
+                                if _vf_m: _ysub = ""
                                 if len(_all_yrs) >= 2:
                                     _ms = [(y_, _ysub if y_ == _yr_s else "") for y_ in sorted(_all_yrs)[:4]]
                                     _dc.render_timeline(_safe_trim(_clean_title(title, "TIMELINE"), 28), _ms, len(_ms) - 1, _dur_b, _bc, W, H, style, _pal_b, fps=render.FPS)
@@ -1862,7 +1891,7 @@ def main():
                                                                            _dup_mp4, W, H, style, _pal_d, fps=render.FPS)
                                             else:
                                                 from cine import cards as _cd_d
-                                                _cd_d.render_word(_safe_trim(_kw_d or _clean_title(title, "KEY FACT"), 22), _safe_trim(_lt, 68),
+                                                _cd_d.render_word(_safe_trim(_kw_d or _clean_title(title, "KEY FACT"), 22), "" if yes(style.get("_vf", "nahi")) else _safe_trim(_lt, 68),
                                                                   max(1.0, pts[j + 1] - pts[j] + 0.15), _dup_mp4, W, H, style, _pal_d, fps=render.FPS)
                                         cand_it = {"kind": "video", "path": _dup_mp4, "credit": "", "src": "kinetic card", "ss": 0.0}
                                     except Exception:

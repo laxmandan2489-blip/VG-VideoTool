@@ -284,15 +284,20 @@ def grade_vf(style):
     return ("," + LOOKS[lk]) if lk in LOOKS else ""
 
 
+_P3D_N = [0]
+
+
 def _photo_3d(item, dur, frames, W, H, style, out, first):
     """v3.10: photo POORI SCREEN pe 3D camera move (depth parallax / pan / pull) – hero engine se.
     Pehle yahan photo blur background ke beech CHHOTE CARD me aati thi (15 Nov Yash video, Review: 'chhota frame').
     style.txt  photo_card = haan  likho to purana card."""
-    if not yes(style.get("photo_card", "nahi")) and W < H:
+    if not yes(style.get("photo_card", "nahi")) and (W < H or item.get("fullbleed")):
         try:
             import hero
             seed = abs(hash(str(item.get("path")))) % 97
-            it = dict(item, show_name=False, entity="", motion=("depth_push", "pan", "pull_out")[seed % 3], seed=seed)
+            # v6.29b: lagatar do photo ka ek jaisa move nahi – baari-baari push-in / pan / pull-out
+            _P3D_N[0] += 1
+            it = dict(item, show_name=False, entity="", motion=("depth_push", "pan", "pull_out")[_P3D_N[0] % 3], seed=seed)
             if hero.render(it, dur, out, W, H, style, FPS):
                 return out
         except Exception as e:

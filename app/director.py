@@ -189,6 +189,14 @@ happening (cause -> effect). Example: "agar nashedi cigarette dustbin me phenk d
 1) drunk man secretly smoking, 2) he throws the burning cigarette into a dustbin full of paper, 3) paper starts
 smoking, 4) flames burst out of the dustbin. Abstract words (rule, law, danger, risk) -> show the concrete thing.
 
+TELL EVERY LINE AS A MINI VISUAL STORY: who -> what they do -> what happens -> how it ends / how they feel.
+Example: "kisan ne khet me gehu boya, achhi fasal hui aur wo khush ho gaya" -> 1) the farmer standing in his field
+at sunrise, 2) close-up of his hands sowing wheat seeds into the soil, 3) a rich golden wheat crop waving in the wind,
+4) the same farmer smiling, holding a bundle of wheat. Feelings (khush, dukhi, dar) -> show the face/body expressing it.
+SAME CHARACTER, SAME LOOK: when an (unnamed) person appears in more than one beat or line, describe them ONCE in
+"cast" (age, gender, skin, hair, clothes, build: 10-20 English words) and COPY that exact description into every
+"ai" prompt where they appear; put the cast key in the beat's "cast". Never change their clothes or age.
+{cast}
 Main subject of the video: {main}
 Each numbered line shows how many beats (shots) it needs: [beats=N]. One beat = one shot of about {step} seconds.
 
@@ -233,7 +241,7 @@ warship at sea", never "camera", "photographer", "film reel", "studio", "abstrac
 Never use the words camera, lens, shutter, footage, cinematic, stock, b-roll, scene, shot in "q".
 For each line also give "means": one short English sentence - what the line is really saying.
 
-Return ONLY JSON: {{"topic": "..", "genre": "..", "lines": [{{"n": 1, "means": "..", "beats": [{{"show": "..", "q": ["..",".."], "ai": "..", "phrase": "..", "real": false, "type": "footage", "place": "", "who": ""}}]}}]}}
+Return ONLY JSON: {{"topic": "..", "genre": "..", "cast": {{"farmer": "60-year-old Indian farmer, sun-tanned, grey beard, white kurta, red turban"}}, "lines": [{{"n": 1, "means": "..", "beats": [{{"show": "..", "q": ["..",".."], "ai": "..", "phrase": "..", "real": false, "type": "footage", "place": "", "who": "", "cast": ""}}]}}]}}
 
 SCRIPT:
 {script}
@@ -243,6 +251,7 @@ SCRIPT:
 def plan(sents, eng, spans, keys, main="", long_mode=False, chunk=8):
     """Gemini se har line ke har beat ka shot. STATE['beats'][i] = [beat dict, ...] (len = spans k)."""
     STATE["beats"].clear()
+    STATE["cast"] = {}                                   # v6.29b: kirdaar ka ek hi roop poori video me
     key = (keys or {}).get("GEMINI")
     n = len(sents)
     step = 4.0 if long_mode else 2.0
@@ -257,7 +266,11 @@ def plan(sents, eng, spans, keys, main="", long_mode=False, chunk=8):
                 f"{j + 1}. [beats={spans[j][2]}] {_line_text(sents[j])}"
                 + (f"   (English: {_s(eng[j], 220)})" if j < len(eng) and eng[j] else "") for j in idx)
             data = None
-            _pp = PLAN_PROMPT.format(main=main or "(find it from the script)", step=step, script=body)
+            _cast_txt = ""
+            if STATE.get("cast"):
+                _cast_txt = ("Characters already defined earlier (reuse these EXACT keys and descriptions, add new ones only "
+                             "for new people):\n" + "\n".join(f"- {k_}: {v_}" for k_, v_ in STATE["cast"].items()))
+            _pp = PLAN_PROMPT.format(main=main or "(find it from the script)", step=step, script=body, cast=_cast_txt)
             for mdl in ("openai/gpt-4.1", "openai/gpt-4.1-mini"):        # v5.1: GitHub Models (alag free quota)
                 data = _gh_chat(_pp, mdl, max_tokens=4000, timeout=150)
                 if isinstance(data, dict) and isinstance(data.get("lines"), list):
@@ -275,6 +288,11 @@ def plan(sents, eng, spans, keys, main="", long_mode=False, chunk=8):
             if not data:
                 log(f"   (director plan: lines {a + 1}-{idx[-1] + 1} Gemini se nahi bani – purana plan)", show=False)
                 continue
+            if isinstance(data.get("cast"), dict):
+                for ck_, cv_ in list(data["cast"].items())[:8]:
+                    ck_ = _s(ck_, 30).lower()
+                    if ck_ and ck_ not in STATE["cast"] and isinstance(cv_, str) and len(cv_.split()) >= 4:
+                        STATE["cast"][ck_] = _s(cv_, 200)
             for x in data["lines"]:
                 try:
                     j = int(x.get("n")) - 1
@@ -292,6 +310,10 @@ def plan(sents, eng, spans, keys, main="", long_mode=False, chunk=8):
                         continue
                     show = _s(b.get("show"), 200)
                     ai_p = _s(b.get("ai"), 420) or show
+                    _ck = _s(b.get("cast"), 30).lower()
+                    _cd = STATE.get("cast", {}).get(_ck) if _ck else None
+                    if _cd and _cd.lower()[:40] not in ai_p.lower():
+                        ai_p = _s(f"{_cd}. {ai_p}", 560)      # v6.29b: same kirdaar, same kapde har shot me
                     q = [_clean_q(_s(q_, 50)) for q_ in (b.get("q") or []) if isinstance(q_, str) and _s(q_)][:3]
                     q = [q_ for q_ in q if q_]
                     if not show and not q:

@@ -207,7 +207,8 @@ Narration (Hindi): {line}
 Scene idea: {desc}
 Plan exactly {n} consecutive shots that together make the meaning of the line obvious: show every thing/subject
 mentioned, in the SAME ORDER as it is spoken (cause -> effect, before -> after, small -> big, problem -> result).
-Each shot must be a DIFFERENT subject or a clearly different view.
+Each shot must be a DIFFERENT subject or a clearly different view. If the same person appears in several shots,
+describe them IDENTICALLY every time (same age, skin, hair, clothes) so it looks like one continuous story.
 Return ONLY JSON: {{"shots": [{{"subject": "English, 20-40 words: photorealistic scene for an AI image generator - concrete subject, action, setting, era, framing (wide / medium / close-up), lighting", "label": ""}}]}}
 Rules: label = "" unless the line contains a number that belongs to that shot; then label = ONLY that number with
 %, ₹, $, km, kg or a year (Latin digits, max 8 characters, NEVER words). Indian topic -> Indian people and places.
