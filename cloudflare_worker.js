@@ -156,7 +156,7 @@ const GUIDE_TEXT = `📖 VIRAL GYAAN CLOUD BOT (24×7)
 • 📂 /republish: Aakhri 10 videos (Cover+Story sahit) 1-tap dobara upload.
 • 📤 Video bhejo (<20MB) ya /publish <catbox_link> | <Title> (20-200MB).
 • 🎬 /vmode: AI Cinematic Mode (100% script-matched realistic visuals) vs Purana Stock Search.
-• 🎨 /vfilter: Visual Quality Filter ON/OFF.\n• 🗂 /vplan: Visual Planner – har line ke visual (1/2/3 tap), mood, AI Explainer aur Thumbnail khud chuno, phir Render All.
+• 📘 /fb off | /fb on: Facebook auto-post band/chalu.\n• 🎨 /vfilter: Visual Quality Filter ON/OFF.\n• 🗂 /vplan: Visual Planner – har line ke visual (1/2/3 tap), mood, AI Explainer aur Thumbnail khud chuno, phir Render All.
 • 📦 Update: Koi bhi nayi .zip file caption "update" ke saath bhejo -> cloud 30 sec me update!
 • ⏪ /purana: Pichhle version par wapas jaane ke liye.`;
 
@@ -550,6 +550,25 @@ export default {
       }
       return new Response("ok", { status: 200 });
     }
+    // v6.27: /fb on | /fb off -> Facebook auto-post chalu/band
+    if (tl === "/fb" || tl.startsWith("/fb ")) {
+      const arg = tl.replace("/fb", "").trim();
+      const cur = await readGhJson(env, SETTINGS_PATH, []);
+      const arr = Array.isArray(cur.data) ? cur.data : [];
+      let off = arr.includes("fb_off");
+      if (arg === "off" || arg === "band" || arg === "0") off = true;
+      else if (arg === "on" || arg === "chalu" || arg === "1") off = false;
+      if (arg) {
+        const next = arr.filter(x => x !== "fb_off");
+        if (off) next.push("fb_off");
+        await writeGhJson(env, SETTINGS_PATH, next, cur.sha, `fb ${off ? "off" : "on"}`);
+      }
+      await tgReply(env.TG_TOKEN, chatId, off
+        ? "📴 Facebook auto-post BAND hai.\nAb bot sirf YouTube + Instagram (Reel + Story) daalega — schedule wali videos me bhi.\nWapas chalu: /fb on"
+        : "📘 Facebook auto-post CHALU hai (Page Reel + Story).\nBand karna ho: /fb off", false);
+      return new Response("ok", { status: 200 });
+    }
+
     // 5c) v4.02 Reversible Visual Quality Filter Toggle (/vfilter on | /vfilter off | /vfilter)
     if (tl === "/vfilter" || tl.startsWith("/vfilter ") || text.includes("/vfilter")) {
       const arg = tl.replace("/vfilter", "").trim();
@@ -1036,7 +1055,16 @@ const COMP_PATH = "/contents/seekha/competitors.json";
 const TRENDS_CACHE_PATH = "/contents/seekha/trends_cache.json";
 const TREND_DRAFT_PATH = "/contents/seekha/trend_draft.json";
 
+// v6.27 FIX: kai paths "seekha/x.json" (bina "/contents/") the -> GitHub 404 -> schedule / render queue /
+// settings kabhi save hi nahi hote the. Ab dono tarah ke path chalte hain.
+function ghContentsPath(path) {
+  const p = String(path || "");
+  if (p.startsWith("/")) return p;
+  return "/contents/" + p;
+}
+
 async function readGhJson(env, path, fallback) {
+  path = ghContentsPath(path);
   try {
     const g = await ghFetch(env, path);
     if (!g.ok) return { data: fallback, sha: undefined };
@@ -1049,6 +1077,7 @@ async function readGhJson(env, path, fallback) {
 }
 
 async function writeGhJson(env, path, data, sha, message = "bot state update") {
+  path = ghContentsPath(path);
   const body = { message, content: b64e(JSON.stringify(data, null, 1)), branch: "main" };
   if (sha) body.sha = sha;
   const r = await ghFetch(env, path, "PUT", body);
@@ -2527,6 +2556,13 @@ async function publishFacebookPageStory(pageId, pageToken, storyBridgeUrl) {
 }
 
 async function publishFacebookPage(env, item) {
+  // v6.27: /fb off -> Facebook par bot kuch nahi daalega (Instagram se khud share karna ho to)
+  try {
+    const stFb = await readGhJson(env, SETTINGS_PATH, []);
+    if (Array.isArray(stFb.data) && stFb.data.includes("fb_off")) {
+      return { ok: true, msg: "ℹ️ Facebook: band hai (/fb on se chalu karo)" };
+    }
+  } catch (e) {}
   const sysToken = (env.META_ACCESS_TOKEN || "").trim();
   const pageId = (env.FB_PAGE_ID || "").trim();
   if (!sysToken || !pageId) return { ok: false, msg: "⚠️ FB skip: Cloudflare me META_ACCESS_TOKEN aur FB_PAGE_ID add karo." };

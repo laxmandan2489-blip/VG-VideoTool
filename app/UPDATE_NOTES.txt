@@ -3,6 +3,10 @@ v6.27: Instagram Reel auto-finish
   har cron (15 min) me apne aap status check karke Reel publish karta hai + Telegram par message. Scheduled/Auto-Publish me
   pehle pending Reel kabhi publish nahi hoti thi (button bhi nahi aata tha) - ab fix.
 - '🔄 Complete IG Reel Publish' button se publish hone par pending list se hata deta hai (double publish nahi).
+- BADA FIX: readGhJson/writeGhJson me 9 paths bina "/contents/" ke the -> GitHub 404 -> ye cheezein KABHI save nahi hoti thi:
+  📅 Auto-Schedule queue, video render queue (ek video chalte waqt bheji doosri script gum ho jaati thi),
+  /vfilter, /vmode, Auto-Pilot v2, planner, /log, viral clips state. Ab sab save hoti hain.
+- Naya: /fb off | /fb on -> Facebook auto-post band/chalu (Instagram + YouTube chalte rahenge, schedule me bhi).
 
 v6.26: Telegram Menu Buttons & Commands for /comfy and /jaanch + Full API Health Check
 - cloudflare_worker.js: Added 🖥️ /comfy and 🩺 /jaanch to KEYBOARD, BOT_COMMANDS (/ menu), and GUIDE_TEXT
