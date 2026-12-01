@@ -40,7 +40,7 @@ def run(full=True):
         return bool(d or n), ("deno" if d else "node" if n else "koi nahi") + " (YouTube ke liye zaroori)"
 
     def keyrow():
-        have = [k for k in ("GEMINI", "PIXABAY", "PEXELS", "YOUTUBE", "GROQ", "OPENROUTER", "BRAVE") if keys.get(k)]
+        have = [k for k in ("GEMINI", "PIXABAY", "PEXELS", "YOUTUBE", "GROQ", "OPENROUTER", "HF_TOKEN", "NVIDIA_API_KEY", "COMFYUI_URL", "BRAVE") if keys.get(k)]
         miss = [k for k in ("GEMINI", "PIXABAY", "GROQ") if not keys.get(k)]
         return not miss, "lagi: " + (", ".join(have) or "koi nahi") + (f" | nahi: {', '.join(miss)}" if miss else "")
 
@@ -120,6 +120,24 @@ def run(full=True):
         free_gb = du.free / (1024 ** 3); tot_gb = du.total / (1024 ** 3)
         return free_gb >= 3.0, f"{free_gb:.1f} GB khaali / {tot_gb:.1f} GB kul"
 
+
+    def hf_check():
+        k = keys.get("HF_TOKEN")
+        if not k: return True, "key nahi (optional — GitHub Secret HF_TOKEN)"
+        r = requests.get("https://huggingface.co/api/whoami-v2", headers={"Authorization": f"Bearer {k}"}, timeout=15)
+        return r.ok, f"HTTP {r.status_code}" + (" ✓" if r.ok else "")
+
+    def nvidia_check():
+        k = keys.get("NVIDIA_API_KEY")
+        if not k: return True, "key nahi (optional — GitHub Secret NVIDIA_API_KEY)"
+        return k.startswith("nvapi-"), "nvapi key set ✓" if k.startswith("nvapi-") else "format galat (nvapi-... chahiye)"
+
+    def comfy_check():
+        u = (keys.get("COMFYUI_URL") or "").rstrip("/")
+        if not u: return True, "abhi band/empty hai (Kaggle chalane par auto-connect hoga)"
+        r = requests.get(u + "/system_stats", timeout=6)
+        return r.ok, f"LIVE ✓ ({u[:45]})" if r.ok else f"band ({r.status_code})"
+
     add("Disk space", disk, "3 GB se kam jagah bachi hai – temp safai zaroori")
     add("FFmpeg", ffm)
     add("yt-dlp", ytdlp, "requirements me yt-dlp hai – workflow log dekho")
@@ -130,6 +148,9 @@ def run(full=True):
     add("Groq (backup AI)", groq, "console.groq.com se free key -> GitHub Secret GROQ_KEY")
     add("Pixabay", pixabay, "key check karo")
     add("Pexels", pexels)
+    add("HuggingFace (HF_TOKEN)", hf_check, "GitHub Secret HF_TOKEN check karo")
+    add("NVIDIA NIM (NVIDIA_API_KEY)", nvidia_check, "build.nvidia.com key check karo")
+    add("Kaggle GPU (ComfyUI)", comfy_check, "Kaggle par Save & Run All dabao")
     if full:
         add("YouTube search (yt-dlp)", yt_search, "yt-dlp purana ya block – YT_COOKIES lagao")
         add("YouTube clip kaatna", yt_cut, "cookies.txt phone se Telegram bot ko bhejo (nayi cookies) – purani/galat ho sakti hain")

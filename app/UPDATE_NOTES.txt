@@ -1,5 +1,3 @@
-v6.25: Automatic Kaggle ComfyUI + Telegram Ready Alert + Worker /vg-comfy Auto-Sync
-- cloudflare_worker.js: /vg-comfy route (auto-saves live Kaggle COMFYUI_URL & alerts Telegram) + /comfy command
-- cloud_run.py: auto-fetches live COMFYUI_URL from Worker /vg-comfy or seekha/comfy_url.json
-- app/local_ai.py: built-in LTX-Video 2B ComfyUI workflow (no manual JSON export needed)
-- app/ai_video.py: free comfyui backend (free_comfy_video = haan)
+v6.26: Telegram Menu Buttons & Commands for /comfy and /jaanch + Full API Health Check
+- cloudflare_worker.js: Added 🖥️ /comfy and 🩺 /jaanch to KEYBOARD, BOT_COMMANDS (/ menu), and GUIDE_TEXT
+- app/net_check.py: Added HF_TOKEN, NVIDIA_API_KEY, and live COMFYUI_URL checks to SYSTEM JAANCH

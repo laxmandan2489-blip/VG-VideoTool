@@ -13,7 +13,7 @@ const KEYBOARD = {
     [{ text: "📂 /republish" }, { text: "📜 /log" }, { text: "📊 /status" }],
     [{ text: "🎬 /vmode" }, { text: "🎨 /vfilter" }, { text: "🛑 /rok" }],
     [{ text: "🗂 /vplan" }, { text: "🌙 /nightbatch" }, { text: "📅 /schedule" }],
-    [{ text: "📖 /guide" }],
+    [{ text: "🖥️ /comfy" }, { text: "🩺 /jaanch" }, { text: "📖 /guide" }],
     [{ text: "▶️ Aaj shuru karo (5 Prompt)" }, { text: "🎬 Long Prompt" }],
   ],
   resize_keyboard: true,
@@ -36,6 +36,8 @@ const BOT_COMMANDS = [
   { command: "log", description: "📜 Last video ki downloadable log + Visual Report" },
   { command: "vmode", description: "🎬 Visual Mode: AI Cinematic vs Stock Search" },
   { command: "vfilter", description: "🎨 Visual Quality Filter ON / OFF" },
+  { command: "comfy", description: "🖥️ Kaggle GPU / ComfyUI live status check karein" },
+  { command: "jaanch", description: "🩺 Pura system & saari API keys test karein" },
   { command: "status", description: "📊 Live cloud render progress" },
   { command: "rok", description: "🛑 Chal rahi video turant rokein" },
   { command: "competitors", description: "👥 Tracked competitor channels badlein" },
@@ -149,6 +151,8 @@ const GUIDE_TEXT = `📖 VIRAL GYAAN CLOUD BOT (24×7)
 • Script bhejna: Seedha apni script paste karke bhejo (Long ke liye sabse upar LONG likho).
 • 🛑 /rok: Cloud par chal rahi video ko turant rokta hai.
 • 📊 /status: Live progress | 📜 /log: Seedha downloadable log + Visual Report files.
+• 🖥️ /comfy: Kaggle GPU / ComfyUI live hai ya nahi check karein.
+• 🩺 /jaanch: Saari API keys, YouTube cookies aur GPU ka live system test.
 • 📂 /republish: Aakhri 10 videos (Cover+Story sahit) 1-tap dobara upload.
 • 📤 Video bhejo (<20MB) ya /publish <catbox_link> | <Title> (20-200MB).
 • 🎬 /vmode: AI Cinematic Mode (100% script-matched realistic visuals) vs Purana Stock Search.
@@ -384,8 +388,8 @@ export default {
         "☁️ VideoTool Cloud v6.6 (Visual Planner /vplan + Mood BGM + Zero-Repeat) LIVE hai!\n✅ Short/Long alag Trends, Influencer category, Full-Screen Shorts aur Realistic Newspaper sab active hain:", true);
       return new Response("ok", { status: 200 });
     }
-    if (tl === "/comfy" || tl.startsWith("/comfy ")) {
-      const arg = text.replace(/^\/comfy\s*/i, "").trim();
+    if (tl === "/comfy" || tl.startsWith("/comfy ") || text.includes("/comfy")) {
+      const arg = text.replace(/^.*?\/comfy\s*/i, "").trim();
       if (arg.startsWith("http")) {
         const cleanU = arg.replace(/\/+$/, "");
         await saveComfyUrl(env, { url: cleanU, gpu: "Manual", updated_at: Date.now() });
@@ -408,6 +412,18 @@ export default {
         live
           ? `🟢 *Kaggle GPU LIVE hai!* (${cur.gpu || "GPU"})\n🔗 ${cur.url}`
           : `🔴 *Kaggle GPU abhi band hai* (purana link: ${cur.url})\nDobara chalane ke liye Kaggle par *Save & Run All* dabayein.`,
+        true
+      );
+      return new Response("ok", { status: 200 });
+    }
+    if (tl === "/jaanch" || text.includes("/jaanch")) {
+      const ok = await dispatchGH(env, "make_video.yml", { script: "SYSTEM JAANCH KARO", mode: "SHORT" }, true);
+      await tgReply(
+        env.TG_TOKEN,
+        chatId,
+        ok
+          ? "🩺 *SYSTEM JAANCH shuru ho gayi hai!*\n1–2 minute me saari API keys, YouTube cookies aur Kaggle GPU ki report yahin aayegi."
+          : "❌ System Jaanch start nahi ho paayi — /status check karein.",
         true
       );
       return new Response("ok", { status: 200 });
