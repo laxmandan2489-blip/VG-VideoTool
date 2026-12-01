@@ -206,6 +206,26 @@ def fill(found, sents, spans, scenes, style, keys, work, W, H, fps=30, keyw=None
             # v6.6: default BAND – paas wali line ki wahi clip dobara = repeat. Ab khaali line ko plan_guard AI se bharta hai.
             item = _neighbour(found, i)                 # v3.9: text card max 1 – baaki pe paas wali line ki footage (alag hissa)
             if item: log(f"   line {i+1}: paas wali line ki footage (text card ki jagah)", show=False)
+        if item is None and sc and yes(style.get("ai_visual_auto", "haan")):
+            # v6.28: text card se PEHLE line ke subject ki AI photo (render camera motion deta hai) – Hindi text nahi
+            try:
+                _ok_ai = True
+                try:
+                    import visual_brain as _vbf
+                    _ok_ai = _vbf.allow_ai_fill(i, style)      # asli naam wale insaan ki nakli photo nahi
+                except Exception:
+                    pass
+                _desc = str(sc.get("generation_prompt") or sc.get("subject") or "").strip()
+                if _ok_ai and len(_desc) >= 4:
+                    import cloud_visuals
+                    _p = cloud_visuals.generate_scene_image(_desc, Path(work) / "ai_visuals", topic="", W=W, H=H,
+                                                            keys=keys, variation=i + 5)
+                    if _p and Path(_p).exists():
+                        item = {"kind": "image", "path": Path(_p), "credit": "", "src": "cloud flux (fill)",
+                                "fullbleed": True}
+                        log(f"   line {i+1}: text card ki jagah AI photo + motion", show=False)
+            except Exception as e:
+                log(f"   (AI photo fill skip line {i+1}: {str(e)[:60]})", show=False)
         if item is None:
             n_cards[0] += 1
             try:

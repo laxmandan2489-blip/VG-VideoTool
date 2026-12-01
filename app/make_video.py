@@ -1656,7 +1656,9 @@ def main():
             pts = [st + q * seg for q in range(k + 1)]
             try:
                 import visual_brain as _vb_bt
-                _bpts = _vb_bt.beat_cut_times(i, s, st, en, k)
+                _bidx = [it_.get("beat") for it_ in items] if (len(items) == k and all(isinstance(it_.get("beat"), int)
+                                                                                    for it_ in items)) else None
+                _bpts = _vb_bt.beat_cut_times(i, s, st, en, k, beat_idx=_bidx)   # v6.28: jo beat lage unke shabd
                 if _bpts and len(_bpts) == k + 1:
                     pts = _bpts
             except Exception:
@@ -1959,6 +1961,7 @@ def main():
                 else:
                     # v3.1: static Hindi text card NAHI (upar faltu Hindi likha aata tha) -> chalta kinetic keyword card
                     it = None
+                    _ai_fill_item = None
                     try:
                         from fallback_visuals import key_phrase
                         from cine import cards as _cards, doc_cards as _dc, bible as _bible
@@ -2006,22 +2009,23 @@ def main():
                             if _auto_exp_done:
                                 pass
                             elif _ai_img:
-                                _dc.render_cutout_parallax(_ai_img, str(_kw)[:14], _dur_k, kc, W, H, style, _pal, fps=render.FPS)
+                                # v6.28: AI photo ke peeche Hindi keyword NAHI – seedhi photo + camera motion (render deta hai)
+                                _ai_fill_item = {"kind": "image", "path": Path(_ai_img), "credit": "", "src": "cloud flux (fill)",
+                                                 "fullbleed": True}
                             elif yes(style.get("documentary_mode", "haan")):
                                 if re.search(r"\d", str(_kw)):
                                     _stmp = "ALERT" if re.search(r"(खतरनाक|danger|scam|बैन|ban)", _txt_line, re.I) else ""
                                     _dc.render_stat_pro(str(_kw), _clean_title(title, "KEY FACT")[:28], _dur_k, kc, W, H, style, _pal,
-                                                        sub=_txt_line[:52], stamp=_stmp, fps=render.FPS, bg_path=_pick_topic_bg(found, work))
+                                                        sub="", stamp=_stmp, fps=render.FPS, bg_path=_pick_topic_bg(found, work))   # v6.28: bolne wali line likhna band
                                 else:
                                     # v5.4: NEVER put fake newspaper card as filler on non-news lines — use clean broadcast card!
-                                    if re.search(r"(रिपोर्ट|खबर|अखबार|कोर्ट|सरकार|ब्रेकिंग|report|news|court|study|announced)", _txt_line, re.I):
-                                        _dc.render_news_highlight(_clean_title(title, "FACT REPORT")[:30], _txt_line[:110],
-                                                                  str(_kw), _dur_k, kc, W, H, style, _pal, fps=render.FPS)
-                                    else:
-                                        _cards.render_word(str(_kw)[:22] or _clean_title(title, "KEY FACT")[:22], _txt_line[:65], _dur_k, kc, W, H, style, _pal, fps=render.FPS)
+                                    # v6.28: filler card par bolne wali Hindi line nahi likhte (subtitle me pehle se hai)
+                                    _cards.render_word(str(_kw)[:22] or _clean_title(title, "KEY FACT")[:22], "", _dur_k, kc, W, H, style, _pal, fps=render.FPS)
                             else:
                                 _cards.render_word(_kw, "", _dur_k, kc, W, H, style, _pal, fps=render.FPS)
                         it = {"kind": "video", "path": kc, "credit": "", "src": "kinetic card", "ss": 0.0}
+                        if _ai_fill_item is not None:
+                            it = _ai_fill_item
                     except Exception as _ke:
                         log(f"   (kinetic card fail: {_ke})", show=False)
                     if it is None:

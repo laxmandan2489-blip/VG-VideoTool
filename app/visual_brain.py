@@ -411,39 +411,58 @@ def _lat_norm(s):
     return re.sub(r"[^a-z0-9]", "", s)
 
 
-def beat_cut_times(i, sent, st, en, k):
-    """v3.84: Align k cuts inside line i to exact Whisper word timestamps (reads w['w'] + cross-script match)."""
+def beat_cut_times(i, sent, st, en, k, beat_idx=None):
+    """v3.84 + v6.28: Align k cuts inside line i to exact Whisper word timestamps (reads w['w'] + cross-script match).
+    v6.28 FIX: (1) beat_idx = jo beats sach me lage (Director ne fail beat hataya ho to agle beat ka shabd lena,
+    hate hue ka nahi), (2) ek shabd na mile to sirf wo cut andaze se – poori line barabar-barabar nahi,
+    (3) chhote shabd ("की", "का") lambe shabd ke andar match nahi hote."""
     dur = float(en) - float(st)
     if k < 2 or dur < 1.8:
         return None
     beats = beats_for(i)
     words = (sent or {}).get("words") or []
-    if len(beats) < 2 or not words:
+    if not words:
+        return None
+    if beat_idx and len(beat_idx) == k and all(isinstance(x, int) and 0 <= x < len(beats) for x in beat_idx):
+        sel = [beats[x] for x in beat_idx]
+    else:
+        sel = beats[:k]
+    if len(sel) < k:
         return None
     cuts = [float(st)]
-    for b in beats[1:k]:
+    found_any = False
+    for q in range(1, k):
+        b = sel[q]
         ph = str(b.get("phrase") or b.get("subject") or "").strip().lower()
         toks = [w for w in re.findall(r"[a-z0-9\u0900-\u097f]{2,}", ph)]
         ltoks = [_lat_norm(t) for t in toks if len(_lat_norm(t)) >= 3]
         hit = None
         for w in words:
             # v3.84 FIX: voice.py/align.py store word text in key "w" (was missing before -> always None!)
-            wt = str(w.get("w") or w.get("word") or w.get("text") or "").strip().lower()
+            wt = str(w.get("w") or w.get("word") or w.get("text") or "").strip().lower().strip(",.।!?")
+            if len(wt) < 2:
+                continue
             wlat = _lat_norm(wt)
             ws = float(w.get("start") or 0.0)
-            if ws <= cuts[-1] + 0.75 or ws >= float(en) - 0.75:
+            if ws <= cuts[-1] + 0.75 or ws >= float(en) - 0.75 * (k - q):
                 continue
-            if (toks and any(t in wt or wt in t for t in toks if len(t) >= 3)) or (
-                ltoks and wlat and any(t in wlat or wlat in t for t in ltoks if len(t) >= 3)
+            if (toks and any(t == wt or (len(t) >= 3 and len(wt) >= 3 and (t in wt or wt in t)) for t in toks)) or (
+                ltoks and wlat and len(wlat) >= 3 and any(t == wlat or t in wlat or wlat in t for t in ltoks)
             ):
                 hit = ws
                 break
-        if hit is not None:
+        if hit is None:
+            est = max(cuts[-1] + 0.8, float(st) + q * dur / k)      # sirf ye cut andaze se
+            if est >= float(en) - 0.6:
+                return None
+            cuts.append(round(est, 3))
+        else:
+            found_any = True
             cuts.append(round(hit, 3))
-    if len(cuts) == k:
-        cuts.append(float(en))
-        return cuts
-    return None
+    if not found_any:
+        return None                                               # koi shabd nahi mila -> purana barabar baant
+    cuts.append(float(en))
+    return cuts
 
 
 # ------------------------------------------------------------------ 3) pipeline me lagana

@@ -196,129 +196,222 @@ def _make_realistic_base_b64(scene_desc, W, H, keys, img_path=None):
 
 
 # ------------------------------------------------------------------ v6.6 PREMIUM REALISTIC TEMPLATE (bina LLM HTML)
-_SPEC_PROMPT = """You design a premium Hindi documentary explainer card (Nitish Rajput / Dhruv Rathee style).
-Narration line (Hindi): {line}
-What the scene is about: {desc}
-Return ONLY JSON: {{"headline": "2-5 Hindi words, the core point", "steps": ["2-5 Hindi words", "..."],
-"subject": "English: one concrete photo subject that literally shows this line (real object/place/people, no text)"}}
-Rules: steps = 2 or 3 short cause -> effect points IN ORDER, using ONLY facts/numbers present in the line
-(never invent numbers). Devanagari Hindi (English names/numbers allowed). No emojis.
-subject: never cameras, lenses, studios, screens, charts or text."""
+# ====================================================================================================
+# v6.28 VISUAL EXPLAINER: Hindi text ke dabbe NAHI. Line ki har cheez ko usi kram me 1-3 asli jaisi AI
+# photos se dikhata hai (cause -> effect), premium camera motion (push-in / pull-out / pan), focus-pull
+# transition, light sweep, step progress bar. Text sirf number ho to (jaise 40%, ₹500, 1947) – count-up ke saath.
+# ====================================================================================================
+_SPEC_PROMPT = """You are a documentary film editor. This Hindi narration line must be explained ONLY with pictures
+(the viewer cannot read; there will be NO on-screen text).
+Narration (Hindi): {line}
+Scene idea: {desc}
+Plan exactly {n} consecutive shots that together make the meaning of the line obvious: show every thing/subject
+mentioned, in the SAME ORDER as it is spoken (cause -> effect, before -> after, small -> big, problem -> result).
+Each shot must be a DIFFERENT subject or a clearly different view.
+Return ONLY JSON: {{"shots": [{{"subject": "English, 20-40 words: photorealistic scene for an AI image generator - concrete subject, action, setting, era, framing (wide / medium / close-up), lighting", "label": ""}}]}}
+Rules: label = "" unless the line contains a number that belongs to that shot; then label = ONLY that number with
+%, ₹, $, km, kg or a year (Latin digits, max 8 characters, NEVER words). Indian topic -> Indian people and places.
+NEVER ask for text, signs, letters, logos, screens with writing, charts, diagrams, cameras, lenses or photographers."""
+
+_LABEL_RE = re.compile(r"^[₹$]?\s?[0-9][0-9,.]*\s?(%|km|kg|°c|x|k|m|b|cr|lakh)?$", re.I)
+_DEV_DIGITS = str.maketrans("०१२३४५६७८९", "0123456789")
+_ANGLES = ("wide establishing view", "medium view of the action", "close-up detail", "different angle, side view")
 
 
-def _local_spec(scene_desc, hindi_line):
-    t = re.sub(r"\s+", " ", str(hindi_line or "")).strip(" ।.!?")
-    parts = [x.strip(" ,।") for x in re.split(r",|।|\s(?:और|लेकिन|मगर|क्योंकि|इसलिए|तो|जिससे|पर)\s", t) if x and x.strip(" ,।")]
-    parts = [" ".join(x.split()[:5]) for x in parts if len(x.split()) >= 2][:3]
-    if len(parts) < 2:
-        w = t.split()
-        parts = [" ".join(w[:4]), " ".join(w[4:8])] if len(w) >= 6 else [t]
-    head = " ".join(t.split()[:4])
-    return {"headline": head, "steps": [x for x in parts if x][:3],
-            "subject": re.sub(r"\|.*$", "", str(scene_desc or "")).strip()[:160]}
+def _clean_label(x):
+    t = re.sub(r"\s+", " ", str(x or "").translate(_DEV_DIGITS)).strip()
+    return t if (t and len(t) <= 9 and _LABEL_RE.match(t)) else ""
 
 
-def explain_spec(scene_desc, hindi_line, keys=None):
+def _line_number(hindi_line):
+    t = str(hindi_line or "").translate(_DEV_DIGITS)
+    m = re.search(r"(₹\s?)?([0-9][0-9,.]*)\s*(%|प्रतिशत|फीसदी|km|किलोमीटर)?", t)
+    if not m:
+        return ""
+    unit = m.group(3) or ""
+    unit = "%" if unit in ("%", "प्रतिशत", "फीसदी") else ("km" if unit in ("km", "किलोमीटर") else "")
+    return _clean_label(f"{m.group(1) or ''}{m.group(2)}{unit}")
+
+
+def _n_shots(dur):
+    d = float(dur or 3.0)
+    return 1 if d < 2.2 else (2 if d < 4.2 else 3)
+
+
+def _local_spec(scene_desc, hindi_line, n=2):
+    desc = re.sub(r"\|\s*line meaning:.*$", "", str(scene_desc or ""), flags=re.I).strip()
+    parts = [x.strip(" ,.") for x in re.split(r";|→|->|\|", desc) if x and len(x.strip()) >= 4]
+    if not parts:
+        parts = [desc or "documentary scene"]
+    shots = []
+    for k in range(n):
+        base = parts[k % len(parts)]
+        shots.append({"subject": f"{_ANGLES[k % 4]}, {base}" if k >= len(parts) else base, "label": ""})
+    num = _line_number(hindi_line)
+    if num:
+        shots[-1]["label"] = num
+    return {"shots": shots, "subject": shots[0]["subject"], "headline": "", "steps": []}
+
+
+def explain_spec(scene_desc, hindi_line, keys=None, n=2):
+    """Return {"shots": [{"subject": English prompt, "label": number-or-""}], "subject": first prompt}."""
     key = (keys or {}).get("GEMINI") or ""
     try:
         import ai
         if key or ai.BACKUP["keys"].get("GROQ") or ai.BACKUP["keys"].get("OPENROUTER"):
-            r = ai.ask_json(key, [_SPEC_PROMPT.format(line=hindi_line, desc=scene_desc)], temperature=0.3,
+            r = ai.ask_json(key, [_SPEC_PROMPT.format(line=hindi_line, desc=scene_desc, n=n)], temperature=0.35,
                             timeout=40, budget=60) or {}
-            steps = [re.sub(r"\s+", " ", str(x)).strip()[:40] for x in (r.get("steps") or []) if str(x).strip()][:3]
-            if r.get("headline") and len(steps) >= 2:
-                return {"headline": str(r["headline"]).strip()[:40], "steps": steps,
-                        "subject": str(r.get("subject") or scene_desc)[:200]}
+            shots = []
+            for x in (r.get("shots") or [])[:3]:
+                if isinstance(x, dict) and len(str(x.get("subject") or "").split()) >= 3:
+                    shots.append({"subject": re.sub(r"\s+", " ", str(x["subject"])).strip()[:300],
+                                  "label": _clean_label(x.get("label"))})
+            if shots:
+                return {"shots": shots, "subject": shots[0]["subject"], "headline": "", "steps": []}
     except Exception as e:
         log(f"   (explainer spec AI skip: {str(e)[:80]})", show=False)
-    return _local_spec(scene_desc, hindi_line)
+    return _local_spec(scene_desc, hindi_line, n)
 
 
 def _esc(t):
     return (str(t or "").replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;"))
 
 
-def template_html(spec, base_b64, W, H, dur, font_css="", ref_style=True):
-    """Deterministic premium explainer: asli photo (Ken Burns) + upar headline + beech me 2-3 animated
-    cause->effect cards + teer. Neeche 28% KHAALI (subtitles). window.renderAt(t) har frame."""
-    vertical = H >= W
-    steps = [s for s in (spec.get("steps") or []) if s][:3] or [spec.get("headline") or ""]
-    n = len(steps)
-    fs_head = int(min(W, H) * (0.068 if vertical else 0.052))
-    fs_step = int(min(W, H) * (0.050 if vertical else 0.040))
-    cards = []
-    for k, st in enumerate(steps):
-        cards.append(f'<div class="card" id="c{k}"><div class="num">{k + 1}</div><div class="txt">{_esc(st)}</div></div>')
-        if k + 1 < n:
-            cards.append(f'<div class="arrow" id="a{k}"><svg viewBox="0 0 40 40"><path d="M20 4 L20 30 M10 21 L20 33 L30 21" '
-                         f'stroke="#FACC15" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round" '
-                         f'pathLength="1" id="ap{k}"/></svg></div>')
-    flow = "column" if vertical else "row"
-    rot = "0deg" if vertical else "-90deg"
-    bg = f'<img id="bg" src="{base_b64}">' if base_b64 else '<div id="bg" class="nobg"></div>'
+def _img_b64(src, W, H):
+    with Image.open(src) as im:
+        im = im.convert("RGB")
+        im.thumbnail((min(int(W), 1280), min(int(H), 1280)))
+        buf = io.BytesIO()
+        im.save(buf, format="JPEG", quality=86, optimize=True)
+    return "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode("ascii")
+
+
+def _shot_images(shots, W, H, keys, bg_path=None, bg_first=False):
+    """Har shot ki AI photo (ek saath, parallel). Return list of (b64, label) – jo bani wahi."""
+    import tempfile as _tf
+    from concurrent.futures import ThreadPoolExecutor
+    td = _tf.mkdtemp(prefix="vg_vexp_")
+    has_bg = bool(bg_path and Path(str(bg_path)).exists())
+
+    def _one(k):
+        if k == 0 and bg_first and has_bg:
+            return str(bg_path)
+        try:
+            import cloud_visuals
+            prompt = (f"{shots[k]['subject']}. Photorealistic documentary photograph, natural light, rich detail, "
+                      "the main subject large and clearly visible")
+            p = cloud_visuals.generate_scene_image(prompt, Path(td), topic="", W=W, H=H, keys=keys or {},
+                                                   variation=k + 1, raw=True)
+            return p if (p and Path(p).exists()) else None
+        except Exception as e:
+            log(f"   (visual explainer shot {k + 1} skip: {str(e)[:70]})", show=False)
+            return None
+
+    with ThreadPoolExecutor(max_workers=3) as ex:
+        paths = list(ex.map(_one, range(len(shots))))
+    out = []
+    for k, p in enumerate(paths):
+        if not p and has_bg and not any(o[2] for o in out):
+            p = str(bg_path)                                   # koi photo na bane to Planner / topic photo
+        if not p:
+            continue
+        try:
+            out.append((_img_b64(p, W, H), shots[k].get("label") or "", p == str(bg_path)))
+        except Exception:
+            continue
+    try:
+        shutil.rmtree(td, ignore_errors=True)
+    except Exception:
+        pass
+    return [(b, lab) for b, lab, _ in out]
+
+
+def visual_html(frames, W, H, dur, font_css=""):
+    """frames = [(b64, label)]. Deterministic window.renderAt(t) – har shot apna camera move."""
+    n = len(frames)
+    fs_lab = int(min(W, H) * 0.16)
+    imgs = "".join(f'<img class="sh" id="s{k}" src="{b}">' for k, (b, _) in enumerate(frames))
+    labs = [lab for _, lab in frames]
+    bars = "".join(f'<div class="bar"><div class="fill" id="f{k}"></div></div>' for k in range(n)) if n > 1 else ""
+    import json as _json
     return f"""<!DOCTYPE html><html><head><meta charset="utf-8"><style>{font_css}
-html,body{{margin:0;width:{W}px;height:{H}px;overflow:hidden;background:#090D16;font-family:'MuktaLocal','Noto Sans Devanagari',system-ui,sans-serif}}
-#bg{{position:absolute;left:0;top:0;width:{W}px;height:{H}px;object-fit:cover;transform-origin:50% 45%}}
-.nobg{{background:radial-gradient(circle at 50% 40%,#1d2b4a,#05070d 70%)}}
-#shade{{position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,6,14,.80) 0%,rgba(3,6,14,.30) 26%,rgba(3,6,14,.38) 58%,rgba(3,6,14,.86) 100%)}}
-#vig{{position:absolute;inset:0;box-shadow:inset 0 0 {int(min(W,H)*0.25)}px rgba(0,0,0,.75)}}
-#head{{position:absolute;left:50%;top:{int(H*0.08)}px;transform:translateX(-50%);max-width:{int(W*0.88)}px;padding:{int(fs_head*0.34)}px {int(fs_head*0.78)}px;
-background:{'rgba(10,14,22,.82)' if ref_style else 'rgba(8,12,24,.72)'};border:{'0' if ref_style else '2px solid rgba(250,204,21,.85)'};
-border-left:{'10px solid #FACC15' if ref_style else '2px solid rgba(250,204,21,.85)'};border-radius:{int(fs_head*0.24) if ref_style else int(fs_head*0.5)}px;
-color:#fff;font-size:{fs_head}px;font-weight:800;text-align:center;line-height:1.22;letter-spacing:0.3px;
-box-shadow:0 16px 48px rgba(0,0,0,.68);backdrop-filter:blur(10px)}}
-#bar{{position:absolute;left:50%;top:{int(H*0.085 + fs_head*1.9)}px;height:5px;background:#FACC15;transform:translateX(-50%);border-radius:3px;box-shadow:0 0 18px #FACC15}}
-#flow{{position:absolute;left:{int(W*0.07)}px;right:{int(W*0.07)}px;top:{int(H*0.25)}px;height:{int(H*0.42)}px;display:flex;flex-direction:{flow};
-align-items:center;justify-content:center;gap:{int(min(W,H)*0.018)}px}}
-.card{{display:flex;align-items:center;gap:{int(fs_step*0.45)}px;padding:{int(fs_step*0.46)}px {int(fs_step*0.78)}px;
-background:{'rgba(12,16,26,.86)' if ref_style else 'rgba(10,14,26,.80)'};
-border:{'1px solid rgba(255,255,255,.16)' if ref_style else '2px solid rgba(255,255,255,.18)'};
-border-left:{'8px solid #FACC15' if ref_style else '2px solid rgba(255,255,255,.18)'};
-border-radius:{int(fs_step*0.24) if ref_style else int(fs_step*0.45)}px;color:#fff;font-size:{fs_step}px;font-weight:800;line-height:1.22;
-box-shadow:0 16px 44px rgba(0,0,0,.65);backdrop-filter:blur(10px);width:{int(W*(0.84 if vertical else 0.27))}px;max-width:{int(W*(0.86 if vertical else 0.28))}px;opacity:0}}
-.num{{flex:0 0 auto;width:{int(fs_step*1.25)}px;height:{int(fs_step*1.25)}px;border-radius:50%;background:#FACC15;color:#111;display:flex;
-align-items:center;justify-content:center;font-size:{int(fs_step*0.75)}px}}
-.arrow{{width:{int(fs_step*1.3)}px;height:{int(fs_step*1.3)}px;transform:rotate({rot});opacity:0}}
-.arrow svg{{width:100%;height:100%}}
-</style></head><body>{bg}<div id="shade"></div><div id="vig"></div>
-<div id="head">{_esc(spec.get("headline"))}</div><div id="bar"></div><div id="flow">{"".join(cards)}</div>
+html,body{{margin:0;width:{W}px;height:{H}px;overflow:hidden;background:#05070d;font-family:'MuktaLocal',system-ui,sans-serif}}
+.sh{{position:absolute;left:0;top:0;width:{W}px;height:{H}px;object-fit:cover;opacity:0;will-change:transform,opacity,filter}}
+#vig{{position:absolute;inset:0;z-index:60;box-shadow:inset 0 0 {int(min(W, H) * 0.22)}px rgba(0,0,0,.55);pointer-events:none}}
+#low{{position:absolute;z-index:61;left:0;right:0;bottom:0;height:{int(H * 0.32)}px;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.5))}}
+#sweep{{position:absolute;z-index:58;top:-20%;height:140%;width:{int(W * 0.45)}px;opacity:0;mix-blend-mode:screen;
+background:linear-gradient(100deg,rgba(255,255,255,0) 0%,rgba(255,236,170,.30) 50%,rgba(255,255,255,0) 100%);transform:skewX(-14deg)}}
+#flash{{position:absolute;z-index:59;inset:0;background:#fff;opacity:0;mix-blend-mode:soft-light}}
+#bars{{position:absolute;z-index:70;top:{int(H * 0.035)}px;left:50%;transform:translateX(-50%);display:flex;gap:{int(W * 0.012)}px}}
+.bar{{width:{int(W * 0.09)}px;height:{max(4, int(H * 0.0045))}px;border-radius:4px;background:rgba(255,255,255,.28);overflow:hidden}}
+.fill{{height:100%;width:0;background:#FACC15;box-shadow:0 0 10px #FACC15}}
+#lab{{position:absolute;z-index:71;left:50%;top:{int(H * (0.14 if H >= W else 0.12))}px;transform:translateX(-50%);opacity:0;
+color:#fff;font-size:{fs_lab}px;font-weight:800;letter-spacing:1px;white-space:nowrap;
+text-shadow:0 0 28px rgba(250,204,21,.85),0 8px 30px rgba(0,0,0,.85);-webkit-text-stroke:2px rgba(0,0,0,.35)}}
+</style></head><body>{imgs}<div id="sweep"></div><div id="flash"></div><div id="vig"></div><div id="low"></div>
+<div id="bars">{bars}</div><div id="lab"></div>
 <script>
-var D={float(dur):.3f},N={n};
-function ease(x){{x=Math.max(0,Math.min(1,x));return 1-Math.pow(1-x,3);}}
+var D={float(dur):.3f},N={n},L={_json.dumps(labs, ensure_ascii=False)},W={int(W)};
+function cl(x){{return Math.max(0,Math.min(1,x));}}
+function ease(x){{x=cl(x);return 1-Math.pow(1-x,3);}}
+function ein(x){{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;}}
+function fmt(lbl,p){{var m=String(lbl).match(/^([₹$]?\\s?)([0-9][0-9,.]*)(.*)$/);if(!m)return lbl;
+ var raw=m[2].replace(/,/g,'');var v=parseFloat(raw);if(isNaN(v))return lbl;
+ if(/^(1[0-9]|20)[0-9][0-9]$/.test(raw))return lbl;
+ var dec=(raw.split('.')[1]||'').length;var c=(v*ein(p)).toFixed(dec);
+ if(m[2].indexOf(',')>=0)c=Number(c).toLocaleString('en-IN');return m[1]+c+m[3];}}
 window.renderAt=function(t){{
- var bg=document.getElementById('bg');var p=t/D;
- bg.style.transform='scale('+(1.04+0.08*p)+') translate('+(-1.2*p)+'%,'+(-0.8*p)+'%)';
- var h=document.getElementById('head');var e=ease((t-0.05)/0.45);
- h.style.opacity=e;h.style.transform='translateX(-50%) translateY('+((1-e)*-24)+'px)';
- var bar=document.getElementById('bar');bar.style.width=(ease((t-0.3)/0.6)*{int(W*0.42)})+'px';
- var span=Math.max(0.6,(D-0.9)/N);
+ var seg=D/N,TR=Math.min(0.42,seg*0.3);
+ var act=Math.min(N-1,Math.floor(t/seg));
  for(var k=0;k<N;k++){{
-  var c=document.getElementById('c'+k);var t0=0.55+k*span;var ek=ease((t-t0)/0.4);
-  var active=(t>=t0&&(k==N-1||t<t0+span));
-  c.style.opacity=(ek*(active?1:0.62)).toFixed(3);
-  c.style.transform='translateY('+((1-ek)*30)+'px) scale('+(active?1.0+0.03*Math.sin(Math.min(1,(t-t0)/0.5)*Math.PI):0.97)+')';
-  c.style.borderColor=active?'rgba(250,204,21,0.95)':'rgba(255,255,255,0.18)';
-  c.style.boxShadow=active?'0 0 34px rgba(250,204,21,0.45),0 12px 36px rgba(0,0,0,0.6)':'0 12px 36px rgba(0,0,0,0.6)';
-  var a=document.getElementById('a'+k);
-  if(a){{var ea=ease((t-(t0+span-0.35))/0.35);a.style.opacity=ea;var ap=document.getElementById('ap'+k);
-   ap.style.strokeDasharray='1';ap.style.strokeDashoffset=(1-ea).toFixed(3);}}
+  var el=document.getElementById('s'+k);var st=k*seg;
+  if(t<st-0.001&&k>0){{el.style.opacity=0;continue;}}
+  var p=cl((t-st)/(seg+TR));var inn=k==0?1:ein((t-st)/TR);var mode=k%4,sc,tx=0,ty=0;
+  if(mode==0){{sc=1.05+0.13*p;ty=-1.2*p;}}
+  else if(mode==1){{sc=1.20-0.12*p;}}
+  else if(mode==2){{sc=1.14;tx=3.2-6.4*p;}}
+  else{{sc=1.14;tx=-3.2+6.4*p;ty=-0.8*p;}}
+  sc+= (1-inn)*0.06;
+  el.style.opacity=inn;el.style.zIndex=k;
+  el.style.filter='blur('+((1-inn)*7).toFixed(2)+'px) saturate(1.08) contrast(1.04)';
+  el.style.transform='scale('+sc.toFixed(4)+') translate('+tx.toFixed(3)+'%,'+ty.toFixed(3)+'%)';
  }}
+ var ls=t-act*seg;
+ var sw=document.getElementById('sweep');var sp=cl(ls/0.9);
+ sw.style.opacity=(sp>0&&sp<1)?(Math.sin(sp*Math.PI)*0.9).toFixed(3):0;sw.style.left=(-0.5*W+sp*1.6*W)+'px';
+ var fl=document.getElementById('flash');fl.style.opacity=(act>0?Math.max(0,0.22-ls*0.9):0).toFixed(3);
+ for(var b=0;b<N&&N>1;b++){{var f=document.getElementById('f'+b);
+  f.style.width=(b<act?100:(b==act?cl(ls/seg)*100:0)).toFixed(1)+'%';}}
+ var lb=document.getElementById('lab');var lt=L[act]||'';
+ if(lt){{var e=ease((ls-0.15)/0.45);lb.textContent=fmt(lt,cl((ls-0.15)/0.8));lb.style.opacity=e.toFixed(3);
+  lb.style.transform='translateX(-50%) scale('+(0.7+0.3*e+0.04*Math.sin(cl(ls/0.6)*Math.PI))+')';}}
+ else{{lb.style.opacity=0;}}
  return 'OK';
 }};
 window.renderAt(0);
 </script></body></html>"""
 
 
-def render_template_explainer(scene_desc, hindi_line, dur, out_mp4, W, H, style, keys, fps=30, spec=None, bg_path=None):
-    """v6.6: premium realistic explainer – LLM ka HTML nahi chahiye (hamesha same quality, kabhi blank nahi)."""
-    spec = spec or explain_spec(scene_desc, hindi_line, keys)
-    base = _make_realistic_base_b64(spec.get("subject") or scene_desc, W, H, keys, img_path=bg_path)
-    _ref_st = str((style or {}).get("explainer_ref_style", "haan")).strip().lower() not in ("nahi", "no", "off", "0", "false")
-    html = template_html(spec, base, W, H, dur, _mukta_font_css(), ref_style=_ref_st)
+def render_template_explainer(scene_desc, hindi_line, dur, out_mp4, W, H, style, keys, fps=30, spec=None, bg_path=None,
+                              bg_first=True):
+    """v6.28: VISUAL explainer – 1-3 AI photos + premium motion. Hindi text box bilkul nahi.
+    bg_path (Visual Planner me chuni photo) pehla shot banta hai; bg_first=False -> sirf fallback."""
+    n = _n_shots(dur)
+    if not spec or not spec.get("shots"):
+        desc = scene_desc
+        if spec and spec.get("subject"):
+            desc = spec["subject"]
+        spec = explain_spec(desc, hindi_line, keys, n=n)
+    shots = (spec.get("shots") or [])[:n] or _local_spec(scene_desc, hindi_line, n)["shots"]
+    frames = _shot_images(shots, W, H, keys, bg_path=bg_path, bg_first=bg_first)
+    if not frames:
+        log("   (visual explainer: ek bhi photo nahi bani – skip, baaki visuals chalenge)", show=False)
+        return None
+    html = visual_html(frames, W, H, dur, _mukta_font_css())
     res = render_html_to_mp4(html, out_mp4, W, H, dur, style=style, fps=fps)
     if res:
-        log(f"   ✨ premium explainer ({'asli photo' if base else 'bina photo'}): {spec.get('headline')} -> "
-            + " → ".join(spec.get("steps") or []), show=False)
+        log(f"   ✨ visual explainer ({len(frames)} shots, bina Hindi text): "
+            + " → ".join(str(s.get('subject'))[:40] for s in shots[:len(frames)]), show=False)
     return res
 
 
@@ -579,18 +672,17 @@ def render_html_to_mp4(html_str, out_mp4, W, H, dur, style=None, fps=30):
 
 
 def render_explainer(scene_desc, hindi_line, dur, out_mp4, W, H, style, keys, fps=30, bg_path=None):
-    """End-to-end 30fps explainer -> MP4 (returns path or None).
-    v6.6: default engine = 'template' (asli photo + saaf Hindi cards, premium & hamesha bharosemand).
-    style.txt: explainer_engine = llm  -> purana Gemini-HTML tareeka pehle."""
-    eng_ = str((style or {}).get("explainer_engine", "template")).strip().lower()
-    prem = str((style or {}).get("premium_explainer", "haan")).strip().lower() not in ("nahi", "no", "off", "0", "false")
-    if prem and eng_ != "llm":
+    """End-to-end explainer -> MP4 (returns path or None).
+    v6.28: default = VISUAL explainer (sirf photos + motion, Hindi text box nahi).
+    style.txt: explainer_engine = llm -> purana Gemini-HTML (text wala) tareeka."""
+    eng_ = str((style or {}).get("explainer_engine", "visual")).strip().lower()
+    if eng_ != "llm":
         try:
-            r = render_template_explainer(scene_desc, hindi_line, dur, out_mp4, W, H, style, keys, fps=fps, bg_path=bg_path)
-            if r:
-                return r
+            return render_template_explainer(scene_desc, hindi_line, dur, out_mp4, W, H, style, keys, fps=fps,
+                                             bg_path=bg_path, bg_first=False)
         except Exception as e:
-            log(f"   (premium explainer template skip: {str(e)[:90]})", show=False)
+            log(f"   (visual explainer skip: {str(e)[:90]})", show=False)
+            return None
     html = generate_html_scene(scene_desc, hindi_line, W, H, dur, keys, style=style)
     if not html:
         return None
