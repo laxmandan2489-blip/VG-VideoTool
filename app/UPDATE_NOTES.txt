@@ -1,3 +1,12 @@
+VG-VideoTool v6.23 — Clean Restore to Stable v6.14 Pipeline (+ v6.15 Cloudflare Fix)
+===================================================================================
+v6.16-v6.22 ke experimental AI Scene Engine & AI Critic hooks hata kar wapas exact
+stable v6.14 visual pipeline restore kiya gaya hai (taaki /purana ke bina hi 100%
+purana working behaviour wapas aaye, aur v6.15 Cloudflare Worker SyntaxError fix safe rahe):
+- app/make_video.py, app/cine/remotion_bridge.py, remotion_studio/src/Root.tsx:
+  Exact v6.14 version restore kiya.
+- cloudflare_worker.js: v6.15 SyntaxError (Error 10021) fix preserved.
+
 VG-VideoTool v6.22 — Zero Mixed Kinetic / Explainer Text-Card Leak Fix
 =======================================================================
 Kyun v6.21 me bhi KARODON, BRAHMAAND aur 70+ अमीनो एसिड text cards aa gaye:

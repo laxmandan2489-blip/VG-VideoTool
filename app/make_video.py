@@ -1450,8 +1450,7 @@ def main():
                                                 max_maps=max(0, _fx_map_max - _fx_map_state["count"]),
                                                 long_mode=LONG,
                                                 explain_fn=(lambda _d, _l, _du, _out: __import__("cine.ai_explainer", fromlist=["x"])
-                                                            .render_explainer(_d, _l, _du, _out, W, H, style, keys, fps=render.FPS,
-                                                                              bg_path=_pick_topic_bg(found, work)))
+                                                            .render_explainer(_d, _l, _du, _out, W, H, style, keys, fps=render.FPS))
                                                 if yes(style.get("ai_explainer", "haan")) else None,
                                                 time_budget_s=float(num(style, "director_time_s", 60, 1800))
                                                 if style.get("director_time_s") else (900 if LONG else 420))
@@ -1460,20 +1459,6 @@ def main():
             log(f"   (director jaanch skip: {str(_dje)[:120]})")
             with open(LOG_FILE, "a", encoding="utf-8") as f:
                 import traceback; f.write(traceback.format_exc())
-    # v6.18: AI Scene Choreographer runs BEFORE fallback_visuals so ugly text-only kinetic cards never overwrite lines
-    _AI_SCENE_REP = {}
-    _CRITIC_PRE_REP = {}
-    if yes(style.get("ai_scene_engine", "haan")):
-        try:
-            from cine import scene_director as _sdir
-            _sd_skip = set(user_assign) | set(face_lines)
-            _sd_topic = (LOCK or {}).get("main_subject") or (" ".join(topic_kw) if topic_kw else _clean_title(title, ""))
-            _AI_SCENE_REP = _sdir.choreograph_script(
-                sents, eng, found, keys, work, W, H, style,
-                topic=_sd_topic, skip_lines=_sd_skip, bg_path=_pick_topic_bg(found, work), fps=render.FPS,
-            )
-        except Exception as _sde:
-            log(f"   ⚠️ AI Scene Engine skip: {str(_sde)[:120]}", show=True)
     # v3.1: jin lines ki sahi footage nahi mili -> (local AI video) -> Blender 3D -> animated kinetic card
     # (pehle seedha static text card lagta tha jo "atka hua frame" jaisa dikhta tha)
     FALLBACK_SRC = {}
@@ -1483,37 +1468,6 @@ def main():
                                              sources.KEYW, last_follow_skip=True)
     except Exception as e:
         log(f"   (fallback visuals skip: {e})", show=False)
-    if yes(style.get("ai_critic_agent", "haan")):
-        try:
-            import ai_critic as _aic
-            _ac_skip = set(user_assign) | set(face_lines)
-            _ac_topic = (LOCK or {}).get("main_subject") or (" ".join(topic_kw) if topic_kw else _clean_title(title, ""))
-            _ac_bg = _pick_topic_bg(found, work)
-            _CRITIC_PRE_REP = _aic.pre_render_critic(
-                found, sents, eng, keys, work, W, H, style,
-                topic=_ac_topic, skip_lines=_ac_skip, search_fn=job,
-                explain_fn=(lambda _d, _l, _du, _out: __import__("cine.ai_explainer", fromlist=["x"])
-                            .render_explainer(_d, _l, _du, _out, W, H, style, keys, fps=render.FPS, bg_path=_ac_bg))
-                if yes(style.get("ai_explainer", "haan")) else None,
-                stat_fn=(lambda _v, _lb, _du, _out: __import__("cine.doc_cards", fromlist=["x"])
-                         .render_stat_pro(_v, _lb, _du, _out, W, H, style, bg_path=_ac_bg)),
-                max_rounds=2, bg_path=_ac_bg, fps=render.FPS,
-            )
-        except Exception as _ace:
-            log(f"   ⚠️ AI Vision Critic (Phase 1) skip: {str(_ace)[:120]}", show=True)
-    if yes(style.get("ai_scene_engine", "haan")) and found:
-        # v6.22: Strip EVERY individual kinetic / text-explainer item (even when mixed with ai_scene_video)
-        for _ki in range(len(found)):
-            _kits, _kkw = found[_ki]
-            if _kits:
-                _clean_k = [
-                    x for x in _kits
-                    if not any(t in str(x.get("src") or "").lower() for t in ("kinetic", "explainer"))
-                ]
-                if len(_clean_k) != len(_kits):
-                    found[_ki] = (_clean_k, _kkw)
-                    if not _clean_k:
-                        FALLBACK_SRC.pop(_ki, None)
     VREP = {}
     if LOCK and yes(style.get("visual_gate", "haan")) and not _DIR_DONE:   # v5.0: Director ne jaanch kar li to dobara nahi
         try:                                           # v3.2: PRE-RENDER VISUAL GATE (verify -> reject -> replace)
@@ -2431,7 +2385,7 @@ def main():
         try:
             if yes(style.get("emotion_memes", "nahi")) and (not LONG or yes(style.get("long_memes", "nahi"))):
                 import emotion_fx as _efx
-                _efx.plan_emotion_overlays(sents, total, work, busy=[(s_["start"], s_["end"]) for s_ in sents if any(str(x.get("src", "")).startswith(("kinetic", "map", "blender", "name card", "ai_scene")) for x in (found[sents.index(s_)][0] if sents.index(s_) < len(found) else []))])
+                _efx.plan_emotion_overlays(sents, total, work, busy=[(s_["start"], s_["end"]) for s_ in sents if any(str(x.get("src", "")).startswith(("kinetic", "map", "blender", "name card")) for x in (found[sents.index(s_)][0] if sents.index(s_) < len(found) else []))])
         except Exception as _efe:
             log(f"   (emotion fx skip: {_efe})", show=False)
         fx_ev = build_fx(sents, events, eng, total, W, H, style, work, joined, keys.get("GEMINI"), INK, PRO)
@@ -2440,7 +2394,7 @@ def main():
                 from cine import kinetic
                 own = set()                         # jin lines ka visual khud text dikhata hai -> wahan keyword nahi
                 for i_, (its_, _k) in enumerate(found):
-                    if any(str(x.get("src", "")).startswith(("kinetic card", "name card", "map", "blender3d", "ai_scene")) or x.get("ai_scene")
+                    if any(str(x.get("src", "")).startswith(("kinetic card", "name card", "map", "blender3d"))
                            or x.get("role") == "logo" for x in its_):
                         own.add(i_)
                 own |= KW_BEHIND
@@ -2461,7 +2415,7 @@ def main():
                 for _pa, _pb, _pit in plan:
                     _psrc = str((_pit or {}).get("src") or "").lower()
                     _ppath = str((_pit or {}).get("path") or "").lower()
-                    if any(k in _psrc or k in _ppath for k in ("kinetic", "doc_", "kcard_", "remotion", "blender", "polaroid", "news", "stat", "card_", "ai_scene")):
+                    if any(k in _psrc or k in _ppath for k in ("kinetic", "doc_", "kcard_", "remotion", "blender", "polaroid", "news", "stat", "card_")):
                         busy_k.append((max(0.0, _pa - 0.15), _pb + 0.15))
                 GENERIC = {"WORLD", "DUNIYA", "SHOCKING", "AMAZING", "BIG", "BADA", "BADI", "HUGE", "NEW", "REAL", "TRUTH",
                            "SACH", "SECRET", "MYSTERY", "FACT", "FACTS", "INTERNET", "VIDEO", "PEOPLE", "LOG", "THING",
@@ -2587,22 +2541,6 @@ def main():
                 bad = {i: "video review: line se kam mel" for i in weak}
             except Exception as e:
                 log(f"   (quality loop skip: {e})", show=False); bad = None
-        _CRITIC_POST_FIXES = {}
-        if bad is None and qc_round < qc_rounds and yes(style.get("ai_critic_agent", "haan")) and yes(style.get("ai_critic_post_edit", "haan")):
-            try:
-                import ai_critic as _aic2
-                _ac2_skip = set(user_assign) | set(face_lines) | {
-                    i_ for i_ in range(len(found)) if found[i_][0] and found[i_][0][0].get("whole")
-                }
-                _ac2_topic = (LOCK or {}).get("main_subject") or (" ".join(topic_kw) if topic_kw else _clean_title(title, ""))
-                _CRITIC_POST_FIXES = _aic2.post_render_critic(
-                    out, sents, eng, keys, work, W, H, style, topic=_ac2_topic, skip_lines=_ac2_skip
-                )
-                _aic2.write_critic_report(work, name, _CRITIC_PRE_REP, _CRITIC_POST_FIXES)
-                if _CRITIC_POST_FIXES:
-                    bad = {i_: str(fx_.get("issue") or "post-render critic") for i_, fx_ in _CRITIC_POST_FIXES.items()}
-            except Exception as _ac2e:
-                log(f"   ⚠️ AI Vision Critic (Phase 2) skip: {str(_ac2e)[:120]}", show=True)
         if bad is None:
             if qc_round >= qc_rounds:
                 break
@@ -2625,24 +2563,6 @@ def main():
         changed = 0
         for i in bad:
             old_ = found[i]
-            if i in _CRITIC_POST_FIXES:
-                try:
-                    import ai_critic as _aic3
-                    _ac3_bg = _pick_topic_bg(found, work)
-                    if _aic3.apply_critic_fix(
-                        i, _CRITIC_POST_FIXES[i], found, sents, eng, keys, work, W, H, style,
-                        search_fn=job,
-                        explain_fn=(lambda _d, _l, _du, _out: __import__("cine.ai_explainer", fromlist=["x"])
-                                    .render_explainer(_d, _l, _du, _out, W, H, style, keys, fps=render.FPS, bg_path=_ac3_bg))
-                        if yes(style.get("ai_explainer", "haan")) else None,
-                        stat_fn=(lambda _v, _lb, _du, _out: __import__("cine.doc_cards", fromlist=["x"])
-                                 .render_stat_pro(_v, _lb, _du, _out, W, H, style, bg_path=_ac3_bg)),
-                        bg_path=_ac3_bg, fps=render.FPS,
-                    ):
-                        changed += 1
-                        continue
-                except Exception as _ac3e:
-                    log(f"   ⚠️ line {i+1}: critic fix fallback ({str(_ac3e)[:90]})", show=True)
             for it in found[i][0]:
                 if it.get("url"): sources._used.add(it["url"])
             try:
