@@ -1450,7 +1450,8 @@ def main():
                                                 max_maps=max(0, _fx_map_max - _fx_map_state["count"]),
                                                 long_mode=LONG,
                                                 explain_fn=(lambda _d, _l, _du, _out: __import__("cine.ai_explainer", fromlist=["x"])
-                                                            .render_explainer(_d, _l, _du, _out, W, H, style, keys, fps=render.FPS))
+                                                            .render_explainer(_d, _l, _du, _out, W, H, style, keys, fps=render.FPS,
+                                                                              bg_path=_pick_topic_bg(found, work)))
                                                 if yes(style.get("ai_explainer", "haan")) else None,
                                                 time_budget_s=float(num(style, "director_time_s", 60, 1800))
                                                 if style.get("director_time_s") else (900 if LONG else 420))
@@ -1459,16 +1460,7 @@ def main():
             log(f"   (director jaanch skip: {str(_dje)[:120]})")
             with open(LOG_FILE, "a", encoding="utf-8") as f:
                 import traceback; f.write(traceback.format_exc())
-    # v3.1: jin lines ki sahi footage nahi mili -> (local AI video) -> Blender 3D -> animated kinetic card
-    # (pehle seedha static text card lagta tha jo "atka hua frame" jaisa dikhta tha)
-    FALLBACK_SRC = {}
-    try:
-        import fallback_visuals
-        FALLBACK_SRC = fallback_visuals.fill(found, sents, spans, SCENES, style, keys, work, W, H, render.FPS,
-                                             sources.KEYW, last_follow_skip=True)
-    except Exception as e:
-        log(f"   (fallback visuals skip: {e})", show=False)
-    # v6.16: AI Scene Choreographer (Remotion DynamicScene) + Phase 1 Vision Critic
+    # v6.18: AI Scene Choreographer runs BEFORE fallback_visuals so ugly text-only kinetic cards never overwrite lines
     _AI_SCENE_REP = {}
     _CRITIC_PRE_REP = {}
     if yes(style.get("ai_scene_engine", "haan")):
@@ -1482,6 +1474,15 @@ def main():
             )
         except Exception as _sde:
             log(f"   ⚠️ AI Scene Engine skip: {str(_sde)[:120]}", show=True)
+    # v3.1: jin lines ki sahi footage nahi mili -> (local AI video) -> Blender 3D -> animated kinetic card
+    # (pehle seedha static text card lagta tha jo "atka hua frame" jaisa dikhta tha)
+    FALLBACK_SRC = {}
+    try:
+        import fallback_visuals
+        FALLBACK_SRC = fallback_visuals.fill(found, sents, spans, SCENES, style, keys, work, W, H, render.FPS,
+                                             sources.KEYW, last_follow_skip=True)
+    except Exception as e:
+        log(f"   (fallback visuals skip: {e})", show=False)
     if yes(style.get("ai_critic_agent", "haan")):
         try:
             import ai_critic as _aic

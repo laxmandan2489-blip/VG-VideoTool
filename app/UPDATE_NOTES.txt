@@ -1,3 +1,15 @@
+VG-VideoTool v6.18 — Visual-First Fix (Zero Text-Only Kinetic/Dark-Void Screens)
+================================================================================
+Kyun video me green kinetic text cards aur dark-void text boxes aa rahe the:
+1) fallback_visuals (kinetic card) aur director ka explainer (bina photo) bhi .mp4 banate the,
+   isliye scene_director unhe real video samajh kar chhod deta tha.
+2) director ke explain_fn me bg_path missing tha aur Subscribe line par flowchart ban raha tha.
+- app/cine/scene_director.py (_is_real_video, _pick_line_image, _build_choreo_prompt, choreograph_script):
+  Sirf asli footage ko real video maana (kinetic/explainer hamesha replace honge), har scene me
+  nearby real topic photo mandatory ki, strict visual-first prompt (no text dumps), aur Subscribe CTA guard joda.
+- app/make_video.py (main): scene_director ko fallback_visuals se PEHLE chalaya aur director ke
+  explain_fn me bg_path=_pick_topic_bg(found, work) pass kiya.
+
 VG-VideoTool v6.17 — KeyError 'kind' Fix in AI Scene Engine & AI Vision Critic
 ==============================================================================
 Kyun v6.16 me line 1602 par KeyError 'kind' aaya: make_video.py found[i] items me "kind" key

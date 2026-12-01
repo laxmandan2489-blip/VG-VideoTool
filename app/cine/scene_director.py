@@ -47,13 +47,41 @@ def _img_to_data_uri(path, max_side=640, quality=80):
         return ""
 
 
-def _pick_line_image(found_items, fallback_bg=None):
-    """Pick the sharpest real photo from a line's found items (or fallback bg)."""
+_FAKE_VID_TOKENS = ("kinetic", "explainer", "fallback", "card", "text", "slide", "blender", "stat")
+
+
+def _is_real_video(it):
+    """v6.18: True ONLY for genuine real-world footage (never text-only kinetic/explainer cards)."""
+    if not isinstance(it, dict):
+        return False
+    if (it.get("kind") or it.get("type")) != "video" or not it.get("path"):
+        return False
+    src = str(it.get("src") or "").lower()
+    name = Path(str(it.get("path"))).name.lower()
+    if any(tok in src for tok in _FAKE_VID_TOKENS):
+        return False
+    if name.startswith(("explain_", "kinetic_", "card_", "stat_")):
+        return False
+    return True
+
+
+def _pick_line_image(found_items, fallback_bg=None, all_found=None, line_idx=0):
+    """v6.18: Pick a real photo from this line, else nearest line's real photo, else fallback_bg."""
     for it in (found_items or []):
         if (it.get("kind") or it.get("type")) == "image" and it.get("path"):
             uri = _img_to_data_uri(it.get("path"))
             if uri:
                 return uri
+    if all_found:
+        n = len(all_found)
+        for dist in range(1, n):
+            for j in (line_idx - dist, line_idx + dist):
+                if 0 <= j < n and all_found[j]:
+                    for it in (all_found[j][0] or []):
+                        if (it.get("kind") or it.get("type")) == "image" and it.get("path"):
+                            uri = _img_to_data_uri(it.get("path"))
+                            if uri:
+                                return uri
     if fallback_bg:
         return _img_to_data_uri(fallback_bg)
     return ""
@@ -128,9 +156,13 @@ Available `mode` values for `render_scene`:
 5. "cutout_story" — Tactile stage ("cutting_mat" | "wood_desk" | "blueprint" | "dark_cinema") with subject photo + torn paper strips (`items`: [{{label, highlight}}]).
 6. "custom_diagram" — Unique custom animated vector explainer with `svgElements`: list of up to 12 items of type "rect"|"pill"|"circle"|"arrow"|"line"|"text" in a 1000x1000 viewBox (`x,y,x2,y2,w,h,r,text,color,bg,delay`).
 
-Rules:
-- Vary modes across consecutive lines so the video feels rich and cinematic (never repeat the same mode 3 times in a row).
-- Keep all on-screen text crisp, punchy, and short (English/Hinglish numbers & keywords; never use '₹' if risky — use 'Rs.' or 'INR').
+Rules (STRICT VISUAL-FIRST — ZERO TEXT-DUMP):
+- NEVER write full Hindi sentences or long paragraphs on screen! This is a VISUAL video, not a PowerPoint slide.
+- Keep `title` to 2-3 words max and `headline` to 3-6 punchy words max. Leave `body` EMPTY unless it is a short 1-line historical record.
+- Prefer "cutout_story" (real subject photo + 2-3 crisp keyword tags), "map_tactical" (for locations/forts/battles/geography), and "data_visual" (ONLY when the line has a concrete number/stat like 51 cannons, 16th century, etc.).
+- NEVER use "flowchart_3d" with only 1 option — use "flowchart_3d" ONLY if the line explicitly compares 2 or 3 distinct options/steps.
+- Vary modes across consecutive lines so the video feels rich and cinematic.
+- Keep all on-screen text crisp, punchy, and short (never use '₹' — use 'Rs.' or 'INR').
 - If a line mentions a specific year/date, set `timelineDate` (e.g. "1975", "17 JUL 2026").
 - If a line has a dramatic reveal (scam/invalid/leaked/resigned/banned), set `stamp` (1 word uppercase, e.g. "SCAM", "INVALID").
 - Return ONLY a valid JSON array with one object per line:
@@ -197,13 +229,13 @@ def _sanitize_spec(raw, text_line):
     return spec
 
 
-def render_line_scene(i, scene_spec, dur, work, W, H, fps=30, found_items=None, bg_path=None):
+def render_line_scene(i, scene_spec, dur, work, W, H, fps=30, found_items=None, bg_path=None, all_found=None):
     """Render a single choreographed line into an MP4 using Remotion DynamicScene."""
     if not remotion_bridge.dynamic_available():
         return None
     spec = _sanitize_spec(scene_spec, "")
     if not spec.get("subjectImage"):
-        subj = _pick_line_image(found_items, None)
+        subj = _pick_line_image(found_items, bg_path, all_found=all_found, line_idx=i)
         if subj:
             spec["subjectImage"] = subj
     if not spec.get("bgImage") and bg_path:
@@ -236,7 +268,11 @@ def choreograph_script(sents, eng, found, keys, work, W, H, style, topic="", ski
         its = (found[i][0] if i < len(found) and found[i] else []) or []
         if any(x.get("vplan") or x.get("whole") for x in its):
             continue
-        has_vid = any((x.get("kind") or x.get("type")) == "video" and x.get("path") for x in its)
+        line_str = str(s.get("script") or s.get("text") or "").strip()
+        # v6.18: Never put text/flowchart cards on the Subscribe/Follow CTA line
+        if i == len(sents) - 1 and i > 0 and re.search(r"(सब्सक्राइब|फॉलो|फोलो|subscribe|follow)", line_str.lower()):
+            continue
+        has_vid = any(_is_real_video(x) for x in its)
         dur = max(1.8, float(s.get("end", 0) - s.get("start", 0)) or 3.2)
         rows.append({
             "idx": i,
@@ -291,7 +327,7 @@ def choreograph_script(sents, eng, found, keys, work, W, H, style, topic="", ski
 
         spec = _sanitize_spec(entry, r["text"])
         its = (found[idx][0] if idx < len(found) and found[idx] else []) or []
-        mp4 = render_line_scene(idx, spec, r["dur"], work, W, H, fps=fps, found_items=its, bg_path=bg_path)
+        mp4 = render_line_scene(idx, spec, r["dur"], work, W, H, fps=fps, found_items=its, bg_path=bg_path, all_found=found)
         if mp4:
             found[idx] = (
                 [{"kind": "video", "type": "video", "path": mp4, "src": "ai_scene_engine", "credit": "", "score": 0.96, "ai_scene": True, "mode": spec["mode"]}],
