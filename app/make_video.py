@@ -1502,12 +1502,18 @@ def main():
         except Exception as _ace:
             log(f"   ⚠️ AI Vision Critic (Phase 1) skip: {str(_ace)[:120]}", show=True)
     if yes(style.get("ai_scene_engine", "haan")) and found:
-        # v6.21: Never show green kinetic text-dump cards (including on CTA line); keep real visuals only
+        # v6.22: Strip EVERY individual kinetic / text-explainer item (even when mixed with ai_scene_video)
         for _ki in range(len(found)):
             _kits, _kkw = found[_ki]
-            if _kits and all("kinetic" in str(x.get("src") or "").lower() for x in _kits):
-                found[_ki] = ([], _kkw)
-                FALLBACK_SRC.pop(_ki, None)
+            if _kits:
+                _clean_k = [
+                    x for x in _kits
+                    if not any(t in str(x.get("src") or "").lower() for t in ("kinetic", "explainer"))
+                ]
+                if len(_clean_k) != len(_kits):
+                    found[_ki] = (_clean_k, _kkw)
+                    if not _clean_k:
+                        FALLBACK_SRC.pop(_ki, None)
     VREP = {}
     if LOCK and yes(style.get("visual_gate", "haan")) and not _DIR_DONE:   # v5.0: Director ne jaanch kar li to dobara nahi
         try:                                           # v3.2: PRE-RENDER VISUAL GATE (verify -> reject -> replace)

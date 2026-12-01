@@ -1,3 +1,11 @@
+VG-VideoTool v6.22 — Zero Mixed Kinetic / Explainer Text-Card Leak Fix
+=======================================================================
+Kyun v6.21 me bhi KARODON, BRAHMAAND aur 70+ अमीनो एसिड text cards aa gaye:
+found[i] me [ai_scene_video, kinetic card, ai_scene_video] mix tha, isliye all("kinetic")
+False ho kar kinetic/explainer text cards bach jaate the.
+- app/make_video.py (main): Har line se individual kinetic aur explainer items filter kiye
+  (chahe ai_scene_video ke saath mix hon), taaki zero Hindi text-dump cards aayein.
+
 VG-VideoTool v6.21 — CLIP-Verified Spoken-Order Visual Beats + Zero Text-Dump Cards
 ==================================================================================
 Kyun v6.20 me kuch animals (Nilgai, Barasingha, Giant Squirrel, Yak) ki jagah wrong videos
