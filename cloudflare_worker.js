@@ -640,6 +640,7 @@ export default {
     const cr = event && event.cron ? event.cron : "";
     // v6.3: ek ke baad ek (pehle sab saath chalte the -> queue check me race, 2 render ek saath)
     const p = (async () => {
+      try { await finishPendingIgReels(env); } catch (e) {}   // v6.27: atki IG Reels apne aap publish
       try { await drainRenderQueue(env); } catch (e) {}
       try { await runScheduledPublishes(env); } catch (e) {}
       try { await runAutoPilotV2(env); } catch (e) {}
@@ -2661,6 +2662,82 @@ async function pollIgContainerStatus(cid, token, maxAttempts = 4, delayMs = 3000
   return { status: "pending", code: lastCode, detail: lastStatus };
 }
 
+// v6.27: IG Reel Meta par der se process ho to container ID yahan save -> har cron (15 min) me apne aap publish
+const IG_PENDING_PATH = "/contents/seekha/ig_pending.json";
+
+async function igPendingAdd(env, cid, title) {
+  for (let i = 0; i < 2; i++) {
+    const cur = await readGhJson(env, IG_PENDING_PATH, []);
+    const list = (Array.isArray(cur.data) ? cur.data : []).filter(x => x && x.cid !== cid);
+    list.push({ cid, title: String(title || "").slice(0, 90), added_at: Date.now(), tries: 0 });
+    if (await writeGhJson(env, IG_PENDING_PATH, list.slice(-20), cur.sha, "ig reel pending")) return true;
+  }
+  return false;
+}
+
+async function igPendingRemove(env, cid) {
+  try {
+    const cur = await readGhJson(env, IG_PENDING_PATH, []);
+    const list = Array.isArray(cur.data) ? cur.data : [];
+    if (!list.some(x => x && x.cid === cid)) return;
+    await writeGhJson(env, IG_PENDING_PATH, list.filter(x => x && x.cid !== cid), cur.sha, "ig reel pending done");
+  } catch (e) {}
+}
+
+async function finishPendingIgReels(env) {
+  const token = (env.META_ACCESS_TOKEN || "").trim();
+  const igId = (env.IG_USER_ID || "").trim();
+  if (!token || !igId) return;
+  const cur = await readGhJson(env, IG_PENDING_PATH, []);
+  const list = Array.isArray(cur.data) ? cur.data : [];
+  if (!list.length) return;
+  const chatId = String(env.ALLOWED_CHAT_ID || env.TG_CHAT_ID || "").trim();
+  const keep = [];
+  for (const x of list) {
+    if (!x || !x.cid) continue;
+    let code = "";
+    let detail = "";
+    try {
+      const st = await fetchWithTimeout(
+        `https://graph.facebook.com/${GRAPH_VER}/${x.cid}?fields=status_code,status&access_token=${encodeURIComponent(token)}`, {}, 8000);
+      const sj = await st.json();
+      code = String(sj.status_code || (sj.error ? "ERROR" : "IN_PROGRESS")).toUpperCase();
+      detail = String(sj.status || (sj.error && sj.error.message) || "");
+    } catch (e) { keep.push(x); continue; }
+
+    if (code === "PUBLISHED") continue;                        // button se pehle hi publish ho chuki
+    if (code === "FINISHED") {
+      try {
+        const pub = await fetchWithTimeout(`https://graph.facebook.com/${GRAPH_VER}/${igId}/media_publish`, {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ creation_id: x.cid, access_token: token }),
+        }, 12000);
+        const pj = await pub.json();
+        if (pub.ok && pj.id) {
+          if (chatId) await tgReply(env.TG_TOKEN, chatId, `✅ Instagram Reel apne aap Published! (auto-retry)\n🎬 ${x.title}`, false);
+          continue;
+        }
+        x.tries = (x.tries || 0) + 1;
+        if (x.tries < 3) { keep.push(x); continue; }
+        if (chatId) await tgReply(env.TG_TOKEN, chatId, `❌ IG Reel publish fail (3 koshish): ${((pj.error && pj.error.message) || pub.status).toString().slice(0, 120)}\n🎬 ${x.title}\nPublish card par '📸 Sirf IG Retry' dabao.`, false);
+      } catch (e) { keep.push(x); }
+      continue;
+    }
+    if (code === "ERROR" || code === "EXPIRED") {
+      if (chatId) await tgReply(env.TG_TOKEN, chatId, `❌ Meta ne IG Reel reject kiya (${code}): ${detail.slice(0, 120)}\n🎬 ${x.title}\nPublish card par '📸 Sirf IG Retry' dabao.`, false);
+      continue;
+    }
+    if (Date.now() - Number(x.added_at || 0) > 6 * 3600 * 1000) {   // 6 ghante se processing -> chhod do
+      if (chatId) await tgReply(env.TG_TOKEN, chatId, `⚠️ IG Reel 6 ghante se Meta par atki hai — '📸 Sirf IG Retry' dabao.\n🎬 ${x.title}`, false);
+      continue;
+    }
+    keep.push(x);
+  }
+  if (keep.length !== list.length || JSON.stringify(keep) !== JSON.stringify(list)) {
+    await writeGhJson(env, IG_PENDING_PATH, keep, cur.sha, "ig reel pending update");
+  }
+}
+
 async function publishInstagramReelAndStory(env, item) {
   const token = (env.META_ACCESS_TOKEN || "").trim();
   const igId = (env.IG_USER_ID || "").trim();
@@ -2745,7 +2822,11 @@ async function publishInstagramReelAndStory(env, item) {
       notes.push(pub.ok && pj.id ? `✅ Instagram Reel${covLbl} Published!` : `❌ IG Publish fail: ${(pj.error && pj.error.message) || pub.status}`);
     } else if (res.status === "pending") {
       pendingContainer = res.cid;
-      notes.push("⏳ Instagram video abhi Meta par process ho raha hai — 15–20 sec baad neeche '🔄 Complete IG Reel Publish' dabao!");
+      let saved = false;
+      try { saved = await igPendingAdd(env, res.cid, item.title); } catch (e) {}
+      notes.push(saved
+        ? "⏳ Instagram Reel abhi Meta par process ho rahi hai — 15 min ke andar APNE AAP publish ho jaayegi (Telegram par message aayega)."
+        : "⏳ Instagram video abhi Meta par process ho raha hai — 15–20 sec baad neeche '🔄 Complete IG Reel Publish' dabao!");
     } else {
       notes.push(`❌ IG Reel fail: ${res.err}`);
       return { ok: false, msg: notes.join("\n") };
@@ -2820,6 +2901,7 @@ async function handlePublishCallback(env, cq) {
       }, 12000);
       const pj = await pub.json();
       if (pub.ok && pj.id) {
+        await igPendingRemove(env, cid);
         await tgReply(env.TG_TOKEN, chatId, "✅ Instagram Reel (+ Cover) Published!", false);
       } else {
         await tgApi(env, "sendMessage", {

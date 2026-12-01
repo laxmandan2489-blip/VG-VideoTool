@@ -1,3 +1,9 @@
+v6.27: Instagram Reel auto-finish
+- cloudflare_worker.js: IG Reel Meta par process me atki (pending) ho to container ID seekha/ig_pending.json me save hota hai;
+  har cron (15 min) me apne aap status check karke Reel publish karta hai + Telegram par message. Scheduled/Auto-Publish me
+  pehle pending Reel kabhi publish nahi hoti thi (button bhi nahi aata tha) - ab fix.
+- '🔄 Complete IG Reel Publish' button se publish hone par pending list se hata deta hai (double publish nahi).
+
 v6.26: Telegram Menu Buttons & Commands for /comfy and /jaanch + Full API Health Check
 - cloudflare_worker.js: Added 🖥️ /comfy and 🩺 /jaanch to KEYBOARD, BOT_COMMANDS (/ menu), and GUIDE_TEXT
 - app/net_check.py: Added HF_TOKEN, NVIDIA_API_KEY, and live COMFYUI_URL checks to SYSTEM JAANCH
