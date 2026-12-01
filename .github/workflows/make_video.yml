@@ -94,6 +94,11 @@ jobs:
           GROQ_KEY: ${{ secrets.GROQ_KEY }}
           OPENROUTER_KEY: ${{ secrets.OPENROUTER_KEY }}
           BRAVE_KEY: ${{ secrets.BRAVE_KEY }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          COMFYUI_URL: ${{ secrets.COMFYUI_URL }}
+          FAL_KEY: ${{ secrets.FAL_KEY }}
+          POLLINATIONS_API_KEY: ${{ secrets.POLLINATIONS_API_KEY }}
           VG_HARD_LIMIT_MIN: "90"
           YT_COOKIES: ${{ secrets.YT_COOKIES }}
           X_COOKIES: ${{ secrets.X_COOKIES }}
