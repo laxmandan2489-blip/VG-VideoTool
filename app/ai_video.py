@@ -28,9 +28,12 @@ def _rq():
 
 
 def engine(style, keys):
+    want = (style.get("ai_video_engine") or "").lower()
+    cu = (keys or {}).get("COMFYUI_URL") or (keys or {}).get("COMFYUI")
+    if cu and yes(style.get("free_comfy_video", "haan")) and want in ("", "comfyui", "free"):
+        return ("comfyui", cu.rstrip("/"))
     if not yes(style.get("ai_video", "nahi")):
         return None
-    want = (style.get("ai_video_engine") or "").lower()
     hf = keys.get("HIGGSFIELD") or (f"{keys['HIGGSFIELDID']}:{keys['HIGGSFIELDSECRET']}"
                                     if keys.get("HIGGSFIELDID") and keys.get("HIGGSFIELDSECRET") else None)
     mu = keys.get("MUAPI")
@@ -186,7 +189,15 @@ def animate(img, prompt, style, keys, vertical=True, avoid=()):
     full = f"{prompt}. {motion}"
     neg = ", ".join(list(avoid) + ["text", "watermark", "logo", "distorted faces", "extra limbs"])
     try:
-        if name == "higgsfield":
+        if name == "comfyui":
+            import local_ai
+            W_, H_ = (512, 896) if vertical else (896, 512)
+            res_p = local_ai.generate(full, out, seconds=3.5, W=W_, H=H_, image=img, negative=neg, keys=keys, log=log)
+            if res_p:
+                with _LOCK: _count_day()
+                return res_p
+            raise RuntimeError("ComfyUI video nahi bani")
+        elif name == "higgsfield":
             url = hf_upload(cred, img)
             body = {"prompt": full, "image_url": url, "duration": 5,
                     "resolution": style.get("higgsfield_res", "720p"), "negative_prompt": neg}

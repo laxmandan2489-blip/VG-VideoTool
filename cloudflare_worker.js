@@ -194,6 +194,47 @@ export default {
         });
       }
     }
+    // v6.25: Auto-save & read live Kaggle/Colab COMFYUI_URL (authenticated by TG_TOKEN)
+    if (new URL(request.url).pathname === "/vg-comfy") {
+      const auth = (request.headers.get("X-VG-Auth") || "").trim();
+      if (!env.TG_TOKEN || auth !== String(env.TG_TOKEN).trim()) {
+        return new Response("unauthorized", { status: 401 });
+      }
+      if (request.method === "GET") {
+        const cur = await readComfyUrl(env);
+        return new Response(JSON.stringify(cur || {}), {
+          status: 200, headers: { "Content-Type": "application/json" },
+        });
+      }
+      if (request.method === "POST") {
+        try {
+          const body = await request.json();
+          const u = String(body.url || "").trim().replace(/\/+$/, "");
+          const gpu = String(body.gpu || "Kaggle GPU").trim().slice(0, 40);
+          if (!u.startsWith("http")) {
+            return new Response(JSON.stringify({ error: "invalid url" }), {
+              status: 400, headers: { "Content-Type": "application/json" },
+            });
+          }
+          await saveComfyUrl(env, { url: u, gpu, updated_at: Date.now() });
+          if (env.ALLOWED_CHAT_ID) {
+            await tgReply(
+              env.TG_TOKEN,
+              env.ALLOWED_CHAT_ID,
+              `✅ *${gpu} Ready hai!*\n🔗 ComfyUI link apne aap save ho gaya hai:\n${u}\n\nAb aap seedha Telegram par video bana sakte ho!\n_(Kaam khatam hone par Kaggle par *Cancel Run* dabana mat bhoolna)_`,
+              true
+            );
+          }
+          return new Response(JSON.stringify({ ok: true, url: u }), {
+            status: 200, headers: { "Content-Type": "application/json" },
+          });
+        } catch (e) {
+          return new Response(JSON.stringify({ error: String(e).slice(0, 120) }), {
+            status: 500, headers: { "Content-Type": "application/json" },
+          });
+        }
+      }
+    }
     if (request.method === "GET" || request.method === "HEAD") {
       const u = new URL(request.url);
       if (u.pathname.startsWith("/media/tg/")) {
@@ -341,6 +382,34 @@ export default {
       await tgApi(env, "setMyCommands", { commands: BOT_COMMANDS });
       await tgReply(env.TG_TOKEN, chatId,
         "☁️ VideoTool Cloud v6.6 (Visual Planner /vplan + Mood BGM + Zero-Repeat) LIVE hai!\n✅ Short/Long alag Trends, Influencer category, Full-Screen Shorts aur Realistic Newspaper sab active hain:", true);
+      return new Response("ok", { status: 200 });
+    }
+    if (tl === "/comfy" || tl.startsWith("/comfy ")) {
+      const arg = text.replace(/^\/comfy\s*/i, "").trim();
+      if (arg.startsWith("http")) {
+        const cleanU = arg.replace(/\/+$/, "");
+        await saveComfyUrl(env, { url: cleanU, gpu: "Manual", updated_at: Date.now() });
+        await tgReply(env.TG_TOKEN, chatId, `✅ ComfyUI URL save ho gaya:\n${cleanU}`, true);
+        return new Response("ok", { status: 200 });
+      }
+      const cur = await readComfyUrl(env);
+      if (!cur || !cur.url) {
+        await tgReply(env.TG_TOKEN, chatId, "🔴 Abhi koi Kaggle/ComfyUI GPU connected nahi hai.\nKaggle par *Save & Run All* dabane par link apne aap yahan aayega!", true);
+        return new Response("ok", { status: 200 });
+      }
+      let live = false;
+      try {
+        const pr = await fetch(cur.url.replace(/\/+$/, "") + "/system_stats", { signal: AbortSignal.timeout(4500) });
+        live = pr.ok;
+      } catch {}
+      await tgReply(
+        env.TG_TOKEN,
+        chatId,
+        live
+          ? `🟢 *Kaggle GPU LIVE hai!* (${cur.gpu || "GPU"})\n🔗 ${cur.url}`
+          : `🔴 *Kaggle GPU abhi band hai* (purana link: ${cur.url})\nDobara chalane ke liye Kaggle par *Save & Run All* dabayein.`,
+        true
+      );
       return new Response("ok", { status: 200 });
     }
     if (tl === "/guide" || text.includes("/guide")) {
@@ -728,6 +797,23 @@ async function popAndStartNext(env, chatId) {
   }
 }
 
+const COMFY_PATH = "/contents/seekha/comfy_url.json";
+async function readComfyUrl(env) {
+  try {
+    const g = await ghFetch(env, COMFY_PATH);
+    if (!g.ok) return null;
+    const j = await g.json();
+    const d = JSON.parse(b64d(j.content) || "{}");
+    d._sha = j.sha; return d;
+  } catch (e) { return null; }
+}
+async function saveComfyUrl(env, obj) {
+  const cur = await readComfyUrl(env);
+  const body = { message: "v6.25: update live comfy_url", content: b64e(JSON.stringify(obj)), branch: "main" };
+  if (cur && cur._sha) body.sha = cur._sha;
+  const r = await ghFetch(env, COMFY_PATH, "PUT", body);
+  return r.ok;
+}
 const PENDING = "/contents/seekha/pending_voice.json";
 async function readPending(env) {
   try {

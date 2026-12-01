@@ -58,11 +58,39 @@ def server(keys=None):
     return None
 
 
+def _default_ltxv_workflow(prompt, negative, seed, seconds, width, height):
+    """v6.25: Built-in LTX-Video 2B ComfyUI API workflow (no external JSON needed)."""
+    w = max(256, min(1024, (int(width) // 32) * 32))
+    h = max(256, min(1024, (int(height) // 32) * 32))
+    frames = max(25, min(97, int(round(float(seconds) * 24)) // 8 * 8 + 1))
+    return {
+        "1": {"class_type": "CheckpointLoaderSimple", "inputs": {"ckpt_name": "ltx-video-2b-v0.9.5.safetensors"}},
+        "2": {"class_type": "CLIPLoader", "inputs": {"clip_name": "t5xxl_fp8_e4m3fn.safetensors", "type": "ltxv"}},
+        "3": {"class_type": "CLIPTextEncode", "inputs": {"text": prompt, "clip": ["2", 0]}},
+        "4": {"class_type": "CLIPTextEncode", "inputs": {"text": negative, "clip": ["2", 0]}},
+        "5": {"class_type": "EmptyLTXVLatentVideo", "inputs": {"width": w, "height": h, "length": frames, "batch_size": 1}},
+        "6": {"class_type": "LTXVConditioning", "inputs": {"positive": ["3", 0], "negative": ["4", 0], "frame_rate": 24.0}},
+        "7": {"class_type": "KSampler", "inputs": {
+            "seed": int(seed), "steps": 20, "cfg": 3.0, "sampler_name": "euler", "scheduler": "normal",
+            "denoise": 1.0, "model": ["1", 0], "positive": ["6", 0], "negative": ["6", 1], "latent_image": ["5", 0]
+        }},
+        "8": {"class_type": "VAEDecode", "inputs": {"samples": ["7", 0], "vae": ["1", 2]}},
+        "9": {"class_type": "VHS_VideoCombine", "inputs": {
+            "frame_rate": 24, "loop_count": 0, "filename_prefix": "vg_ltxv",
+            "format": "video/h264-mp4", "pix_fmt": "yuv420p", "crf": 19,
+            "save_metadata": False, "pingpong": False, "save_output": True,
+            "images": ["8", 0]
+        }},
+    }
+
+
 def available(keys=None):
-    if not WF.exists():
-        return False, f"workflow file nahi hai: {WF}"
     u = server(keys)
-    return (u is not None), (u or STATE["why"])
+    if u is not None:
+        return True, u
+    if not WF.exists():
+        return False, STATE.get("why") or f"ComfyUI band hai / workflow nahi: {WF}"
+    return False, STATE["why"]
 
 
 def _fill(obj, rep):
@@ -97,7 +125,10 @@ def generate(prompt, out, seconds=4.0, W=576, H=1024, image=None, negative="", k
             rep = {"PROMPT": prompt, "NEGATIVE": negative or "text, watermark, deformed", "SEED": random.randint(1, 2**31),
                    "SECONDS": float(seconds), "WIDTH": int(W), "HEIGHT": int(H),
                    "IMAGE": _upload(u, image) if image else ""}
-            wf = _fill(json.loads(WF.read_text(encoding="utf-8")), rep)
+            if WF.exists():
+                wf = _fill(json.loads(WF.read_text(encoding="utf-8")), rep)
+            else:
+                wf = _default_ltxv_workflow(rep["PROMPT"], rep["NEGATIVE"], rep["SEED"], seconds, W, H)
             cid = str(uuid.uuid4())
             r = requests.post(u + "/prompt", json={"prompt": wf, "client_id": cid}, timeout=60)
             r.raise_for_status(); pid = r.json()["prompt_id"]

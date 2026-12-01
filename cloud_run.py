@@ -427,6 +427,27 @@ def main():
     if video_mode == "LONG" and not script_text.upper().startswith("LONG"):
         script_text = "LONG\n" + script_text
 
+    # v6.25: Agar GitHub Secret COMFYUI_URL khaali ho to Worker / seekha/comfy_url.json se live URL lao
+    if not (os.environ.get("COMFYUI_URL") or "").strip():
+        _cu = ""
+        try:
+            _wurl = os.environ.get("VG_WORKER_URL", "https://vg-bots.laxmandan2489.workers.dev").rstrip("/") + "/vg-comfy"
+            _cr = requests.get(_wurl, headers={"X-VG-Auth": tg_token}, timeout=8)
+            if _cr.ok:
+                _cu = str((_cr.json() or {}).get("url") or "").strip()
+        except Exception:
+            _cu = ""
+        if not _cu:
+            try:
+                _cf_file = ROOT / "seekha" / "comfy_url.json"
+                if _cf_file.exists():
+                    _cu = str(json.loads(_cf_file.read_text(encoding="utf-8")).get("url") or "").strip()
+            except Exception:
+                _cu = ""
+        if _cu.startswith("http"):
+            os.environ["COMFYUI_URL"] = _cu
+            print(f"[v6.25] Live COMFYUI_URL mila: {_cu}")
+
     keys_lines = []
     for env_k, file_k in [
         ("GEMINI_KEY", "GEMINI_API_KEY"),
