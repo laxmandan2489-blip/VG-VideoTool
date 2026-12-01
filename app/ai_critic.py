@@ -215,7 +215,7 @@ def apply_critic_fix(i, fix, found, sents, eng, keys, work, W, H, style,
             spec = fix.get("scene_spec") or {"mode": "evidence_board", "headline": line_txt[:72]}
             mp4 = scene_director.render_line_scene(i, spec, dur, work, W, H, fps=fps, found_items=old_items, bg_path=bg_path)
             if mp4:
-                found[i] = ([{"type": "video", "path": mp4, "src": "ai_critic_scene", "score": 0.95, "ai_scene": True}], "critic:ai_scene")
+                found[i] = ([{"kind": "video", "type": "video", "path": mp4, "src": "ai_critic_scene", "credit": "", "score": 0.95, "ai_scene": True}], "critic:ai_scene")
                 return True
         except Exception as e:
             log(f"   ⚠️ ai_critic ai_scene fix fail (line {i + 1}): {str(e)[:100]}", show=True)
@@ -227,7 +227,7 @@ def apply_critic_fix(i, fix, found, sents, eng, keys, work, W, H, style,
             out_s.parent.mkdir(parents=True, exist_ok=True)
             res = stat_fn(str(fix.get("stat_value"))[:18], str(fix.get("stat_label") or line_txt)[:28], dur, out_s)
             if res and Path(str(res)).exists():
-                found[i] = ([{"type": "video", "path": str(res), "src": "ai_critic_stat", "score": 0.92}], "critic:stat_card")
+                found[i] = ([{"kind": "video", "type": "video", "path": str(res), "src": "ai_critic_stat", "credit": "", "score": 0.92}], "critic:stat_card")
                 return True
         except Exception as e:
             log(f"   ⚠️ ai_critic stat_card fix fail (line {i + 1}): {str(e)[:100]}", show=True)
@@ -239,7 +239,7 @@ def apply_critic_fix(i, fix, found, sents, eng, keys, work, W, H, style,
             out_e.parent.mkdir(parents=True, exist_ok=True)
             prompt_e = str(fix.get("ai_prompt") or eng[i] or line_txt)[:160]
             if explain_fn(prompt_e, line_txt, dur, out_e):
-                found[i] = ([{"type": "video", "path": str(out_e), "src": "ai_critic_explainer", "score": 0.91}], "critic:ai_explainer")
+                found[i] = ([{"kind": "video", "type": "video", "path": str(out_e), "src": "ai_critic_explainer", "credit": "", "score": 0.91}], "critic:ai_explainer")
                 return True
         except Exception as e:
             log(f"   ⚠️ ai_critic ai_explainer fix fail (line {i + 1}): {str(e)[:100]}", show=True)

@@ -1,3 +1,12 @@
+VG-VideoTool v6.17 — KeyError 'kind' Fix in AI Scene Engine & AI Vision Critic
+==============================================================================
+Kyun v6.16 me line 1602 par KeyError 'kind' aaya: make_video.py found[i] items me "kind" key
+expect karta hai, jabki scene_director.py aur ai_critic.py sirf "type" set kar rahe the.
+- app/cine/scene_director.py (_pick_line_image, choreograph_script): "kind" key check
+  ((x.get("kind") or x.get("type"))) aur found[idx] me "kind": "video", "credit": "" add kiya.
+- app/ai_critic.py (apply_critic_fix): ai_scene, stat_card, aur ai_explainer replacements me
+  "kind": "video", "credit": "" add kiya.
+
 VG-VideoTool v6.16 — AI Scene Choreographer (Remotion 3D) + Human-Like AI Vision Critic
 =======================================================================================
 Har script line ko samajhkar khud reference-grade 3D motion-graphics video scene banana

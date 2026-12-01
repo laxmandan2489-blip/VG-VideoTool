@@ -50,7 +50,7 @@ def _img_to_data_uri(path, max_side=640, quality=80):
 def _pick_line_image(found_items, fallback_bg=None):
     """Pick the sharpest real photo from a line's found items (or fallback bg)."""
     for it in (found_items or []):
-        if it.get("type") == "image" and it.get("path"):
+        if (it.get("kind") or it.get("type")) == "image" and it.get("path"):
             uri = _img_to_data_uri(it.get("path"))
             if uri:
                 return uri
@@ -236,7 +236,7 @@ def choreograph_script(sents, eng, found, keys, work, W, H, style, topic="", ski
         its = (found[i][0] if i < len(found) and found[i] else []) or []
         if any(x.get("vplan") or x.get("whole") for x in its):
             continue
-        has_vid = any(x.get("type") == "video" and x.get("path") for x in its)
+        has_vid = any((x.get("kind") or x.get("type")) == "video" and x.get("path") for x in its)
         dur = max(1.8, float(s.get("end", 0) - s.get("start", 0)) or 3.2)
         rows.append({
             "idx": i,
@@ -294,7 +294,7 @@ def choreograph_script(sents, eng, found, keys, work, W, H, style, topic="", ski
         mp4 = render_line_scene(idx, spec, r["dur"], work, W, H, fps=fps, found_items=its, bg_path=bg_path)
         if mp4:
             found[idx] = (
-                [{"type": "video", "path": mp4, "src": "ai_scene_engine", "score": 0.96, "ai_scene": True, "mode": spec["mode"]}],
+                [{"kind": "video", "type": "video", "path": mp4, "src": "ai_scene_engine", "credit": "", "score": 0.96, "ai_scene": True, "mode": spec["mode"]}],
                 f"ai_scene:{spec['mode']}",
             )
             rep["rendered"] += 1
