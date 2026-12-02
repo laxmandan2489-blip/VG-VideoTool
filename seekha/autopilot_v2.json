@@ -20,13 +20,23 @@
    "cat": "tech"
   }
  ],
- "date": "",
- "day": {},
+ "date": "2026-12-02",
+ "day": {
+  "4:30 PM IST": {
+   "status": "rendering",
+   "started_ms": 1796205661545,
+   "h": 16,
+   "m": 30,
+   "kind": "fact",
+   "cat": "science",
+   "tries": 0
+  }
+ },
  "reminders_today": 0,
  "yt_channel": "",
  "timing": {},
  "timing_day": "",
  "history": [],
- "minutes_warn_day": "",
+ "minutes_warn_day": "2026-12-02",
  "mix_viral": false
 }
