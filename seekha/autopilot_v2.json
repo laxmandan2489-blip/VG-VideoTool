@@ -42,20 +42,30 @@
    "late_warned": true
   },
   "8:15 PM IST": {
-   "status": "rendering",
+   "status": "ready",
    "started_ms": 1796219156778,
    "h": 20,
    "m": 15,
    "kind": "viral",
    "cat": "crime",
-   "tries": 0
+   "tries": 0,
+   "pub_id": "67c8d6",
+   "ready_ms": 1796220554037,
+   "reminded": 0
   }
  },
  "reminders_today": 0,
  "yt_channel": "",
  "timing": {},
  "timing_day": "",
- "history": [],
+ "history": [
+  {
+   "title": "Beach Fight Viral Video: महिला से बदतमीजी पर हुई भारी धुलाई!",
+   "cat": "crime",
+   "slot": "8:15 PM IST",
+   "ts": 1796220554037
+  }
+ ],
  "minutes_warn_day": "2026-12-02",
  "mix_viral": false
 }
