@@ -54,14 +54,17 @@
    "reminded": 0
   },
   "9:45 PM IST": {
-   "status": "rendering",
+   "status": "ready",
    "started_ms": 1796224556983,
    "h": 21,
    "m": 45,
    "kind": "fact",
    "cat": "science",
    "tries": 0,
-   "late_warned": true
+   "late_warned": true,
+   "pub_id": "6ebitn",
+   "ready_ms": 1796232278441,
+   "reminded": 0
   }
  },
  "reminders_today": 0,
@@ -69,6 +72,12 @@
  "timing": {},
  "timing_day": "",
  "history": [
+  {
+   "title": "खुदराम बोस की फाँसी: मुस्कुराते हुए चूमा था फंदा",
+   "cat": "general",
+   "slot": "9:45 PM IST",
+   "ts": 1796232278441
+  },
   {
    "title": "Beach Fight Viral Video: महिला से बदतमीजी पर हुई भारी धुलाई!",
    "cat": "crime",
