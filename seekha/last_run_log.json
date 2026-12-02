@@ -1,11 +1,11 @@
 {
- "ts": 1796193262957,
- "title": "🎬 Asli clip: https://x.com/hoffylol/status/2127190761301254248\n↪️ Bot ne pehle jo YouTube link bataya tha (https://www.",
- "mode": "SHORT",
- "status": "success",
- "elapsed": "7:00",
- "log_url": "https://d.uguu.se/rZaZrKitNqdd.txt",
- "log_file_id": "",
+ "ts": 1796196678244,
+ "title": "SERIES_MODE: janwar_kaand",
+ "mode": "LONG",
+ "status": "failed (22 minute se atki hui thi (⏳ स्क्रिप्ट पढ़ी जा रही है...))",
+ "elapsed": "22:28",
+ "log_url": "https://d.uguu.se/urHfXdCGyJGp.txt",
+ "log_file_id": "BQACAgUAAxkDAAIPZWsPyUFqgRxSzxepxzv3XM6-3Up5AAIdJgACRjWBVHXYt46I1McWPQQ",
  "vrep_file_id": "",
- "tail": "st_SHORT_thumbnail_16x9.jpg\nRUN: ffmpeg -y -v error -i thumb_base_short_ai.png -vf ass=thumb_short_ai.ass:fontsdir=fonts -q:v 2 /home/runner/work/VG-VideoTool/VG-VideoTool/output/Satisfying_Science_Store_Heist_SHORT_thumbnail_ai_short.jpg\nRUN: ffmpeg -y -v error -i thumb_base_16x9_ai.png -vf ass=thumb_16x9_ai.ass:fontsdir=fonts -q:v 2 /home/runner/work/VG-VideoTool/VG-VideoTool/output/Satisfying_Science_Store_Heist_SHORT_thumbnail_ai_16x9.jpg\n[06:32:38]    Upload Kit ready ✓  (Satisfying_Science_Store_Heist_SHORT_UPLOAD.txt)\nRUN: ffmpeg -y -v error -ss 11.01 -i /home/runner/work/VG-VideoTool/VG-VideoTool/temp/vc_20261202_062719/viral_raw.mp4 -frames:v 1 -q:v 2 /home/runner/work/VG-VideoTool/VG-VideoTool/temp/vc_20261202_062719/tc_0_0.jpg\nRUN: ffmpeg -y -v error -ss 27.52 -i /home/runner/work/VG-VideoTool/VG-VideoTool/temp/vc_20261202_062719/viral_raw.mp4 -frames:v 1 -q:v 2 /home/runner/work/VG-VideoTool/VG-VideoTool/temp/vc_20261202_062719/tc_0_1.jpg\nRUN: ffmpeg -y -v error -ss 44.03 -i /home/runner/work/VG-VideoTool/VG-VideoTool/temp/vc_20261202_062719/viral_raw.mp4 -frames:v 1 -q:v 2 /home/runner/work/VG-VideoTool/VG-VideoTool/temp/vc_20261202_062719/tc_0_2.jpg\nRUN: ffmpeg -y -v error -i social_base_cover.png -vf ass=social_cover.ass:fontsdir=fonts -q:v 2 /home/runner/work/VG-VideoTool/VG-VideoTool/output/Satisfying_Science_Store_Heist_SHORT_reel_cover.jpg\nRUN: ffmpeg -y -v error -i social_base_story.png -vf ass=social_story.ass:fontsdir=fonts -q:v 2 /home/runner/work/VG-VideoTool/VG-VideoTool/output/Satisfying_Science_Store_Heist_SHORT_ig_story.jpg\n[06:32:41]    (Google Drive nahi mila – video sirf output folder me hai)\n[06:32:41] \n✅ DONE (Hindi Countdown Viral Clip): /home/runner/work/VG-VideoTool/VG-VideoTool/output/Satisfying_Science_Store_Heist_SHORT.mp4 (322.0s)"
+ "tail": "=== 2026-12-02 07:08:46.183269 ===\n[07:08:46] style.txt nahi mili, default style use kar raha hoon.\n[07:08:46]    🏷 VideoTool version: v6.31  (folder: /home/runner/work/VG-VideoTool/VG-VideoTool)\n[07:08:46]    💻 hardware profile: 3 shots ek saath, Blender EEVEE x0.75, FreeVideo local: nahi\n[07:08:46] 1) Script: /home/runner/work/VG-VideoTool/VG-VideoTool/temp/cloud_jobs/script_cloud.txt\n[07:08:46] 🎬 SERIES START: Janwar Kaand — Part 1 (lakshya: 6 clips)\n[07:08:47]    🐦 X search: (shocking OR unbelievable OR insane OR \"close call\" OR \"neve (top, 30 din, 1500+ likes)\n[07:08:50]    🐦 X search: (shocking OR unbelievable OR insane OR \"close call\" OR \"neve (top, 30 din, 1500+ likes)\n[07:08:52]    🐦 X search: (shocking OR unbelievable OR insane OR \"close call\" OR \"neve (top, 30 din, 1500+ likes)\n[07:08:55]    🍪 youtube cookies: HAIN ✓\nRUN: ffmpeg -y -v error -i /home/runner/work/VG-VideoTool/VG-VideoTool/temp/series_janwar_kaand_20261202_070846/series_clips/clip_01.mp4 -t 55 -c copy /home/runner/work/VG-VideoTool/VG-VideoTool/temp/series_janwar_kaand_20261202_070846/series_clips/clip_01_55s.mp4\n[07:09:05]    🍪 youtube cookies: HAIN ✓\nRUN: ffmpeg -y -v error -i /home/runner/work/VG-VideoTool/VG-VideoTool/temp/series_janwar_kaand_20261202_070846/series_clips/clip_02.f137.mp4.part -c:v libx264 -preset veryfast -an /home/runner/work/VG-VideoTool/VG-VideoTool/temp/series_janwar_kaand_20261202_070846/series_clips/clip_02.mp4"
 }
