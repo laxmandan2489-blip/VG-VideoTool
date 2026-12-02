@@ -2,7 +2,9 @@
  "enabled": true,
  "date": "",
  "done_slots": [],
- "part_counts": {},
+ "part_counts": {
+  "crime": 1
+ },
  "viral_winner": "",
  "used_topic_ids": [
   "XtvtzFF7-Ac"
