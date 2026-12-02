@@ -1,8 +1,8 @@
 {
  "enabled": true,
- "viral": 10,
- "facts": 10,
- "longs": 3,
+ "viral": 5,
+ "facts": 5,
+ "longs": 2,
  "hour_ist": 23,
  "min_ist": 30,
  "last_date": "",
