@@ -4255,11 +4255,13 @@ async function triggerSingleAutoPilotSlot(env, chatId, slotObj, isManual = false
   const slotMode = String(slotObj.mode || "SHORT").toUpperCase() === "LONG" ? "LONG" : "SHORT";
   const isLongSlot = slotMode === "LONG";
   const usedIds = Array.isArray(ap.used_topic_ids) ? ap.used_topic_ids : [];
-  const trends = await scanCompetitorTrends(env, targetCat, usedIds, slotMode);
-  if (!trends || !trends.length) return false;
-  const breakout = trends.find(v => Number(v.mult || v.ratio || 0) >= 3.0);
-  const picked = breakout || trends[0];
-  const rawScript = await callGeminiTrendScript(env, picked, isLongSlot);
+  const scanRes = await scanCompetitorTrends(env, targetCat, usedIds, slotMode);
+  const trends = Array.isArray(scanRes) ? scanRes : ((scanRes && scanRes.items) || []);
+  if (!trends.length) return false;
+  const breakout = trends.find(v => Number(v.outlierMult || v.mult || v.ratio || 0) >= 3.0);
+  const picked = Object.assign({}, breakout || trends[0], { fmt: slotMode, catKey: targetCat });
+  const scriptRes = await callGeminiTrendScript(env, picked, false);
+  const rawScript = (typeof scriptRes === "string") ? scriptRes : ((scriptRes && scriptRes.text) || "");
   if (!rawScript) return false;
   const parsed = parseTrendGeminiOutput(rawScript);
   const finalScript = (parsed && parsed.script) ? parsed.script : rawScript;

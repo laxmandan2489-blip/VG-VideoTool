@@ -1,3 +1,8 @@
+v6.34: AUTO-PILOT FACT SLOT FIX (scanCompetitorTrends.items + callGeminiTrendScript.text + fmt)
+- cloudflare_worker.js (triggerSingleAutoPilotSlot): fixed pre-existing bug where scanCompetitorTrends()
+  returned {items: [...]} and callGeminiTrendScript() returned {text: "..."} causing Auto-Pilot fact slots
+  to return false immediately. Now unpacks .items, sets picked.fmt = LONG/SHORT, and unpacks .text.
+
 v6.33: 8 VIDEOS/DAY UNIFIED AUTO-PILOT (2 Long + 4 Fact Shorts + 2 Viral Clips) + DUAL 15-VIDEO SPRINT
 - cloudflare_worker.js:
   * Unified 8 daytime/evening IST slots inside /autopilot on (no /nightbatch needed):
