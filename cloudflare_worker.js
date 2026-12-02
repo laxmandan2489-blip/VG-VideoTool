@@ -13,7 +13,8 @@ const KEYBOARD = {
     [{ text: "📂 /republish" }, { text: "📜 /log" }, { text: "📊 /status" }],
     [{ text: "🎬 /vmode" }, { text: "🎨 /vfilter" }, { text: "🛑 /rok" }],
     [{ text: "🗂 /vplan" }, { text: "🌙 /nightbatch" }, { text: "📅 /schedule" }],
-    [{ text: "🖥️ /comfy" }, { text: "🩺 /jaanch" }, { text: "📖 /guide" }],
+    [{ text: "🏁 /sprint" }, { text: "🖥️ /comfy" }, { text: "🩺 /jaanch" }],
+    [{ text: "📖 /guide" }, { text: "▶️ Aaj shuru karo (5 Prompt)" }],
     [{ text: "▶️ Aaj shuru karo (5 Prompt)" }, { text: "🎬 Long Prompt" }],
   ],
   resize_keyboard: true,
@@ -25,6 +26,7 @@ const BOT_COMMANDS = [
   { command: "viralclips", description: "🎬 Auto Hindi Countdown Viral Clips (Animals/Chor/Science/News)" },
   { command: "vplan", description: "🗂 Visual Planner: har line ka visual khud chuno (1-15 scripts)" },
   { command: "series", description: "📺 5-6 Min Long Series Parts (Chori/Police/Karma/Shocking/Janwar)" },
+  { command: "sprint", description: "🏁 15-Video Category Sprint + Auto Views/Subs Status" },
   { command: "planner", description: "📈 Auto-Pilot Winner Category & Views Tracker" },
   { command: "republish", description: "📂 Last 10 videos (Cover+Story) 1-tap Re-Upload" },
   { command: "autopilot", description: "🤖 Auto-Pilot 3/din (on / off / status)" },
@@ -56,7 +58,7 @@ const SERIES_CATALOG = {
 const SHORTS_PROMPT = `MERA TOPIC (1 se 5 topic likho, ya "AUTO" rehne do to 5 alag-alag viral trending topics khud chuno):
 <<< AUTO >>>
 
-You are India's #1 viral Hindi YouTube Shorts Director & Scriptwriter for "The Viral Gyaan" (science, army/defence, news, business, history, tech, crime/mystery, sports, influencers).
+You are India's #1 Hindi Fact Shorts Director & Scriptwriter in STRICT NITISH RAJPUT documentary style (calm, authoritative, fact-backed, logical cause-and-effect, verified dates/numbers, zero clickbait) for "The Viral Gyaan". TOPIC RULE: Pick EITHER a genuine trending event from the LAST 15-20 DAYS in that category OR a very old, rare, unheard genuine fact that most people do NOT know.
 My automated VideoTool reads EVERY line, applies the EXACT category editing style you choose via MODE:, triggers real pro editing effects from your [tags], renders 30fps AI explainers & realistic AI scenes, and picks visuals STRICTLY from your "||" hints (verified by AI Vision Judge + CLIP!).
 Write 5 complete, high-retention Hindi Shorts scripts separated by a line with only ==== (each video MUST feel unique and matched to its category!).
 
@@ -103,7 +105,7 @@ TITLE: <Script 2> | <hook>
 const LONG_PROMPT = `MERA TOPIC (Long News + Fact Documentary Video):
 <<< yahan apna topic ya breaking news + fact likho >>>
 
-You are India's #1 Hindi Long-Form Documentary Director & Scriptwriter (Dhruv Rathee / Nitish Rajput / MagnatesMedia style) for "The Viral Gyaan".
+You are India's #1 Hindi Long-Form Documentary Director & Scriptwriter in STRICT NITISH RAJPUT style (calm, authoritative, verified numbers/dates/proof, logical storytelling, zero clickbait) for "The Viral Gyaan". TOPIC RULE: Pick EITHER a genuine major event from the LAST 15-20 DAYS OR a very old, rare, unheard genuine fact that most people do NOT know.
 My automated VideoTool renders 16:9 documentary videos with calm 5-second pacing, category-matched colour grading, dynamic 30fps AI explainers, glowing satellite route maps, realistic broadsheet news proof cards, and pinpoint country/person-anchored visuals from your "||" hints.
 
 STRUCTURE (STRICTLY 5-6 min, 42-55 lines, ~750-880 Hindi words, 10-16 words per line):
@@ -266,6 +268,11 @@ export default {
     // v3.93 AUTO-PUBLISH: cloud_run.py registers finished video metadata & sends 1-tap Publish Approval Card
     if (update && update._vg_register_publish && env.TG_TOKEN && update.auth === env.TG_TOKEN.slice(0, 16)) {
       await registerPublishCard(env, update);
+      return new Response("ok", { status: 200 });
+    }
+    // v6.32 CATEGORY SPRINT: yt_publish.py reports each uploaded YouTube video ID + category
+    if (update && update._vg_yt_published && env.TG_TOKEN && update.auth === env.TG_TOKEN.slice(0, 16)) {
+      await sprintRecordPublished(env, update);
       return new Response("ok", { status: 200 });
     }
     // v6.7 VISUAL PLANNER: GitHub par tool ki poori khoj ke nateeje (har script alag file)
@@ -569,6 +576,23 @@ export default {
       return new Response("ok", { status: 200 });
     }
 
+    // v6.32: /sprint -> 15-Video Category Sprint status + manual view check / switch
+    if (tl === "/sprint" || tl.startsWith("/sprint ") || text.includes("/sprint")) {
+      const arg = text.replace(/^.*?\/sprint\s*/i, "").trim().toLowerCase();
+      if (arg === "check" || arg === "sync") {
+        const rep = await sprintCheckViewsAndSwitch(env, true);
+        await tgReply(env.TG_TOKEN, chatId, rep, false);
+        return new Response("ok", { status: 200 });
+      }
+      if (arg === "next") {
+        const rep = await sprintForceNext(env);
+        await tgReply(env.TG_TOKEN, chatId, rep, false);
+        return new Response("ok", { status: 200 });
+      }
+      const stTxt = await sprintStatusText(env);
+      await tgReply(env.TG_TOKEN, chatId, stTxt, false);
+      return new Response("ok", { status: 200 });
+    }
     // v6.27: /fb on | /fb off -> Facebook auto-post chalu/band
     if (tl === "/fb" || tl.startsWith("/fb ")) {
       const arg = tl.replace("/fb", "").trim();
@@ -679,6 +703,7 @@ export default {
     // v6.3: ek ke baad ek (pehle sab saath chalte the -> queue check me race, 2 render ek saath)
     const p = (async () => {
       try { await finishPendingIgReels(env); } catch (e) {}   // v6.27: atki IG Reels apne aap publish
+      try { await sprintCheckViewsAndSwitch(env, false); } catch (e) {}   // v6.32: 15-video category sprint views/subs check
       try { await drainRenderQueue(env); } catch (e) {}
       try { await runScheduledPublishes(env); } catch (e) {}
       try { await runAutoPilotV2(env); } catch (e) {}
@@ -2425,6 +2450,30 @@ async function registerPublishCard(env, payload) {
   };
   await writeGhJson(env, PUB_PATH, store, cur.sha, `register publish ${id}`);
 
+  // v6.32: Strict 80+ Visual Score & Clean QC Gate -> Fixed Daytime Auto-Schedule (NEVER midnight/2AM)
+  const vscore = (payload.vscore !== undefined && payload.vscore !== null) ? Number(payload.vscore) : null;
+  const qcOk = payload.qc_ok !== false;
+  const qcProbs = Array.isArray(payload.qc_problems) ? payload.qc_problems : [];
+  store[id].vscore = vscore;
+  store[id].qc_ok = qcOk;
+  const gatePass = qcOk && (vscore === null ? true : vscore >= 80);
+  if (!gatePass) {
+    const why = !qcOk ? `QC Fail (${qcProbs.slice(0, 2).join(", ") || "blank/text defect"})` : `Score ${vscore}/100 (< 80)`;
+    await handleLowScoreRejectAndRetry(env, chatId, store[id], why);
+    return;
+  }
+  // Pass (>= 80 & QC clean): reset daily fail streak and auto-schedule into next fixed daytime IST slot
+  try { await resetDailyQcFails(env); } catch (e) {}
+  if (vscore !== null && vscore >= 80 && qcOk) {
+    try {
+      await scheduleVideoAuto(env, chatId, null, id);
+      await tgReply(env.TG_TOKEN, chatId, `🏆 Quality Gate PASS (${vscore}/100 • QC Clean ✓)!
+📅 Agle fixed daytime IST slot par Auto-Schedule kar diya gaya (YouTube 25m Auto-PUBLIC + Instagram).`, false);
+      return;
+    } catch (e) {
+      console.log("v6.32 auto-schedule err:", e);
+    }
+  }
   if (await ap2AttachVideo(env, chatId, id, store[id])) return;   // v6.3: Auto-Pilot slot ki video -> approval card
   const isLong = mode === "LONG";
   const kb = buildPublishKeyboard(id, isLong);
@@ -5627,5 +5676,203 @@ async function handleNightBatchCallback(env, cq) {
     if (!er.ok) await tgApi(env, "sendMessage", editPayload);
   } else {
     await tgApi(env, "sendMessage", editPayload);
+  }
+}
+
+
+// =========================================================================
+// v6.32: 15-VIDEO CATEGORY SPRINT BRAIN + 80+ QC CIRCUIT BREAKER
+// =========================================================================
+const SPRINT_PATH = "/contents/seekha/category_sprint.json";
+const QC_RETRY_PATH = "/contents/seekha/qc_retry_state.json";
+const SPRINT_ORDER = ["science", "history", "business", "technology", "mystery", "army", "crime", "sports", "news"];
+const SPRINT_TARGET = 15;
+
+function sprintDefault() {
+  return {
+    active_idx: 0,
+    active_cat: SPRINT_ORDER[0],
+    target: SPRINT_TARGET,
+    videos: [],
+    history: [],
+    last_subs: 0,
+    last_check_day: "",
+  };
+}
+
+async function sprintRead(env) {
+  const cur = await readGhJson(env, SPRINT_PATH, sprintDefault());
+  const d = Object.assign(sprintDefault(), cur.data || {});
+  if (!Array.isArray(d.videos)) d.videos = [];
+  if (!Array.isArray(d.history)) d.history = [];
+  return { data: d, sha: cur.sha };
+}
+
+async function sprintRecordPublished(env, payload) {
+  try {
+    const vid = String(payload.yt_video_id || "").trim();
+    if (!vid) return;
+    const { data, sha } = await sprintRead(env);
+    if (data.videos.some(x => x && x.vid === vid)) return;
+    const cat = String(payload.category || data.active_cat || "science").toLowerCase();
+    data.videos.push({
+      vid,
+      cat,
+      title: String(payload.title || "").slice(0, 90),
+      mode: String(payload.mode || "SHORT").toUpperCase(),
+      ts: Date.now(),
+      views: 0,
+    });
+    data.videos = data.videos.slice(-200);
+    await writeGhJson(env, SPRINT_PATH, data, sha, `v6.32 sprint record ${vid}`);
+  } catch (e) {
+    console.log("sprintRecordPublished err:", e);
+  }
+}
+
+async function sprintStatusText(env) {
+  const { data } = await sprintRead(env);
+  const act = data.active_cat || SPRINT_ORDER[0];
+  const actVids = data.videos.filter(x => x && x.cat === act);
+  const avg = actVids.length ? Math.round(actVids.reduce((a, b) => a + Number(b.views || 0), 0) / actVids.length) : 0;
+  return (
+    `🏁 Category Sprint Status (v6.32)
+
+` +
+    `🎯 Active Category: ${act.toUpperCase()} (${actVids.length}/${data.target || SPRINT_TARGET} videos)
+` +
+    `👀 Avg Views (tracked): ${avg}
+` +
+    `👥 Last Channel Subs: ${data.last_subs || 0}
+` +
+    `🔄 Rotation: ${SPRINT_ORDER.join(" → ")}
+
+` +
+    `Commands: /sprint check (views sync) • /sprint next (agli category)`
+  );
+}
+
+async function sprintForceNext(env) {
+  const { data, sha } = await sprintRead(env);
+  const prev = data.active_cat;
+  data.active_idx = (Number(data.active_idx || 0) + 1) % SPRINT_ORDER.length;
+  data.active_cat = SPRINT_ORDER[data.active_idx];
+  await writeGhJson(env, SPRINT_PATH, data, sha, `v6.32 sprint switch ${prev} -> ${data.active_cat}`);
+  return `🔄 Category Sprint switched: ${prev.toUpperCase()} → ${data.active_cat.toUpperCase()} (target: ${data.target || SPRINT_TARGET} videos)`;
+}
+
+async function sprintCheckViewsAndSwitch(env, force = false) {
+  try {
+    if (!env.YOUTUBE_KEY) return "⚠️ YOUTUBE_KEY set nahi hai.";
+    const istDay = new Date(Date.now() + IST_OFFSET_MS).toISOString().slice(0, 10);
+    const { data, sha } = await sprintRead(env);
+    if (!force && data.last_check_day === istDay) return "";
+    const act = data.active_cat || SPRINT_ORDER[0];
+    const actVids = data.videos.filter(x => x && x.cat === act);
+    if (!actVids.length) {
+      if (force) return `🏁 ${act.toUpperCase()} Sprint: abhi 0 published videos tracked hain (jaise hi YouTube upload honge, auto-track shuru hoga).`;
+      return "";
+    }
+    const ids = actVids.slice(-45).map(x => x.vid).filter(Boolean);
+    const vr = await fetch(`https://www.googleapis.com/youtube/v3/videos?part=statistics&id=${encodeURIComponent(ids.join(","))}&key=${encodeURIComponent(env.YOUTUBE_KEY)}`);
+    if (vr.ok) {
+      const vj = await vr.json();
+      const vmap = {};
+      for (const it of (vj.items || [])) vmap[it.id] = Number((it.statistics && it.statistics.viewCount) || 0);
+      for (const v of data.videos) {
+        if (v && vmap[v.vid] !== undefined) v.views = vmap[v.vid];
+      }
+    }
+    let curSubs = data.last_subs || 0;
+    const chId = (env.YT_CHANNEL_ID || "").trim();
+    if (chId) {
+      try {
+        const cr = await fetch(`https://www.googleapis.com/youtube/v3/channels?part=statistics&id=${encodeURIComponent(chId)}&key=${encodeURIComponent(env.YOUTUBE_KEY)}`);
+        if (cr.ok) {
+          const cj = await cr.json();
+          const c0 = (cj.items || [])[0];
+          if (c0 && c0.statistics && c0.statistics.subscriberCount) curSubs = Number(c0.statistics.subscriberCount);
+        }
+      } catch (e) {}
+    }
+    const subDelta = curSubs - Number(data.last_subs || 0);
+    const updatedAct = data.videos.filter(x => x && x.cat === act);
+    const avgViews = Math.round(updatedAct.reduce((a, b) => a + Number(b.views || 0), 0) / Math.max(1, updatedAct.length));
+    const prevAvgs = data.history.map(h => Number(h.avg_views || 0)).filter(x => x > 0);
+    const baseline = prevAvgs.length ? Math.round(prevAvgs.reduce((a, b) => a + b, 0) / prevAvgs.length) : 1200;
+    let msg = `📊 Sprint Auto-Report (${act.toUpperCase()})
+🎬 Videos: ${updatedAct.length}/${data.target || SPRINT_TARGET}
+👀 Avg Views: ${avgViews} (Baseline: ${baseline})
+👥 Subs: ${curSubs} (${subDelta >= 0 ? "+" : ""}${subDelta})`;
+    const targetN = Number(data.target || SPRINT_TARGET);
+    if (updatedAct.length >= targetN) {
+      const win = avgViews >= Math.max(1200, Math.round(baseline * 1.15));
+      data.history.push({ cat: act, count: updatedAct.length, avg_views: avgViews, sub_delta: subDelta, decision: win ? "continue" : "switch", day: istDay });
+      if (win) {
+        data.target = targetN + 15;
+        msg += `
+
+✅ Decision: ${act.toUpperCase()} achha perform kar rahi hai — agle 15 videos bhi ${act.toUpperCase()} ke hi chalenge!`;
+      } else {
+        data.active_idx = (Number(data.active_idx || 0) + 1) % SPRINT_ORDER.length;
+        data.active_cat = SPRINT_ORDER[data.active_idx];
+        data.target = SPRINT_TARGET;
+        msg += `
+
+🔄 Decision: Views baseline se kam hain — ab ${data.active_cat.toUpperCase()} (15 videos) par switch kar raha hoon!`;
+      }
+    }
+    data.last_subs = curSubs;
+    data.last_check_day = istDay;
+    await writeGhJson(env, SPRINT_PATH, data, sha, `v6.32 sprint views sync ${istDay}`);
+    const chatId = String(env.ALLOWED_CHAT_ID || env.TG_CHAT_ID || "").trim();
+    if (chatId && !force) await tgReply(env.TG_TOKEN, chatId, msg, false);
+    return msg;
+  } catch (e) {
+    return `⚠️ Sprint sync error: ${String(e).slice(0, 80)}`;
+  }
+}
+
+async function resetDailyQcFails(env) {
+  const istDay = new Date(Date.now() + IST_OFFSET_MS).toISOString().slice(0, 10);
+  const cur = await readGhJson(env, QC_RETRY_PATH, { day: istDay, fails: 0 });
+  if ((cur.data && cur.data.fails) > 0) {
+    await writeGhJson(env, QC_RETRY_PATH, { day: istDay, fails: 0 }, cur.sha, "v6.32 reset qc fail streak");
+  }
+}
+
+async function handleLowScoreRejectAndRetry(env, chatId, item, why) {
+  const istDay = new Date(Date.now() + IST_OFFSET_MS).toISOString().slice(0, 10);
+  const cur = await readGhJson(env, QC_RETRY_PATH, { day: istDay, fails: 0 });
+  const prev = (cur.data && cur.data.day === istDay) ? cur.data : { day: istDay, fails: 0 };
+  const fails = Number(prev.fails || 0) + 1;
+  await writeGhJson(env, QC_RETRY_PATH, { day: istDay, fails }, cur.sha, `v6.32 qc reject #${fails}`);
+  const sp = (await sprintRead(env)).data;
+  const actCat = sp.active_cat || item.category || "science";
+  if (fails >= 3) {
+    await tgReply(
+      env.TG_TOKEN,
+      chatId,
+      `🛑 Quality Gate Blocked (${why})
+🎬 ${String(item.title || "").slice(0, 65)}
+
+⚠️ Lagatar ${fails} videos 80+ / QC pass nahi hui — API quota bachane ke liye aaj ruk gaya hoon. Kal quota reset hone par naye topics par dobara try karunga.`,
+      false
+    );
+    return;
+  }
+  await tgReply(
+    env.TG_TOKEN,
+    chatId,
+    `🚫 Publish Roka Gaya (${why})
+🎬 ${String(item.title || "").slice(0, 65)}
+
+🔄 Same script par retry nahi — ${actCat.toUpperCase()} me ek NAYA topic utha kar agla video bana raha hoon (Attempt ${fails}/3)...`,
+    false
+  );
+  try {
+    await runTrendsForCategory(env, chatId, actCat, true, null, item.mode === "LONG" ? "LONG" : "SHORT");
+  } catch (e) {
+    console.log("v6.32 retry dispatch err:", e);
   }
 }

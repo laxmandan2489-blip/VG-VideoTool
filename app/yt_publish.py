@@ -421,6 +421,24 @@ def main():
             yt_link = f"https://youtu.be/{vid_id}"
             studio_link = f"https://studio.youtube.com/video/{vid_id}/edit"
             print("Uploaded successfully:", yt_link)
+            # v6.32: Report published yt_video_id + category to Worker for 15-Video Category Sprint auto-views tracking
+            try:
+                if tg_token and vid_id:
+                    _wurl = os.environ.get("VG_WORKER_URL", "https://vg-bots.laxmandan2489.workers.dev").rstrip("/") + "/yt-published"
+                    requests.post(
+                        _wurl,
+                        json={
+                            "_vg_yt_published": True,
+                            "auth": tg_token[:16],
+                            "yt_video_id": vid_id,
+                            "category": category,
+                            "title": meta["snippet"]["title"],
+                            "mode": mode,
+                        },
+                        timeout=15,
+                    )
+            except Exception as _spe:
+                print(f"⚠️ v6.32 sprint report skip: {str(_spe)[:80]}")
 
             # v4.08: Auto-upload custom Shorts (1080x1920) / Long (16:9) thumbnail if Cover is attached
             thumb_note = ""

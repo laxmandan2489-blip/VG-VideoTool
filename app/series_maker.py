@@ -42,12 +42,83 @@ SERIES_CATALOG = {
         "reddit_cat": "viral",
     },
     "janwar_kaand": {
-        "name": "Janwar Kaand",
-        "x_queries": ["clever animal caught on camera", "monkey stealing viral", "elephant rescue viral"],
-        "yt_queries": ["smart animal caught on camera", "funny animal stealing viral"],
+        "name": "Wildlife & Rescue Kaand",
+        "x_queries": ["wildlife hunting caught on camera", "dog saves child OR stops thief cctv", "wild animal attack rescue caught on camera"],
+        "yt_queries": ["wildlife hunting caught on camera shorts", "dog stops thief cctv rescue shorts"],
         "reddit_cat": "animals",
     },
+    "science_kaand": {
+        "name": "Science Kaand",
+        "x_queries": ["science experiment caught on camera", "engineering machine physics viral", "rare natural phenomenon caught on camera"],
+        "yt_queries": ["amazing science experiment caught on camera shorts", "rare physics phenomenon real footage shorts"],
+        "reddit_cat": "science",
+    },
+    "history_kaand": {
+        "name": "History Kaand",
+        "x_queries": ["rare historical footage restored", "unseen vintage archive footage", "historic moment caught on camera"],
+        "yt_queries": ["rare historical footage caught on camera shorts", "unseen vintage film archive shorts"],
+        "reddit_cat": "history",
+    },
 }
+
+BANNED_VIRAL_RE = re.compile(
+    r"(cute\s*(dog|cat|puppy|kitten|pet|animal|moment)|funny\s*(dog|cat|animal|pet|fail|meme)|"
+    r"adorable|wholesome\s*pet|laughing|try\s*not\s*to\s*laugh|comedy\s*skit|prank|"
+    r"did\s*you\s*know|top\s*10|top\s*5|amazing\s*facts|facts?\s*about|unknown\s*facts|"
+    r"explained\s*in\s*hindi|fact\s*video|shorts\s*facts|mind\s*blowing\s*facts)",
+    re.I,
+)
+
+
+def _is_banned_clip_text(txt, strict=True):
+    return bool(strict and BANNED_VIRAL_RE.search(txt or ""))
+
+
+def _yt_short_clip_download(query, out_mp4, used, strict=True, max_dur=115, timeout_s=90):
+    """v6.32: Fast, hang-proof YouTube short-clip fetcher (<=115s only, no 1-hour .part downloads)."""
+    import sys as _sys
+    import cookie_jar
+    out_mp4 = Path(out_mp4)
+    out_mp4.parent.mkdir(parents=True, exist_ok=True)
+    ck = list(cookie_jar.args("youtube") or [])
+    log(f"   🔎 Series YT short search: {query[:55]} (max {max_dur}s)")
+    try:
+        r = subprocess.run(
+            [_sys.executable, "-m", "yt_dlp", "--no-warnings", "--flat-playlist", "-J"] + ck + [f"ytsearch6:{query}"],
+            capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=35, stdin=subprocess.DEVNULL,
+        )
+        entries = (json.loads(r.stdout or "{}").get("entries") or []) if r.returncode == 0 else []
+    except Exception as e:
+        log(f"   ⚠️ Series YT search skip ({query[:35]}): {str(e)[:80]}", show=True)
+        return None
+    for e in entries:
+        vid = str(e.get("id") or "").strip()
+        title = str(e.get("title") or "").strip()
+        dur = float(e.get("duration") or 0)
+        url = f"https://www.youtube.com/watch?v={vid}" if vid else ""
+        if not vid or url in used:
+            continue
+        if dur and (dur < 8 or dur > max_dur):
+            continue
+        if _is_banned_clip_text(title, strict=strict):
+            log(f"   🚫 Series YT skip (cute/fact filter): {title[:55]}", show=True)
+            continue
+        try:
+            if out_mp4.exists():
+                out_mp4.unlink()
+            dr = subprocess.run(
+                [_sys.executable, "-m", "yt_dlp", "--no-warnings", "--no-playlist", "--no-part",
+                 "-f", "best[ext=mp4][height<=1080]/best[height<=1080]/best",
+                 "--max-filesize", "45M", "--download-sections", "*0-55",
+                 "--merge-output-format", "mp4", "-o", str(out_mp4)] + ck + [url],
+                capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=timeout_s, stdin=subprocess.DEVNULL,
+            )
+            if dr.returncode == 0 and out_mp4.exists() and out_mp4.stat().st_size > 20000:
+                return {"url": url, "title": title, "uploader": str(e.get("uploader") or e.get("channel") or "youtube_creator")}
+        except Exception as de:
+            log(f"   ⚠️ Series YT download timeout/fail ({vid}): {str(de)[:80]}", show=True)
+            out_mp4.unlink(missing_ok=True)
+    return None
 
 STATE_PATH = TOOL / "seekha" / "series_state.json"
 
@@ -88,7 +159,7 @@ def _used_ids(state, series_key):
     return used
 
 
-def collect_series_clips(series_key, target_count, work, keys, state):
+def collect_series_clips(series_key, target_count, work, keys, state, style=None):
     """Collect 6-8 clean quality-passed clips using viral_clip_maker (X -> YouTube CC -> Reddit backup)."""
     import viral_clip_maker as vcm
     cfg = SERIES_CATALOG.get(series_key) or SERIES_CATALOG["chori_kaand"]
@@ -98,16 +169,22 @@ def collect_series_clips(series_key, target_count, work, keys, state):
     collected = []
     reasons = []
 
-    # 1) Gather X candidates (1 search per query, deduped)
+    _strict = yes((style or {}).get("viral_strict_filter", "haan"))
+    # 1) Gather X candidates (v6.32 FIX: pass "q=" prefix + read "tid" key + strict cute/fact filter)
     x_pool = []
     for q in cfg["x_queries"]:
         try:
-            cands = vcm._x_candidates(q, days=30, min_faves=1500)
+            _xq = q if str(q).lower().startswith("q=") else f"q={q}"
+            cands = vcm._x_candidates(_xq, days=30, min_faves=1500)
             for c in cands or []:
-                cid = str(c.get("id") or c.get("url") or "")
-                if cid and cid not in used and all(x.get("id") != cid for x in x_pool):
+                cid = str(c.get("tid") or c.get("id") or c.get("url") or "")
+                txt = str(c.get("text") or c.get("title") or "")
+                if _is_banned_clip_text(txt, strict=_strict):
+                    continue
+                if cid and cid not in used and all(str(x.get("tid") or x.get("id") or "") != cid for x in x_pool):
                     x_pool.append(c)
         except Exception as e:
+            log(f"   ⚠️ Series X search skip ({q[:35]}): {str(e)[:80]}", show=True)
             reasons.append(f"X search ({q}): {str(e)[:60]}")
         if len(x_pool) >= target_count + 4:
             break
@@ -116,7 +193,7 @@ def collect_series_clips(series_key, target_count, work, keys, state):
     for c in x_pool:
         if len(collected) >= target_count:
             break
-        cid = str(c.get("id") or c.get("url") or "")
+        cid = str(c.get("tid") or c.get("id") or c.get("url") or "")
         out_mp4 = clips_dir / f"clip_{len(collected)+1:02d}.mp4"
         try:
             ok_url = vcm._x_download([c], out_mp4)
@@ -139,30 +216,32 @@ def collect_series_clips(series_key, target_count, work, keys, state):
         except Exception as e:
             reasons.append(f"X download fail: {str(e)[:60]}")
 
-    # 2) Fill remaining from YouTube CC via viral_clip_maker._download_viral_clip
+    # 2) Fill remaining from YouTube short clips (v6.32: <=115s + strict 90s timeout — zero 22-min .part hangs!)
     for yq in cfg["yt_queries"]:
         if len(collected) >= target_count:
             break
         out_mp4 = clips_dir / f"clip_{len(collected)+1:02d}.mp4"
         try:
-            res = vcm._download_viral_clip(f"ytsearch1:{yq}", out_mp4, keys=keys, fallback_query=yq, reddit_backup=False)
-            if res and out_mp4.exists():
+            meta_yt = _yt_short_clip_download(yq, out_mp4, used, strict=_strict)
+            if meta_yt and out_mp4.exists():
                 q_ok, q_why = vcm._quality(out_mp4)
-                src_url = getattr(vcm, "LAST_DL", {}).get("url") or f"ytsearch:{yq}"
+                src_url = meta_yt["url"]
                 if q_ok and src_url not in used:
                     used.add(src_url)
                     collected.append({
                         "id": src_url,
                         "path": out_mp4,
                         "url": src_url,
-                        "creator": "@" + str(getattr(vcm, "LAST_DL", {}).get("uploader") or "youtube_creator").replace(" ", ""),
-                        "title_hint": yq,
+                        "creator": "@" + str(meta_yt.get("uploader") or "youtube_creator").replace(" ", ""),
+                        "title_hint": meta_yt.get("title") or yq,
                         "source": "YouTube",
                     })
+                    log(f"   ✅ Series YT clip #{len(collected)}: {(meta_yt.get('title') or yq)[:55]}", show=True)
                 else:
                     reasons.append(f"YT reject: {q_why}")
                     out_mp4.unlink(missing_ok=True)
         except Exception as e:
+            log(f"   ⚠️ Series YT fail ({yq[:35]}): {str(e)[:80]}", show=True)
             reasons.append(f"YT fail: {str(e)[:60]}")
 
     # 3) Reddit backup if still short of target
@@ -293,7 +372,7 @@ def run_series_pipeline(series_key, style, keys, work):
     target = max(5, min(8, target))
     log(f"🎬 SERIES START: {cfg['name']} — Part {part_num} (lakshya: {target} clips)")
 
-    clips, reasons = collect_series_clips(skey, target, work, keys, state)
+    clips, reasons = collect_series_clips(skey, target, work, keys, state, style=style)
     log(f"   ⏱ Clip khoj time: {time.time() - t_start:.1f}s | Mili: {len(clips)} saaf clips")
     if len(clips) < 5:
         wajah = "; ".join(reasons[:4]) or "kam quality / cookies missing"

@@ -1,3 +1,18 @@
+v6.32: 80+ QUALITY GATE + 15-VIDEO CATEGORY SPRINT + STRICT VIRAL/NITISH RAJPUT LOCK
+- series_maker.py: X search "q=" + "tid" fix, YouTube 22-min .part hang fix (<=115s short clips + 90s timeout),
+  Wildlife Hunting/Rescue/Attack + Science + History series, cute/funny & already-made fact video block.
+- viral_clip_maker.py: X_QUERIES updated (wildlife hunting/rescue/attack, science, history, crime; -cute -funny),
+  strict cute/funny & already-made fact/explainer video reject (style.txt: viral_strict_filter = haan).
+- final_qc.py: text-card overload (>2 Short / >4 Long) & blank scene check added to QC gate.
+- cloud_run.py: Visual Script score (0-100) + _QC.json problems forwarded to Worker register-publish.
+- yt_publish.py: auto-reports published yt_video_id + category to Worker /yt-published for 15-video Sprint tracking.
+- cloudflare_worker.js:
+  * Fact (Short + Long) strictly Nitish Rajput style + Fresh (15-20d) OR Rare/Unheard genuine fact rule.
+  * 80+ Score & Clean QC Gate -> Fixed Daytime IST Auto-Schedule (never midnight/2AM); <80 or QC fail blocks publish
+    and auto-retries a NEW topic (max 3/day quota-safe circuit breaker).
+  * 15-Video Category Sprint (/sprint): Science -> History -> Business -> Tech -> Mystery -> Army -> Crime -> Sports -> News
+    with daily YouTube API auto-views & subscriber check + auto continue/switch + Telegram report.
+
 v6.31: ASLI SUBJECT PEHLE (Real Video -> Real Subject Photo -> AI)  [v6.30 ke saare fix bhi isme]
 - web_sources.py: naye free real-subject photo fetchers – wikipedia_images(), wikimedia_subject_images(),
   pinterest_public_images() (direct i.pinimg.com, bina DDG bot-block) aur real_subject_images().

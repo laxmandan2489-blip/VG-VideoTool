@@ -155,13 +155,20 @@ def _reddit_backup(out_mp4, category):
 
 
 X_QUERIES = {
-    "animals": '(animal OR dog OR cat OR wildlife OR elephant OR monkey)',
-    "crime": '("caught on camera" OR thief OR robbery OR karma OR police)',
-    "science": '("how it works" OR engineering OR satisfying OR invention OR machine)',
-    "news": '(shocking OR unbelievable OR insane OR "close call" OR "never seen")',
-    "history": '(rare OR "old footage" OR historic OR vintage)',
-    "desi": '(india OR desi OR jugaad OR mumbai OR delhi)',
+    "animals": '(wildlife hunting OR lion OR tiger OR leopard OR "dog saves" OR "stops thief" OR "animal rescue" OR "animal attack") -cute -funny -puppy -kitten',
+    "crime": '("caught on camera" OR thief OR robbery OR karma OR police) -prank -skit',
+    "science": '("science experiment" OR engineering OR physics OR invention OR machine OR space) -meme',
+    "news": '(shocking OR unbelievable OR insane OR "close call" OR "never seen") -funny -meme',
+    "history": '("rare footage" OR "old footage" OR historic OR vintage OR archive)',
+    "desi": '(india OR desi OR jugaad OR mumbai OR delhi) -meme -comedy',
 }
+VCM_BANNED_RE = re.compile(
+    r"(cute\s*(dog|cat|puppy|kitten|pet|animal|moment)|funny\s*(dog|cat|animal|pet|fail|meme)|"
+    r"adorable|wholesome\s*pet|laughing|try\s*not\s*to\s*laugh|comedy\s*skit|prank|"
+    r"did\s*you\s*know|top\s*10|top\s*5|amazing\s*facts|facts?\s*about|unknown\s*facts|"
+    r"explained\s*in\s*hindi|fact\s*video|shorts\s*facts|mind\s*blowing\s*facts)",
+    re.I,
+)
 X_USED = None
 
 
@@ -230,7 +237,10 @@ def _x_candidates(spec, days=30, min_faves=2000):
         au = au.get("name") if isinstance(au, dict) else str(au)
         likes = int(md.get("favorite_count") or 0)
         views = int(md.get("view_count") or md.get("views") or 0) or likes * 25
-        cands.append({"murl": murl, "tid": tid, "text": str(md.get("content") or "")[:200],
+        _txt = str(md.get("content") or "")[:200]
+        if VCM_BANNED_RE.search(_txt):
+            continue                                   # v6.32: block cute/funny pet & already-made fact videos
+        cands.append({"murl": murl, "tid": tid, "text": _txt,
                       "author": str(au or ""), "likes": likes, "views": views})
     if not cands:
         err = (r.stderr or "")[-160:].replace("\n", " ")
@@ -504,7 +514,7 @@ def _vision_script_from_clip(frames, title_hint, category_hint, keys):
         f"   - 'red_arrow': bold red hand-drawn arrow pointing at the surprise\n"
         f"   - 'suspect_box': red CCTV corner tracking box with short uppercase English label (e.g. 'SUSPECT', 'CAUGHT!', 'LOOK HERE')\n"
         f"   - 'comic_pop': sudden comic impact word (e.g. 'SHOCKING!', 'OOPS!', 'WAIT!', 'TWIST!')\n"
-        f"6. Inspect the frames for baked-in text/emojis/watermarks near top or bottom edges and set `has_baked_text_or_emojis` to true or false.\n"
+        f"6. Inspect the frames for baked-in text/emojis/watermarks OR if this clip is ALREADY a narrated/captioned fact/explainer video (not raw footage) and set `has_baked_text_or_emojis` to true if so.\n"
         f'Return ONLY valid JSON: {{"title": "<4-5 word punchy Hindi/English hook>", "location": "<SHORT UPPERCASE LOCATION e.g. FLORIDA, USA or CAUGHT ON CCTV>", "date_label": "<SHORT YEAR/DATE e.g. 2026 or VIRAL CLIP>", "has_baked_text_or_emojis": false, "lines": ["line 1...", ...], "callouts": [{{"time_pct": 0.32, "type": "target_circle", "label": "LOOK HERE", "pos": "center"}}, {{"time_pct": 0.65, "type": "comic_pop", "label": "TWIST!", "pos": "right"}}]}}'
     )
     why = []                                           # v6.3.3: har fail ki wajah log me

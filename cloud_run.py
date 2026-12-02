@@ -822,6 +822,25 @@ def main():
                 tg_send_text(tg_token, tg_chat, f"📋 Viral IG/FB Caption (1-Tap Copy):\n\n{_ig_cap}")
             _tg_vid_fid = str(globals().get("_LAST_TG_VIDEO_FILE_ID") or "").strip()
             if (dl_link or _tg_vid_fid) and tg_token:
+                # v6.32: Read real Visual Score (0-100) + Final QC cleanliness for 80+ Auto-Publish Gate
+                _vscore = None
+                _qc_ok = True
+                _qc_probs = []
+                try:
+                    _vp_base = Path(str(vid_path)) if "vid_path" in locals() and vid_path else None
+                    if _vp_base:
+                        _vs_md = _vp_base.with_name(_vp_base.stem + "_visual_script.md")
+                        if _vs_md.exists():
+                            _m_sc = re.search(r"Visual Script\s*[–-]\s*(\d{1,3})/100", _vs_md.read_text(encoding="utf-8", errors="ignore"))
+                            if _m_sc:
+                                _vscore = int(_m_sc.group(1))
+                        _qc_j = _vp_base.with_name(_vp_base.stem + "_QC.json")
+                        if _qc_j.exists():
+                            _qd = json.loads(_qc_j.read_text(encoding="utf-8", errors="ignore"))
+                            _qc_probs = list(_qd.get("problems") or [])
+                            _qc_ok = len(_qc_probs) == 0
+                except Exception as _qce:
+                    print(f"⚠️ v6.32 score/QC read skip: {str(_qce)[:80]}")
                 _pub_url = os.environ.get("VG_WORKER_URL", "https://vg-bots.laxmandan2489.workers.dev").rstrip("/") + "/register-publish"
                 requests.post(
                     _pub_url,
@@ -841,6 +860,9 @@ def main():
                         "tags": _tags_csv,
                         "mode": video_mode,
                         "category": vid_cat,
+                        "vscore": _vscore,
+                        "qc_ok": _qc_ok,
+                        "qc_problems": _qc_probs[:5],
                     },
                     timeout=25,
                 )

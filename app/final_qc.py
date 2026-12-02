@@ -131,8 +131,13 @@ def check(video, expect_w, expect_h, expect_dur, fps=30, sents=None, ass=None, s
             prob.append("captions file nahi padhi ja saki")
     if scene_info:
         rep["scenes"] = scene_info
-        miss = [s for s in scene_info if s.get("source") in ("none", "missing")]
+        miss = [s for s in scene_info if isinstance(s, dict) and s.get("source") in ("none", "missing", "blank")]
         if miss: prob.append(f"{len(miss)} scene(s) ka visual missing")
+        # v6.32: Strict text-card overload check (zyada Hindi text cards na hon)
+        _cards = [s for s in scene_info if isinstance(s, dict) and any(k in str(s.get("source") or "").lower() for k in ("kinetic", "text card", "filler card"))]
+        _max_tc = 4 if (expect_w and expect_h and expect_w > expect_h) else 2
+        if len(_cards) > _max_tc:
+            prob.append(f"zyada Hindi text cards ({len(_cards)} > {_max_tc})")
     ok = not prob
     rep["ok"] = ok
     try:
