@@ -47,7 +47,7 @@ def _urls(found, j):
     return set()
 
 
-def subject_footage(i, found, sents, keys, main):
+def subject_footage(i, found, sents, keys, main, style=None):
     """v3.4: mukhya insaan/brand ki NAYI clip (official channel) ya uski photo (kam lagi hui, padosi line pe nahi)."""
     if not main:
         return None
@@ -70,12 +70,23 @@ def subject_footage(i, found, sents, keys, main):
                 return dict(got[0], entity=label)
         except Exception as e:
             log(f"   (subject clip skip: {e})", show=False)
-    if not ent or ent.get("type") not in ("person", "brand"):
-        return None
+    _rs_on = yes((style or {}).get("asli_subject_pehle", "haan"))
+    _ok_types = ("person", "brand", "place") if _rs_on else ("person", "brand")
+    if ent and ent.get("type") not in _ok_types:
+        if not _rs_on:
+            return None
     try:
-        med = [c for c in entity.media(ent, 6) if c.get("kind") == "image"]
-    except Exception:
+        med = [c for c in entity.media(ent, 6) if c.get("kind") == "image"] if ent else []
+    except Exception as _me:
+        log(f"   ⚠️ fallback entity.media skip: {str(_me)[:80]}", show=True)
         med = []
+    if not med and _rs_on:
+        try:
+            import web_sources as _ws_fb
+            med = _ws_fb.real_subject_images(label, 5, keys)
+        except Exception as _wfe:
+            log(f"   ⚠️ fallback real_subject_images skip: {str(_wfe)[:80]}", show=True)
+            med = []
     near = _urls(found, i - 1) | _urls(found, i + 1)
     med = [c for c in med if c["url"] not in near]
     if not med:
@@ -89,9 +100,10 @@ def subject_footage(i, found, sents, keys, main):
     path = sources.download(c)
     if not path:
         return None
+    _etype = (ent or {}).get("type") or "subject"
     return {"kind": "image", "path": path, "url": c["url"], "credit": c.get("credit", ""),
-            "src": f"{ent['type']}: {label}", "hero": True, "entity": label, "etype": ent["type"], "role": c.get("role"),
-            "desc": (ent.get("desc") or "")[:46], "crop_v": nuse + 1}
+            "src": f"{_etype}: {label}", "hero": True, "entity": label, "etype": _etype, "role": c.get("role"),
+            "desc": ((ent or {}).get("desc") or "")[:46], "crop_v": nuse + 1, "_real_subject": True}
 
 
 def fill(found, sents, spans, scenes, style, keys, work, W, H, fps=30, keyw=None, last_follow_skip=True, main=None):

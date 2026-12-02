@@ -22,7 +22,7 @@ from concurrent.futures import ThreadPoolExecutor
 from common import log, CACHE
 
 ON = {"on": True, "n": 12, "video_bonus": 0.03, "min": 0.180, "any_channel": False, "split_words": 13,
-      "stock_min": 0.25}
+      "stock_min": 0.25, "real_subject_first": True}
 # v3.15 TOPIC LOCK (user 15 Nov: "Yash ki baat ho to Yash ke around hi visual – billi, baadal, anjaan log, stick
 # figures NAHI"). Insaan / film wali video me stock footage tabhi jab wo line se pakka mile aur 'kachra' na ho.
 TOPIC = {"lock": False, "main": "", "film": ""}
@@ -387,6 +387,27 @@ def gather(i, parts_q, keys, main="", film="", existing=()):
                                                                       for c in _so.social_clips(q, (kd,), SOCIAL["per"])]))
         except Exception as e:
             log(f"   (social clips skip: {str(e)[:80]})", show=False)
+    if ON.get("real_subject_first", True):            # v6.31: Priority 2 real subject photos (Wikipedia/Wikimedia/Pinterest HD)
+        try:
+            import web_sources as _ws_rs
+            _rsubj = ""
+            if getattr(CTX, "names", None):
+                _rsubj = str(CTX.names[0]).strip()
+            if not _rsubj:
+                try:
+                    import visual_brain as _vb_rs
+                    _vp_l = _vb_rs.PLAN.get(i) or {}
+                    _rsubj = str(_vp_l.get("person") or _vp_l.get("place") or _vp_l.get("org") or "").strip()
+                except Exception:
+                    _rsubj = ""
+            if not _rsubj and main:
+                _rsubj = str(main).strip()
+            if _rsubj:
+                jobs.append(("wikipedia real photo", _rsubj, lambda _s=_rsubj: _ws_rs.real_subject_images(_s, 5, keys)))
+            if allq:
+                jobs.append(("pinterest photo", allq[0], lambda _q=allq[0]: _ws_rs.pinterest_public_images(_q, 3)))
+        except Exception as _rse:
+            log(f"   ⚠️ real_subject_images skip (line {i+1}): {str(_rse)[:90]}", show=True)
     if allq and hasattr(sources, "wikimedia_videos"):
         jobs.append(("wikimedia video", allq[0], lambda: sources.wikimedia_videos(allq[0])[:3]))
     if pkey:                                          # Pixabay HAMESHA muqable me (pehle sirf kami pe)
@@ -522,6 +543,8 @@ def score(cands, texts):
 def is_stock(c):
     src = str(c.get("_src") or c.get("src") or "").lower()
     if c.get("hero") or c.get("entity") or c.get("pool") or c.get("yt") or "youtube" in src or "trailer" in src:
+        return False
+    if ON.get("real_subject_first", True) and (c.get("_real_subject") or "wikipedia" in src or "pinterest" in src):
         return False
     return any(k in src for k in STOCK_SRC) or not src
 

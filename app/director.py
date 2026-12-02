@@ -741,6 +741,63 @@ def _special(items):
     return False
 
 
+def _fetch_real_subject_photos(subject, keys, max_n=2, cache=None):
+    """v6.31: Priority-2 real photos for named person / fort / monument / org (Wikidata -> Wikipedia/Wikimedia/Pinterest)."""
+    subj = (subject or "").strip()
+    if not subj or len(subj) < 2:
+        return []
+    ck = subj.lower()
+    if cache is not None and ck in cache:
+        return list(cache[ck])
+    out, seen = [], set()
+    try:
+        import sources
+        cands = []
+        try:
+            import entity as _ent
+            e = _ent.resolve(subj) or {}
+            if e and e.get("type") in ("person", "place", "brand", "thing"):
+                for m in _ent.media(e, 4):
+                    if m.get("kind") == "image" and m.get("url"):
+                        cands.append(dict(m, entity=e.get("label") or subj, _real_subject=True, _rsrc=f"entity ({e.get('type')})"))
+        except Exception as _ee:
+            log(f"   ⚠️ real subject entity skip ({subj[:30]}): {str(_ee)[:80]}", show=True)
+        try:
+            import web_sources as _ws
+            for m in _ws.real_subject_images(subj, n=5, keys=keys):
+                if m.get("url"):
+                    cands.append(dict(m, entity=subj, _real_subject=True, _rsrc="real photo (wiki/pinterest)"))
+        except Exception as _we:
+            log(f"   ⚠️ real subject web skip ({subj[:30]}): {str(_we)[:80]}", show=True)
+        for c in cands:
+            u = str(c.get("url") or "").split("?")[0]
+            if not u or u in seen:
+                continue
+            seen.add(u)
+            p = sources.download(c)
+            if not p:
+                continue
+            try:
+                import visual_quality_gate as _vqg
+                _ok, _why = _vqg.check(p, "image")
+                if not _ok:
+                    continue
+            except Exception:
+                pass
+            out.append({
+                "kind": "image", "path": p, "url": c.get("url"),
+                "credit": c.get("credit", ""), "src": c.get("_rsrc") or "real subject photo",
+                "entity": c.get("entity") or subj, "_real_subject": True, "hero": True,
+            })
+            if len(out) >= max_n:
+                break
+    except Exception as _fe:
+        log(f"   ⚠️ real subject fetch error ({subj[:30]}): {str(_fe)[:90]}", show=True)
+    if cache is not None:
+        cache[ck] = list(out)
+    return out
+
+
 def judge_and_fill(found, sents, eng, keys, work, W, H, topic="", skip_lines=(), user_ai=None, face_lines=(),
                    style=None, time_budget_s=420, search_fn=None, map_fn=None, spans=None, max_maps=1,
                    explain_fn=None, long_mode=False):
@@ -756,6 +813,7 @@ def judge_and_fill(found, sents, eng, keys, work, W, H, topic="", skip_lines=(),
     def _on(k, d="haan"):
         return str(_st.get(k, d)).strip().lower() not in ("nahi", "no", "off", "0", "false", "band")
     REAL_FIRST = _on("asli_pehle")        # v6.3: asli visual 6/10+ ho to AI nahi
+    REAL_SUBJ_FIRST = _on("asli_subject_pehle")  # v6.31: Real Video > Real Subject Photo > Generic Stock > AI
     V637_FIX = _on("visual_fix_v637")     # v6.3.7: CLIP deadlock fix + CF vision backup (style.txt switch)
     STATE["cf_vision_on"] = V637_FIX
     STATE["face_rej"] = 0; STATE["beat_search"] = {}
@@ -875,6 +933,40 @@ def judge_and_fill(found, sents, eng, keys, work, W, H, topic="", skip_lines=(),
         import visual_brain as _vb
     except Exception:
         _vb = None
+    # v6.31: Har person / place / fort / org line ke liye REAL subject photos judge ke saamne (AI/generic stock se pehle)
+    if REAL_SUBJ_FIRST:
+        try:
+            _rs_cache = {}
+            _rs_added = 0
+            for i in range(len(found)):
+                if i in skip_lines or i in face_lines or not STATE["beats"].get(i):
+                    continue
+                if i in user_ai and user_ai.get(i):
+                    continue
+                _subjs = []
+                for _b in (STATE["beats"].get(i) or []):
+                    if _b.get("type") == "person" and _b.get("who"):
+                        _subjs.append(str(_b["who"]).strip())
+                if _vb is not None:
+                    _pl_i = _vb.PLAN.get(i) or {}
+                    for _k in ("person", "place", "org"):
+                        _v = str(_pl_i.get(_k) or "").strip()
+                        if _v and _v not in _subjs:
+                            _subjs.append(_v)
+                if not _subjs:
+                    continue
+                _have_u = {str(x.get("url") or "") for x in (found[i][0] or [])}
+                for _sj in _subjs[:2]:
+                    _rphs = _fetch_real_subject_photos(_sj, keys, max_n=2, cache=_rs_cache)
+                    _new_r = [x for x in _rphs if str(x.get("url") or "") not in _have_u]
+                    if _new_r:
+                        found[i] = (list(found[i][0] or []) + _new_r, found[i][1])
+                        _have_u.update(str(x.get("url") or "") for x in _new_r)
+                        _rs_added += len(_new_r)
+            if _rs_added:
+                log(f"   📸 Asli Subject Photos (v6.31): {_rs_added} real person/place/fort photos judge ke saamne", show=True)
+        except Exception as _rje:
+            log(f"   ⚠️ real subject inject skip: {str(_rje)[:100]}", show=True)
     n = len(found)
     lines_todo = []
     for i in range(n):
@@ -1046,7 +1138,10 @@ def judge_and_fill(found, sents, eng, keys, work, W, H, topic="", skip_lines=(),
                 if _BANNED_GEAR(c, i):
                     continue
                 ar = float(c["it"].get("_ar") or 1.0)
+                _is_rs = bool(c["it"].get("_real_subject") or c["it"].get("entity") or c["it"].get("pool"))
+                _need_rs = bool(beats[j].get("type") == "person" or beats[j].get("real") or line_real)
                 eff = c["s"] + (VIDEO_BONUS if c["it"].get("kind") == "video" else 0.0) + (0.8 if c["b"] == j else 0.0) \
+                    + (1.2 if (REAL_SUBJ_FIRST and _is_rs and _need_rs) else (0.4 if (REAL_SUBJ_FIRST and _is_rs) else 0.0)) \
                     + (0.7 if vertical and ar < 0.8 else 0.0) - (0.4 if vertical and ar > 1.9 else 0.0) \
                     + (0.3 if str(c["it"].get("src", "")).startswith("library") else 0.0) \
                     - (2.5 if _RM is not None and _RM.recent(c["it"]) else 0.0)   # v6.6: pichhli videos me lag chuki

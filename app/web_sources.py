@@ -213,3 +213,175 @@ def archive_videos(q, n=6):
                     "thumb": f"https://archive.org/services/img/{ident}", "tags": str(d.get("title", ""))[:200],
                     "credit": f"Internet Archive – {str(d.get('title',''))[:60]} – {lic} (https://archive.org/details/{ident})"})
     return out
+
+
+# ------------------------------------------------------------------ v6.31: Real Subject Photos (Wikipedia / Wikimedia / Pinterest)
+_WIKI_UA = "VGVideoTool/6.31 (personal video tool; https://www.mediawiki.org/wiki/API:Etiquette)"
+
+
+def _wiki_headers():
+    return {"User-Agent": _WIKI_UA, "Accept": "application/json"}
+
+
+def wikipedia_images(q, n=5):
+    """v6.31: Real person / fort / monument / org HD photos directly from English Wikipedia (zero API key)."""
+    q = (q or "").strip()
+    if not q:
+        return []
+    out, seen = [], set()
+    try:
+        r = _S().get(
+            "https://en.wikipedia.org/w/api.php",
+            params={
+                "action": "query", "generator": "search", "gsrsearch": q, "gsrlimit": str(max(4, n + 2)),
+                "prop": "pageimages|pageterms", "piprop": "original|thumbnail", "pithumbsize": "1200",
+                "format": "json", "formatversion": "2",
+            },
+            headers=_wiki_headers(),
+            timeout=TIMEOUT,
+        )
+        if not r.ok:
+            log(f"   ⚠️ wikipedia_images HTTP {r.status_code} ({q[:40]})", show=True)
+            return []
+        pages = ((r.json() or {}).get("query") or {}).get("pages") or []
+        pages.sort(key=lambda p: int(p.get("index") or 99))
+        for p in pages:
+            orig = (p.get("original") or {}).get("source") or ""
+            th = (p.get("thumbnail") or {}).get("source") or ""
+            u = orig or th
+            if not u or u in seen:
+                continue
+            ul = u.lower().split("?")[0]
+            if ul.endswith((".svg", ".gif", ".tif", ".tiff", ".pdf")):
+                continue
+            w = int((p.get("original") or p.get("thumbnail") or {}).get("width") or 0)
+            h = int((p.get("original") or p.get("thumbnail") or {}).get("height") or 0)
+            if w and h and max(w, h) < 420:
+                continue
+            seen.add(u)
+            title = str(p.get("title") or q)
+            out.append({
+                "kind": "image", "url": u, "thumb": th or u,
+                "tags": f"{title} {q}"[:200], "title": title,
+                "credit": f"Wikipedia – {title} (https://en.wikipedia.org/wiki/{title.replace(' ', '_')})",
+                "entity": q, "_real_subject": True,
+            })
+            if len(out) >= n:
+                break
+    except Exception as e:
+        log(f"   ⚠️ wikipedia_images error ({q[:40]}): {str(e)[:100]}", show=True)
+    return out
+
+
+def wikimedia_subject_images(q, n=6):
+    """v6.31: Clean Wikimedia Commons photo search using exact subject name (person / fort / place)."""
+    q = (q or "").strip()
+    if not q:
+        return []
+    out, seen = [], set()
+    try:
+        r = _S().get(
+            "https://commons.wikimedia.org/w/api.php",
+            params={
+                "action": "query", "generator": "search", "gsrnamespace": "6", "gsrsearch": q,
+                "gsrlimit": str(max(6, n + 4)), "prop": "imageinfo", "iiprop": "url|size|mime",
+                "iiurlwidth": "1280", "format": "json", "formatversion": "2",
+            },
+            headers=_wiki_headers(),
+            timeout=TIMEOUT,
+        )
+        if not r.ok:
+            log(f"   ⚠️ wikimedia_subject_images HTTP {r.status_code} ({q[:40]})", show=True)
+            return []
+        pages = ((r.json() or {}).get("query") or {}).get("pages") or []
+        pages.sort(key=lambda p: int(p.get("index") or 99))
+        for p in pages:
+            ii = (p.get("imageinfo") or [{}])[0]
+            mime = str(ii.get("mime") or "").lower()
+            if not mime.startswith("image/") or "svg" in mime or "gif" in mime or "tiff" in mime:
+                continue
+            u = ii.get("thumburl") or ii.get("url") or ""
+            if not u or u in seen:
+                continue
+            w = int(ii.get("thumbwidth") or ii.get("width") or 0)
+            h = int(ii.get("thumbheight") or ii.get("height") or 0)
+            if w and h and max(w, h) < 420:
+                continue
+            seen.add(u)
+            title = str(p.get("title") or "").replace("File:", "")[:120]
+            out.append({
+                "kind": "image", "url": u, "thumb": ii.get("thumburl") or u,
+                "tags": f"{title} {q}"[:200], "title": title,
+                "credit": f"Wikimedia Commons – {title[:70]}",
+                "entity": q, "_real_subject": True,
+            })
+            if len(out) >= n:
+                break
+    except Exception as e:
+        log(f"   ⚠️ wikimedia_subject_images error ({q[:40]}): {str(e)[:100]}", show=True)
+    return out
+
+
+def pinterest_public_images(q, n=5):
+    """v6.31: Direct public Pinterest HD image search (i.pinimg.com) without DuckDuckGo bot-blocks."""
+    q = (q or "").strip()
+    if not q:
+        return []
+    out, seen = [], set()
+    try:
+        r = _S().get(
+            "https://www.pinterest.com/search/pins/",
+            params={"q": q},
+            headers={
+                "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
+                "Accept-Language": "en-US,en;q=0.9",
+            },
+            timeout=10,
+        )
+        if not r.ok or not r.text:
+            log(f"   ⚠️ pinterest_public_images HTTP {r.status_code} ({q[:40]})", show=True)
+            return []
+        raw_imgs = re.findall(
+            r"https://i\.pinimg\.com/(?:originals|736x|564x|474x)/[a-zA-Z0-9/_-]+\.(?:jpg|jpeg|png|webp)",
+            r.text,
+        )
+        for img in raw_imgs:
+            hi = img.replace("/474x/", "/736x/").replace("/564x/", "/736x/")
+            if hi in seen:
+                continue
+            seen.add(hi)
+            out.append({
+                "kind": "image", "url": hi, "thumb": img,
+                "tags": f"pinterest {q}"[:200], "title": q[:100],
+                "credit": f"Pinterest – {q[:60]}",
+                "entity": q, "_real_subject": True,
+            })
+            if len(out) >= n:
+                break
+    except Exception as e:
+        log(f"   ⚠️ pinterest_public_images error ({q[:40]}): {str(e)[:100]}", show=True)
+    return out
+
+
+def real_subject_images(subject, n=6, keys=None):
+    """v6.31: Priority-2 real subject photo harvester (Wikipedia -> Wikimedia Commons -> Pinterest HD -> Serper)."""
+    subj = (subject or "").strip()
+    if not subj or len(subj) < 2:
+        return []
+    out, seen = [], set()
+    def _take(lst):
+        for c in lst or []:
+            u = str(c.get("url") or "").split("?")[0]
+            if not u or u in seen:
+                continue
+            seen.add(u)
+            out.append(c)
+    _take(wikipedia_images(subj, n=max(2, n // 2)))
+    if len(out) < n:
+        _take(wikimedia_subject_images(subj, n=max(3, n // 2)))
+    if len(out) < n:
+        _take(pinterest_public_images(subj, n=max(3, n // 2)))
+    skey = (keys or {}).get("SERPER") if isinstance(keys, dict) else ""
+    if skey and len(out) < n:
+        _take([dict(c, entity=subj, _real_subject=True) for c in serper_images(subj, skey, n=max(3, n // 2))])
+    return out[:n]

@@ -1,3 +1,13 @@
+v6.31: ASLI SUBJECT PEHLE (Real Video -> Real Subject Photo -> AI)  [v6.30 ke saare fix bhi isme]
+- web_sources.py: naye free real-subject photo fetchers – wikipedia_images(), wikimedia_subject_images(),
+  pinterest_public_images() (direct i.pinimg.com, bina DDG bot-block) aur real_subject_images().
+- visual_pick.py: gather() me clean subject naam (Dhanush / Fort / Person / Place) se real subject photos +
+  Pinterest HD photos; is_stock() me Wikipedia/Pinterest/real subject photos ko topic lock rejection se bachaya.
+- director.py: judge_and_fill() me har person / place / fort / org beat ke liye real subject photos judge ke
+  saamne laana + Real Video > Real Subject Photo > Generic Stock > AI priority (+1.2 real subject bonus).
+- fallback_visuals.py: subject_footage() me "place" (Fort/Monument/City) support + real_subject_images() fallback.
+- style.txt switch: asli_subject_pehle = haan (default haan; = nahi karne par purana v6.30 tareeka).
+
 v6.30: VISUAL STORY + kahin-kahin text  [v6.27 + v6.28 ke saare fix bhi isme]
 - director.py: har line ek chhoti visual kahani (kaun -> kya kar raha -> kya hua -> kaisa mehsoos hua), har hissa
   usi shabd par. "cast": ek kirdaar ka ek hi roop (umar, kapde) har AI photo me.
