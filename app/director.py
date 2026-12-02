@@ -814,6 +814,8 @@ def judge_and_fill(found, sents, eng, keys, work, W, H, topic="", skip_lines=(),
         return str(_st.get(k, d)).strip().lower() not in ("nahi", "no", "off", "0", "false", "band")
     REAL_FIRST = _on("asli_pehle")        # v6.3: asli visual 6/10+ ho to AI nahi
     REAL_SUBJ_FIRST = _on("asli_subject_pehle")  # v6.31: Real Video > Real Subject Photo > Generic Stock > AI
+    EXPLAIN_OVER_REAL = _on("explainer_over_real", "haan")  # v6.36: Multi-stop maps + explainer badges over real media
+    GENERIC_STOCK_ON = _on("generic_stock", "nahi")         # v6.36: Generic Pixabay filler deprioritized by default
     V637_FIX = _on("visual_fix_v637")     # v6.3.7: CLIP deadlock fix + CF vision backup (style.txt switch)
     STATE["cf_vision_on"] = V637_FIX
     STATE["face_rej"] = 0; STATE["beat_search"] = {}
@@ -1022,17 +1024,27 @@ def judge_and_fill(found, sents, eng, keys, work, W, H, topic="", skip_lines=(),
             log(f"   (chehra check skip: {str(_fce)[:80]})", show=False)
     # --- a2) Planner ne jahan "map" kaha (aur line sach me jagah ki baat kare) -> asli satellite map (Google Earth jaisa)
     map_items = {}
-    if map_fn is not None and max_maps > 0:
+    _eff_max_maps = max(max_maps, (8 if long_mode else 3)) if EXPLAIN_OVER_REAL else max_maps
+    if map_fn is not None and _eff_max_maps > 0:
         mj = []
+        _last_mp = ""
         for i in lines_todo:
             if i in cards:
                 continue
-            if not GEO_RE.search(_line_text(sents[i])):
+            _pl_auto = str(((_vb.PLAN.get(i) or {}).get("place") if _vb is not None else "") or "").strip()
+            _has_geo = bool(GEO_RE.search(_line_text(sents[i])) or (EXPLAIN_OVER_REAL and _pl_auto))
+            if not _has_geo:
                 continue
+            _picked_mp = None
             for j, b in enumerate(STATE["beats"].get(i) or []):
                 if b.get("type") == "map" and b.get("place"):
-                    mj.append((i, j, b["place"])); break
-            if len(mj) >= max_maps:
+                    _picked_mp = (i, j, str(b["place"]).strip()); break
+            if _picked_mp is None and EXPLAIN_OVER_REAL and _pl_auto:
+                _picked_mp = (i, 0, _pl_auto)
+            if _picked_mp and _picked_mp[2].lower() != _last_mp:
+                mj.append(_picked_mp)
+                _last_mp = _picked_mp[2].lower()
+            if len(mj) >= _eff_max_maps:
                 break
         def _mk(x):
             i, j, place = x
@@ -1056,7 +1068,7 @@ def judge_and_fill(found, sents, eng, keys, work, W, H, topic="", skip_lines=(),
                     log(f"   🛰 line {i + 1}: satellite map – {place}")
     # --- a3) v5.3: "explain" beats -> chalti hui animated diagram video (rule / process / comparison)
     exp_items = {}
-    ecap = EXPLAIN_CAP["long" if long_mode else "short"]
+    ecap = max(EXPLAIN_CAP["long" if long_mode else "short"], (12 if long_mode else 5)) if EXPLAIN_OVER_REAL else EXPLAIN_CAP["long" if long_mode else "short"]
     if explain_fn is not None and ecap > 0:
         ej = []
         _CTA_BAN_RE = re.compile(r"(सब्सक्राइब|subscribe|फॉलो|follow|अगली\s*वीडियो|लाइक\s*करें|कमेंट\s*करें|comment|channel)", re.I)
@@ -1140,8 +1152,10 @@ def judge_and_fill(found, sents, eng, keys, work, W, H, topic="", skip_lines=(),
                 ar = float(c["it"].get("_ar") or 1.0)
                 _is_rs = bool(c["it"].get("_real_subject") or c["it"].get("entity") or c["it"].get("pool"))
                 _need_rs = bool(beats[j].get("type") == "person" or beats[j].get("real") or line_real)
+                _is_gen_stock = ("pixabay" in str(c["it"].get("src") or "").lower()) and not _is_rs
                 eff = c["s"] + (VIDEO_BONUS if c["it"].get("kind") == "video" else 0.0) + (0.8 if c["b"] == j else 0.0) \
                     + (1.2 if (REAL_SUBJ_FIRST and _is_rs and _need_rs) else (0.4 if (REAL_SUBJ_FIRST and _is_rs) else 0.0)) \
+                    - (2.6 if (EXPLAIN_OVER_REAL and not GENERIC_STOCK_ON and _is_gen_stock) else 0.0) \
                     + (0.7 if vertical and ar < 0.8 else 0.0) - (0.4 if vertical and ar > 1.9 else 0.0) \
                     + (0.3 if str(c["it"].get("src", "")).startswith("library") else 0.0) \
                     - (2.5 if _RM is not None and _RM.recent(c["it"]) else 0.0)   # v6.6: pichhli videos me lag chuki
@@ -1318,6 +1332,22 @@ def judge_and_fill(found, sents, eng, keys, work, W, H, topic="", skip_lines=(),
             except Exception:
                 pass
         if fin:
+            if EXPLAIN_OVER_REAL and not _is_cta_fb:
+                try:
+                    _src0 = str(fin[0].get("src") or "").lower()
+                    if not any(k in _src0 for k in ("map", "explainer", "news", "tweet")):
+                        _ltxt = _line_text(sents[i])
+                        _mnum = re.search(r"(?:₹\s*)?\d[\d,\.]*\s*(?:%|करोड़|लाख|हजार|साल|सालों|km|किमी|किलोमीटर|एकड़|million|billion|crore|lakh|cr)?", _ltxt, re.I)
+                        _pl_lbl = ""
+                        if _vb is not None:
+                            _pi = _vb.PLAN.get(i) or {}
+                            _pl_lbl = str(_pi.get("place") or _pi.get("person") or _pi.get("org") or "").strip()
+                        if _mnum and len(_mnum.group(0).strip()) >= 2:
+                            fin[0] = dict(fin[0], exp_badge={"num": _mnum.group(0).strip()[:18], "label": _pl_lbl[:24]})
+                        elif _pl_lbl and len(_pl_lbl) >= 3:
+                            fin[0] = dict(fin[0], exp_badge={"num": "", "label": _pl_lbl[:26]})
+                except Exception as _ebe:
+                    log(f"   ⚠️ exp_badge attach skip (line {i+1}): {str(_ebe)[:70]}", show=True)
             found[i] = (fin, found[i][1])
         else:
             found[i] = ([], found[i][1])           # kamzor/galat visual nahi; purana system pichhla shot chalayega

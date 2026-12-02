@@ -1,3 +1,14 @@
+v6.36: EXPLAINER-OVER-REAL-MEDIA + UNLIMITED MULTI-STOP MAPS + ZERO RANDOM STOCK
+- app/director.py (judge_and_fill):
+  * Multi-Stop Map Animation (max_maps lifted to 8 Long / 3 Short) — har naye state/city/place (UP -> Bihar -> ...)
+    par alag animated satellite map zoom, back-to-back duplicate bina.
+  * Explainer cap lifted (12 Long / 5 Short) + generic Pixabay stock penalty (-2.6) behind style.txt switches:
+    explainer_over_real = haan (default haan), generic_stock = nahi (default nahi).
+  * Har real photo/video line par key number/year/place/person ke liye exp_badge attach.
+- app/render.py (_apply_explainer_badge, render_shot):
+  * Fast Nitish/Vox frosted-glass corner callout pill (0ms Chrome overhead) directly over real footage/photos.
+- app/visual_pick.py: generic Pixabay stock deprioritized (-0.06) so real subject media always ranks higher.
+
 v6.35: PURE-CODE PRO DOCUMENTARY EDITING + REMOTION PACK + 6-LAYER SFX (Zero API / Zero AI)
 - app/render.py: added cinema_pro faded-film look + subtle 35mm film grain (noise=alls=4:allf=t) behind
   style.txt switch pro_code_edit = haan (default haan) so mixed clips & photos blend into one film.

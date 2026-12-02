@@ -22,7 +22,7 @@ from concurrent.futures import ThreadPoolExecutor
 from common import log, CACHE
 
 ON = {"on": True, "n": 12, "video_bonus": 0.03, "min": 0.180, "any_channel": False, "split_words": 13,
-      "stock_min": 0.25, "real_subject_first": True}
+      "stock_min": 0.25, "real_subject_first": True, "generic_stock": False}
 # v3.15 TOPIC LOCK (user 15 Nov: "Yash ki baat ho to Yash ke around hi visual – billi, baadal, anjaan log, stick
 # figures NAHI"). Insaan / film wali video me stock footage tabhi jab wo line se pakka mile aur 'kachra' na ho.
 TOPIC = {"lock": False, "main": "", "film": ""}
@@ -536,6 +536,8 @@ def score(cands, texts):
             pb += smart_footage.channel_bonus(c)
         except Exception:
             pass
+        if ON.get("real_subject_first", True) and not ON.get("generic_stock", False) and "pixabay" in str(c.get("_src") or "").lower() and not c.get("_real_subject"):
+            pb -= 0.06   # v6.36: deprioritize generic Pixabay stock below real subject / YouTube / Wiki
         c["_final"] = round(sc[j] + pb + (ON["video_bonus"] if c.get("kind") == "video" else 0.0), 4)
     return cands
 
