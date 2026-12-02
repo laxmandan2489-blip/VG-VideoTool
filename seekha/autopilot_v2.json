@@ -1,0 +1,32 @@
+{
+ "enabled": true,
+ "slots": [
+  {
+   "h": 12,
+   "m": 30,
+   "kind": "fact",
+   "cat": "facts"
+  },
+  {
+   "h": 18,
+   "m": 30,
+   "kind": "fact",
+   "cat": "science"
+  },
+  {
+   "h": 21,
+   "m": 0,
+   "kind": "fact",
+   "cat": "tech"
+  }
+ ],
+ "date": "",
+ "day": {},
+ "reminders_today": 0,
+ "yt_channel": "",
+ "timing": {},
+ "timing_day": "",
+ "history": [],
+ "minutes_warn_day": "",
+ "mix_viral": false
+}
