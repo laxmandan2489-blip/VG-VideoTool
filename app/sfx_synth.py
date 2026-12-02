@@ -108,3 +108,67 @@ def make_all(out=OUT):
 
 if __name__ == "__main__":
     for p in make_all(): print(p)
+
+
+# ------------------------------------------------------------------ v6.35: 6-Layer Pro Documentary SFX (Organic, Soft)
+def soft_whoosh(d=0.45, seed=11):
+    """Ultra-soft air swish for smooth whip/dissolve transitions (never harsh/robotic)."""
+    rng = np.random.default_rng(seed); t = _t(d); n = rng.standard_normal(len(t))
+    env = np.sin(np.pi * np.clip(t / d, 0, 1)) ** 2.4
+    sweep = 0.015 + 0.14 * np.sin(np.pi * np.clip(t / d, 0, 1))
+    x = _lp(n, sweep) - _lp(n, sweep * 0.22)
+    return _fade(x * env, 0.015, 0.04)
+
+
+def paper_rustle(d=0.32, seed=12):
+    """Crisp paper/newspaper cutout rustle for proof cards."""
+    rng = np.random.default_rng(seed); t = _t(d); n = rng.standard_normal(len(t))
+    bursts = np.exp(-((t - 0.07) ** 2) / 0.0025) + 0.7 * np.exp(-((t - 0.18) ** 2) / 0.0035)
+    hp = n - _lp(n, 0.18)
+    bp = _lp(hp, 0.55)
+    return _fade(bp * bursts, 0.004, 0.03)
+
+
+def marker_sweep(d=0.52, seed=13):
+    """Dry felt-tip highlighter stroke sound for yellow marker animations."""
+    rng = np.random.default_rng(seed); t = _t(d); n = rng.standard_normal(len(t))
+    env = np.sin(np.pi * np.clip(t / d, 0, 1)) ** 1.3
+    tex = 0.75 + 0.25 * np.sin(2 * np.pi * 24 * t)
+    bp = _lp(n - _lp(n, 0.12), 0.38)
+    return _fade(bp * env * tex, 0.01, 0.03)
+
+
+def tension_swell(d=1.6, seed=14):
+    """Warm cinematic low-pass tension riser before a big twist/reveal."""
+    rng = np.random.default_rng(seed); t = _t(d)
+    f = 65 * (2 ** (1.6 * t / d))
+    sub = np.sin(2 * np.pi * np.cumsum(f) / SR)
+    air = _lp(rng.standard_normal(len(t)), 0.02 + 0.12 * (t / d))
+    env = (t / d) ** 2.4
+    return _fade((0.65 * sub + 0.35 * air) * env, 0.02, 0.02)
+
+
+def sub_hit(d=1.1, seed=15):
+    """Deep cinema sub-bass hit for Hook and Nitish Shock Frame reveals."""
+    t = _t(d)
+    f = 28 + 68 * np.exp(-t * 11)
+    body = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 3.1)
+    return _fade(body, 0.002, 0.18)
+
+
+def make_pro_pack(out=OUT):
+    """v6.35: Generate all 6-layer pro documentary SFX WAVs into assets/sfx/."""
+    out = Path(out); made = list(make_all(out))
+    pro_plan = {
+        "whoosh": [soft_whoosh(0.42, 11), soft_whoosh(0.55, 21)],
+        "paper": [paper_rustle(0.30, 12), paper_rustle(0.38, 22)],
+        "marker": [marker_sweep(0.50, 13)],
+        "riser": [tension_swell(1.6, 14)],
+        "subhit": [sub_hit(1.1, 15)],
+    }
+    for cat, xs in pro_plan.items():
+        for k, x in enumerate(xs):
+            p = out / cat / f"vg_pro_{cat}_{k+1}.wav"
+            _save(p, x.astype(np.float32))
+            made.append(p)
+    return made

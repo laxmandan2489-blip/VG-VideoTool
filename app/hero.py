@@ -188,13 +188,12 @@ class PhotoHero:
         self.parts = _Parts(W, H, 30, seed)
         self.dir = 1 if seed % 2 else -1
 
-    def _scaled(self, im, s, dx=0):
-        """v3.6 TEZ: poori photo bada karke kaatne ki jagah sirf dikhne wala hissa seedha W x H pe (same nateeja,
-        ~1.5-2x kam kaam). Depth parat (RGBA) BILINEAR – kinare naram hi hain."""
+    def _scaled(self, im, s, dx=0, dy=0):
+        """v3.6 TEZ + v6.35 2D handheld micro-wiggle: sirf dikhne wala hissa seedha W x H pe."""
         W, H = self.W, self.H
         w, h = W * s, H * s
-        l = (w - W) / 2 + dx; tp = (h - H) * 0.5
-        l = max(0.0, min(w - W, l))
+        l = max(0.0, min(w - W, (w - W) / 2 + dx))
+        tp = max(0.0, min(h - H, (h - H) * 0.5 + dy))
         box = (l / s, tp / s, (l + W) / s, (tp + H) / s)
         rs = Image.BILINEAR if im.mode == "RGBA" else Image.BICUBIC
         return im.resize((W, H), rs, box=box)
@@ -251,13 +250,16 @@ class PhotoHero:
             out.paste(c, (x, y))
         elif self.mode == "pan" and not self.fit_whole:
             base = self.lays[0]
-            out = self._scaled(base, 1.10, self.dir * (-0.5 + p) * W * 0.09)        # side pan (v3.13: kam zoom)
+            _wy = math.cos(t * 1.4) * H * 0.003
+            out = self._scaled(base, 1.10, self.dir * (-0.5 + p) * W * 0.09, _wy)   # side pan + subtle handheld drift
         elif self.mode == "pull_out" and not self.fit_whole:
             base, lays = self.lays
-            out = self._scaled(base, 1.10 - 0.08 * p)
+            _wx = math.sin(t * 1.8 + self.dir) * W * 0.0035
+            _wy = math.cos(t * 1.3) * H * 0.003
+            out = self._scaled(base, 1.11 - 0.07 * p, _wx, _wy)
             for lay, near in lays:
-                s_ = 1.10 - 0.08 * p + 0.04 * near * (1 - p)
-                L = self._scaled(lay, s_); out.paste(L, (0, 0), L)
+                s_ = 1.11 - 0.07 * p + 0.04 * near * (1 - p)
+                L = self._scaled(lay, s_, _wx * (1 + near * 0.6), _wy * (1 + near * 0.6)); out.paste(L, (0, 0), L)
         elif False:
             out = self._scaled(self.bg, 1.04 + 0.05 * p, self.dir * 20 * p)
             s = 0.94 + 0.08 * _ease(t / 0.6) + 0.04 * p
@@ -269,7 +271,9 @@ class PhotoHero:
         else:
             base, lays = self.lays
             push = 0.10
-            out = self._scaled(base, 1 + push * 0.25 * p, -self.dir * 12 * p)
+            _wx = math.sin(t * 1.9 + self.dir) * W * 0.0035
+            _wy = math.cos(t * 1.4) * H * 0.0028
+            out = self._scaled(base, 1.04 + push * 0.25 * p, -self.dir * 12 * p + _wx, _wy)
             for li_, (lay, near) in enumerate(lays):                  # paas wali parat tez -> asli gehraai
                 if self.behind and self.how == "AI" and li_ == max(0, len(lays) - 2):
                     self._text_behind(out, t)                        # v3.1: TEXT SUBJECT KE PEECHHE (reference: POISON)

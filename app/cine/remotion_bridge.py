@@ -56,6 +56,8 @@ def render_beat(kind, props, dur, out_mp4, W=1080, H=1920, fps=30):
         _npx(), "remotion", "render", "src/index.ts", "DocumentaryBeat", str(out_mp4),
         "--props", str(props_file),
         "--frames", f"0-{frames - 1}",
+        "--width", str(int(W)),
+        "--height", str(int(H)),
         "--concurrency", "2",
         "--codec", "h264",
         "--log", "error",

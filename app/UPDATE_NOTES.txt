@@ -1,3 +1,13 @@
+v6.35: PURE-CODE PRO DOCUMENTARY EDITING + REMOTION PACK + 6-LAYER SFX (Zero API / Zero AI)
+- app/render.py: added cinema_pro faded-film look + subtle 35mm film grain (noise=alls=4:allf=t) behind
+  style.txt switch pro_code_edit = haan (default haan) so mixed clips & photos blend into one film.
+- app/hero.py: added organic 2D handheld micro-wiggle + S-curve 2.5D depth parallax drift on real photos.
+- app/sfx_synth.py: added 6-layer pro organic documentary SFX (soft_whoosh, paper_rustle, marker_sweep,
+  tension_swell, sub_hit + make_pro_pack).
+- remotion_studio/src/DocumentaryBeat.tsx & app/cine/remotion_bridge.py: added 4 pure-code After Effects /
+  Netflix-style scenes (year_roll odometer, shock_frame Nitish red-text behind, map_netflix glowing SVG
+  borders & red route arrow, photo_vintage sepia frame) + native Short (1080x1920) & Long (1920x1080) width/height.
+
 v6.34: AUTO-PILOT FACT SLOT FIX (scanCompetitorTrends.items + callGeminiTrendScript.text + fmt)
 - cloudflare_worker.js (triggerSingleAutoPilotSlot): fixed pre-existing bug where scanCompetitorTrends()
   returned {items: [...]} and callGeminiTrendScript() returned {text: "..."} causing Auto-Pilot fact slots

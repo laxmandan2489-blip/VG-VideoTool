@@ -279,9 +279,17 @@ LOOKS["danger"] = ("eq=contrast=1.12:saturation=1.05,colorbalance=rs=0.18:gs=-0.
                     "vignette=angle=PI/3.5")                     # v3.1: khatra – laal tint
 
 
+LOOKS["cinema_pro"] = ("eq=contrast=1.10:saturation=1.08:gamma=0.97:brightness=-0.012,"
+                       "colorbalance=rs=0.03:gs=0.0:bs=-0.025:rh=0.03:bh=-0.035,"
+                       "noise=alls=4:allf=t,vignette=angle=PI/3.8")   # v6.35: Netflix/Nitish faded-film + 35mm grain
+
+
 def grade_vf(style):
     lk = style.get("color_look", "film")
-    return ("," + LOOKS[lk]) if lk in LOOKS else ""
+    base = ("," + LOOKS[lk]) if lk in LOOKS else ""
+    if base and yes(style.get("pro_code_edit", "haan")) and "noise=" not in base:
+        base += ",noise=alls=4:allf=t"   # v6.35: subtle 35mm film grain blends real clips & photos into ONE film
+    return base
 
 
 _P3D_N = [0]
