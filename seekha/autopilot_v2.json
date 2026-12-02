@@ -23,7 +23,7 @@
  "date": "2026-12-02",
  "day": {
   "4:30 PM IST": {
-   "status": "rendering",
+   "status": "failed",
    "started_ms": 1796205661545,
    "h": 16,
    "m": 30,
