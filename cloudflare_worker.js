@@ -4224,7 +4224,9 @@ async function triggerSingleAutoPilotSlot(env, chatId, slotObj, isManual = false
   const kind = slotObj.kind || "fact";
 
   if (kind === "viral") {
-    const subCat = (hasWinner && ap.viral_winner && VIRAL_CLIP_CATEGORIES[ap.viral_winner]) ? ap.viral_winner : (slotObj.cat || "crime");
+    let _vspCat = "";
+    try { _vspCat = String(((await sprintRead(env)).data || {}).viral_active_cat || "").toLowerCase(); } catch (e) {}
+    const subCat = (_vspCat && VIRAL_CLIP_CATEGORIES[_vspCat]) ? _vspCat : ((hasWinner && ap.viral_winner && VIRAL_CLIP_CATEGORIES[ap.viral_winner]) ? ap.viral_winner : (slotObj.cat || "crime"));
     const { st, sha } = await readViralClipsState(env);
     const clip = await fetchViralClipForCategory(env, subCat, st.used_ids || []);
     if (!clip) return false;
@@ -4247,13 +4249,17 @@ async function triggerSingleAutoPilotSlot(env, chatId, slotObj, isManual = false
     return ok;
   }
 
-  const targetCat = hasWinner ? ins.winner : (slotObj.cat || "facts");
+  let _spCat = "";
+  try { _spCat = String(((await sprintRead(env)).data || {}).active_cat || "").toLowerCase(); } catch (e) {}
+  const targetCat = _spCat || (hasWinner ? ins.winner : (slotObj.cat || "science"));
+  const slotMode = String(slotObj.mode || "SHORT").toUpperCase() === "LONG" ? "LONG" : "SHORT";
+  const isLongSlot = slotMode === "LONG";
   const usedIds = Array.isArray(ap.used_topic_ids) ? ap.used_topic_ids : [];
-  const trends = await scanCompetitorTrends(env, targetCat, usedIds, "SHORT");
+  const trends = await scanCompetitorTrends(env, targetCat, usedIds, slotMode);
   if (!trends || !trends.length) return false;
   const breakout = trends.find(v => Number(v.mult || v.ratio || 0) >= 3.0);
   const picked = breakout || trends[0];
-  const rawScript = await callGeminiTrendScript(env, picked, false);
+  const rawScript = await callGeminiTrendScript(env, picked, isLongSlot);
   if (!rawScript) return false;
   const parsed = parseTrendGeminiOutput(rawScript);
   const finalScript = (parsed && parsed.script) ? parsed.script : rawScript;
@@ -4261,10 +4267,10 @@ async function triggerSingleAutoPilotSlot(env, chatId, slotObj, isManual = false
   ap.used_topic_ids = [picked.id || picked.videoId || picked.title, ...usedIds].slice(0, 150);
   await writeGhJson(env, AUTOPILOT_6DAY_PATH, ap, apCur.sha, "autopilot6 fact topic");
 
-  const ok = await dispatchGH(env, "make_video.yml", { script: finalScript, mode: "SHORT" });
+  const ok = await dispatchGH(env, "make_video.yml", { script: finalScript, mode: slotMode });
   if (ok && chatId && env.TG_TOKEN) {
     await tgReply(env.TG_TOKEN, chatId,
-      `🤖 Auto-Pilot (${slotObj.label}) — Nitish/Dhruv Fact Short ${LAST_GH_QUEUED ? "Queue mein" : "shuru"}!\n📂 ${TREND_CATEGORIES[targetCat]?.label || targetCat}${breakout ? " 🔥 (3x+ Viral Breakout!)" : ""}\n🎬 ${String(picked.title || "").slice(0, 75)}\n(Publish se ~30 min pehle review + Publish/Change card yahin aayega)`, false);
+      `🤖 Auto-Pilot (${slotObj.label}) — Nitish Rajput ${isLongSlot ? "LONG 16:9" : "SHORT 9:16"} ${LAST_GH_QUEUED ? "Queue mein" : "shuru"}!\n📂 Sprint: ${targetCat.toUpperCase()}${breakout ? " 🔥 (3x+ Breakout!)" : ""}\n🎬 ${String(picked.title || "").slice(0, 75)}\n(80+ & QC Clean hone par fixed daytime slot par Auto-Publish hoga)`, false);
   }
   return ok;
 }
@@ -4337,9 +4343,14 @@ async function runDaily6AutoPilot(env, cronExpr = "") {
 // ============================================================================
 const AP2_PATH = "seekha/autopilot_v2.json";
 const AP2_DEFAULT_SLOTS = [
-  { h: 12, m: 30, kind: "fact", cat: "facts" },
-  { h: 18, m: 30, kind: "fact", cat: "science" },
-  { h: 21, m: 0,  kind: "fact", cat: "tech" },
+  { h: 8,  m: 30, kind: "fact",  mode: "LONG",  cat: "science" },
+  { h: 10, m: 30, kind: "fact",  mode: "SHORT", cat: "science" },
+  { h: 12, m: 30, kind: "viral", mode: "SHORT", cat: "crime" },
+  { h: 14, m: 30, kind: "fact",  mode: "SHORT", cat: "science" },
+  { h: 16, m: 30, kind: "fact",  mode: "SHORT", cat: "science" },
+  { h: 18, m: 30, kind: "fact",  mode: "LONG",  cat: "science" },
+  { h: 20, m: 15, kind: "viral", mode: "SHORT", cat: "crime" },
+  { h: 21, m: 45, kind: "fact",  mode: "SHORT", cat: "science" },
 ];
 const AP2_EXPLORE_MIN = [0, -90, 90];        // naye ghante bhi aazmao (data aane tak)
 
@@ -4360,23 +4371,14 @@ function ap2IstNow(nowMs = Date.now()) {
 
 // aaj ke slots (exploration ke saath: har din ek slot ±90 min khiskta hai jab tak timing data kam ho)
 function ap2TodaySlots(ap, today) {
-  const base = (Array.isArray(ap.slots) && ap.slots.length ? ap.slots : AP2_DEFAULT_SLOTS).slice(0, 3);
-  const samples = Object.values(ap.timing || {}).reduce((a, t) => a + Number((t && t.n) || 0), 0);
-  const dayNum = Math.floor(Date.parse(today + "T00:00:00Z") / 86400000);
-  const baseMins = base.map(s => s.h * 60 + s.m);
+  // v6.33: Auto-upgrade legacy 3-slot config to full 8-slot daytime schedule (2 Long + 4 Fact Shorts + 2 Viral Clips)
+  const base = (Array.isArray(ap.slots) && ap.slots.length >= 8 ? ap.slots : AP2_DEFAULT_SLOTS).slice(0, 8);
   return base.map((s, idx) => {
-    let mins = baseMins[idx];
-    if (samples < 30 && idx === dayNum % 3) {
-      const off = AP2_EXPLORE_MIN[Math.floor(dayNum / 3) % 3];
-      for (const o of [off, -off]) {                 // padosi slot se 2 ghante ki doori rahe
-        const t = Math.max(9 * 60, Math.min(22 * 60 + 30, baseMins[idx] + o));
-        if (baseMins.every((b, k) => k === idx || Math.abs(b - t) >= 120)) { mins = t; break; }
-      }
-    }
-    mins = Math.max(9 * 60, Math.min(22 * 60 + 30, mins));
+    const mins = Math.max(8 * 60, Math.min(22 * 60 + 30, Number(s.h || 9) * 60 + Number(s.m || 0)));
     const h = Math.floor(mins / 60), m = mins % 60;
-    const kind = (ap.mix_viral && idx === 1) ? "viral" : (s.kind || "fact");
-    return { idx, h, m, label: ap2Label(h, m), kind, cat: kind === "viral" ? "crime" : (s.cat || "facts") };
+    const kind = s.kind || "fact";
+    const mode = String(s.mode || "SHORT").toUpperCase();
+    return { idx, h, m, label: ap2Label(h, m), kind, mode, cat: kind === "viral" ? (s.cat || "crime") : (s.cat || "science") };
   });
 }
 
@@ -4691,7 +4693,7 @@ async function runAutoPilotV2(env) {
         ap.day[s.label] = { status: "rendering", started_ms: nowMs, h: s.h, m: s.m, kind: s.kind, cat: s.cat, tries: 0 };
         dirty = true; triggered = true;          // ek cron me ek hi render (queue bhi sequential hai)
         await ap2Write(env, ap, sha, `autopilot start ${s.label}`);
-        const ok = await triggerSingleAutoPilotSlot(env, chatId, { label: s.label, kind: s.kind, cat: s.cat }, false);
+        const ok = await triggerSingleAutoPilotSlot(env, chatId, { label: s.label, kind: s.kind, mode: s.mode || "SHORT", cat: s.cat }, false);
         const again = await ap2Read(env);
         if (!ok && again.ap.day && again.ap.day[s.label]) {
           again.ap.day[s.label].status = "failed";
@@ -5681,11 +5683,12 @@ async function handleNightBatchCallback(env, cq) {
 
 
 // =========================================================================
-// v6.32: 15-VIDEO CATEGORY SPRINT BRAIN + 80+ QC CIRCUIT BREAKER
+// v6.33: DUAL 15-VIDEO CATEGORY SPRINT BRAIN (FACT + VIRAL) + 80+ QC GATE
 // =========================================================================
 const SPRINT_PATH = "/contents/seekha/category_sprint.json";
 const QC_RETRY_PATH = "/contents/seekha/qc_retry_state.json";
 const SPRINT_ORDER = ["science", "history", "business", "technology", "mystery", "army", "crime", "sports", "news"];
+const VIRAL_SPRINT_ORDER = ["crime", "science", "history", "animals"];
 const SPRINT_TARGET = 15;
 
 function sprintDefault() {
@@ -5693,8 +5696,13 @@ function sprintDefault() {
     active_idx: 0,
     active_cat: SPRINT_ORDER[0],
     target: SPRINT_TARGET,
+    viral_active_idx: 0,
+    viral_active_cat: VIRAL_SPRINT_ORDER[0],
+    viral_target: SPRINT_TARGET,
     videos: [],
+    viral_videos: [],
     history: [],
+    viral_history: [],
     last_subs: 0,
     last_check_day: "",
   };
@@ -5704,7 +5712,9 @@ async function sprintRead(env) {
   const cur = await readGhJson(env, SPRINT_PATH, sprintDefault());
   const d = Object.assign(sprintDefault(), cur.data || {});
   if (!Array.isArray(d.videos)) d.videos = [];
+  if (!Array.isArray(d.viral_videos)) d.viral_videos = [];
   if (!Array.isArray(d.history)) d.history = [];
+  if (!Array.isArray(d.viral_history)) d.viral_history = [];
   return { data: d, sha: cur.sha };
 }
 
@@ -5713,9 +5723,11 @@ async function sprintRecordPublished(env, payload) {
     const vid = String(payload.yt_video_id || "").trim();
     if (!vid) return;
     const { data, sha } = await sprintRead(env);
-    if (data.videos.some(x => x && x.vid === vid)) return;
     const cat = String(payload.category || data.active_cat || "science").toLowerCase();
-    data.videos.push({
+    const isViralCat = Boolean(VIRAL_CLIP_CATEGORIES && VIRAL_CLIP_CATEGORIES[cat]) && String(payload.mode || "SHORT").toUpperCase() !== "LONG";
+    const bucket = isViralCat ? "viral_videos" : "videos";
+    if (data[bucket].some(x => x && x.vid === vid)) return;
+    data[bucket].push({
       vid,
       cat,
       title: String(payload.title || "").slice(0, 90),
@@ -5723,8 +5735,8 @@ async function sprintRecordPublished(env, payload) {
       ts: Date.now(),
       views: 0,
     });
-    data.videos = data.videos.slice(-200);
-    await writeGhJson(env, SPRINT_PATH, data, sha, `v6.32 sprint record ${vid}`);
+    data[bucket] = data[bucket].slice(-200);
+    await writeGhJson(env, SPRINT_PATH, data, sha, `v6.33 sprint record ${vid}`);
   } catch (e) {
     console.log("sprintRecordPublished err:", e);
   }
@@ -5735,20 +5747,17 @@ async function sprintStatusText(env) {
   const act = data.active_cat || SPRINT_ORDER[0];
   const actVids = data.videos.filter(x => x && x.cat === act);
   const avg = actVids.length ? Math.round(actVids.reduce((a, b) => a + Number(b.views || 0), 0) / actVids.length) : 0;
+  const vact = data.viral_active_cat || VIRAL_SPRINT_ORDER[0];
+  const vVids = data.viral_videos.filter(x => x && x.cat === vact);
+  const vavg = vVids.length ? Math.round(vVids.reduce((a, b) => a + Number(b.views || 0), 0) / vVids.length) : 0;
   return (
-    `🏁 Category Sprint Status (v6.32)
-
-` +
-    `🎯 Active Category: ${act.toUpperCase()} (${actVids.length}/${data.target || SPRINT_TARGET} videos)
-` +
-    `👀 Avg Views (tracked): ${avg}
-` +
-    `👥 Last Channel Subs: ${data.last_subs || 0}
-` +
-    `🔄 Rotation: ${SPRINT_ORDER.join(" → ")}
-
-` +
-    `Commands: /sprint check (views sync) • /sprint next (agli category)`
+    `🏁 Category Sprint Status (v6.33 — 8 Videos/Day)\n\n` +
+    `📚 Fact Sprint (2 Long + 4 Short/day): ${act.toUpperCase()} (${actVids.length}/${data.target || SPRINT_TARGET}) | Avg Views: ${avg}\n` +
+    `🎬 Viral Clip Sprint (2/day): ${vact.toUpperCase()} (${vVids.length}/${data.viral_target || SPRINT_TARGET}) | Avg Views: ${vavg}\n` +
+    `👥 Last Channel Subs: ${data.last_subs || 0}\n` +
+    `🔄 Fact Order: ${SPRINT_ORDER.join(" → ")}\n` +
+    `🔄 Viral Order: ${VIRAL_SPRINT_ORDER.join(" → ")}\n\n` +
+    `Commands: /sprint check (views sync) • /sprint next (agli fact category)`
   );
 }
 
@@ -5757,8 +5766,8 @@ async function sprintForceNext(env) {
   const prev = data.active_cat;
   data.active_idx = (Number(data.active_idx || 0) + 1) % SPRINT_ORDER.length;
   data.active_cat = SPRINT_ORDER[data.active_idx];
-  await writeGhJson(env, SPRINT_PATH, data, sha, `v6.32 sprint switch ${prev} -> ${data.active_cat}`);
-  return `🔄 Category Sprint switched: ${prev.toUpperCase()} → ${data.active_cat.toUpperCase()} (target: ${data.target || SPRINT_TARGET} videos)`;
+  await writeGhJson(env, SPRINT_PATH, data, sha, `v6.33 sprint switch ${prev} -> ${data.active_cat}`);
+  return `🔄 Fact Category Sprint switched: ${prev.toUpperCase()} → ${data.active_cat.toUpperCase()} (target: ${data.target || SPRINT_TARGET} videos)`;
 }
 
 async function sprintCheckViewsAndSwitch(env, force = false) {
@@ -5769,18 +5778,21 @@ async function sprintCheckViewsAndSwitch(env, force = false) {
     if (!force && data.last_check_day === istDay) return "";
     const act = data.active_cat || SPRINT_ORDER[0];
     const actVids = data.videos.filter(x => x && x.cat === act);
-    if (!actVids.length) {
-      if (force) return `🏁 ${act.toUpperCase()} Sprint: abhi 0 published videos tracked hain (jaise hi YouTube upload honge, auto-track shuru hoga).`;
+    const vact = data.viral_active_cat || VIRAL_SPRINT_ORDER[0];
+    const vActVids = data.viral_videos.filter(x => x && x.cat === vact);
+    if (!actVids.length && !vActVids.length) {
+      if (force) return `🏁 Sprint (${act.toUpperCase()} / Viral: ${vact.toUpperCase()}): abhi 0 published videos tracked hain (YouTube upload hote hi auto-track shuru hoga).`;
       return "";
     }
-    const ids = actVids.slice(-45).map(x => x.vid).filter(Boolean);
-    const vr = await fetch(`https://www.googleapis.com/youtube/v3/videos?part=statistics&id=${encodeURIComponent(ids.join(","))}&key=${encodeURIComponent(env.YOUTUBE_KEY)}`);
-    if (vr.ok) {
-      const vj = await vr.json();
-      const vmap = {};
-      for (const it of (vj.items || [])) vmap[it.id] = Number((it.statistics && it.statistics.viewCount) || 0);
-      for (const v of data.videos) {
-        if (v && vmap[v.vid] !== undefined) v.views = vmap[v.vid];
+    const ids = [...actVids.slice(-30), ...vActVids.slice(-20)].map(x => x.vid).filter(Boolean);
+    if (ids.length) {
+      const vr = await fetch(`https://www.googleapis.com/youtube/v3/videos?part=statistics&id=${encodeURIComponent(ids.join(","))}&key=${encodeURIComponent(env.YOUTUBE_KEY)}`);
+      if (vr.ok) {
+        const vj = await vr.json();
+        const vmap = {};
+        for (const it of (vj.items || [])) vmap[it.id] = Number((it.statistics && it.statistics.viewCount) || 0);
+        for (const v of data.videos) { if (v && vmap[v.vid] !== undefined) v.views = vmap[v.vid]; }
+        for (const v of data.viral_videos) { if (v && vmap[v.vid] !== undefined) v.views = vmap[v.vid]; }
       }
     }
     let curSubs = data.last_subs || 0;
@@ -5800,31 +5812,49 @@ async function sprintCheckViewsAndSwitch(env, force = false) {
     const avgViews = Math.round(updatedAct.reduce((a, b) => a + Number(b.views || 0), 0) / Math.max(1, updatedAct.length));
     const prevAvgs = data.history.map(h => Number(h.avg_views || 0)).filter(x => x > 0);
     const baseline = prevAvgs.length ? Math.round(prevAvgs.reduce((a, b) => a + b, 0) / prevAvgs.length) : 1200;
-    let msg = `📊 Sprint Auto-Report (${act.toUpperCase()})
-🎬 Videos: ${updatedAct.length}/${data.target || SPRINT_TARGET}
-👀 Avg Views: ${avgViews} (Baseline: ${baseline})
-👥 Subs: ${curSubs} (${subDelta >= 0 ? "+" : ""}${subDelta})`;
+
+    const updVAct = data.viral_videos.filter(x => x && x.cat === vact);
+    const vAvg = Math.round(updVAct.reduce((a, b) => a + Number(b.views || 0), 0) / Math.max(1, updVAct.length));
+    const vPrev = data.viral_history.map(h => Number(h.avg_views || 0)).filter(x => x > 0);
+    const vBase = vPrev.length ? Math.round(vPrev.reduce((a, b) => a + b, 0) / vPrev.length) : 1200;
+
+    let msg =
+      `📊 Dual Sprint Auto-Report (v6.33)\n` +
+      `📚 Fact (${act.toUpperCase()}): ${updatedAct.length}/${data.target || SPRINT_TARGET} | Avg Views: ${avgViews} (Base: ${baseline})\n` +
+      `🎬 Viral (${vact.toUpperCase()}): ${updVAct.length}/${data.viral_target || SPRINT_TARGET} | Avg Views: ${vAvg} (Base: ${vBase})\n` +
+      `👥 Subs: ${curSubs} (${subDelta >= 0 ? "+" : ""}${subDelta})`;
+
     const targetN = Number(data.target || SPRINT_TARGET);
     if (updatedAct.length >= targetN) {
       const win = avgViews >= Math.max(1200, Math.round(baseline * 1.15));
       data.history.push({ cat: act, count: updatedAct.length, avg_views: avgViews, sub_delta: subDelta, decision: win ? "continue" : "switch", day: istDay });
       if (win) {
         data.target = targetN + 15;
-        msg += `
-
-✅ Decision: ${act.toUpperCase()} achha perform kar rahi hai — agle 15 videos bhi ${act.toUpperCase()} ke hi chalenge!`;
+        msg += `\n\n✅ Fact Decision: ${act.toUpperCase()} jeet rahi hai — agle 15 videos bhi ${act.toUpperCase()}!`;
       } else {
         data.active_idx = (Number(data.active_idx || 0) + 1) % SPRINT_ORDER.length;
         data.active_cat = SPRINT_ORDER[data.active_idx];
         data.target = SPRINT_TARGET;
-        msg += `
-
-🔄 Decision: Views baseline se kam hain — ab ${data.active_cat.toUpperCase()} (15 videos) par switch kar raha hoon!`;
+        msg += `\n\n🔄 Fact Decision: Ab ${data.active_cat.toUpperCase()} (15 videos) par switch!`;
+      }
+    }
+    const vTargetN = Number(data.viral_target || SPRINT_TARGET);
+    if (updVAct.length >= vTargetN) {
+      const vWin = vAvg >= Math.max(1200, Math.round(vBase * 1.15));
+      data.viral_history.push({ cat: vact, count: updVAct.length, avg_views: vAvg, decision: vWin ? "continue" : "switch", day: istDay });
+      if (vWin) {
+        data.viral_target = vTargetN + 15;
+        msg += `\n✅ Viral Decision: ${vact.toUpperCase()} jeet rahi hai — agle 15 clips bhi ${vact.toUpperCase()}!`;
+      } else {
+        data.viral_active_idx = (Number(data.viral_active_idx || 0) + 1) % VIRAL_SPRINT_ORDER.length;
+        data.viral_active_cat = VIRAL_SPRINT_ORDER[data.viral_active_idx];
+        data.viral_target = SPRINT_TARGET;
+        msg += `\n🔄 Viral Decision: Ab ${data.viral_active_cat.toUpperCase()} (15 clips) par switch!`;
       }
     }
     data.last_subs = curSubs;
     data.last_check_day = istDay;
-    await writeGhJson(env, SPRINT_PATH, data, sha, `v6.32 sprint views sync ${istDay}`);
+    await writeGhJson(env, SPRINT_PATH, data, sha, `v6.33 sprint views sync ${istDay}`);
     const chatId = String(env.ALLOWED_CHAT_ID || env.TG_CHAT_ID || "").trim();
     if (chatId && !force) await tgReply(env.TG_TOKEN, chatId, msg, false);
     return msg;
@@ -5837,7 +5867,7 @@ async function resetDailyQcFails(env) {
   const istDay = new Date(Date.now() + IST_OFFSET_MS).toISOString().slice(0, 10);
   const cur = await readGhJson(env, QC_RETRY_PATH, { day: istDay, fails: 0 });
   if ((cur.data && cur.data.fails) > 0) {
-    await writeGhJson(env, QC_RETRY_PATH, { day: istDay, fails: 0 }, cur.sha, "v6.32 reset qc fail streak");
+    await writeGhJson(env, QC_RETRY_PATH, { day: istDay, fails: 0 }, cur.sha, "v6.33 reset qc fail streak");
   }
 }
 
@@ -5846,17 +5876,14 @@ async function handleLowScoreRejectAndRetry(env, chatId, item, why) {
   const cur = await readGhJson(env, QC_RETRY_PATH, { day: istDay, fails: 0 });
   const prev = (cur.data && cur.data.day === istDay) ? cur.data : { day: istDay, fails: 0 };
   const fails = Number(prev.fails || 0) + 1;
-  await writeGhJson(env, QC_RETRY_PATH, { day: istDay, fails }, cur.sha, `v6.32 qc reject #${fails}`);
+  await writeGhJson(env, QC_RETRY_PATH, { day: istDay, fails }, cur.sha, `v6.33 qc reject #${fails}`);
   const sp = (await sprintRead(env)).data;
   const actCat = sp.active_cat || item.category || "science";
   if (fails >= 3) {
     await tgReply(
       env.TG_TOKEN,
       chatId,
-      `🛑 Quality Gate Blocked (${why})
-🎬 ${String(item.title || "").slice(0, 65)}
-
-⚠️ Lagatar ${fails} videos 80+ / QC pass nahi hui — API quota bachane ke liye aaj ruk gaya hoon. Kal quota reset hone par naye topics par dobara try karunga.`,
+      `🛑 Quality Gate Blocked (${why})\n🎬 ${String(item.title || "").slice(0, 65)}\n\n⚠️ Lagatar ${fails} videos 80+ / QC pass nahi hui — API quota bachane ke liye aaj ruk gaya hoon. Kal quota reset hone par naye topics par dobara try karunga.`,
       false
     );
     return;
@@ -5864,15 +5891,12 @@ async function handleLowScoreRejectAndRetry(env, chatId, item, why) {
   await tgReply(
     env.TG_TOKEN,
     chatId,
-    `🚫 Publish Roka Gaya (${why})
-🎬 ${String(item.title || "").slice(0, 65)}
-
-🔄 Same script par retry nahi — ${actCat.toUpperCase()} me ek NAYA topic utha kar agla video bana raha hoon (Attempt ${fails}/3)...`,
+    `🚫 Publish Roka Gaya (${why})\n🎬 ${String(item.title || "").slice(0, 65)}\n\n🔄 Same script par retry nahi — ${actCat.toUpperCase()} me ek NAYA topic utha kar agla video bana raha hoon (Attempt ${fails}/3)...`,
     false
   );
   try {
     await runTrendsForCategory(env, chatId, actCat, true, null, item.mode === "LONG" ? "LONG" : "SHORT");
   } catch (e) {
-    console.log("v6.32 retry dispatch err:", e);
+    console.log("v6.33 retry dispatch err:", e);
   }
 }

@@ -1,3 +1,12 @@
+v6.33: 8 VIDEOS/DAY UNIFIED AUTO-PILOT (2 Long + 4 Fact Shorts + 2 Viral Clips) + DUAL 15-VIDEO SPRINT
+- cloudflare_worker.js:
+  * Unified 8 daytime/evening IST slots inside /autopilot on (no /nightbatch needed):
+    8:30 AM Long #1, 10:30 AM Short #1, 12:30 PM Viral #1, 2:30 PM Short #2,
+    4:30 PM Short #3, 6:30 PM Long #2, 8:15 PM Viral #2, 9:45 PM Short #4.
+  * Fact Sprint (2 Long + 4 Shorts/day, Nitish Rajput style): 15 videos per category -> auto YouTube views check -> continue or switch.
+  * Viral Clip Sprint (2/day, Hindi Countdown style): crime -> science -> history -> animals (wildlife hunting/rescue/attack only),
+    15 videos per category -> auto YouTube views check -> continue or switch.
+
 v6.32: 80+ QUALITY GATE + 15-VIDEO CATEGORY SPRINT + STRICT VIRAL/NITISH RAJPUT LOCK
 - series_maker.py: X search "q=" + "tid" fix, YouTube 22-min .part hang fix (<=115s short clips + 90s timeout),
   Wildlife Hunting/Rescue/Attack + Science + History series, cute/funny & already-made fact video block.
