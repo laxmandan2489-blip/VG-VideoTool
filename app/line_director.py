@@ -43,7 +43,11 @@ UNIT_WORDS = [
 NUM_RE = re.compile(r"(₹|\$|रुपये|डॉलर)?\s*(\d[\d,]*(?:\.\d+)?)\s*(" + "|".join(u for u, _, _ in UNIT_WORDS) + r")?", re.I)
 STAMP_WORDS = {"बैन": "BANNED", "प्रतिबंध": "BANNED", "गिरफ्तार": "ARRESTED", "रद्द": "CANCELLED", "खारिज": "REJECTED",
                "अवैध": "ILLEGAL", "घोटाला": "SCAM", "स्कैम": "SCAM", "फेल": "FAILED", "इस्तीफा": "RESIGNED",
-               "फर्जी": "FAKE", "झूठ": "FAKE", "मौत": "", "शहीद": "", "जीत": "WON", "हार": "DEFEATED", "रिकॉर्ड": "RECORD"}
+               "फर्जी": "FAKE", "झूठ": "FAKE", "रिकॉर्ड": "RECORD"}   # v7.1: हार / जीत hataye (हार नहीं मानी = galat ठप्पा)
+NEG_RE = re.compile(r"^\s*(?:\S+\s+){0,2}?(नहीं|नही|ना|न)(?=\s|$|[।,.!?])")
+
+
+GENERIC_PLACES = {"india", "bharat", "earth", "world", "space", "moon", "asia", "the moon", "globe"}
 
 
 def _clean(t):
@@ -97,7 +101,9 @@ def rule_beats(text):
                     "indian": bool(indian or pre == "₹"), "word": m.group(2)})
         used.append(m.span())
     for hw, lab in STAMP_WORDS.items():
-        if lab and hw in t:
+        k = t.find(hw)
+        if lab and k >= 0 and not NEG_RE.match(t[k + len(hw):k + len(hw) + 24]) \
+                and not re.search(r"(नहीं|नही)\s*$", t[max(0, k - 10):k]):
             out.append({"type": "stamp", "text": lab, "word": hw})
             break
     return out
@@ -178,8 +184,10 @@ def plan(sents, hints, keys, style=None):
             tx = _clean(b.get("text"))[:34]
             if ty not in ("name", "place", "label", "stamp") or not tx or re.search(r"[ऀ-ॿ]", tx):
                 continue
-            if ty == "stamp" and any(x["type"] == "stamp" for x in beats):
+            if ty == "stamp" and (any(x["type"] == "stamp" for x in beats) or re.search(r"(नहीं|नही)", ln)):
                 continue
+            if ty == "place" and tx.strip().lower() in GENERIC_PLACES:
+                continue                                   # "INDIA" / "EARTH" pin har jagah – shor, samajh nahi
             beats.append({"type": ty, "text": tx, "sub": _clean(b.get("sub"))[:40], "word": _clean(b.get("word"))})
         PLAN[i] = beats
         sj = [x for x in (ai_r.get(i) or {}).get("subjects") or [] if isinstance(x, dict) and x.get("s")]
@@ -284,6 +292,15 @@ def _spec(b, sent):
     return {"type": "label", "text": b["text"], "kicker": ""}
 
 
+def _name_ok(it, name, strict=False):
+    """Naam-tag sirf usi shot pe jisme wahi insaan ho (credit / url / entity me naam). Video clip (news) bhi chalegi
+    jab title me naam ho. strict=False: koi doosra naam na dikhe to bhi chalega."""
+    blob = " ".join(str(it.get(k) or "") for k in ("credit", "url", "entity", "src", "title", "path")).lower()
+    blob = re.sub(r"[_%]|2c|20", " ", blob)
+    toks = [w for w in re.findall(r"[a-z]{4,}", str(name).lower())]
+    return bool(toks and any(w in blob for w in toks))      # sirf pakka milaan (galat chehre pe naam nahi)
+
+
 def attach(plan_list, line_start, sents, style, long_mode=False):
     """plan_list = [(a, b, item)]. Har shot item me 'ov' = [(spec, t_rel, dur)] jodta hai. Return naya plan."""
     if not PLAN:
@@ -298,7 +315,12 @@ def attach(plan_list, line_start, sents, style, long_mode=False):
             else:
                 break
         return li
-    new = list(plan_list)
+    new = []
+    for a, b, it in plan_list:                               # v7.1: purani naam-typography / keyword-behind band
+        if isinstance(it, dict) and (it.get("show_name", True) or it.get("kw_behind")):
+            it = dict(it, show_name=False, kw_behind="")
+        new.append((a, b, it))
+    hook_until = 3.2 if str((style or {}).get("hook_text", "haan")).lower() in ("haan", "yes", "1", "on") else 0.0
     used_zone_t = {}                                         # zone -> last end time (takraav nahi)
     last_type_t = {}
     max_per_shot = 2                                         # alag zone (upar / neeche) me hi – takraav check neeche
@@ -320,6 +342,8 @@ def attach(plan_list, line_start, sents, style, long_mode=False):
             if t is None:
                 t = ls + 0.25 + placed * 0.9
             t = max(ls, min(t, le - 1.2))
+            if b["type"] in ("year", "counter", "stamp") and t < hook_until <= le - 1.4:
+                t = hook_until + 0.05                        # hook title ke baad (upar wali jagah tab khaali)
             # kis shot me?
             n_hit = None
             for n in shots:
@@ -345,6 +369,13 @@ def attach(plan_list, line_start, sents, style, long_mode=False):
             from cine.overlay_fx import ZONE_OF
             sp = _spec(b, sent)
             zone = ZONE_OF.get(sp["type"], "low")
+            if zone == "top" and a + (t - a) < hook_until:    # hook title (upar) se takraav nahi
+                continue
+            if sp["type"] == "name" and not _name_ok(it, b["text"]):
+                alt = [n for n in shots if isinstance(new[n][2], dict) and _name_ok(new[n][2], b["text"], strict=True)]
+                if not alt:
+                    continue                                 # galat insaan ki photo pe naam-tag NAHI
+                n_hit = alt[0]; a, bb, it = new[n_hit]; t = a + 0.12
             if used_zone_t.get(zone, -9) > t - 0.2:
                 continue
             if sp["type"] in ("year", "counter", "stamp") and last_type_t.get(sp["type"] + str(sp.get("text") or sp.get("value")), -99) > t - 20:

@@ -693,17 +693,29 @@ def fetch_clip(url, secs=5.0):
     return None
 
 
+MIN_SIDE = {"image": 650, "video": 700}       # v7.2 user: kam se kam ~720p (style: min_quality = 720)
+
+
 def valid_media(path, kind="video"):
     """v2.17c: file sach me khulti hai? (aadhi download = 'moov atom not found' – ab pakdi jaati hai)"""
     try:
         if kind == "image":
             from PIL import Image
-            with Image.open(path) as im: im.verify()
+            with Image.open(path) as im:
+                im.verify()
+            with Image.open(path) as im:
+                w_, h_ = im.size
+            if min(w_, h_) < MIN_SIDE["image"]:               # v7.2: dhundhli / chhoti photo nahi (720p jaisi chahiye)
+                log(f"   🧹 chhoti photo hatai ({w_}x{h_})", show=False)
+                return False
             return True
         r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height:format=duration",
                             "-of", "csv=p=0", str(path)], capture_output=True, text=True, timeout=30, stdin=subprocess.DEVNULL)
         if r.returncode != 0: return False
         nums = re.findall(r"[\d.]+", r.stdout)
+        if len(nums) >= 3 and min(float(nums[0]), float(nums[1])) < MIN_SIDE["video"]:
+            log(f"   🧹 kam quality video hatai ({nums[0]}x{nums[1]})", show=False)   # v7.2: 720p se kam nahi
+            return False
         return len(nums) >= 2 and float(nums[-1] or 0) > 0.5
     except Exception:
         return False

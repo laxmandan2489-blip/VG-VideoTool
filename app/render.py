@@ -473,7 +473,7 @@ def render_shot(item, dur, out, style, idx, effect=None, trans=None):
                 res = _pc_mod.apply_composition(res, _pc, dur, W, H, style, enc_args_fn=enc_args)
             except Exception as _pce:
                 log(f"   ⚠️ pro_composer shot skip: {str(_pce)[:70]}", show=False)
-        elif item.get("exp_badge") and not item.get("ov") and not yes((style or {}).get("line_director", "haan")):
+        elif item.get("exp_badge") and not item.get("ov") and not yes((style or {}).get("line_director", "nahi")):
             res = _apply_explainer_badge(res, item["exp_badge"], W, H, style)
         if item.get("ov"):                                 # v7.0 Line Director: premium parat footage ke upar
             try:
@@ -566,7 +566,7 @@ def _render_shot_core(item, dur, out, style, idx, effect=None, trans=None):
             log(f"  video clip kharab, photo/text use karunga ({e})", show=False)
             return None
     # v3.59 FIX: Polaroid at most ONCE (idx == 4) instead of wrapping every photo; all others render full-screen 9:16!
-    if (yes(style.get("documentary_mode", "haan")) and W < H and idx == 4 and not item.get("hero")
+    if (yes(style.get("documentary_mode", "haan")) and yes(style.get("polaroid", "nahi")) and W < H and idx == 4 and not item.get("hero")
             and not item.get("fullbleed")):
         try:
             from PIL import Image as _PIm

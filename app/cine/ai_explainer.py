@@ -537,7 +537,7 @@ def _frame_quality_ok(png_bytes):
         return False, str(e)
 
 
-def render_html_to_mp4(html_str, out_mp4, W, H, dur, style=None, fps=30):
+def render_html_to_mp4(html_str, out_mp4, W, H, dur, style=None, fps=30, cap_fmt="png"):
     """Render deterministic HTML5 `window.renderAt(t)` animation to 30fps HD MP4 via headless Chrome CDP."""
     chrome_bin = _find_chrome()
     if not chrome_bin:
@@ -634,7 +634,7 @@ def render_html_to_mp4(html_str, out_mp4, W, H, dur, style=None, fps=30):
 
         ff_cmd = [
             "ffmpeg", "-y", "-v", "error",
-            "-f", "image2pipe", "-vcodec", "png", "-r", str(fps), "-i", "-",
+            "-f", "image2pipe", "-vcodec", ("mjpeg" if cap_fmt == "jpeg" else "png"), "-r", str(fps), "-i", "-",
             "-vf", f"scale={W}:{H}", "-an",
         ] + e_args + [str(out_mp4)]
         ff_proc = subprocess.Popen(ff_cmd, stdin=subprocess.PIPE)
@@ -642,7 +642,8 @@ def render_html_to_mp4(html_str, out_mp4, W, H, dur, style=None, fps=30):
         for i in range(total_frames):
             t_sec = i / fps
             cdp.call("Runtime.evaluate", {"expression": f"window.renderAt({t_sec:.4f});"})
-            shot = cdp.call("Page.captureScreenshot", {"format": "png"})
+            shot = cdp.call("Page.captureScreenshot", ({"format": "jpeg", "quality": 92} if cap_fmt == "jpeg"
+                                                        else {"format": "png"}))
             ff_proc.stdin.write(base64.b64decode(shot["data"]))
 
         ff_proc.stdin.close()
@@ -680,10 +681,12 @@ def render_explainer(scene_desc, hindi_line, dur, out_mp4, W, H, style, keys, fp
     if eng_ == "real":                       # v7.0: ASLI photos ka evidence-board (English labels, arrows, 3D)
         try:
             from cine import real_explainer
-            return real_explainer.render(scene_desc, hindi_line, dur, out_mp4, W, H, style, keys, fps=fps, bg_path=bg_path)
+            r_ = real_explainer.render(scene_desc, hindi_line, dur, out_mp4, W, H, style, keys, fps=fps, bg_path=bg_path)
+            if r_:
+                return r_
         except Exception as e:
             log(f"   (real explainer skip: {str(e)[:90]})", show=False)
-            return None                      # AI slideshow pe wapas NAHI – normal asli visual chalega
+        eng_ = "visual"                      # v7.2: asli photo na mili -> purana visual explainer (pehle jaisa)
     if eng_ != "llm":
         try:
             return render_template_explainer(scene_desc, hindi_line, dur, out_mp4, W, H, style, keys, fps=fps,

@@ -375,6 +375,8 @@ def find_pages(q, kind="x", limit=5):
         for u in urls or []:
             m = rx.search(u or "")
             if not m: continue
+            if re.search(r"1234567890|123456789|0000000|9876543", m.group(0)):
+                continue                               # v7.1: AI ne example URL hi wapas de diya (404)
             if kind == "x":
                 nu = f"https://x.com/{m.group(1)}/status/{m.group(2)}"
             else:
@@ -384,7 +386,7 @@ def find_pages(q, kind="x", limit=5):
         # v3.83: Direct public Pinterest search first (real numeric pin IDs, zero quota!) + dedicated Groq Pinterest query
         take(_pinterest_direct_pins(q, limit=limit * 2))
         if len(out) < limit:
-            take(_groq_pages(f"pin:{q}", f"Search the web specifically for public Pinterest VIDEO pins (URLs like https://www.pinterest.com/pin/1234567890/) about: {q}. Return ONLY exact numeric pinterest.com/pin/ URLs, one per line, max 8."))
+            take(_groq_pages(f"pin:{q}", f"Search the web specifically for public Pinterest VIDEO pins (URLs of the form pinterest.com/pin/<numeric id>/ – real ones only, never an example id) about: {q}. Return ONLY exact numeric pinterest.com/pin/ URLs, one per line, max 8."))
     else:
         take(_ai_pages(q))                             # v3.69/70: Gemini Google Search -> Groq web search (bina card)
     if len(out) < limit:

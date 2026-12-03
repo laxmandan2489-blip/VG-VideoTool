@@ -143,7 +143,7 @@ def _cut(vid, start, secs, out):
         except Exception as e:
             log(f"   (YouTube tez kaat fail {vid}: {str(e)[:100]})", show=False)
     cmd = [sys.executable, "-m", "yt_dlp"] + js_args() + ["--no-playlist", "--no-warnings", "--quiet", "--no-part",
-           "-f", "bv*[height<=1080][ext=mp4]/bv*[height<=1080]/b[height<=1080]/b",
+           "-f", "bv*[height>=720][height<=1080][ext=mp4]/bv*[height>=720][height<=1080]/b[height>=720][height<=1080]/bv*[height<=1080][ext=mp4]/b",
            "--download-sections", f"*{start:.1f}-{start + secs:.1f}",
            "--remux-video", "mp4", "-o", str(out.with_suffix(".%(ext)s")), f"https://www.youtube.com/watch?v={vid}"]
     try:

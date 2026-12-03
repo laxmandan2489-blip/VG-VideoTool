@@ -1,3 +1,32 @@
+v7.3: SCENE COMPOSER – HAR LINE KA SAMJHANE WALA SCENE (reference videos jaisa, fixed template nahi)
+- cine/scene_composer.py (NAYA): 13 building blocks (counter, photo cutout, cards + arrows, A vs B, list cross/tick,
+  doori Earth->Moon, India naksha + state highlight, duniya naksha + desh highlight, timeline, statement, thappa, bars,
+  % donut). AI har line ke subjects pakad ke blocks + kram + har block ka shabd tay karta hai; asli photo dhoondh ke
+  background hata ke cutout (rembg); 3D motion; naya block beech me, pichhla chhota ho ke upar (kahani judti hai).
+  Background = us line ki asli footage ka dhundhla roop / taare / gehra.
+- make_video.py: Short me ~60% / Long me ~45% lines pe scene (style.txt scene_har_line), lagatar 3 scene nahi
+  (beech me asli footage); scene_composer = nahi se band.
+- requirements.txt: rembg (cutout).
+- ai_explainer.render_html_to_mp4: jpeg capture option (scene 2-3x tez).
+
+v7.2: PURANA ACHHA VISUAL WAPAS + 720p QUALITY
+- make_video.py: AI photo ki seema HATAI (purana niyam: jahan asli sahi visual na mile wahan AI scene) – v7.0 ki seema
+  ki wajah se jhande-wale-bachchon jaisi kamzor stock photo aa rahi thi. Kamzor-score niyam bhi purana (0.30 / 0.255).
+- Line Director parat ab default BAND (style.txt line_director = haan se chalu) – Scene Composer aane tak.
+- sources.py + yt_clips.py: 720p se kam video aur ~650px se chhoti photo nahi (style.txt min_quality = 720);
+  YouTube se pehle 720p-1080p format.
+- render.py: polaroid frame band (Vikram lander aadha kata aa raha tha) – style.txt polaroid = haan se wapas.
+- ai_explainer.py: asli-photo explainer na bane to purana visual explainer (pehle jaisa) – khaali nahi.
+- Rakhe gaye: YouTube asli clip niyam, Planner Pixabay fix, Pinterest cookies, fact check, ठप्पा/naam fixes.
+
+v7.1: PEHLI TEST VIDEO (Chandrayaan-3) KE SUDHAAR
+- line_director.py: naam-tag sirf usi photo pe jisme WAHI insaan ho (pehle K. SIVAN ka tag S. Somanath ki photo pe);
+  "हार नहीं मानी" jaisi naheen wali line pe ठप्पा nahi (हार / जीत hataye); "INDIA" / "MOON" jaise aam location pin
+  nahi; hook title ke dauraan upar ki parat nahi (₹615 CRORE hook ke baad); purani naam-typography + keyword-behind
+  (INDIA / 23 jaisa dohra text) band jab Line Director chalu.
+- social_visuals.py: AI ka diya example Pinterest URL (1234567890 -> 404) ab nahi.
+- visual_brain.py: Visual Report me naya fact check + parat ki ginti.
+
 v7.0: ASLI FOOTAGE + NITISH/DHRUV JAISI PARAT + LINE DIRECTOR + AUTO-PILOT SAAF
 - yt_clips.py: copyright niyam (user ka) – screenshot SIRF news / OTT / film / music label / sports / bade creators /
   20 lakh+ subscriber channel par; baaki YouTube se ASLI 3-4 sec video clip (pehle har non-CC video photo ban jaati thi).

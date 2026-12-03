@@ -916,17 +916,22 @@ def main():
     except Exception as _ese:
         log(f"   (edit style skip: {_ese})", show=False)
 
-    _LD_ON = yes(style.get("line_director", "haan"))   # v7.0 Line Director (Nitish/Dhruv jaisi parat)
+    _LD_ON = yes(style.get("line_director", "nahi"))   # v7.2: default band (Scene Composer aane tak)   # v7.0 Line Director (Nitish/Dhruv jaisi parat)
     if _LD_ON:
         try:
             import line_director as _ldp
             _ldp.plan(sents, USER_HINT, keys, style)
         except Exception as _lde:
             _LD_ON = False; log(f"   (Line Director plan skip: {str(_lde)[:90]})")
+    try:                                               # v7.2: footage quality ki seema (style.txt min_quality = 720)
+        sources.MIN_SIDE.update(image=int(num(style, "min_quality", 0, 2160)) if style.get("min_quality") else 650,
+                                video=int(num(style, "min_quality", 0, 2160)) if style.get("min_quality") else 700)
+    except Exception:
+        pass
     try:                                               # v7.0 ASLI PEHLE: ek video me AI photo ki seema
         import cloud_visuals as _cvcap                 # (style.txt: ai_photo_max = 2 ; Long default 6)
-        _cvcap.ai_cap_reset(int(num(style, "ai_photo_max", 0, 40)) if style.get("ai_photo_max") else (6 if LONG else 2))
-        log(f"   🧭 AI photo seema: {_cvcap.AI_CAP['max']} (baaki sab asli photo / footage)")
+        _cvcap.ai_cap_reset(int(num(style, "ai_photo_max", 0, 40)) if style.get("ai_photo_max") else None)   # v7.2: purana (seema nahi)
+        log(f"   🧭 AI photo seema: {_cvcap.AI_CAP['max'] if _cvcap.AI_CAP['max'] is not None else 'purana niyam (jahan asli na mile wahan AI)'}")
     except Exception as _cce:
         log(f"   (AI seema skip: {_cce})", show=False)
     plan = []      # (start, end, item)
@@ -1599,6 +1604,62 @@ def main():
 
     def _mood_of(li):
         return MOODS_V[li] if MOODS_V and li is not None and 0 <= li < len(MOODS_V) else "normal"
+    if yes(style.get("scene_composer", "haan")):     # v7.3 SCENE COMPOSER: har line ka samjhane wala scene
+        try:
+            from cine import scene_composer as _scm
+            import subprocess
+            _sc_lines = [s_.get("script") or s_["text"] for s_ in sents]
+            _scm.plan(_sc_lines, keys, hints=USER_HINT, long_mode=LONG)
+            _cand = [i_ for i_, v_ in _scm.PLANS.items() if v_.get("mode") == "scene" and i_ < len(found)]
+            _ratio = float(num(style, "scene_har_line", 0, 1)) if style.get("scene_har_line") else (0.45 if LONG else 0.6)
+            _cap = max(1, int(round(len(sents) * _ratio)))
+            _pri = {"counter": 0, "distance": 0, "versus": 1, "list": 1, "map_world": 1, "map_india": 1, "bars": 1,
+                    "percent": 1, "timeline": 2, "cards": 2, "statement": 3, "stamp": 3, "hero": 4}
+            _cand.sort(key=lambda i_: (min(_pri.get(x_["type"], 5) for x_ in _scm.PLANS[i_]["steps"]), i_))
+            _keep = set()
+            for i_ in _cand:                           # lagatar 3 scene nahi – beech me asli footage
+                if len(_keep) >= _cap:
+                    break
+                if (i_ - 1 in _keep and i_ - 2 in _keep) or (i_ + 1 in _keep and i_ + 2 in _keep) or \
+                        (i_ - 1 in _keep and i_ + 1 in _keep):
+                    continue
+                if any(x_.get("face") or x_.get("vplan") or str(x_.get("src", "")) == "aapki footage"
+                       for x_ in (found[i_][0] or [])):
+                    continue
+                _keep.add(i_)
+
+            def _sc_bg(i_):
+                for x_ in (found[i_][0] or []):
+                    p_ = Path(str(x_.get("path") or ""))
+                    if not p_.exists():
+                        continue
+                    if x_.get("kind") == "image":
+                        return p_
+                    fr_ = work / "shots" / f"scene_bg_{i_:02d}.jpg"
+                    try:
+                        subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", "0.8", "-i", str(p_), "-frames:v", "1",
+                                        str(fr_)], capture_output=True, timeout=60)
+                        if fr_.exists():
+                            return fr_
+                    except Exception:
+                        pass
+                return None
+
+            def _sc_job(i_):
+                st_ = sents[i_]["start"] if i_ else 0.0
+                en_ = sents[i_ + 1]["start"] if i_ + 1 < len(sents) else total
+                return i_, _scm.build(i_, sents[i_], st_, en_, W, H, keys, work, bg_path=_sc_bg(i_),
+                                      fps=render.FPS, style=style)
+            from concurrent.futures import ThreadPoolExecutor as _TPS
+            with _TPS(max_workers=2) as _exs:
+                for i_, out_ in _exs.map(_sc_job, sorted(_keep)):
+                    if out_:
+                        found[i_] = ([{"kind": "video", "path": Path(out_), "credit": "", "src": "scene composer",
+                                       "whole": True, "ss": 0.0}], found[i_][1] if len(found[i_]) > 1 else [])
+            log(f"   🎬 Scene Composer: {_scm.STATE['rendered']}/{len(_keep)} lines par samjhane wala scene "
+                f"(baaki lines asli footage)")
+        except Exception as _sce:
+            log(f"   (Scene Composer skip: {str(_sce)[:120]})")
     PREV_TR = {}; SHOT_DONE = {}                       # v3.6: dobara round me sirf badle shots dobara banenge
     for qc_round in range(qc_rounds + 1):
         QL["t_round"] = time.time()
@@ -1967,7 +2028,7 @@ def main():
                     _ft_ai = str(_rp_i.get("footage_type") or "").lower()
                     _vmode = str(_rp_i.get("visual_mode") or "").upper()
                     _needs_ai = bool(USER_AI_HINT.get(i)) or (_vmode == "AI_SCENE") or (_ft_ai in ("3d", "graphic", "ai"))
-                    _weak_stock = (it is not None and it.get("score") is not None and float(it.get("score") or 1.0) < 0.21)   # v7.0: 0.30 -> 0.21 (asli clip AI se na badle)
+                    _weak_stock = (it is not None and it.get("score") is not None and float(it.get("score") or 1.0) < 0.30)   # v7.2: purana niyam wapas
                     # v3.66 FIX (sabse badi wajah "visual match nahi"): pehle score < 0.30 pe ASLI clip bhi AI photo se
                     # badal jaati thi (CLIP me sahi clip bhi 0.22-0.30 hoti hai). Ab visual_brain tay karta hai.
                     _ai_ok = (_needs_ai or _weak_stock) and not (it is not None and it.get("dir"))
@@ -1981,7 +2042,7 @@ def main():
                             _sc_now = float(it.get("score") or 1.0) if it.get("score") is not None else 1.0
                             _src_now = str(it.get("src", "")).lower()
                             _auto_ai_cap = 6 if LONG else 3
-                            if (not _ai_ok and _sc_now < 0.205
+                            if (not _ai_ok and _sc_now < 0.255
                                     and getattr(main, "_weak_ai_cnt", 0) < _auto_ai_cap
                                     and not _src_now.startswith(("wikimedia", "thing:", "chehra", "kinetic", "map", "blender", "nasa", "cloud", "ai explainer"))
                                     and _vbr.allow_ai_fill(i, style)):

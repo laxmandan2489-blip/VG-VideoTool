@@ -643,6 +643,16 @@ def write_report(base, sents, plan_shots, line_start, found, pick_trace=None, re
                "ai_shots": cnt.get("AI illustration", 0), "fact_status": FACTS.get("status"),
                "fact_flags": sum(1 for r in FACTS.get("rows") or [] if r.get("status") not in ("verified", "opinion")),
                "gate": {k: (vrep or {}).get(k) for k in ("relevance_pct", "failed_lines")} if vrep else None}
+    try:                                                # v7.1: naya Google-Search fact check (awaaz se pehle)
+        import fact_check as _fcr
+        summary["fact_check_v7"] = {"fixed": list(_fcr.REPORT), "sources": len(_fcr.SOURCES)}
+    except Exception:
+        pass
+    try:                                                # v7.1: Line Director parat ginti
+        import line_director as _ldr
+        summary["line_director_overlays"] = _ldr.STATE.get("n_overlays", 0)
+    except Exception:
+        pass
     data = {"summary": summary, "script": SCRIPT, "facts_note": FACTS.get("note", ""), "lines": rows}
     jp = Path(str(base) + "_VISUAL_REPORT.json")
     jp.write_text(json.dumps(data, ensure_ascii=False, indent=2, default=str), encoding="utf-8")
