@@ -728,9 +728,9 @@ def main():
                 h = _aip
         # v6.38 MULTI-SUBJECT ACCURATE HINTS: split "subject1 ; subject2 ; subject3" into per-beat clean queries!
         _multi_parts = []
-        if h and ";" in h and i not in USER_AI_HINT and yes(style.get("multi_subject_hints", "haan")):
+        if h and i not in USER_AI_HINT and yes(style.get("multi_subject_hints", "haan")):
             _multi_parts = [p_.strip() for p_ in h.split(";") if p_.strip()][:3]
-            if len(_multi_parts) >= 2:
+            if len(_multi_parts) >= 1:                       # v7.6: 1 subject wali line bhi (beat = wahi subject)
                 try:
                     import director as _dir_mh
                     _dir_mh.STATE.setdefault("multi_hints", {})[i] = _multi_parts

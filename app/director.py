@@ -248,6 +248,58 @@ SCRIPT:
 """
 
 
+def _guess_word(sent, subject):
+    """v7.6: subject (English) kis Hindi shabd pe bola gaya – bina AI (naam / English shabd ke liye translit milaan)."""
+    import difflib
+    _gen = ("the", "and", "india", "indian", "portrait", "photo", "aerial", "view", "close", "footage", "image",
+            "building", "statue", "river", "city", "map", "night", "day", "old", "new")
+    raw_ = [t for t in re.findall(r"[a-z]{3,}", str(subject or "").lower())]
+    toks = [t for t in raw_ if t not in _gen] + [a + b for a, b in zip(raw_, raw_[1:])]
+    best, sc = "", 0.0
+    for w in (sent or {}).get("words") or []:
+        wt = str(w.get("w") or "").strip(",.।!?")
+        if len(wt) < 2:
+            continue
+        try:
+            from visual_brain import _lat_norm as _ln
+            wl = _ln(wt)
+        except Exception:
+            wl = wt.lower()
+        for t in toks:
+            r = difflib.SequenceMatcher(None, wl, t).ratio()
+            if r > sc:
+                best, sc = wt, r
+    return best if sc >= 0.72 else ""
+
+
+def _subject_words(sents, mh, key):
+    """v7.6: ek AI call – har hint subject ka Hindi shabd (jahan wo bola gaya). {line: {subject_lower: word}}."""
+    rows = []
+    for i, subs in sorted(mh.items()):
+        if 0 <= i < len(sents) and subs:
+            rows.append(f"{i + 1}. {_line_text(sents[i])}\n   subjects: {json.dumps(subs, ensure_ascii=False)}")
+    if not rows or not key:
+        return {}
+    pr = ("For each numbered Hindi line, for EACH listed subject give the EXACT single Hindi word copied from that line "
+          "where the subject is spoken (the word that names it, e.g. 'शाहजहाँ' for 'shah jahan portrait', 'संसद' for "
+          "'indian parliament'). If not spoken, give \"\". Return ONLY JSON: {\"lines\": [{\"i\": 1, \"map\": "
+          "{\"<subject>\": \"<hindi word>\"}}]}\n\n" + "\n".join(rows))
+    out = {}
+    try:
+        data = _ask_json(key, [pr], temperature=0.1, timeout=60) or {}
+        for x in data.get("lines") or []:
+            try:
+                i = int(x.get("i")) - 1
+            except Exception:
+                continue
+            m = x.get("map") or {}
+            if isinstance(m, dict):
+                out[i] = {str(k).strip().lower(): str(v).strip() for k, v in m.items() if v}
+    except Exception as e:
+        log(f"   (subject shabd milaan skip: {str(e)[:60]})", show=False)
+    return out
+
+
 def plan(sents, eng, spans, keys, main="", long_mode=False, chunk=8):
     """Gemini se har line ke har beat ka shot. STATE['beats'][i] = [beat dict, ...] (len = spans k)."""
     STATE["beats"].clear()
@@ -335,9 +387,11 @@ def plan(sents, eng, spans, keys, main="", long_mode=False, chunk=8):
                     STATE["beats"][j] = bs
     # v6.38 MULTI-SUBJECT ACCURATE HINTS: align each beat to its exact ';' subject (e.g. Modi ; Parliament ; Constitution)
     _mhints = STATE.get("multi_hints") or {}
+    _sw = _subject_words(sents, _mhints, key) if _mhints else {}
+    STATE["fixed_beats"] = set()
     if _mhints:
         for _mi, _msubs in _mhints.items():
-            if 0 <= _mi < n and isinstance(_msubs, list) and len(_msubs) >= 2:
+            if 0 <= _mi < n and isinstance(_msubs, list) and len(_msubs) >= 1:
                 _ex_bs = list(STATE["beats"].get(_mi) or [])
                 _aligned = []
                 for _bi, _sq in enumerate(_msubs[:3]):
@@ -350,11 +404,12 @@ def plan(sents, eng, spans, keys, main="", long_mode=False, chunk=8):
                     _simple_q = " ".join(_toks[:3]).strip() if len(_toks) >= 2 else ""
                     _extra_q = [_simple_q] if (_simple_q and _simple_q.lower() != _sqc.lower()) else []
                     _old_qs = [q_ for q_ in (_base_b.get("q") or []) if q_ and q_.lower() not in (_sqc.lower(), _simple_q.lower())]
+                    _ph_ = (_sw.get(_mi) or {}).get(_sq.strip().lower()) or _guess_word(sents[_mi], _sqc)
                     _aligned.append({
                         "show": _sqc,
                         "q": ([_sqc] + _extra_q + _old_qs)[:4],
-                        "ai": _base_b.get("ai") or _sqc,
-                        "phrase": _base_b.get("phrase") or "",
+                        "ai": (_base_b.get("ai") if len(_msubs) >= 2 and _bi < len(_ex_bs) else "") or _sqc,
+                        "phrase": _ph_ or "",
                         "real": True,
                         "type": _base_b.get("type") if _base_b.get("type") in ("person", "archive", "map") else "footage",
                         "place": _base_b.get("place") or "",
@@ -362,6 +417,8 @@ def plan(sents, eng, spans, keys, main="", long_mode=False, chunk=8):
                     })
                 if _aligned:
                     STATE["beats"][_mi] = _aligned
+                    if len(_aligned) >= 2:
+                        STATE["fixed_beats"].add(_mi)   # v7.6: jitne subject utne hi shot – extra shot NAHI
     # fallback: Gemini ka purana per-line plan (show / ai_prompt / q)
     try:
         import sources
@@ -370,6 +427,8 @@ def plan(sents, eng, spans, keys, main="", long_mode=False, chunk=8):
     for i in range(n):
         need = max(1, int(spans[i][2]))
         bs = list(STATE["beats"].get(i) or [])
+        if i in STATE.get("fixed_beats", ()) and bs:
+            need = len(bs)
         if not bs:
             rp = (getattr(sources, "RAW_PLAN", {}) or {}).get(i) or {} if sources else {}
             show = _s((getattr(sources, "SHOW", {}) or {}).get(i) if sources else "", 200) or _s(rp.get("show"), 200) \

@@ -59,7 +59,7 @@ STYLE_WORDS = re.compile(r"\b(footage|illustration|animation|animated|visualizat
 CTA_HINT = re.compile(r"^\s*(follow|subscribe|cta|follow karo|like|share|end)\s*[.!]?\s*$", re.I)
 
 
-SUBJECT_SPLIT = re.compile(r"\s*(?:[+;|,]|\s&\s|\s+and\s+|\s+aur\s+|\s+और\s+)\s*", re.I)
+SUBJECT_SPLIT = re.compile(r"\s*[+;|,]\s*")   # v7.5: sirf ; + | , – "bread and butter" ek hi subject
 
 
 def split_subjects(hint):

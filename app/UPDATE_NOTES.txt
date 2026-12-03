@@ -1,3 +1,15 @@
+v7.6: VISUAL THIK SHABD PE (timing) + EXTRA SHOT BAND
+- director.py: jis line me 2-3 hint subject hain, us line me UTNE HI shot (pehle line lambi ho to wahi photo
+  "another view" se dobara bhar di jaati thi – Taj Mahal video me Shah Jahan line ke aakhir me dobara aaye).
+- director.py: har subject ka Hindi shabd (AI + naam ka milaan) -> shot ठीक usi shabd pe kat-ta hai
+  (pehle Gemini ke purane beat ka shabd lagta tha -> visual aage-peeche).
+- make_video.py: 1 subject wale hint bhi Director tak (us line ke saare shot usi subject ke).
+
+v7.5: HINT KA SAAF NIYAM
+- visual_pick.py: hint sirf " ; " (ya + | ,) pe subjects me toot-ta hai – "and" / "aur" pe nahi.
+- cloudflare_worker.js: /aaj aur Long Prompt me naya niyam – har subject asli, photo me dikhne wali cheez
+  (naam wala insaan / jagah / cheez / action), bolne ke kram me " ; " se alag; GOOD / BAD example.
+
 v7.4: PEHLE JAISA + HAR SUBJECT KA VISUAL (user ki maang)
 - Scene Composer default BAND (style.txt scene_composer = haan se chalu), Line Director pehle se band.
 - director.py: har line ke subject (hint) ki pehle video, phir photo; dono na mile to us subject ki AI photo –
