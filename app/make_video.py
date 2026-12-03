@@ -719,6 +719,17 @@ def main():
             if _aip:
                 USER_AI_HINT[i] = _aip
                 h = _aip
+        # v6.38 MULTI-SUBJECT ACCURATE HINTS: split "subject1 ; subject2 ; subject3" into per-beat clean queries!
+        _multi_parts = []
+        if h and ";" in h and i not in USER_AI_HINT and yes(style.get("multi_subject_hints", "haan")):
+            _multi_parts = [p_.strip() for p_ in h.split(";") if p_.strip()][:3]
+            if len(_multi_parts) >= 2:
+                try:
+                    import director as _dir_mh
+                    _dir_mh.STATE.setdefault("multi_hints", {})[i] = _multi_parts
+                except Exception:
+                    pass
+                h = _multi_parts[0]
         if h: USER_HINT[i] = h                                       # v3.18: aapka hint = is line ka sabse pakka nirdesh
         e = h or sources.SHOW.get(i) or sources.translate(txt)      # v2.17: Edit Director ka "kya dikhe"
         if h:                                                       # v3.1: hint ke English naam se caption spelling
@@ -1802,7 +1813,15 @@ def main():
                                     elif re.search(r"(फैसला|अदालत|कोर्ट|verdict|court)", _ltxt, re.I): _ystmp = "VERDICT"
                                     elif re.search(r"(रिकॉर्ड|इतिहास|पहली बार|record|historic)", _ltxt, re.I): _ystmp = "RECORD"
                                     elif re.search(r"(लॉन्च|शुरू|launch|founded)", _ltxt, re.I): _ystmp = "LAUNCH"
-                                    _dc.render_year_reveal(_yr_s, _ysub, _dur_b, _bc, W, H, style, _pal_b, stamp=_ystmp, fps=render.FPS)
+                                    _rem_yr = None
+                                    if yes(style.get("remotion_beats", "haan")):
+                                        try:
+                                            from cine import remotion_bridge as _rb
+                                            _rem_yr = _rb.render_beat("year_roll", {"year": _yr_s, "label": _ysub, "stamp": _ystmp}, _dur_b, _bc, W, H, render.FPS)
+                                        except Exception:
+                                            _rem_yr = None
+                                    if not _rem_yr:
+                                        _dc.render_year_reveal(_yr_s, _ysub, _dur_b, _bc, W, H, style, _pal_b, stamp=_ystmp, fps=render.FPS)
                             if _bc.exists() and _bc.stat().st_size > 8000:
                                 _doc_forced = {"kind": "video", "path": _bc, "credit": "", "src": "kinetic card", "ss": 0.0, "beat_sfx": "boom"}
                                 _DOC_BEATS["year"] += 1; _DOC_BEATS["last_line"] = i
@@ -2206,7 +2225,23 @@ def main():
                         _jplan[_jn - 1] = (_pa, round(_pb - _shift, 3), _pit)
                         _jplan[_jn] = (round(_ca - _shift, 3), _cb, _cit)
             plan = _jplan
+        # v6.37 NON-TEMPLATE COMPOSABLE PRO STORY COMPOSER (Line-Intent + Anti-Clutter + Tactile Layers + 6-Layer J-Cut SFX)
+        _PRO_COMP_BY_LINE = {}
+        if yes(style.get("pro_story_composer", "haan")):
+            try:
+                import pro_composer as _pro_comp
+                _pc_cues = _pro_comp.plan_story_composition(sents, found, style, long_mode=LONG, title=title)
+                if _pc_cues:
+                    style["_pro_audio_cues"] = _pc_cues
+                for _li_p in range(min(len(sents), len(found))):
+                    _its_p = (found[_li_p][0] if isinstance(found[_li_p], (list, tuple)) and found[_li_p] else []) or []
+                    if _its_p and isinstance(_its_p[0], dict) and _its_p[0].get("pro_comp"):
+                        _PRO_COMP_BY_LINE[_li_p] = _its_p[0]["pro_comp"]
+            except Exception as _pce:
+                log(f"   ⚠️ pro_story_composer plan skip: {str(_pce)[:80]}", show=False)
         for n, (a, b, it) in enumerate(plan):
+            if n in line_start and line_start[n] in _PRO_COMP_BY_LINE and isinstance(it, dict) and not it.get("pro_comp"):
+                it = dict(it, pro_comp=_PRO_COMP_BY_LINE[line_start[n]])
             eff = None; trans = None
             t_cut = round(a * render.FPS) / render.FPS
             new_line = n in line_start
@@ -2318,7 +2353,7 @@ def main():
             n_, it_, d_, out_, eff_, trans_, rc_, li_ = job
             import hashlib as _hl
             keep = {k_: str(v_) for k_, v_ in (it_ or {}).items() if k_ in (
-                "kind", "path", "ss", "crop_v", "motion", "kw_behind", "look", "show_name", "seed", "whole", "face", "kb")}
+                "kind", "path", "ss", "crop_v", "motion", "kw_behind", "look", "show_name", "seed", "whole", "face", "kb", "pro_comp")}
             raw = json.dumps([n_, keep, round(d_, 3), eff_, (trans_ or {}).get("file") and str(trans_.get("file")),
                               (trans_ or {}).get("ss"), (rc_ or {}).get("name"), li_], sort_keys=True, default=str)
             return _hl.md5(raw.encode()).hexdigest()[:16]

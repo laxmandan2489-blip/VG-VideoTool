@@ -93,3 +93,43 @@ v6.27: Instagram Reel auto-finish
 v6.26: Telegram Menu Buttons & Commands for /comfy and /jaanch + Full API Health Check
 - cloudflare_worker.js: Added 🖥️ /comfy and 🩺 /jaanch to KEYBOARD, BOT_COMMANDS (/ menu), and GUIDE_TEXT
 - app/net_check.py: Added HF_TOKEN, NVIDIA_API_KEY, and live COMFYUI_URL checks to SYSTEM JAANCH
+
+================================================================================
+v6.37 — NON-TEMPLATE COMPOSABLE PRO DOCUMENTARY ENGINE (Pure Code — Zero AI)
+================================================================================
+- app/pro_composer.py (NEW):
+  * Line-Intent Director + Anti-Clutter Breathing Room (max ~55-58% lines composed,
+    automatic clean_breath shots every 2 composed lines + clean closing shot).
+  * Composable tactile overlays directly OVER real photos/footage (0ms Chrome overhead):
+    - lens_focus_pull (0.25s Johnny Harris blur->sharp lens lock on real photos)
+    - timeline_bar (Nitish Rajput bottom horizontal scrubber + red date pill)
+    - torn_proof (jagged parchment paper grain + animated yellow marker sweep + red circle)
+    - person_spotlight (warm radial focus + crisp Name/Role plate)
+    - compare_split (dimmed real photo + Green vs Red Before/After stat split + red circle)
+    - evidence_board (dark wood/charcoal desk + polaroid real photo cards + animated dashed yellow arrow)
+    - stat_stamp & clock_hud + shock_accent (red edge tension vignette)
+  * 100% Devanagari (Mukta-ExtraBold) + Latin/Digits (Poppins-ExtraBold) auto-fit safe.
+- app/render.py:
+  * Fixed _apply_explainer_badge() Devanagari font tofu bug + width auto-fit.
+  * Wired pro_composer.apply_composition() into render_shot().
+  * Wired v6.35 6-layer organic SFX (sfx_synth.make_pro_pack: paper_rustle, marker_sweep,
+    soft_whoosh, tension_swell, sub_hit) with J-Cut pre-roll timing in mix_audio().
+- app/make_video.py:
+  * Wired pro_composer.plan_story_composition() + _pro_audio_cues + checkpoint key.
+  * Wired v6.35 Remotion year_roll beat into Beat Y (with safe fallback).
+- Switch: pro_story_composer = haan (default).
+
+================================================================================
+v6.38 — MULTI-SUBJECT ACCURATE HINTS (';') + SMART 10-15% AI RULE
+================================================================================
+- cloudflare_worker.js (SHORT_PROMPT, LONG_PROMPT, callGeminiTrendScript prompts ONLY)
+  & app/writer.py:
+  * Multi-Subject Hint Rule: every line lists all concrete subjects separated by " ; "
+    (1-3 clean subjects max, e.g. "narendra modi ; indian parliament ; constitution of india").
+  * Smart Real vs AI Rule (max 10-15% lines): "|| AI:" ONLY for unfilmed scenes
+    (secret closed-door meetings, pre-1850 ancient history, space/microscopic/hypothetical);
+    NEVER for real people, famous buildings/forts/cities, real products/weapons/documents, or news.
+- app/make_video.py & app/director.py:
+  * Splits " ; " multi-subject hints into per-beat clean queries inside director.STATE["beats"]
+    so each subject in the line is searched accurately and shown in sequence.
+- Switch: multi_subject_hints = haan (default).

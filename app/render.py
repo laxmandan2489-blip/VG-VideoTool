@@ -401,12 +401,23 @@ def _apply_explainer_badge(shot_path, badge, W, H, style):
             return shot_path
         f_num_p = ASSETS / "fonts" / "Poppins-ExtraBold.ttf"
         f_hi_p = ASSETS / "fonts" / "Mukta-ExtraBold.ttf"
-        f_num = ImageFont.truetype(str(f_num_p), int(W * (0.044 if W < H else 0.026))) if f_num_p.exists() else ImageFont.load_default()
-        f_lbl = ImageFont.truetype(str(f_hi_p), int(W * (0.030 if W < H else 0.018))) if f_hi_p.exists() else ImageFont.load_default()
-        ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-        d = ImageDraw.Draw(ov, "RGBA")
         txt1 = num_t if num_t else lbl_t
         txt2 = lbl_t if (num_t and lbl_t) else ""
+        # v6.37 FIX: Devanagari text always uses Mukta-ExtraBold (never Poppins tofu boxes) + auto-fit width
+        _is_hi1 = bool(re.search(r"[\u0900-\u097F]", txt1))
+        _f1_p = f_hi_p if (_is_hi1 and f_hi_p.exists()) else (f_num_p if f_num_p.exists() else f_hi_p)
+        _sz1 = int(W * (0.044 if W < H else 0.026))
+        _sz2 = int(W * (0.030 if W < H else 0.018))
+        ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        d = ImageDraw.Draw(ov, "RGBA")
+        _max_tw = int(W * 0.72) - 56
+        f_num = ImageFont.truetype(str(_f1_p), _sz1) if _f1_p.exists() else ImageFont.load_default()
+        while _sz1 > 16 and d.textlength(txt1, font=f_num) > _max_tw and _f1_p.exists():
+            _sz1 -= 2; f_num = ImageFont.truetype(str(_f1_p), _sz1)
+        f_lbl = ImageFont.truetype(str(f_hi_p), _sz2) if f_hi_p.exists() else ImageFont.load_default()
+        if txt2:
+            while _sz2 > 13 and d.textlength(txt2, font=f_lbl) > _max_tw and f_hi_p.exists():
+                _sz2 -= 2; f_lbl = ImageFont.truetype(str(f_hi_p), _sz2)
         w1 = int(d.textlength(txt1, font=f_num))
         w2 = int(d.textlength(txt2, font=f_lbl)) if txt2 else 0
         bw = min(int(W * 0.72), max(w1, w2) + 56)
@@ -434,9 +445,17 @@ def _apply_explainer_badge(shot_path, badge, W, H, style):
 
 def render_shot(item, dur, out, style, idx, effect=None, trans=None):
     res = _render_shot_core(item, dur, out, style, idx, effect=effect, trans=trans)
-    if res and isinstance(item, dict) and item.get("exp_badge"):
+    if res and isinstance(item, dict):
         W, H = size_for(style)
-        res = _apply_explainer_badge(res, item["exp_badge"], W, H, style)
+        _pc = item.get("pro_comp")
+        if _pc and yes((style or {}).get("pro_story_composer", "haan")):
+            try:
+                import pro_composer as _pc_mod
+                res = _pc_mod.apply_composition(res, _pc, dur, W, H, style, enc_args_fn=enc_args)
+            except Exception as _pce:
+                log(f"   ⚠️ pro_composer shot skip: {str(_pce)[:70]}", show=False)
+        elif item.get("exp_badge"):
+            res = _apply_explainer_badge(res, item["exp_badge"], W, H, style)
     return res
 
 
@@ -1487,6 +1506,54 @@ def mix_audio(voice_wav, sents, effects, cap_times, style, out_wav, total, extra
         if yes(style.get("caption_pop_sound", "nahi")) and yes(style.get("captions")):
             for t in cap_times:
                 put("pop", t, 0.12)
+        # v6.37 PRO STORY COMPOSER J-CUT 6-LAYER ORGANIC SFX (paper_rustle, marker_sweep, soft_whoosh, tension_swell, sub_hit)
+        _pro_cues = list(style.get("_pro_audio_cues") or [])
+        if _pro_cues and yes(style.get("pro_story_composer", "haan")):
+            try:
+                _pro_dir = ASSETS / "sfx"
+                _pro_map = {
+                    "paper_rustle": _pro_dir / "paper" / "vg_pro_paper_1.wav",
+                    "marker_sweep": _pro_dir / "marker" / "vg_pro_marker_1.wav",
+                    "soft_whoosh": _pro_dir / "whoosh" / "vg_pro_whoosh_1.wav",
+                    "tension_swell": _pro_dir / "riser" / "vg_pro_riser_1.wav",
+                    "sub_hit": _pro_dir / "subhit" / "vg_pro_subhit_1.wav",
+                }
+                if not _pro_map["paper_rustle"].exists():
+                    import sfx_synth as _ssyn
+                    _ssyn.make_pro_pack(_pro_dir)
+                _pro_cache = {}
+                def _put_pro(nm, t_at, vol=0.45):
+                    p_w = _pro_map.get(nm)
+                    if not p_w:
+                        return
+                    if not p_w.exists():
+                        return
+                    if nm not in _pro_cache:
+                        _pro_cache[nm] = load_wav(p_w)
+                    arr = _pro_cache[nm]
+                    if arr is not None and len(arr) > 0:
+                        put_raw(arr, max(0.0, float(t_at)), vol)
+                _last_pro_t = -9.0
+                for _ct, _ck, _cm in _pro_cues:
+                    if _ct - _last_pro_t < 2.2:
+                        continue
+                    if _ck == "torn_proof":
+                        _put_pro("paper_rustle", _ct - 0.15, 0.42)
+                        _put_pro("marker_sweep", _ct + 0.38, 0.36)
+                        _last_pro_t = _ct
+                    elif _ck == "evidence_board":
+                        _put_pro("paper_rustle", _ct - 0.14, 0.40)
+                        _put_pro("soft_whoosh", _ct + 0.05, 0.34)
+                        _last_pro_t = _ct
+                    elif _ck == "shock_accent":
+                        _put_pro("tension_swell", _ct - 0.25, 0.36)
+                        _put_pro("sub_hit", _ct + 0.04, 0.46)
+                        _last_pro_t = _ct
+                    elif _ck in ("timeline_bar", "compare_split", "person_spotlight"):
+                        _put_pro("soft_whoosh", _ct - 0.12, 0.30)
+                        _last_pro_t = _ct
+            except Exception as _pse:
+                log(f"   ⚠️ pro 6-layer SFX skip: {str(_pse)[:70]}", show=False)
 
     # v3.1: SFX awaaz ke neeche dabe (bolte waqt -45%), clipping se pehle soft limit
     sfx_duck = 1.0 - num(style, "sfx_duck", 0, 90) / 100 * speaking if style.get("sfx_duck") else 1.0 - 0.45 * speaking

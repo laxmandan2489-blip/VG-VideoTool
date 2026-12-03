@@ -333,6 +333,31 @@ def plan(sents, eng, spans, keys, main="", long_mode=False, chunk=8):
                                "type": typ, "place": _s(b.get("place"), 60), "who": who})
                 if bs:
                     STATE["beats"][j] = bs
+    # v6.38 MULTI-SUBJECT ACCURATE HINTS: align each beat to its exact ';' subject (e.g. Modi ; Parliament ; Constitution)
+    _mhints = STATE.get("multi_hints") or {}
+    if _mhints:
+        for _mi, _msubs in _mhints.items():
+            if 0 <= _mi < n and isinstance(_msubs, list) and len(_msubs) >= 2:
+                _ex_bs = list(STATE["beats"].get(_mi) or [])
+                _aligned = []
+                for _bi, _sq in enumerate(_msubs[:3]):
+                    _sqc = _clean_q(_s(_sq, 60)) or _s(_sq, 60)
+                    if not _sqc:
+                        continue
+                    _base_b = dict(_ex_bs[_bi]) if _bi < len(_ex_bs) and isinstance(_ex_bs[_bi], dict) else {}
+                    _old_qs = [q_ for q_ in (_base_b.get("q") or []) if q_ and q_.lower() != _sqc.lower()]
+                    _aligned.append({
+                        "show": _sqc,
+                        "q": ([_sqc] + _old_qs)[:4],
+                        "ai": _base_b.get("ai") or _sqc,
+                        "phrase": _base_b.get("phrase") or "",
+                        "real": True,
+                        "type": _base_b.get("type") if _base_b.get("type") in ("person", "archive", "map") else "footage",
+                        "place": _base_b.get("place") or "",
+                        "who": _base_b.get("who") or "",
+                    })
+                if _aligned:
+                    STATE["beats"][_mi] = _aligned
     # fallback: Gemini ka purana per-line plan (show / ai_prompt / q)
     try:
         import sources
