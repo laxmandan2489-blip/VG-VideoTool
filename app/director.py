@@ -27,7 +27,7 @@ from common import log
 PASS = 7.0          # is se upar = beat sahi (Gemini 0-10)
 MIN_USE = 6.0       # v5.3: is se kam number wala stock KABHI nahi lagta (pehle AI na bane to 3/10 bhi lag jaata tha)
 CLIP_MAX = 5.5      # v5.3: CLIP (kamzor aankh) akela kisi visual ko PASS nahi kara sakta
-AI_CAP = {"short": 5, "long": 10}    # v6.3: ASLI pehle – AI sirf aakhri raasta (pehle 12/26)
+AI_CAP = {"short": 14, "long": 30}   # v7.4 user: jis subject ki asli footage/photo na mile wahan AI photo (beat chhoota nahi)
 EXPLAIN_CAP = {"short": 2, "long": 4}
 AI_OK = 6.0         # AI photo is se kam -> ek baar dobara
 VIDEO_BONUS = 1.1   # barabar ho to chalti video, photo se pehle
@@ -1248,6 +1248,9 @@ def judge_and_fill(found, sents, eng, keys, work, W, H, topic="", skip_lines=(),
     def _gen(job):
         i, j, best = job
         b = STATE["beats"][i][j]
+        if i >= len(sents) - 1 and re.search(r"(सब्सक्राइब|subscribe|फॉलो|follow|अगली\s*वीडियो|लाइक|कमेंट)",
+                                             _line_text(sents[i]), re.I):
+            return (i, j, None, "")                  # v7.4: subscribe line pe AI nahi (tasveer me ulta-pulta Hindi likha aata tha)
         if i in user_ai and user_ai.get(i):
             prompt = f"{user_ai[i]}, {('wide shot', 'medium shot', 'close-up', 'low angle')[j % 4]}"
         else:
@@ -1340,6 +1343,13 @@ def judge_and_fill(found, sents, eng, keys, work, W, H, topic="", skip_lines=(),
                 if guard: guard.register(it)
             elif st is not None and (st["s"] >= MIN_USE or _st_clip_ok) and not (guard and guard.is_duplicate(st["it"])):
                 it = dict(st["it"], dir=True, vscore=st["s"] if st.get("judged") else None, vwhy=st["why"], beat=j)
+                chosen[j] = it
+                if guard: guard.register(it)
+            elif ai and ai[0] >= 4.0:
+                # v7.4 user: subject ki asli footage nahi mili -> beat HATANE ki jagah uski AI photo (thodi kamzor bhi)
+                it = {"kind": "image", "path": Path(ai[1]), "credit": "", "src": "cloud flux (director)",
+                      "fullbleed": True, "score": 0.33, "dir": True, "vscore": ai[0] if AJ else None,
+                      "vwhy": str(ai[2] or "") + " (asli nahi mila – AI)", "beat": j}
                 chosen[j] = it
                 if guard: guard.register(it)
             # v5.3: 6 se kam wala stock nahi lagta – beat hat jaata hai (Terms of Service jaisi photo kabhi nahi)

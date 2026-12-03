@@ -1,3 +1,10 @@
+v7.4: PEHLE JAISA + HAR SUBJECT KA VISUAL (user ki maang)
+- Scene Composer default BAND (style.txt scene_composer = haan se chalu), Line Director pehle se band.
+- director.py: har line ke subject (hint) ki pehle video, phir photo; dono na mile to us subject ki AI photo –
+  beat ab HATAYA nahi jaata (AI seema 5 -> 14 Short / 10 -> 30 Long). Asli insaan ki nakli AI photo phir bhi nahi.
+- director.py: aakhri subscribe line pe AI photo nahi (Taj Mahal video me rangeen ulta-pulta Hindi likha sticker
+  AI photo se aaya tha).
+
 v7.3: SCENE COMPOSER – HAR LINE KA SAMJHANE WALA SCENE (reference videos jaisa, fixed template nahi)
 - cine/scene_composer.py (NAYA): 13 building blocks (counter, photo cutout, cards + arrows, A vs B, list cross/tick,
   doori Earth->Moon, India naksha + state highlight, duniya naksha + desh highlight, timeline, statement, thappa, bars,

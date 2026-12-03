@@ -1604,7 +1604,7 @@ def main():
 
     def _mood_of(li):
         return MOODS_V[li] if MOODS_V and li is not None and 0 <= li < len(MOODS_V) else "normal"
-    if yes(style.get("scene_composer", "haan")):     # v7.3 SCENE COMPOSER: har line ka samjhane wala scene
+    if yes(style.get("scene_composer", "nahi")):     # v7.3 SCENE COMPOSER (v7.4: default band): har line ka samjhane wala scene
         try:
             from cine import scene_composer as _scm
             import subprocess
