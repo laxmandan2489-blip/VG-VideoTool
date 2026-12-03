@@ -171,7 +171,7 @@ def fetch_pick(pk, work, tag, secs=4.0):
             import cloud_visuals
             return cloud_visuals.generate_scene_image(pk.get("prompt") or "", d, topic="", W=int(pk.get("_W") or 1080),
                                                       H=int(pk.get("_H") or 1920), keys=pk.get("_keys") or {},
-                                                      variation=7, raw=True)
+                                                      variation=7, raw=True, force=True)
         if typ == "ai" or pk.get("tg_file_id"):
             return _tg_file(pk.get("tg_file_id"), d / f"{tag}.jpg")
         if pk.get("yt"):                          # YouTube: CC = clip, baaki = screenshot (copyright-safe)

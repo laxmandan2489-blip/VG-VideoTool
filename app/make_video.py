@@ -573,6 +573,13 @@ def main():
         log(f"   footage badlegi: {'sab lines' if FB['all_footage'] else ', '.join(str(i+1) for i in FB['bad_lines']) or '-'}"
             f" | setting: {FB['style'] or '-'} | shabd: {len(FB['text_fixes'])} line")
     log(f"   {len(lines)} lines mili.")
+    if (yes(style.get("fact_check", "haan")) and not os.environ.get("VG_FACE") and style.get("voice") != "meri"
+            and not PREV):                                   # v7.0: tathya jaanch (Google Search) – awaaz se pehle
+        try:
+            import fact_check
+            lines, _nfx = fact_check.check(lines, keys, style)
+        except Exception as _fce:
+            log(f"   (fact check skip: {str(_fce)[:80]})", show=False)
     if KEY_SOURCE: log(f"   keys file: {KEY_SOURCE[0]}")
     log(f"   Pixabay key: {'mili ✓' if keys.get('PIXABAY') else 'NAHI MILI ✗  (videos ghatiya aayengi!)'}")
     log(f"   Gemini key : {'mili ✓' if keys.get('GEMINI') else 'NAHI MILI ✗'}")
@@ -909,6 +916,19 @@ def main():
     except Exception as _ese:
         log(f"   (edit style skip: {_ese})", show=False)
 
+    _LD_ON = yes(style.get("line_director", "haan"))   # v7.0 Line Director (Nitish/Dhruv jaisi parat)
+    if _LD_ON:
+        try:
+            import line_director as _ldp
+            _ldp.plan(sents, USER_HINT, keys, style)
+        except Exception as _lde:
+            _LD_ON = False; log(f"   (Line Director plan skip: {str(_lde)[:90]})")
+    try:                                               # v7.0 ASLI PEHLE: ek video me AI photo ki seema
+        import cloud_visuals as _cvcap                 # (style.txt: ai_photo_max = 2 ; Long default 6)
+        _cvcap.ai_cap_reset(int(num(style, "ai_photo_max", 0, 40)) if style.get("ai_photo_max") else (6 if LONG else 2))
+        log(f"   🧭 AI photo seema: {_cvcap.AI_CAP['max']} (baaki sab asli photo / footage)")
+    except Exception as _cce:
+        log(f"   (AI seema skip: {_cce})", show=False)
     plan = []      # (start, end, item)
     EDL_CUTS = []  # v3.6
     line_start = {}  # shot index -> sentence index (naye line ka pehla shot)
@@ -1679,6 +1699,24 @@ def main():
                     k = k_new
             if items and all(x.get("dir") for x in items):
                 k = len(items)                            # v5.0: Director ne har beat ka verified shot diya – utne hi cut
+            _HS_SUBJ = None                               # v7.0: hint ke subjects – bolne ke kram me, har ek ka shot
+            try:
+                if USER_HINT.get(i) and items and not (items[0].get("face") or items[0].get("whole")):
+                    import visual_pick as _vps
+                    _hsl = _vps.split_subjects(USER_HINT[i])
+                    _byp = {}
+                    for _x in items:
+                        _pp = _x.get("part")
+                        if isinstance(_pp, int) and 0 <= _pp < len(_hsl) and _pp not in _byp:
+                            _byp[_pp] = _x
+                    if len(_hsl) >= 2 and len(_byp) >= 2:
+                        _ordp = sorted(_byp)[:max(1, int(d // 0.9))]
+                        items = [_byp[_pp] for _pp in _ordp] + [x for x in items if all(x is not _byp[_q] for _q in _ordp)]
+                        k = len(_ordp)
+                        _HS_SUBJ = [_hsl[_pp] for _pp in _ordp]
+                        log(f"   🎯 line {i+1}: {k} subject alag-alag shot me – {', '.join(_HS_SUBJ)}")
+            except Exception as _hse:
+                log(f"   (hint subjects skip: {_hse})", show=False)
             seg = d / k
             pts = [st + q * seg for q in range(k + 1)]
             try:
@@ -1693,6 +1731,12 @@ def main():
             if k == 2 and len(items) >= 2 and items[1].get("part") == 1:
                 _pc = part_cut_time(s, eng[i] if i < len(eng) else "", st, en)   # v3.18: hissa-2 tab jab uski baat shuru
                 if _pc: pts[1] = _pc
+            if _HS_SUBJ:
+                try:
+                    import line_director as _ldt
+                    pts = _ldt.subject_times(i, s, _HS_SUBJ, st, en)
+                except Exception:
+                    pass
             if BEATS and k > 1:                         # v2.14: line ke andar ke cut music ki beat pe
                 for q in range(1, k):
                     near = [b for b in BEATS if abs(b - pts[q]) <= 0.3 and b - pts[q - 1] >= 1.0 and pts[q + 1] - b >= 1.0]
@@ -1923,7 +1967,7 @@ def main():
                     _ft_ai = str(_rp_i.get("footage_type") or "").lower()
                     _vmode = str(_rp_i.get("visual_mode") or "").upper()
                     _needs_ai = bool(USER_AI_HINT.get(i)) or (_vmode == "AI_SCENE") or (_ft_ai in ("3d", "graphic", "ai"))
-                    _weak_stock = (it is not None and it.get("score") is not None and float(it.get("score") or 1.0) < 0.30)
+                    _weak_stock = (it is not None and it.get("score") is not None and float(it.get("score") or 1.0) < 0.21)   # v7.0: 0.30 -> 0.21 (asli clip AI se na badle)
                     # v3.66 FIX (sabse badi wajah "visual match nahi"): pehle score < 0.30 pe ASLI clip bhi AI photo se
                     # badal jaati thi (CLIP me sahi clip bhi 0.22-0.30 hoti hai). Ab visual_brain tay karta hai.
                     _ai_ok = (_needs_ai or _weak_stock) and not (it is not None and it.get("dir"))
@@ -1937,7 +1981,7 @@ def main():
                             _sc_now = float(it.get("score") or 1.0) if it.get("score") is not None else 1.0
                             _src_now = str(it.get("src", "")).lower()
                             _auto_ai_cap = 6 if LONG else 3
-                            if (not _ai_ok and _sc_now < 0.255
+                            if (not _ai_ok and _sc_now < 0.205
                                     and getattr(main, "_weak_ai_cnt", 0) < _auto_ai_cap
                                     and not _src_now.startswith(("wikimedia", "thing:", "chehra", "kinetic", "map", "blender", "nasa", "cloud", "ai explainer"))
                                     and _vbr.allow_ai_fill(i, style)):
@@ -1951,7 +1995,7 @@ def main():
                             import cloud_visuals as _cv2
                             from cine import doc_cards as _dc2, bible as _bib2
                             _q_exact = str(USER_AI_HINT.get(i) or _rp_i.get("ai_prompt") or sources.SHOW.get(i) or (eng[i] if i < len(eng) and eng[i] else s.get("script") or s["text"]))
-                            _ai_ex = _cv2.generate_scene_image(_q_exact, work / "ai_visuals", topic=_clean_title(title, ""), W=W, H=H, keys=keys, variation=(i * 11 + j + 3))
+                            _ai_ex = _cv2.generate_scene_image(_q_exact, work / "ai_visuals", topic=_clean_title(title, ""), W=W, H=H, keys=keys, variation=(i * 11 + j + 3), force=bool(USER_AI_HINT.get(i)))
                             if _ai_ex:
                                 # v3.59 + v4.26: Full-screen immersive AI scene (smooth Ken Burns, no repetitive dark box!)
                                 if not USER_AI_HINT.get(i):
@@ -2225,6 +2269,13 @@ def main():
                         _jplan[_jn - 1] = (_pa, round(_pb - _shift, 3), _pit)
                         _jplan[_jn] = (round(_ca - _shift, 3), _cb, _cit)
             plan = _jplan
+        if _LD_ON:                                     # v7.0 LINE DIRECTOR: shabd ke time pe premium parat
+            try:
+                import line_director as _lda
+                plan = _lda.attach(plan, line_start, sents, style, long_mode=LONG)
+                _lda.render_all(plan, W, H, render.FPS, work)
+            except Exception as _lae:
+                log(f"   (Line Director parat skip: {str(_lae)[:100]})")
         # v6.37 NON-TEMPLATE COMPOSABLE PRO STORY COMPOSER (Line-Intent + Anti-Clutter + Tactile Layers + 6-Layer J-Cut SFX)
         _PRO_COMP_BY_LINE = {}
         if yes(style.get("pro_story_composer", "haan")):
@@ -2232,11 +2283,17 @@ def main():
                 import pro_composer as _pro_comp
                 _pc_cues = _pro_comp.plan_story_composition(sents, found, style, long_mode=LONG, title=title)
                 if _pc_cues:
-                    style["_pro_audio_cues"] = _pc_cues
+                    style["_pro_audio_cues"] = _pc_cues           # SFX cues (aapke sound effects) waise hi
                 for _li_p in range(min(len(sents), len(found))):
                     _its_p = (found[_li_p][0] if isinstance(found[_li_p], (list, tuple)) and found[_li_p] else []) or []
                     if _its_p and isinstance(_its_p[0], dict) and _its_p[0].get("pro_comp"):
-                        _PRO_COMP_BY_LINE[_li_p] = _its_p[0]["pro_comp"]
+                        if _LD_ON:                              # v7.0: LD chalu -> purani Hindi PIL parat nahi
+                            _its_p[0].pop("pro_comp", None)
+                        else:
+                            _PRO_COMP_BY_LINE[_li_p] = _its_p[0]["pro_comp"]
+                if _LD_ON:                                      # plan ke items me bhi (same dict / copy dono)
+                    plan = [(a_, b_, ({k_: v_ for k_, v_ in it_.items() if k_ != "pro_comp"} if isinstance(it_, dict) else it_))
+                            for a_, b_, it_ in plan]
             except Exception as _pce:
                 log(f"   ⚠️ pro_story_composer plan skip: {str(_pce)[:80]}", show=False)
         for n, (a, b, it) in enumerate(plan):
@@ -2353,7 +2410,7 @@ def main():
             n_, it_, d_, out_, eff_, trans_, rc_, li_ = job
             import hashlib as _hl
             keep = {k_: str(v_) for k_, v_ in (it_ or {}).items() if k_ in (
-                "kind", "path", "ss", "crop_v", "motion", "kw_behind", "look", "show_name", "seed", "whole", "face", "kb", "pro_comp")}
+                "kind", "path", "ss", "crop_v", "motion", "kw_behind", "look", "show_name", "seed", "whole", "face", "kb", "pro_comp", "ov")}
             raw = json.dumps([n_, keep, round(d_, 3), eff_, (trans_ or {}).get("file") and str(trans_.get("file")),
                               (trans_ or {}).get("ss"), (rc_ or {}).get("name"), li_], sort_keys=True, default=str)
             return _hl.md5(raw.encode()).hexdigest()[:16]

@@ -20,7 +20,7 @@ from common import TOOL
 _DIR = TOOL / "temp" / "secrets"
 _LOCK = threading.Lock()
 _FILES = {}
-ENV = {"youtube": "YT_COOKIES", "x": "X_COOKIES"}
+ENV = {"youtube": "YT_COOKIES", "x": "X_COOKIES", "pinterest": "PIN_COOKIES"}   # v7.0: Pinterest bhi
 
 
 REF = TOOL / "seekha" / "cookies_ref.json"     # v3.69: Telegram se bheji cookies file ka file_id (cookies NAHI)
@@ -92,7 +92,7 @@ def _text(name):
     if not n:
         if raw: DIAG[name] += " – par cookie format samajh nahi aaya (poori cookies.txt paste karo, kuch kata na ho)"
         return ""
-    want = "youtube.com" if name == "youtube" else ("x.com", "twitter.com")
+    want = {"youtube": "youtube.com", "x": ("x.com", "twitter.com"), "pinterest": "pinterest."}.get(name, name)
     if isinstance(want, str): want = (want,)
     if not any(w in norm for w in want):
         DIAG[name] += f" – {n} cookie par {want[0]} ki nahi (galat site ki file?)"
@@ -139,11 +139,13 @@ def for_url(url):
     u = (url or "").lower()
     if "youtube.com" in u or "youtu.be" in u: return args("youtube")
     if "x.com/" in u or "twitter.com/" in u: return args("x")
+    if "pinterest." in u or "pin.it/" in u: return args("pinterest")
     return ["--proxy", proxy()] if proxy() else []
 
 
 def status():
     """Diagnostics ke liye (koi secret value nahi)."""
-    return {"youtube_cookies": bool(path("youtube")), "x_cookies": bool(path("x")), "proxy": bool(proxy()),
+    return {"youtube_cookies": bool(path("youtube")), "x_cookies": bool(path("x")),
+            "pinterest_cookies": bool(path("pinterest")), "pinterest_diag": DIAG.get("pinterest", ""), "proxy": bool(proxy()),
             "youtube_from": SRC.get("youtube", ""), "x_from": SRC.get("x", ""),
             "youtube_diag": DIAG.get("youtube", ""), "x_diag": DIAG.get("x", "")}

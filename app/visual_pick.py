@@ -59,6 +59,24 @@ STYLE_WORDS = re.compile(r"\b(footage|illustration|animation|animated|visualizat
 CTA_HINT = re.compile(r"^\s*(follow|subscribe|cta|follow karo|like|share|end)\s*[.!]?\s*$", re.I)
 
 
+SUBJECT_SPLIT = re.compile(r"\s*(?:[+;|,]|\s&\s|\s+and\s+|\s+aur\s+|\s+और\s+)\s*", re.I)
+
+
+def split_subjects(hint):
+    """v7.0: hint -> alag subjects (kram wahi). 'Modi + Parliament ; Constitution' / 'Modi, Parliament and
+    Constitution' -> ['Modi', 'Parliament', 'Constitution']. Ek hi subject ho to [hint]."""
+    h = re.sub(r"^\s*AI\s*:\s*", "", str(hint or ""), flags=re.I).strip()
+    if not h:
+        return []
+    parts = [p.strip(" .:-") for p in SUBJECT_SPLIT.split(h)]
+    parts = [p for p in parts if len(p) > 2]
+    out = []
+    for p in parts:
+        if p.lower() not in [o.lower() for o in out]:
+            out.append(p)
+    return out or [h]
+
+
 def hint_ladder(hint):
     """v3.18: aapka hint bahut khaas ho ("Sistan sand boa Eryx sistanensis snake crawling sand") to stock site pe
     kuch nahi milta. Isliye seedhi: (1) poora hint, (2) 'footage/illustration/close up' jaise shabd hata ke,
@@ -237,7 +255,7 @@ def topic_title_ok(c, main="", qtoks=()):
     """v3.16: non-person topic ke liye YouTube video title ka milaan."""
     t = (c.get("title") or "").lower()
     views = int(c.get("view_count") or 0); dur = float(c.get("duration_seconds") or 0)
-    if views and views < 5000: return False
+    if views and views < 2000: return False
     if dur and (dur < 8 or dur > 3 * 3600): return False
     mt = [w for w in re.findall(r"[a-z0-9]+", (main or "").lower()) if w not in _STOP and len(w) > 2]
     tt = set(re.findall(r"[a-z0-9]+", t))
@@ -272,7 +290,9 @@ def yt_allowed(c, main="", film=""):
             nt = [w for w in re.findall(r"[a-z]+", nm.lower()) if len(w) > 2]
             if len(nt) >= 2 and all(w in tt_ for w in nt[:2]) and int(c.get("view_count") or 0) >= 2000:
                 return True
-    if not TOPIC["lock"] and ON.get("topic_yt", True) and not BAD_YT.search(t):
+    # v7.0: topic lock me bhi line/vishay se milti asli footage (news-free channels) muqable me – pehle lock
+    # lagte hi sirf "official/trailer" bachta tha, isliye YouTube se video aati hi nahi thi
+    if ON.get("topic_yt", True) and not BAD_YT.search(t):
         # v3.16 FIX (log 16 Nov "Chhath Puja": "YouTube: official video nahi mili" -> line 1 pe 0 visual, Pixabay pe
         # kuch nahi): 'official/trailer' wala niyam insaan/film ke liye tha. Tyohaar / ghatna / jagah / company /
         # science wali video me asli footage news / documentary / drone video me hoti hai. Ab: title me video ka
@@ -316,7 +336,9 @@ def gather(i, parts_q, keys, main="", film="", existing=()):
         seen.add(u); c = dict(c, _q=q, _src=prov, _reused=reused); out.append(c)
     pkey = (keys or {}).get("PIXABAY"); xkey = None  # v5.4: Pexels API closed
     sx = (keys or {}).get("SEARXNG"); smk = (keys or {}).get("SMITHSONIAN")
-    allq = list(dict.fromkeys(q for qs in parts_q for q in qs))
+    # v7.0: har hisse (subject) ki query baari-baari se – pehle sirf pehle subject ki 3 query YouTube tak jaati thi
+    _mx = max([len(qs) for qs in parts_q] or [0])
+    allq = list(dict.fromkeys(qs[k] for k in range(_mx) for qs in parts_q if k < len(qs) and qs[k]))
     brave = False  # v5.4: Brave requires international card — disabled
     try:
         import youtube_sources as _ys
@@ -342,7 +364,7 @@ def gather(i, parts_q, keys, main="", film="", existing=()):
     # v3.15 PRIORITY: YouTube -> Brave -> SearXNG -> Internet Archive -> NASA -> Smithsonian -> Wikimedia -> (zaroorat
     # ho tab hi) Pixabay / Pexels. Google: authorized integration nahi -> skip.
     jobs = []
-    for q in allq[:3]:
+    for q in allq[:max(3, len(parts_q))]:
         if _ys:
             jobs.append(("youtube search", q, lambda q=q: [
                 dict(x, kind="video", yt=x["video_id"], thumb=x.get("thumbnail"), credit=f"YouTube: {x['title'][:70]} – "
@@ -360,7 +382,7 @@ def gather(i, parts_q, keys, main="", film="", existing=()):
                      credit=f"YouTube (CC BY): {x.get('title', '')[:70]} – {x.get('channel', '')} ({x['url']})")
                 for x in _ys.search_videos(q, _ytk, 6, license="creativeCommon")
                 if 6 <= float(x.get("duration_seconds") or 0) <= 3600]))
-    for q in allq[:2]:
+    for q in allq[:max(2, len(parts_q))]:
         if pv: jobs.append(("archive video", q, lambda q=q: pv.archive_videos(q, 4)))
         if space: jobs.append(("nasa", q, lambda q=q: sources.nasa_videos(q)[:4] if hasattr(sources, "nasa_videos") else []))
         if smk and pv: jobs.append(("smithsonian", q, lambda q=q: pv.smithsonian_images(q, smk, 4)))
@@ -411,7 +433,7 @@ def gather(i, parts_q, keys, main="", film="", existing=()):
     if allq and hasattr(sources, "wikimedia_videos"):
         jobs.append(("wikimedia video", allq[0], lambda: sources.wikimedia_videos(allq[0])[:3]))
     if pkey:                                          # Pixabay HAMESHA muqable me (pehle sirf kami pe)
-        for q in allq[:2]:
+        for q in allq[:max(2, len(parts_q))]:
             jobs.append(("pixabay video", q, lambda q=q: sources.pixabay_videos(q, pkey)[:4]))
         if allq: jobs.append(("pixabay photo", allq[0], lambda: [dict(c, thumb=c.get("thumb") or c.get("url"))
                                                                 for c in sources.pixabay_images(allq[0], pkey, True)[:3]]))
@@ -625,7 +647,8 @@ def materialize(c, i, verify_text, avoid=()):
                     yt_clips.USED.add(key)
                 d = CACHE / "ytclips"; d.mkdir(parents=True, exist_ok=True)
                 _yt_risk = yt_clips.is_copyright_risk(c.get("channel", ""), c.get("title", ""), is_film=bool(TOPIC.get("film")),
-                                                      license_str=c.get("youtube_license", ""))
+                                                      license_str=c.get("youtube_license", ""),
+                                                      followers=c.get("channel_followers") or 0)
                 if _yt_risk:
                     p = yt_clips._extract_screenshot(c["yt"], st, d / f"{c['yt']}_{int(st)}_ss")
                     _yt_kind = "image"
@@ -692,7 +715,8 @@ def _quota():
 
 def _ok(c):
     if c.get("_junk"): return False
-    if not c.get("pool") and USE.get(str(c.get("url") or c.get("path")), 0) >= 2: return False
+    _lim = 1 if c.get("kind") == "image" else 2       # v7.0: photo poori video me sirf 1 baar (repeat band)
+    if not c.get("pool") and USE.get(str(c.get("url") or c.get("path")), 0) >= _lim: return False
     if TOPIC["lock"] and is_stock(c) and (c.get("_score") or 0) < ON["stock_min"]: return False
     return True
 
@@ -726,8 +750,14 @@ def improve(i, found, eng, line, keys, need, lock=None, film=None, shot=None):
         parts = [p_["text"] or eng for p_ in br["parts"]]
     hq = (HINT.get(i) or "").strip()
     if hq:                                                         # v3.18: aapka hint -> wahi hisse, wahi pehli query
-        hp = [x.strip() for x in re.split(r"\s*[+;]\s*", hq) if len(x.strip()) > 2]
-        parts = hp[:2] if len(hp) >= 2 and need >= 2 else [hq]
+        # v7.0 MULTI-SUBJECT: "Narendra Modi, Parliament, Constitution" -> 3 alag subject, har ek ki ALAG khoj,
+        # line me bolne ke kram se 3 alag shot (pehle sirf 2 aur wo bhi tab jab line lambi ho)
+        hp = split_subjects(hq)
+        if len(hp) >= 2:
+            parts = hp[:4]
+            need = max(need, len(parts))
+        else:
+            parts = [hq]
     pq = [line_queries(p, eng, main, flabel, sec) for p in parts]
     if hq:
         pq = [list(dict.fromkeys(hint_ladder(p) + qs))[:6] for p, qs in zip(parts, pq)]

@@ -361,6 +361,14 @@ def main(batch):
         ai.BACKUP["keys"] = {k: keys[k] for k in ("GROQ", "OPENROUTER") if keys.get(k)}
     except Exception:
         pass
+    try:                                   # v7.0 BUG FIX: Pixabay key planner ki khoj tak pahunchti hi nahi thi
+        import beat_search                 # ("runway" / "airplane" jaise aam shabd pe bhi 0 visual)
+        beat_search._KEYS.clear()
+        beat_search._KEYS.update({k: v for k, v in (keys or {}).items() if v})
+        if not beat_search._KEYS.get("PIXABAY") and os.environ.get("PIXABAY_KEY"):
+            beat_search._KEYS["PIXABAY"] = os.environ["PIXABAY_KEY"].strip()
+    except Exception as _bk:
+        log(f"   (planner pixabay key set skip: {_bk})", show=False)
     data = _load_batch(batch)
     scripts = (data or {}).get("scripts") or []
     if not scripts:

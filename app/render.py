@@ -473,8 +473,14 @@ def render_shot(item, dur, out, style, idx, effect=None, trans=None):
                 res = _pc_mod.apply_composition(res, _pc, dur, W, H, style, enc_args_fn=enc_args)
             except Exception as _pce:
                 log(f"   ⚠️ pro_composer shot skip: {str(_pce)[:70]}", show=False)
-        elif item.get("exp_badge"):
+        elif item.get("exp_badge") and not item.get("ov") and not yes((style or {}).get("line_director", "haan")):
             res = _apply_explainer_badge(res, item["exp_badge"], W, H, style)
+        if item.get("ov"):                                 # v7.0 Line Director: premium parat footage ke upar
+            try:
+                import line_director as _ld
+                res = _ld.apply(res, item, W, H, enc_args(style), FPS)
+            except Exception as _lde:
+                log(f"   ⚠️ parat skip: {str(_lde)[:80]}", show=False)
     return res
 
 

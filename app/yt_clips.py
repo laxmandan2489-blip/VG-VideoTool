@@ -204,29 +204,36 @@ _YT_SAFE_VIDEO_RE = re.compile(
 )
 
 
-def is_copyright_risk(channel="", title="", is_film=False, license_str=""):
-    """v4.13 UNIVERSAL YOUTUBE COPYRIGHT SHIELD:
-    Allow raw YouTube video clips ONLY for explicitly Creative Commons / Public Domain / Space Agency
-    (NASA/ISRO/ESA/NOAA/Wikimedia/NoCopyright) sources.
-    For ALL other YouTube channels (Netflix, Prime Video, Hotstar, News channels, Studios, Big Creators,
-    Sports, Movies, Podcasts) -> ALWAYS return True so crisp HD .jpg screenshots are extracted instead
-    (zero Content-ID claim / copyright strike risk)."""
-    if is_film:
-        return True
+BIG_CREATOR_RE = re.compile(
+    r"\b(discovery|nat\s*geo|national\s*geographic|history\s*tv\s*18|animal\s*planet|bbc\s*earth|vox|"
+    r"dw\s*(news|documentary)|the\s*print|newslaundry|dhruv\s*rathee|nitish\s*rajput|think\s*school|"
+    r"kurzgesagt|mrbeast|smithsonian\s*channel|cnn-?news\s*18|the\s*quint|scroll\.in|the\s*wire)\b", re.I)
+BIG_CHANNEL_FOLLOWERS = 2_000_000      # v7.0: itne+ subscribers wala channel = screenshot (strike ka khatra)
+
+
+def is_copyright_risk(channel="", title="", is_film=False, license_str="", followers=0):
+    """v7.0 COPYRIGHT NIYAM (user ka): sirf JAHAN STRIKE KA KHATRA ho wahan screenshot, baaki ASLI VIDEO CLIP.
+    Screenshot (True): film / trailer topic, TV-news channels, OTT / studios / music labels / sports,
+    bade documentary creators, aur 20 lakh+ subscribers wale channel.
+    Video clip (False): Creative Commons / public-domain, aur baaki saare aam channels (chhote creators,
+    drone / travel / vlog / sarkari / company channels) – 3-4 sec ka hissa."""
     ch = str(channel or "").strip()
     ti = str(title or "").strip()
     lic = str(license_str or "").strip()
-    # Explicit high-risk network/OTT/news/studio always screenshot-only even if mislabelled
-    if COPYRIGHT_RISK_RE.search(ch) or COPYRIGHT_RISK_RE.search(ti):
-        return True
-    if ch and _NEWS_CHANNEL_RE.search(ch):
-        return True
-    # Allow moving YouTube video ONLY when explicitly Creative Commons or verified public-domain/safe channel
     if lic and re.search(r"creative\s*common|cc-?by|cc0|public\s*domain", lic, re.I):
         return False
-    if _YT_SAFE_VIDEO_RE.search(ch) or re.search(r"\b(creative\s*commons|no\s*copyright|copyright\s*free|public\s*domain)\b", ti, re.I):
-        return False
-    return True
+    if is_film:
+        return True
+    if COPYRIGHT_RISK_RE.search(ch) or COPYRIGHT_RISK_RE.search(ti):
+        return True
+    if ch and (_NEWS_CHANNEL_RE.search(ch) or BIG_CREATOR_RE.search(ch)):
+        return True
+    try:
+        if int(followers or 0) >= BIG_CHANNEL_FOLLOWERS and not _YT_SAFE_VIDEO_RE.search(ch):
+            return True
+    except Exception:
+        pass
+    return False
 
 
 def _extract_screenshot(vid, start, out):
@@ -602,7 +609,7 @@ def find(query, api_key, need=1, verify_text="", avoid=(), prefer_channel="", li
             with _LOCK:
                 if key in USED: continue
                 USED.add(key)
-            _risk = is_copyright_risk(r.get("channel", ""), r.get("title", ""), is_film=film)
+            _risk = is_copyright_risk(r.get("channel", ""), r.get("title", ""), is_film=film, followers=r.get("channel_followers") or 0)
             if _risk:
                 p = _extract_screenshot(r["video_id"], st, d / f"{r['video_id']}_{int(st)}_ss")
                 _kind = "image"

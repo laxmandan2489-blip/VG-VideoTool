@@ -676,7 +676,14 @@ def render_explainer(scene_desc, hindi_line, dur, out_mp4, W, H, style, keys, fp
     """End-to-end explainer -> MP4 (returns path or None).
     v6.28: default = VISUAL explainer (sirf photos + motion, Hindi text box nahi).
     style.txt: explainer_engine = llm -> purana Gemini-HTML (text wala) tareeka."""
-    eng_ = str((style or {}).get("explainer_engine", "visual")).strip().lower()
+    eng_ = str((style or {}).get("explainer_engine", "real")).strip().lower()
+    if eng_ == "real":                       # v7.0: ASLI photos ka evidence-board (English labels, arrows, 3D)
+        try:
+            from cine import real_explainer
+            return real_explainer.render(scene_desc, hindi_line, dur, out_mp4, W, H, style, keys, fps=fps, bg_path=bg_path)
+        except Exception as e:
+            log(f"   (real explainer skip: {str(e)[:90]})", show=False)
+            return None                      # AI slideshow pe wapas NAHI – normal asli visual chalega
     if eng_ != "llm":
         try:
             return render_template_explainer(scene_desc, hindi_line, dur, out_mp4, W, H, style, keys, fps=fps,

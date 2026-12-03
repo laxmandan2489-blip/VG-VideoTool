@@ -1,3 +1,22 @@
+v7.0: ASLI FOOTAGE + NITISH/DHRUV JAISI PARAT + LINE DIRECTOR + AUTO-PILOT SAAF
+- yt_clips.py: copyright niyam (user ka) – screenshot SIRF news / OTT / film / music label / sports / bade creators /
+  20 lakh+ subscriber channel par; baaki YouTube se ASLI 3-4 sec video clip (pehle har non-CC video photo ban jaati thi).
+- visual_pick.py: topic lock me bhi line se milti YouTube footage; hint ke saare subjects (Modi ; Parliament ;
+  Constitution) ki ALAG khoj (har subject ki query YouTube/Pixabay tak); photo poori video me 1 hi baar.
+- make_video.py: hint subjects bolne ke kram me alag-alag shot (shabd ke time pe cut); AI photo ki seema
+  (Short 2 / Long 6; style.txt ai_photo_max); kamzor-score pe asli clip AI se nahi badalti (0.30 -> 0.21);
+  Fact Check (Google Search) awaaz se pehle (style.txt fact_check = haan).
+- line_director.py + cine/overlay_fx.py (NAYA): har line ke naam / jagah / saal / tareekh / number / subject / stamp
+  ki premium 3D parat ASLI footage ke upar, thik us shabd ke time pe, ENGLISH labels, captions ki jagah khaali.
+  (style.txt line_director = haan; chalu hone par purana pro_story_composer Hindi parat band.)
+- cine/real_explainer.py (NAYA): Explainer ab ASLI photos ka evidence-board (cards + arrows / VS + English tags);
+  AI slideshow / Hindi text wala explainer band (style.txt explainer_engine = visual / llm se purana).
+- vplan_search.py: BUG FIX – Planner ki khoj tak Pixabay key pahunchti hi nahi thi.
+- cookie_jar.py + worker: Pinterest cookies (Telegram pe cookies file bhejo) – file ke andar dekh ke YouTube / X /
+  Pinterest pehchaan (pehle Pinterest file YouTube cookies ko kharab kar deti thi).
+- cloudflare_worker.js: Night Batch hata diya (sirf Auto-Pilot), Kaggle / ComfyUI menu hata diya.
+- cloud_visuals.py: AI photo seema (force sirf aapke AI hint / thumbnail / Planner ke liye).
+
 v6.36: EXPLAINER-OVER-REAL-MEDIA + UNLIMITED MULTI-STOP MAPS + ZERO RANDOM STOCK
 - app/director.py (judge_and_fill):
   * Multi-Stop Map Animation (max_maps lifted to 8 Long / 3 Short) — har naye state/city/place (UP -> Bihar -> ...)

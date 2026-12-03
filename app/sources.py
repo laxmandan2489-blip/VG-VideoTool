@@ -1139,8 +1139,13 @@ def ai_photo(idx, text, key):
                 return Path(_ci)
         except Exception:
             pass
-        # 2. Gemini image fallback (only if key available)
-        if key:
+        # 2. Gemini image fallback (only if key available) – v7.0: AI seema ke andar hi
+        try:
+            import cloud_visuals as _cvq
+            _cap_ok = _cvq.ai_cap_ok()
+        except Exception:
+            _cap_ok = True
+        if key and _cap_ok:
             import ai
             raw = ai.make_image(key, f"Photorealistic documentary photo, vertical 9:16: {text}. Realistic, accurate, cinematic "
                                      "light, sharp subject. Absolutely no text, letters, logos or watermark.", "9:16")

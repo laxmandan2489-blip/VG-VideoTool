@@ -381,10 +381,39 @@ def _try_fal(prompt, out_path, fal_key, W=1080, H=1920, timeout=60):
     raise RuntimeError(f"Fal HTTP {r.status_code}")
 
 
-def generate_scene_image(scene_desc, out_dir, topic="", W=1080, H=1920, keys=None, variation=0, raw=False):
+# v7.0 ASLI PEHLE (user: "AI video/AI images nahi – asli photo/footage se Nitish jaisi editing"):
+# ek video me AI photo ki SEEMA. Seema poori -> None (tool asli footage ka alag hissa / card lagata hai).
+# force=True: aapka khud ka AI hint / thumbnail / Planner me chuna prompt (seema se bahar).
+AI_CAP = {"n": 0, "max": None}
+
+
+def ai_cap_reset(max_n):
+    AI_CAP["n"] = 0
+    AI_CAP["max"] = None if max_n is None else max(0, int(max_n))
+
+
+def ai_cap_ok(force=False):
+    if force or AI_CAP["max"] is None:
+        return True
+    return AI_CAP["n"] < AI_CAP["max"]
+
+
+def generate_scene_image(scene_desc, out_dir, topic="", W=1080, H=1920, keys=None, variation=0, raw=False, force=False):
     """Generate a realistic documentary AI photograph (zero GPU, zero card).
     v5.0: raw=True (Director) -> prompt me framing pehle se hai, doosra (takrata hua) framing shabd nahi judta;
     variation -> alag seed."""
+    global _WARNED_ONCE
+    keys = keys or {}
+    if not ai_cap_ok(force):
+        log(f"   🚫 AI photo seema poori ({AI_CAP['n']}/{AI_CAP['max']}) – asli visual / card lagega", show=False)
+        return None
+    _r = _generate_scene_image(scene_desc, out_dir, topic, W, H, keys, variation, raw)
+    if _r and not force:
+        AI_CAP["n"] += 1
+    return _r
+
+
+def _generate_scene_image(scene_desc, out_dir, topic="", W=1080, H=1920, keys=None, variation=0, raw=False):
     global _WARNED_ONCE
     keys = keys or {}
     prompt = _doc_prompt(scene_desc, topic, W, H, raw=raw)

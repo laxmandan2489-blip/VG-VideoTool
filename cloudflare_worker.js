@@ -12,7 +12,7 @@ const KEYBOARD = {
     [{ text: "🔥 /trends" }, { text: "🎬 /viralclips" }, { text: "📈 /planner" }],
     [{ text: "📂 /republish" }, { text: "📜 /log" }, { text: "📊 /status" }],
     [{ text: "🎬 /vmode" }, { text: "🎨 /vfilter" }, { text: "🛑 /rok" }],
-    [{ text: "🗂 /vplan" }, { text: "🌙 /nightbatch" }, { text: "📅 /schedule" }],
+    [{ text: "🗂 /vplan" }, { text: "🤖 /autopilot" }, { text: "📅 /schedule" }],
     [{ text: "🏁 /sprint" }, { text: "🖥️ /comfy" }, { text: "🩺 /jaanch" }],
     [{ text: "📖 /guide" }, { text: "▶️ Aaj shuru karo (5 Prompt)" }],
     [{ text: "▶️ Aaj shuru karo (5 Prompt)" }, { text: "🎬 Long Prompt" }],
@@ -30,7 +30,6 @@ const BOT_COMMANDS = [
   { command: "planner", description: "📈 Auto-Pilot Winner Category & Views Tracker" },
   { command: "republish", description: "📂 Last 10 videos (Cover+Story) 1-tap Re-Upload" },
   { command: "autopilot", description: "🤖 Auto-Pilot 3/din (on / off / status)" },
-  { command: "nightbatch", description: "🌙 Raat ka Auto Batch (10 Viral + 10 Fact + 3 Long)" },
   { command: "xclip", description: "🐦 X/Twitter keyword se viral clip Short" },
   { command: "timing", description: "⏰ Kis ghante pe sabse zyada views" },
   { command: "schedule", description: "📅 Smart 3/Day Auto-Publish Schedule Queue (IST)" },
@@ -38,7 +37,6 @@ const BOT_COMMANDS = [
   { command: "log", description: "📜 Last video ki downloadable log + Visual Report" },
   { command: "vmode", description: "🎬 Visual Mode: AI Cinematic vs Stock Search" },
   { command: "vfilter", description: "🎨 Visual Quality Filter ON / OFF" },
-  { command: "comfy", description: "🖥️ Kaggle GPU / ComfyUI live status check karein" },
   { command: "jaanch", description: "🩺 Pura system & saari API keys test karein" },
   { command: "status", description: "📊 Live cloud render progress" },
   { command: "rok", description: "🛑 Chal rahi video turant rokein" },
@@ -151,7 +149,6 @@ const GUIDE_TEXT = `📖 VIRAL GYAAN CLOUD BOT (24×7)
 • Script bhejna: Seedha apni script paste karke bhejo (Long ke liye sabse upar LONG likho).
 • 🛑 /rok: Cloud par chal rahi video ko turant rokta hai.
 • 📊 /status: Live progress | 📜 /log: Seedha downloadable log + Visual Report files.
-• 🖥️ /comfy: Kaggle GPU / ComfyUI live hai ya nahi check karein.
 • 🩺 /jaanch: Saari API keys, YouTube cookies aur GPU ka live system test.
 • 📂 /republish: Aakhri 10 videos (Cover+Story sahit) 1-tap dobara upload.
 • 📤 Video bhejo (<20MB) ya /publish <catbox_link> | <Title> (20-200MB).
@@ -345,10 +342,25 @@ export default {
     // 1b) v3.69: cookies.txt (YouTube / X) phone se -> sirf file_id repo me (cookies khud repo me NAHI jaati)
     if (doc && (fnLo.endsWith(".txt") || fnLo.endsWith(".json")) && (fnLo.includes("cookie") || cap.includes("cookie"))) {
       const both = fnLo + " " + cap;
-      const kind = (both.includes("x.com") || both.includes("twitter") || /(^|[^a-z])x([^a-z]|$)/.test(both)) ? "x" : "youtube";
+      // v7.0 FIX: pehle Pinterest ki cookies file bhi "youtube" maan li jaati thi -> YouTube cookies kharab ho jaati
+      // thi. Ab file ke ANDAR dekh ke tay hota hai (youtube.com / x.com / pinterest).
+      let kind = (both.includes("pinterest") || /(^|[^a-z])pin([^a-z]|$)/.test(both)) ? "pinterest"
+        : ((both.includes("x.com") || both.includes("twitter") || /(^|[^a-z])x([^a-z]|$)/.test(both)) ? "x" : "");
+      try {
+        const gi = await (await fetch(`https://api.telegram.org/bot${env.TG_TOKEN}/getFile?file_id=${doc.file_id}`)).json();
+        const fp = gi && gi.result && gi.result.file_path;
+        if (fp) {
+          const body = (await (await fetch(`https://api.telegram.org/file/bot${env.TG_TOKEN}/${fp}`)).text()).toLowerCase();
+          const cnt = (re) => (body.match(re) || []).length;
+          const c = { youtube: cnt(/youtube\.com/g), x: cnt(/(^|\s|\.)(x|twitter)\.com/g), pinterest: cnt(/pinterest\./g) };
+          const best = Object.keys(c).sort((a, b) => c[b] - c[a])[0];
+          if (c[best] > 0) kind = best;
+        }
+      } catch (e) {}
+      if (!kind) kind = "youtube";
       const ok = await saveCookieRef(env, kind, doc.file_id);
       await tgReply(env.TG_TOKEN, chatId, ok
-        ? `🍪 ${kind === "x" ? "X/Twitter" : "YouTube"} cookies mil gayi ✓ Agli video se apne aap lagengi.\n` +
+        ? `🍪 ${kind === "x" ? "X/Twitter" : (kind === "pinterest" ? "Pinterest" : "YouTube")} cookies mil gayi ✓ Agli video se apne aap lagengi.\n` +
           "Is message ko DELETE mat karna. Jaanch ke liye: SYSTEM JAANCH KARO"
         : "❌ Cookies save nahi hui – GH_TOKEN ko Contents: Read and write permission chahiye.", true);
       return new Response("ok", { status: 200 });
@@ -463,7 +475,14 @@ export default {
     }
     // 2b.65) v6.11: 🌙 /nightbatch (Raat ko auto batch: 10 Viral + 10 Fact + 3 Long -> subah best chun ke publish)
     if (tl === "/nightbatch" || tl.startsWith("/nightbatch ") || text.includes("/nightbatch")) {
-      const p = handleNightBatchCommand(env, chatId);
+      // v7.0: Night Batch hata diya (user: sirf Auto-Pilot). Purani raat wali kataar bhi saaf.
+      const p = (async () => {
+        try {
+          const nb = await readGhJson(env, "seekha/night_batch.json", {});
+          if (nb.data && nb.data.enabled) { nb.data.enabled = false; await writeGhJson(env, "seekha/night_batch.json", nb.data, nb.sha, "v7.0 night batch removed"); }
+        } catch (e) {}
+        await tgReply(env.TG_TOKEN, chatId, "🌙 Night Batch ab band (hata diya gaya). Roz ki videos ke liye sirf 🤖 /autopilot use karo — ON = 8 video/din, OFF = kuch bhi apne aap nahi.", true);
+      })();
       if (ctx && ctx.waitUntil) ctx.waitUntil(p); else await p;
       return new Response("ok", { status: 200 });
     }
@@ -705,7 +724,7 @@ export default {
       try { await drainRenderQueue(env); } catch (e) {}
       try { await runScheduledPublishes(env); } catch (e) {}
       try { await runAutoPilotV2(env); } catch (e) {}
-      try { await nbTick(env); } catch (e) {}
+      // v7.0: nbTick (Night Batch) hata diya – sirf Auto-Pilot apne aap videos banata hai
     })();
     if (ctx && ctx.waitUntil) ctx.waitUntil(p); else await p;
   },

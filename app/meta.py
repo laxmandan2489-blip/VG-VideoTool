@@ -701,8 +701,7 @@ def make_thumbs(video, text, out_base, work, W=1080, H=1920, srcs=(), key=None, 
                     f"Ultra-dramatic photorealistic thumbnail background showing: {topic or text}. "
                     "One big clear subject, high contrast golden-orange rim light, moody dark shadows, sharp focus, "
                     "clean plain dark area in the upper part of the frame, clean surfaces without any signage.",
-                    Path(work) / "thumb_flux", topic=topic, W=1280, H=720, raw=True
-                )
+                    Path(work) / "thumb_flux", topic=topic, W=1280, H=720, raw=True, force=True)
                 if _cf_p and Path(_cf_p).exists():
                     variants.append(("_ai", Image.open(_cf_p).convert("RGB"), None))
                     log("   Cloudflare FLUX ne cinema thumbnail BG banaya ✓")

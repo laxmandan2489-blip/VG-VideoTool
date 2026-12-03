@@ -150,7 +150,7 @@ def run(full=True):
     add("Pexels", pexels)
     add("HuggingFace (HF_TOKEN)", hf_check, "GitHub Secret HF_TOKEN check karo")
     add("NVIDIA NIM (NVIDIA_API_KEY)", nvidia_check, "build.nvidia.com key check karo")
-    add("Kaggle GPU (ComfyUI)", comfy_check, "Kaggle par Save & Run All dabao")
+    # v7.0: Kaggle GPU ki zaroorat nahi (AI video band; AI photo Cloudflare se) – jaanch hata di
     if full:
         add("YouTube search (yt-dlp)", yt_search, "yt-dlp purana ya block – YT_COOKIES lagao")
         add("YouTube clip kaatna", yt_cut, "cookies.txt phone se Telegram bot ko bhejo (nayi cookies) – purani/galat ho sakti hain")
