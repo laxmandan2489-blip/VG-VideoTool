@@ -1,10 +1,1 @@
-[
- {
-  "workflowFile": "make_video.yml",
-  "inputs": {
-   "script": "MODE: science\nTITLE: चाँद से सिर्फ 2.1 KM पहले Chandrayaan-2 को क्या हुआ था? | LAST 60 SECONDS\n7 सितंबर 2019 की रात ISRO का विक्रम लैंडर चाँद की सतह से सिर्फ 2.1 किलोमीटर दूर था। [impact] || vikram lander moon orbit ; isro space station control room\nपूरा देश टीवी के सामने सांसें रोक कर सॉफ्ट लैंडिंग का इंतजार कर रहा था। || indian family watching television ; living room tension atmosphere\nलेकिन आखिरी 60 सेकंड में अचानक लैंडर से सिग्नल टूट गया और कंट्रोल रूम में सन्नाटा छा गया! [impact] || AI: vikram lander tilting sideways above moon crater ; isro control room silent shock\nउस वक्त ISRO के चीफ डॉ. के. सिवन की आंखों में आंसू आ गए थे। || k sivan isro director general ; emotional scientist profile\nरिपोर्ट के मुताबिक बाद में वैज्ञानिकों ने इस फेलियर के 2 बड़े कारण खोज निकाले। || [explain: 30fps animated diagram of lander trajectory error] || isro mission analysis team ; scientific data charts\nपहला कारण था कि लैंडर के इंजन ने ज़रूरत से ज़्यादा थ्रस्ट यानी धक्का दे दिया था। || rocket engine exhaust flame ; thruster nozzle closeup\nदूसरा कारण था सॉफ्टवेयर की गलती जिससे लैंडर समय पर मुड़ नहीं पाया। || [explain: 30fps animated diagram of software logic failure] || code screen glitch ; telemetry data error\nवैज्ञानिकों ने हार मानने के बजाय इन दोनों गलतियों को जड़ से सुधारने की ठानी। || isro engineers working on computers ; laboratory focus mode\n4 साल बाद 2023 में Chandrayaan-3 ने चाँद के साउथ पोल पर 100% सफल सॉफ्ट लैंडिंग करके इतिहास रच दिया। || chandrayaan 3 landing on moon ; south pole terrain\n2019 में 2.1 किलोमीटर की हार ने 2023 में भारत को दुनिया का पहला देश बना दिया। || pragyan rover on moon surface ; indian flag symbol\nअसली जीत वही होती है जो सबसे बड़ी हार के बाद आती है। || isro control room team celebration ; happy scientists\nऐसे ही चौंकाने वाले फैक्ट्स के लिए अभी सब्सक्राइब करें और अगली वीडियो देखना मत भूलना। || chandrayaan 3 rover wheel closeup ; moon dust texture",
-   "mode": "SHORT"
-  },
-  "added_at": 1796280267499
- }
-]
+[]
