@@ -960,6 +960,42 @@ def judge_and_fill(found, sents, eng, keys, work, W, H, topic="", skip_lines=(),
                 f"{_bsr.STATS['dl']} download -> judge ke saamne ({_bsr.STATS['secs']}s)")
         except Exception as _bse:
             log(f"   (beat khoj skip: {str(_bse)[:100]})", show=False)
+    # v6.42 PER-SUBJECT MULTI-BEAT FETCH: When script has "apj abdul kalam ; atal bihari vajpayee",
+    # fetch dedicated real photos for Beat 1 & Beat 2 so Beat 0 (Kalam) NEVER steals Beat 1 (Vajpayee)!
+    _mh_all = STATE.get("multi_hints") or {}
+    if _mh_all and _on("strict_subject_sync", "haan"):
+        try:
+            import web_sources as _ws_mh
+            _mh_added = 0
+            for _mi, _msubs in _mh_all.items():
+                if not (0 <= _mi < len(found)) or _mi in skip_lines or _mi in face_lines:
+                    continue
+                if not isinstance(_msubs, list) or len(_msubs) < 2:
+                    continue
+                # Tag Beat-0 initial items so Beat 1/2 prefer their own subject!
+                _base_its = [dict(x_, beat_lock=0) if isinstance(x_, dict) and "beat_lock" not in x_ else x_
+                             for x_ in (found[_mi][0] or [])]
+                _have_u = {str(x_.get("url") or "") for x_ in _base_its if isinstance(x_, dict)}
+                for _bj, _subj in enumerate(_msubs[1:3], start=1):
+                    _sq = str(_subj or "").strip()
+                    if not _sq:
+                        continue
+                    _got_s = []
+                    try:
+                        _got_s = _ws_mh.real_subject_images(_sq, limit=3, exclude=_have_u) or []
+                    except Exception:
+                        _got_s = []
+                    for _gi in _got_s[:2]:
+                        if isinstance(_gi, dict) and _gi.get("path") and Path(str(_gi["path"])).exists():
+                            _gi = dict(_gi, beat_lock=_bj, real_subject=True)
+                            _base_its.append(_gi)
+                            if _gi.get("url"): _have_u.add(str(_gi["url"]))
+                            _mh_added += 1
+                found[_mi] = (_base_its, found[_mi][1])
+            if _mh_added:
+                log(f"   🎯 Multi-Subject Beat Sync: {_mh_added} alag-subject real photos jodi gayi ✓", show=True)
+        except Exception as _mhe:
+            log(f"   (multi-subject beat fetch skip: {str(_mhe)[:80]})", show=False)
     try:
         import visual_brain as _vb
     except Exception:
@@ -1181,10 +1217,12 @@ def judge_and_fill(found, sents, eng, keys, work, W, H, topic="", skip_lines=(),
                 if _BANNED_GEAR(c, i):
                     continue
                 ar = float(c["it"].get("_ar") or 1.0)
-                _is_rs = bool(c["it"].get("_real_subject") or c["it"].get("entity") or c["it"].get("pool"))
+                _is_rs = bool(c["it"].get("_real_subject") or c["it"].get("real_subject") or c["it"].get("entity") or c["it"].get("pool"))
                 _need_rs = bool(beats[j].get("type") == "person" or beats[j].get("real") or line_real)
                 _is_gen_stock = ("pixabay" in str(c["it"].get("src") or "").lower()) and not _is_rs
-                eff = c["s"] + (VIDEO_BONUS if c["it"].get("kind") == "video" else 0.0) + (0.8 if c["b"] == j else 0.0) \
+                _bl_val = c["it"].get("beat_lock")
+                _bl_bonus = (2.6 if int(_bl_val) == j else -2.4) if _bl_val is not None else 0.0
+                eff = c["s"] + (VIDEO_BONUS if c["it"].get("kind") == "video" else 0.0) + (0.8 if c["b"] == j else 0.0) + _bl_bonus \
                     + (1.2 if (REAL_SUBJ_FIRST and _is_rs and _need_rs) else (0.4 if (REAL_SUBJ_FIRST and _is_rs) else 0.0)) \
                     - (2.6 if (EXPLAIN_OVER_REAL and not GENERIC_STOCK_ON and _is_gen_stock) else 0.0) \
                     + (0.7 if vertical and ar < 0.8 else 0.0) - (0.4 if vertical and ar > 1.9 else 0.0) \

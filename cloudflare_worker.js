@@ -2003,8 +2003,8 @@ SCRIPT:
 LONG
 MODE: <science | army | news | business | history | mystery | sports | influencer | technology | general>
 TITLE: <45-60 char high-CTR Hindi SEO title> | <2-3 bold Hindi thumbnail words ONLY — NEVER add a 3rd pipe '|'>
-<STRICT FORMAT — EVERY SINGLE SPOKEN LINE MUST END WITH " || <3-4 lowercase English visual words (concrete nouns of that line — never camera/lens/footage)>"! NEVER start with "क्या आपने कभी सोचा है" or "चलिए शुरू करते हैं". Follow this exact pattern for all 42-55 lines (750-880 words total) with 3-5 [map:]/[news:]/[impact]/[ink] tags:>
-2009 में NASA के ऑर्बिटर ने चाँद की सतह के नीचे एक रहस्यमयी गड्ढा पकड़ा! [impact] || nasa lunar orbiter crater closeup
+<STRICT FORMAT — EVERY SINGLE SPOKEN LINE MUST END WITH " || <subject1 ; subject2 (exact concrete spoken subjects separated by ; — never filler/camera/lens)>"! NEVER start with "क्या आपने कभी सोचा है" or "चलिए शुरू करते हैं". Follow this exact pattern for all 42-55 lines (750-880 words total) with 3-5 [map:]/[news:]/[impact]/[ink] tags:>
+2009 में NASA के ऑर्बिटर ने चाँद की सतह के नीचे एक रहस्यमयी गड्ढा पकड़ा! [impact] || nasa lunar orbiter ; moon surface crater closeup
 यह गड्ढा Mare Tranquillitatis इलाके में मिला था। [map: Mare Tranquillitatis, Moon] || moon surface dark crater aerial
 रिपोर्ट के मुताबिक इसके अंदर का तापमान हमेशा स्थिर रहता है। [news: NASA Confirms Subsurface Lunar Cave | NASA LRO] || lunar cave rocky interior shadows
 ... (continue 42-55 lines, EVERY line ending with " || <3-4 lowercase English visual words (concrete nouns of that line — never camera/lens/footage)>") ...
@@ -2035,8 +2035,8 @@ VISUAL_REFS:
 SCRIPT:
 MODE: <science | army | news | business | history | mystery | sports | influencer | technology | general>
 TITLE: <45-60 char high-CTR Hindi SEO title> | <2-3 bold Hindi thumbnail words ONLY — NEVER add a 3rd pipe '|'>
-<STRICT FORMAT — EVERY SINGLE SPOKEN LINE MUST END WITH " || <3-4 lowercase English visual words (concrete nouns of that line — never camera/lens/footage)>"! Follow this exact pattern for all 14-17 lines with 2-3 [map:]/[news:]/[impact]/[ink] tags:>
-क्या आप यकीन करेंगे कि समुद्र के 11 किलोमीटर नीचे भी ज़िंदगी मौजूद है? [impact] || deep ocean mariana trench submarine
+<STRICT FORMAT — EVERY SINGLE SPOKEN LINE MUST END WITH " || <subject1 ; subject2 (exact concrete spoken subjects separated by ; — never filler/camera/lens)>"! Follow this exact pattern for all 14-17 lines with 2-3 [map:]/[news:]/[impact]/[ink] tags:>
+क्या आप यकीन करेंगे कि समुद्र के 11 किलोमीटर नीचे भी ज़िंदगी मौजूद है? [impact] || mariana trench deep ocean ; research submarine underwater
 वैज्ञानिकों ने यहाँ एक अनोखा जीव खोजा है। [news: New Deep Sea Species Found | NOAA] || glowing deep sea creature underwater
 ... (continue 14-17 short lines, EVERY line ending with " || <3-4 lowercase English visual words (concrete nouns of that line — never camera/lens/footage)>") ...
 ऐसे ही चौंकाने वाले फैक्ट्स के लिए अभी सब्सक्राइब करें और अगली वीडियो देखना मत भूलना। || <hero closing visual of main topic>`;

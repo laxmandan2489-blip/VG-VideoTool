@@ -182,3 +182,18 @@ v6.41 — ULTRA-CLEAN PREMIUM MINIMALISM + EXACT SUBJECT SYNC + AUTOPILOT OFF FI
 - cloudflare_worker.js:
   * Fixed handleLowScoreRejectAndRetry(): checks ap.enabled FIRST so when /autopilot off,
     ZERO automatic videos ever start!
+
+================================================================================
+v6.42 — PER-SUBJECT BEAT LOCK + ZERO HOOK OVERLAP + CLEAN WHITE BEHIND-TEXT
+================================================================================
+- app/director.py:
+  * Per-Subject Multi-Beat Fetch + beat_lock scoring: when a line has "subject1 ; subject2"
+    (e.g. "apj abdul kalam ; atal bihari vajpayee"), Beat 1 actively fetches real photos for
+    subject2 and locks beat_lock=1 so subject1 NEVER repeats 3x or steals subject2's slot!
+- app/pro_composer.py:
+  * Fixed 00:00 top-title overlap ("OPERATION SHAKTI" vs "मई 1998") — hook year now renders
+    sleekly below the title (0.26*H) in clean white serif typography with zero overlap.
+- app/hero.py:
+  * Changed loud yellow behind-subject text ("CIA" at 00:43) to clean cinema white.
+- cloudflare_worker.js:
+  * Updated OUTPUT FORMAT examples in /trends Long & Short prompts to demonstrate ';' multi-subject hints.

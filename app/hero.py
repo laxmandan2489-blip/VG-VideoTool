@@ -232,7 +232,7 @@ class PhotoHero:
         f = _fit(self.behind, F_HEAD, W * 0.9, W * 0.30, d)
         tw = d.textlength(self.behind, font=f); y = H * 0.20 + (1 - a) * 30
         d.text(((W - tw) / 2 + 6, y + 8), self.behind, font=f, fill=(0, 0, 0, int(110 * a)))
-        d.text(((W - tw) / 2, y), self.behind, font=f, fill=tuple(self.accent) + (int(235 * a),))
+        d.text(((W - tw) / 2, y), self.behind, font=f, fill=(255, 255, 255, int(218 * a)))  # v6.42: clean cinema white (no neon yellow)
 
     def frame(self, i, fps=30):
         t = i / fps; p = _ease(t / max(self.dur, 0.5), "inout")

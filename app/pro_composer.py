@@ -322,9 +322,10 @@ def plan_story_composition(sents, found, style, long_mode=False, title=""):
         elif date_str and last_mode != "timeline_bar":
             comp = {
                 "mode": "timeline_bar",
-                "date_str": date_str[:20].upper(),
+                "date_str": (str(year_m.group(1)) if (i == 0 and year_m) else date_str[:18].upper()),
                 "year_num": int(year_m.group(1)) if year_m else 2026,
-                "stamp": stats[0][:16] if stats else "",
+                "is_hook": (i == 0),
+                "stamp": "",
                 "clock": time_str[:16],
                 "side": side,
                 "focus_pull": is_image,
@@ -472,17 +473,18 @@ def _draw_timeline_bar(ov, W, H, comp):
     if not date_txt:
         return
     serif_p = ASSETS / "fonts" / "DMSerifDisplay-Regular.ttf"
-    sz = int(W * (0.115 if vertical else 0.068))
+    sz = int(W * (0.086 if vertical else 0.056))
     if not has_devanagari(date_txt) and serif_p.exists():
         f_dt = ImageFont.truetype(str(serif_p), sz)
-        while sz > 24 and d.textlength(date_txt, font=f_dt) > int(W * 0.78):
+        while sz > 22 and d.textlength(date_txt, font=f_dt) > int(W * 0.74):
             sz -= 4; f_dt = ImageFont.truetype(str(serif_p), sz)
         dt_fit = date_txt
     else:
-        dt_fit, f_dt = _fit_text(d, date_txt, int(W * 0.78), sz, min_size=24, bold=True)
+        dt_fit, f_dt = _fit_text(d, date_txt, int(W * 0.74), sz, min_size=22, bold=True)
     tw = int(d.textlength(dt_fit, font=f_dt))
     tx = (W - tw) // 2
-    ty = int(H * (0.14 if vertical else 0.12))
+    # v6.42 FIX: On Line 0 (hook), sit cleanly BELOW hook title (0.26*H) — ZERO overlap with OPERATION SHAKTI!
+    ty = int(H * ((0.26 if comp.get("is_hook") else 0.14) if vertical else (0.24 if comp.get("is_hook") else 0.12)))
     # Soft cinema shadow + crisp pure white stylish text + subtle thin hairline
     d.text((tx + 3, ty + 4), dt_fit, font=f_dt, fill=(0, 0, 0, 175))
     d.text((tx, ty), dt_fit, font=f_dt, fill=(255, 255, 255, 250))
