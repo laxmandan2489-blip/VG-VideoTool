@@ -442,11 +442,12 @@ def _apply_explainer_badge(shot_path, badge, W, H, style):
         bh = int((W * (0.095 if W < H else 0.056)) if txt2 else (W * (0.068 if W < H else 0.040)))
         bx = int(W * 0.045)
         by = int(H * (0.12 if W < H else 0.06))
-        d.rounded_rectangle((bx, by, bx + bw, by + bh), radius=14, fill=(18, 20, 28, 218), outline=(255, 204, 0, 175), width=2)
-        d.rounded_rectangle((bx, by, bx + 10, by + bh), radius=6, fill=(255, 196, 0, 255))
-        d.text((bx + 24, by + 10), txt1, font=f_num, fill=(255, 212, 0, 255) if num_t else (242, 238, 228, 255))
+        # v6.41 PREMIUM MINIMAL WHITE TEXT (ZERO yellow box / ZERO yellow bar)
+        d.text((bx + 2, by + 12), txt1, font=f_num, fill=(0, 0, 0, 185))
+        d.text((bx, by + 10), txt1, font=f_num, fill=(255, 255, 255, 248))
         if txt2:
-            d.text((bx + 24, by + int(bh * 0.54)), txt2, font=f_lbl, fill=(242, 238, 228, 240))
+            d.text((bx + 2, by + int(bh * 0.54) + 2), txt2, font=f_lbl, fill=(0, 0, 0, 165))
+            d.text((bx, by + int(bh * 0.54)), txt2, font=f_lbl, fill=(224, 228, 234, 230))
         png = sp.with_suffix(".badge.png")
         tmp_out = sp.with_suffix(".bdg.mp4")
         ov.save(png)
@@ -1567,8 +1568,11 @@ def mix_audio(voice_wav, sents, effects, cap_times, style, out_wav, total, extra
                         _put_pro("tension_swell", _ct - 0.25, 0.36)
                         _put_pro("sub_hit", _ct + 0.04, 0.46)
                         _last_pro_t = _ct
-                    elif _ck in ("timeline_bar", "compare_split", "person_spotlight"):
-                        _put_pro("soft_whoosh", _ct - 0.12, 0.30)
+                    elif _ck == "timeline_bar":
+                        put("ding", _ct + 0.04, 0.34)
+                        _last_pro_t = _ct
+                    elif _ck in ("compare_split", "person_spotlight"):
+                        _put_pro("soft_whoosh", _ct - 0.12, 0.28)
                         _last_pro_t = _ct
             except Exception as _pse:
                 log(f"   ⚠️ pro 6-layer SFX skip: {str(_pse)[:70]}", show=False)
@@ -1690,7 +1694,7 @@ LAST_FINAL = {}
 
 def final_mux(joined, overlay, ass, audio, out, style, total, work, events=()):
     if yes((style or {}).get("nitish_doc_mode", "haan")) and not style.get("layer_force"):
-        style = dict(style, layer="nahi")  # v6.40: clean cinema look (no cheesy white floating dust dots)
+        style = dict(style, layer="nahi", progress_bar="nahi")  # v6.41: clean cinema look (no white dust dots, no yellow top bar)
     try:
         return _final_mux(joined, overlay, ass, audio, out, style, total, work, events)
     except Exception as e:

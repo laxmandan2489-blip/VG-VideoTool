@@ -463,49 +463,32 @@ def _draw_torn_paper(W, H, comp):
 
 
 def _draw_timeline_bar(ov, W, H, comp):
-    """Draw Nitish Rajput style bottom horizontal timeline scrubber + red date pill."""
-    from PIL import ImageDraw
+    """v6.41: Ultra-clean stylish WHITE Year / Date reveal (DMSerifDisplay + soft shadow + thin hairline, ZERO clunky boxes)."""
+    from PIL import ImageDraw, ImageFont
 
     d = ImageDraw.Draw(ov, "RGBA")
     vertical = H > W
-    bar_h = int(H * (0.085 if vertical else 0.115))
-    y0 = H - bar_h - int(H * (0.14 if vertical else 0.04))
-    y_mid = y0 + int(bar_h * 0.62)
-
-    # Dark translucent strip
-    d.rectangle((0, y0, W, y0 + bar_h), fill=(10, 12, 16, 175))
-    # Horizontal white line
-    margin = int(W * 0.07)
-    d.line((margin, y_mid, W - margin, y_mid), fill=(220, 220, 220, 190), width=3)
-
-    # Year ticks
-    yr = int(comp.get("year_num") or 2026)
-    ticks = [yr - 2, yr - 1, yr, yr + 1, yr + 2]
-    f_tk = _load_font("2026", int(W * (0.024 if vertical else 0.013)), bold=False)
-    cx = W // 2
-    for idx_t, tv in enumerate(ticks):
-        tx = int(margin + (W - 2 * margin) * (idx_t / (len(ticks) - 1)))
-        d.line((tx, y_mid - 10, tx, y_mid + 10), fill=(210, 210, 210, 200), width=2)
-        tl = str(tv)
-        tw = int(d.textlength(tl, font=f_tk))
-        d.text((tx - tw // 2, y_mid - 32), tl, font=f_tk, fill=(210, 210, 210, 215))
-        if idx_t == 2:
-            cx = tx
-
-    # Glowing white dot at center
-    d.ellipse((cx - 14, y_mid - 14, cx + 14, y_mid + 14), fill=(255, 255, 255, 75))
-    d.ellipse((cx - 8, y_mid - 8, cx + 8, y_mid + 8), fill=(255, 255, 255, 255))
-
-    # Red date pill above center dot
-    date_txt = str(comp.get("date_str") or str(yr)).strip()
-    dt_fit, f_dt = _fit_text(d, date_txt, int(W * 0.48), int(W * (0.040 if vertical else 0.022)), min_size=16, bold=True)
+    date_txt = str(comp.get("date_str") or comp.get("year_num") or "").strip().upper()
+    if not date_txt:
+        return
+    serif_p = ASSETS / "fonts" / "DMSerifDisplay-Regular.ttf"
+    sz = int(W * (0.115 if vertical else 0.068))
+    if not has_devanagari(date_txt) and serif_p.exists():
+        f_dt = ImageFont.truetype(str(serif_p), sz)
+        while sz > 24 and d.textlength(date_txt, font=f_dt) > int(W * 0.78):
+            sz -= 4; f_dt = ImageFont.truetype(str(serif_p), sz)
+        dt_fit = date_txt
+    else:
+        dt_fit, f_dt = _fit_text(d, date_txt, int(W * 0.78), sz, min_size=24, bold=True)
     tw = int(d.textlength(dt_fit, font=f_dt))
-    pw = tw + 36
-    ph = int(W * (0.062 if vertical else 0.036))
-    px0 = cx - pw // 2
-    py0 = y0 - ph // 2
-    d.rounded_rectangle((px0, py0, px0 + pw, py0 + ph), radius=8, fill=(196, 26, 26, 245), outline=(255, 255, 255, 220), width=2)
-    d.text((px0 + 18, py0 + int(ph * 0.16)), dt_fit, font=f_dt, fill=(255, 255, 255, 255))
+    tx = (W - tw) // 2
+    ty = int(H * (0.14 if vertical else 0.12))
+    # Soft cinema shadow + crisp pure white stylish text + subtle thin hairline
+    d.text((tx + 3, ty + 4), dt_fit, font=f_dt, fill=(0, 0, 0, 175))
+    d.text((tx, ty), dt_fit, font=f_dt, fill=(255, 255, 255, 250))
+    line_y = ty + sz + int(sz * 0.14)
+    line_w = min(int(W * 0.36), max(80, tw // 2))
+    d.line(((W - line_w) // 2, line_y, (W + line_w) // 2, line_y), fill=(255, 255, 255, 165), width=2)
 
 
 def _draw_stamp_or_clock(ov, W, H, stamp="", clock="", side="left"):
@@ -541,37 +524,35 @@ def _draw_stamp_or_clock(ov, W, H, stamp="", clock="", side="left"):
 
 
 def _draw_person_spotlight(W, H, comp):
-    from PIL import Image, ImageDraw
+    """v6.41: Pure stylish WHITE person name + subtle role (ZERO yellow box / ZERO chunky card)."""
+    from PIL import Image, ImageDraw, ImageFont
 
     vertical = H > W
     ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(ov, "RGBA")
-
-    # Subtle edge darkening bands so subject in center pops
-    for k in range(1, 14):
-        a = int(8 * k)
-        m = int(W * 0.012 * (14 - k))
-        d.rectangle((0, 0, W, m), fill=(0, 0, 0, a // 3))
-        d.rectangle((0, H - m, W, H), fill=(0, 0, 0, a // 2))
-
-    # Crisp Nitish/Vox Name + Role Plate
     name_t = str(comp.get("name") or "").strip()
     role_t = str(comp.get("role") or "").strip()
-    max_tw = int(W * (0.76 if vertical else 0.42))
-    n_fit, f_n = _fit_text(d, name_t, max_tw - 40, int(W * (0.046 if vertical else 0.026)), min_size=16, bold=True)
-    r_fit, f_r = _fit_text(d, role_t, max_tw - 40, int(W * (0.030 if vertical else 0.017)), min_size=13, bold=False) if role_t else ("", None)
-    w1 = int(d.textlength(n_fit, font=f_n))
-    w2 = int(d.textlength(r_fit, font=f_r)) if r_fit else 0
-    bw = min(max_tw, max(w1, w2) + 52)
-    bh = int(W * (0.105 if vertical else 0.062)) if r_fit else int(W * (0.070 if vertical else 0.042))
-    bx = int(W * 0.05) if comp.get("side") == "left" else W - bw - int(W * 0.05)
-    by = H - bh - int(H * (0.18 if vertical else 0.08))
-
-    d.rounded_rectangle((bx, by, bx + bw, by + bh), radius=10, fill=(14, 16, 22, 224), outline=(255, 200, 35, 195), width=2)
-    d.rounded_rectangle((bx, by, bx + 10, by + bh), radius=5, fill=(255, 198, 25, 255))
-    d.text((bx + 24, by + int(bh * 0.14)), n_fit, font=f_n, fill=(255, 255, 255, 255))
+    if not name_t:
+        return ov
+    max_tw = int(W * (0.80 if vertical else 0.48))
+    serif_p = ASSETS / "fonts" / "DMSerifDisplay-Regular.ttf"
+    base_sz = int(W * (0.056 if vertical else 0.032))
+    if not has_devanagari(name_t) and serif_p.exists():
+        f_n = ImageFont.truetype(str(serif_p), base_sz)
+        while base_sz > 18 and d.textlength(name_t, font=f_n) > max_tw:
+            base_sz -= 2; f_n = ImageFont.truetype(str(serif_p), base_sz)
+        n_fit = name_t
+    else:
+        n_fit, f_n = _fit_text(d, name_t, max_tw, base_sz, min_size=18, bold=True)
+    r_fit, f_r = _fit_text(d, role_t, max_tw, int(W * (0.028 if vertical else 0.016)), min_size=13, bold=False) if role_t else ("", None)
+    bx = int(W * 0.06)
+    by = H - int(H * (0.24 if vertical else 0.14))
+    d.text((bx + 2, by + 3), n_fit, font=f_n, fill=(0, 0, 0, 185))
+    d.text((bx, by), n_fit, font=f_n, fill=(255, 255, 255, 252))
     if r_fit:
-        d.text((bx + 24, by + int(bh * 0.56)), r_fit, font=f_r, fill=(255, 214, 70, 240))
+        ry = by + base_sz + 8
+        d.text((bx + 2, ry + 2), r_fit, font=f_r, fill=(0, 0, 0, 165))
+        d.text((bx, ry), r_fit, font=f_r, fill=(220, 224, 232, 230))
     return ov
 
 
@@ -590,8 +571,8 @@ def _draw_compare_split(W, H, comp):
     hh = int(W * (0.072 if vertical else 0.042))
     hx0 = (W - hw) // 2
     hy0 = int(H * (0.18 if vertical else 0.14))
-    d.rounded_rectangle((hx0, hy0, hx0 + hw, hy0 + hh), radius=8, fill=(255, 208, 24, 248))
-    d.text((hx0 + 22, hy0 + int(hh * 0.16)), h_fit, font=f_h, fill=(18, 18, 20, 255))
+    d.text((hx0 + 24, hy0 + int(hh * 0.16) + 2), h_fit, font=f_h, fill=(0, 0, 0, 180))
+    d.text((hx0 + 22, hy0 + int(hh * 0.16)), h_fit, font=f_h, fill=(255, 255, 255, 248))
 
     # Vertical dashed divider in center
     cy0 = hy0 + hh + int(H * 0.05)
@@ -718,14 +699,12 @@ def _draw_shock_vignette(W, H, comp):
     from PIL import Image, ImageDraw
     ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(ov, "RGBA")
-    # Red tension edge glow
-    for k in range(1, 10):
-        a = int(12 * k)
-        m = int(min(W, H) * 0.011 * (10 - k))
-        d.rectangle((0, 0, W, m), fill=(195, 16, 16, a // 2))
-        d.rectangle((0, H - m, W, H), fill=(195, 16, 16, a // 2))
-        d.rectangle((0, 0, m, H), fill=(195, 16, 16, a // 2))
-        d.rectangle((W - m, 0, W, H), fill=(195, 16, 16, a // 2))
+    # v6.41: Subtle dark cinema tension vignette (no cheap neon red frame)
+    for k in range(1, 8):
+        a = int(10 * k)
+        m = int(min(W, H) * 0.012 * (8 - k))
+        d.rectangle((0, 0, W, m), fill=(12, 8, 10, a // 2))
+        d.rectangle((0, H - m, W, H), fill=(12, 8, 10, a // 2))
     _draw_stamp_or_clock(ov, W, H, stamp=comp.get("stamp", ""), clock=comp.get("clock", ""), side=comp.get("side", "left"))
     return ov
 

@@ -127,18 +127,17 @@ def _lower_third(im, t, name, desc, accent, W, H, t0=0.35):
     y = int(H * (0.555 if H > W else 0.66)); x0 = int(W * 0.07)       # v3.1: captions (0.745) se upar
     fn = _fit(name.upper(), F_BOLD, W * 0.80, W * 0.085, d)
     fd = _font(F_SEMI, W * 0.034)
-    bw = int((d.textlength(name.upper(), font=fn) + W * 0.06) * a)
-    # glass panel
-    d.rounded_rectangle((x0 - W * 0.02, y - fn.size * 0.25, x0 - W * 0.02 + bw, y + fn.size * 1.45 +
-                         (fd.size * 1.3 if desc else 0)), radius=int(W * 0.015), fill=(0, 0, 0, int(140 * a)))
-    d.rectangle((x0 - W * 0.02, y - fn.size * 0.25, x0 - W * 0.02 + int(W * 0.012), y + fn.size * 1.45 +
-                 (fd.size * 1.3 if desc else 0)), fill=tuple(accent) + (int(255 * a),))
-    track = (1 - a) * W * 0.06
-    d.text((x0 + W * 0.015 + track, y), name.upper(), font=fn, fill=(255, 255, 255, int(255 * a)))
+    # v6.41 PREMIUM MINIMAL WHITE TYPOGRAPHY (ZERO yellow box / ZERO yellow bar!)
+    track = (1 - a) * W * 0.04
+    tx = x0 + track
+    # Soft dark drop-shadow for crisp readability on any photo
+    d.text((tx + 2, y + 3), name.upper(), font=fn, fill=(0, 0, 0, int(175 * a)))
+    d.text((tx, y), name.upper(), font=fn, fill=(255, 255, 255, int(250 * a)))
     if desc:
         b = _ease((t - t0 - 0.25) / 0.4)
         if b > 0:
-            d.text((x0 + W * 0.017, y + fn.size * 1.15), desc[:48], font=fd, fill=tuple(accent) + (int(235 * b),))
+            d.text((tx + 2, y + fn.size * 1.15 + 2), desc[:48], font=fd, fill=(0, 0, 0, int(155 * b)))
+            d.text((tx, y + fn.size * 1.15), desc[:48], font=fd, fill=(226, 230, 236, int(225 * b)))
     return im
 
 

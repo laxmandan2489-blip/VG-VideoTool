@@ -166,3 +166,19 @@ v6.40 — NITISH RAJPUT DOCUMENTARY MODE (100% Reversible Switch: nitish_doc_mod
   * Upgraded to TRUE animated slide-in + left-to-right reveal wipe for yellow marker sweep & dashed arrow.
 - app/sfx_synth.py:
   * Added make_nitish_bgm() — pure-instrumental dark minor investigative documentary BGM.
+
+================================================================================
+v6.41 — ULTRA-CLEAN PREMIUM MINIMALISM + EXACT SUBJECT SYNC + AUTOPILOT OFF FIX
+================================================================================
+- Removed ALL cheap/unpremium visual clutter:
+  * app/hero.py & app/render.py & app/pro_composer.py: removed chunky yellow name boxes,
+    yellow left bars, yellow compare headers, red neon borders, white dust dots, and yellow top bar.
+  * Names now render in clean, stylish WHITE typography (DMSerifDisplay / Mukta) with soft drop-shadow.
+  * Years/San (1991, 2026) now render as clean, stylish WHITE serif typography + thin hairline + crisp 'ding' SFX.
+- app/director.py (switch: strict_subject_sync = haan):
+  * Smart Simplified Fallback Query: every ';' subject beat gets exact query + cleaner shorter fallback
+    before AI fallback (zero unrelated Pixabay filler).
+  * Stopped random 3-8 forced auto-maps on city mentions (maps only when explicitly needed, max 1).
+- cloudflare_worker.js:
+  * Fixed handleLowScoreRejectAndRetry(): checks ap.enabled FIRST so when /autopilot off,
+    ZERO automatic videos ever start!

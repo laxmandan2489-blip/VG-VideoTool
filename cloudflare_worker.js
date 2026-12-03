@@ -5874,6 +5874,14 @@ async function resetDailyQcFails(env) {
 }
 
 async function handleLowScoreRejectAndRetry(env, chatId, item, why) {
+  // v6.41 FIX: NEVER auto-start a new video when /autopilot is OFF!
+  try {
+    const _apChk = await ap2Read(env);
+    if (!_apChk || !_apChk.ap || !_apChk.ap.enabled) {
+      await tgReply(env.TG_TOKEN, chatId, `⚠️ Quality Gate Alert (${why})\n🎬 ${String(item.title || "").slice(0, 65)}\n\n⏸ Auto-Pilot OFF hai — isliye koi naya automatic video start nahi kiya.`, false);
+      return;
+    }
+  } catch (e) {}
   const istDay = new Date(Date.now() + IST_OFFSET_MS).toISOString().slice(0, 10);
   const cur = await readGhJson(env, QC_RETRY_PATH, { day: istDay, fails: 0 });
   const prev = (cur.data && cur.data.day === istDay) ? cur.data : { day: istDay, fails: 0 };

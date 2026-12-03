@@ -345,10 +345,14 @@ def plan(sents, eng, spans, keys, main="", long_mode=False, chunk=8):
                     if not _sqc:
                         continue
                     _base_b = dict(_ex_bs[_bi]) if _bi < len(_ex_bs) and isinstance(_ex_bs[_bi], dict) else {}
-                    _old_qs = [q_ for q_ in (_base_b.get("q") or []) if q_ and q_.lower() != _sqc.lower()]
+                    # v6.41 SMART SIMPLIFIED FALLBACK: exact subject first, then cleaner shorter version of same subject!
+                    _toks = [t_ for t_ in _sqc.split() if not re.match(r"^(19\d\d|20\d\d|night|day|closeup|aerial|exterior|interior|crowd|modern|old)$", t_, re.I)]
+                    _simple_q = " ".join(_toks[:3]).strip() if len(_toks) >= 2 else ""
+                    _extra_q = [_simple_q] if (_simple_q and _simple_q.lower() != _sqc.lower()) else []
+                    _old_qs = [q_ for q_ in (_base_b.get("q") or []) if q_ and q_.lower() not in (_sqc.lower(), _simple_q.lower())]
                     _aligned.append({
                         "show": _sqc,
-                        "q": ([_sqc] + _old_qs)[:4],
+                        "q": ([_sqc] + _extra_q + _old_qs)[:4],
                         "ai": _base_b.get("ai") or _sqc,
                         "phrase": _base_b.get("phrase") or "",
                         "real": True,
@@ -1049,14 +1053,16 @@ def judge_and_fill(found, sents, eng, keys, work, W, H, topic="", skip_lines=(),
             log(f"   (chehra check skip: {str(_fce)[:80]})", show=False)
     # --- a2) Planner ne jahan "map" kaha (aur line sach me jagah ki baat kare) -> asli satellite map (Google Earth jaisa)
     map_items = {}
-    _eff_max_maps = max(max_maps, (8 if long_mode else 3)) if EXPLAIN_OVER_REAL else max_maps
+    # v6.41 FIX: Never spam random maps on every city mention! Max 1 map only when genuinely needed (strict_subject_sync=haan)
+    _strict_sync = _on("strict_subject_sync", "haan")
+    _eff_max_maps = min(max_maps, 1) if _strict_sync else (max(max_maps, (8 if long_mode else 3)) if EXPLAIN_OVER_REAL else max_maps)
     if map_fn is not None and _eff_max_maps > 0:
         mj = []
         _last_mp = ""
         for i in lines_todo:
             if i in cards:
                 continue
-            _pl_auto = str(((_vb.PLAN.get(i) or {}).get("place") if _vb is not None else "") or "").strip()
+            _pl_auto = "" if _strict_sync else str(((_vb.PLAN.get(i) or {}).get("place") if _vb is not None else "") or "").strip()
             _has_geo = bool(GEO_RE.search(_line_text(sents[i])) or (EXPLAIN_OVER_REAL and _pl_auto))
             if not _has_geo:
                 continue
