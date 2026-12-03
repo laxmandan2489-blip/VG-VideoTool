@@ -1,3 +1,9 @@
+v7.7: GALAT PHOTO WALA EXPLAINER HATAYA
+- ai_explainer.py: v7.0 ka "asli photo explainer" default BAND – wo shabd ko andhadhundh search karta tha
+  ("RAM V SUTAR" -> bakri (ram), "IRON MAN" -> Buddha ki murti, Sardar Patel ki aadhi kati photo).
+  Ab purana visual explainer (pehle jaisa). style.txt explainer_engine = real se wapas.
+- director.py: jis line me aapne hint (subjects) diye, us line pe explainer card nahi – wahi subject dikhenge.
+
 v7.6: VISUAL THIK SHABD PE (timing) + EXTRA SHOT BAND
 - director.py: jis line me 2-3 hint subject hain, us line me UTNE HI shot (pehle line lambi ho to wahi photo
   "another view" se dobara bhar di jaati thi – Taj Mahal video me Shah Jahan line ke aakhir me dobara aaye).

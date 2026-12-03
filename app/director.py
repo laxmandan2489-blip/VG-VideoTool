@@ -1206,6 +1206,8 @@ def judge_and_fill(found, sents, eng, keys, work, W, H, topic="", skip_lines=(),
             _l_raw = _line_text(sents[i])
             if _CTA_BAN_RE.search(_l_raw) or i >= len(sents) - 1:
                 continue   # v6.1: NEVER draw cartoon HTML5 Subscribe/Outro animations!
+            if i in (STATE.get("multi_hints") or {}):
+                continue   # v7.7: aapne hint me subject diye -> wahi subject dikhenge, explainer card NAHI
             if _OBJ_COUNT_RE.search(_l_raw) and not _TRUE_EXP_RE.search(_l_raw):
                 continue   # v6.1: NEVER draw MS-Paint cartoon ships/objects in HTML5 Canvas!
             for j, b in enumerate(STATE["beats"].get(i) or []):
