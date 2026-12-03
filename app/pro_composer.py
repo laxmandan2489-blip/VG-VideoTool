@@ -254,6 +254,11 @@ def plan_story_composition(sents, found, style, long_mode=False, title=""):
 
         # 1) CONNECTED EVIDENCE BOARD (Option 1 -> Option 2 -> Option 3 / Layer 1 -> 2 -> 3)
         if opt_m and is_image:
+            lbl_raw = opt_m.group(0).strip().upper()
+            # v6.40 FIX: Never repeat identical option label (e.g. "दूसरा रास्ता -> दूसरा रास्ता" on recap line!)
+            if prev_option_lbl and lbl_raw[:22] == prev_option_lbl:
+                opt_m = None
+        if opt_m and is_image:
             option_count += 1
             lbl_raw = opt_m.group(0).strip().upper()
             short_sub = txt[:48].rsplit(" ", 1)[0] if len(txt) > 48 else txt
@@ -792,13 +797,15 @@ def apply_composition(shot_path, comp, dur, W, H, style, enc_args_fn=None):
         base_f = "[0:v]split[s0][s1];[s1]gblur=sigma=5,format=rgba,fade=t=out:st=0:d=0.22:alpha=1[bl];[s0][bl]overlay=0:0:shortest=1[b0]" if (focus_pull and mode != "evidence_board") else "[0:v]copy[b0]"
 
         if p2 is not None:
-            # Progressive wipe/fade-in for Yellow Marker Sweep / Dashed Yellow Arrow at t=0.40s!
+            # v6.40 TRUE MOTION (ultra-fast): Smooth slide-in + REAL left-to-right animated reveal for yellow marker / dashed arrow!
+            slide_y = "if(lt(t,0.28), 32*(1-t/0.28), 0)"
+            wipe_x = "if(lt(t,0.34), -W, if(lt(t,0.88), -W*(1-(t-0.34)/0.54), 0))"
             fc = (
                 f"{base_f};"
-                "[1:v]format=rgba,fade=t=in:st=0.10:d=0.22:alpha=1[o1];"
-                "[2:v]format=rgba,fade=t=in:st=0.42:d=0.35:alpha=1[o2];"
-                "[b0][o1]overlay=0:0:shortest=1[v1];"
-                "[v1][o2]overlay=0:0:shortest=1[v]"
+                "[1:v]format=rgba,fade=t=in:st=0.06:d=0.22:alpha=1[o1];"
+                "[2:v]format=rgba,fade=t=in:st=0.34:d=0.18:alpha=1[o2];"
+                f"[b0][o1]overlay=x=0:y='{slide_y}':shortest=1[v1];"
+                f"[v1][o2]overlay=x='{wipe_x}':y=0:shortest=1[v]"
             )
             cmd = [
                 "ffmpeg", "-y", "-v", "error",
@@ -806,10 +813,11 @@ def apply_composition(shot_path, comp, dur, W, H, style, enc_args_fn=None):
                 "-filter_complex", fc, "-map", "[v]", "-an", "-shortest",
             ] + enc_args_fn(style) + [str(tmp_out)]
         else:
+            slide_y1 = "if(lt(t,0.26), 28*(1-t/0.26), 0)"
             fc = (
                 f"{base_f};"
-                "[1:v]format=rgba,fade=t=in:st=0.10:d=0.24:alpha=1[o1];"
-                "[b0][o1]overlay=0:0:shortest=1[v]"
+                "[1:v]format=rgba,fade=t=in:st=0.06:d=0.22:alpha=1[o1];"
+                f"[b0][o1]overlay=x=0:y='{slide_y1}':shortest=1[v]"
             )
             cmd = [
                 "ffmpeg", "-y", "-v", "error",

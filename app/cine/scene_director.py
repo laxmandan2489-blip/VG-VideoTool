@@ -612,7 +612,7 @@ def render_line_scene(i, scene_spec, dur, work, W, H, fps=30, found_items=None, 
 def choreograph_script(sents, eng, found, keys, work, W, H, style, topic="", skip_lines=(), bg_path=None, fps=30):
     """v6.21: CLIP-verified Video-First + 3D Remotion beat choreography across the script."""
     rep = {"enabled": False, "planned": 0, "rendered": 0, "video_beats": 0, "kept_video": 0, "lines": {}}
-    if not yes((style or {}).get("ai_scene_engine", "haan")):
+    if not yes((style or {}).get("ai_scene_engine", "nahi")):  # v6.39: default OFF (pro_story_composer is 5x faster & zero extra quota)
         return rep
 
     rep["enabled"] = True

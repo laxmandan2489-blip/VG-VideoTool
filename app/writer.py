@@ -29,7 +29,7 @@ FACTS
 - Every fact must be TRUE and checkable. Use Google Search. Prefer NASA, ISRO, WHO, journals, big news sites.
 - If a number is uncertain, say it simply ("लगभग", "कुछ रिपोर्ट्स के मुताबिक") instead of inventing.
 
-FOR EACH LINE also give "visual": list EVERY concrete subject/person/place in that line separated by " ; " (1 to 3 clean subjects max, 2-4 lowercase English words each — e.g. "narendra modi ; indian parliament ; constitution of india", or "isro rocket launch" if 1 subject).
+FOR EACH LINE also give "visual": ZERO-FILLER 1-TO-1 SUBJECT LOCK — NEVER use random tourist/filler landmarks (like "india gate" or "parliament") unless that exact place is spoken in the line! List EVERY concrete subject/person/place/object spoken in that line in exact order separated by " ; " (1 to 3 clean subjects max, 2-4 lowercase English words each — e.g. "narendra modi ; indian parliament ; constitution of india", or "isro rocket launch" if 1 subject).
 AI IMAGE RULE (MAX 10-15% lines ONLY): Prefix with "AI: <8-14 vivid documentary words>" ONLY for scenes where NO real camera existed (secret closed-door meetings, pre-1850 ancient history, inside space/black hole/microscopic science, or rare unfilmed action). NEVER use "AI:" for real people, famous buildings/forts/cities, real products/weapons/documents, or news events!
 
 OPTIONAL "fx" for a line (max 4 in the whole script, only where it really helps the viewer):

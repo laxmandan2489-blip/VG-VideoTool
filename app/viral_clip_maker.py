@@ -62,7 +62,7 @@ def _load_font(size, prefer="bold", hindi=False):
 LAST_DL = {"url": "", "title": "", "category": "", "fail_reason": "", "backup": False}
 _REDDIT_SUBS = {
     "animals": ["AnimalsBeingGeniuses", "AnimalsBeingBros", "natureismetal"],
-    "crime": ["InstantKarma", "Whatcouldgowrong", "IdiotsInCars"],
+    "crime": ["IdiotsInCars", "ConvenientCop", "Dashcam"],
     "science": ["interestingasfuck", "oddlysatisfying", "BeAmazed"],
     "news": ["nextfuckinglevel", "HumansBeingBros", "AbruptChaos"],
     "history": ["Damnthatsinteresting", "BeAmazed"],
@@ -156,7 +156,7 @@ def _reddit_backup(out_mp4, category):
 
 X_QUERIES = {
     "animals": '(wildlife hunting OR lion OR tiger OR leopard OR "dog saves" OR "stops thief" OR "animal rescue" OR "animal attack") -cute -funny -puppy -kitten',
-    "crime": '("caught on camera" OR thief OR robbery OR karma OR police) -prank -skit',
+    "crime": '("caught on camera" OR thief OR shoplifter OR "police chase" OR "car chase" OR burglary) -fight -brawl -slap -punch -assault -beating -violence -blood -prank -skit',
     "science": '("science experiment" OR engineering OR physics OR invention OR machine OR space) -meme',
     "news": '(shocking OR unbelievable OR insane OR "close call" OR "never seen") -funny -meme',
     "history": '("rare footage" OR "old footage" OR historic OR vintage OR archive)',
@@ -166,7 +166,12 @@ VCM_BANNED_RE = re.compile(
     r"(cute\s*(dog|cat|puppy|kitten|pet|animal|moment)|funny\s*(dog|cat|animal|pet|fail|meme)|"
     r"adorable|wholesome\s*pet|laughing|try\s*not\s*to\s*laugh|comedy\s*skit|prank|"
     r"did\s*you\s*know|top\s*10|top\s*5|amazing\s*facts|facts?\s*about|unknown\s*facts|"
-    r"explained\s*in\s*hindi|fact\s*video|shorts\s*facts|mind\s*blowing\s*facts)",
+    r"explained\s*in\s*hindi|fact\s*video|shorts\s*facts|mind\s*blowing\s*facts|"
+    r"\bfight\b|\bfighting\b|\bbrawl\b|\bslap\b|\bslapped\b|\bpunch\b|\bpunched\b|"
+    r"\bbeating\b|\bbeaten\b|\bassault\b|\bviolence\b|\bviolent\b|\bharass|\bmolest|"
+    r"\babuse\b|\bblood\b|\bgore\b|\bknife\b|\bstab|\bshoot|\bshooting\b|\bmurder\b|"
+    r"\bkilled\b|\bknockout\b|\bko\b|street\s*fight|beach\s*fight|road\s*rage|"
+    r"लड़ाई|मारपीट|बदतमीजी|धुलाई|थप्पड़|खून|चाकू|गोली)",
     re.I,
 )
 X_USED = None

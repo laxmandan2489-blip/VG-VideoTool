@@ -310,6 +310,24 @@ def _photo_3d(item, dur, frames, W, H, style, out, first):
                 return out
         except Exception as e:
             log(f"   (full-screen 3D photo fail, card: {str(e)[:80]})", show=False)
+    # v6.40 NITISH FULL-SCREEN PHOTO (ZERO ugly top/bottom blur-bars in 9:16 Shorts!)
+    if yes(style.get("nitish_doc_mode", "haan")) and not yes(style.get("photo_card", "nahi")):
+        try:
+            full_i = _prep_image(item["path"], W, H, S=1.18)
+            tf_full = Path(out).with_suffix(".full.jpg")
+            full_i.save(tf_full, quality=92)
+            _dir_p = 1 if (_P3D_N[0] % 2 == 0) else -1
+            _xp = f"(iw-ow)/2+{(int(W*0.04)*_dir_p)}*on/{max(1, frames)}"
+            _zp = f"1.02+0.07*on/{max(1, frames)}" if _P3D_N[0] % 3 != 2 else f"1.09-0.07*on/{max(1, frames)}"
+            _vf_f = (f"zoompan=z='{_zp}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s={W}x{H}:fps={FPS},"
+                     f"setsar=1{grade_vf(style)}")
+            run(["ffmpeg", "-y", "-v", "error", "-loop", "1", "-i", str(tf_full),
+                 "-vf", _vf_f, "-t", f"{dur:.3f}", "-frames:v", str(frames), "-an"] + enc_args(style) + [str(out)])
+            tf_full.unlink(missing_ok=True)
+            if Path(out).exists() and Path(out).stat().st_size > 8000:
+                return out
+        except Exception:
+            pass
     im = Image.open(item["path"]).convert("RGB")
     bgi = _prep_image(item["path"], W, H, S=1.0).filter(ImageFilter.GaussianBlur(28)).point(lambda v: int(v * 0.5))
     f = min(W * 0.90 / im.width, H * (0.62 if H > W else 0.80) / im.height)
@@ -1568,6 +1586,17 @@ def mix_audio(voice_wav, sents, effects, cap_times, style, out_wav, total, extra
     mv = num(style, "music_awaaz", 0, 60) / 100
     if mv > 0:
         mfiles = [p for p in (ASSETS.parent / "music").glob("*") if p.suffix.lower() in (".mp3", ".wav", ".m4a", ".ogg")]
+        if yes(style.get("nitish_doc_mode", "haan")) and not mfiles and not style.get("_music"):
+            try:
+                _nb_p = ASSETS / "music" / "nitish_investigative.wav"
+                if not _nb_p.exists():
+                    import sfx_synth as _ss_bgm
+                    _ss_bgm.make_nitish_bgm(_nb_p)
+                if _nb_p.exists():
+                    style = dict(style, _music=str(_nb_p), mood_bgm="nahi")
+                    log("   🎵 Nitish Dark Investigative BGM active (pure instrumental ✓)", show=True)
+            except Exception:
+                pass
         mp = Path(style["_music"]) if style.get("_music") and Path(style["_music"]).exists() else \
             _pick_non_repeating_bgm(mfiles)
         try:
@@ -1660,6 +1689,8 @@ LAST_FINAL = {}
 
 
 def final_mux(joined, overlay, ass, audio, out, style, total, work, events=()):
+    if yes((style or {}).get("nitish_doc_mode", "haan")) and not style.get("layer_force"):
+        style = dict(style, layer="nahi")  # v6.40: clean cinema look (no cheesy white floating dust dots)
     try:
         return _final_mux(joined, overlay, ass, audio, out, style, total, work, events)
     except Exception as e:

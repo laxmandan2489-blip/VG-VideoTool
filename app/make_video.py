@@ -1724,7 +1724,7 @@ def main():
                 if (_ff_m and not _vf_block and yes(style.get("documentary_mode", "haan")) and not _has_whole_tag
                         and _DOC_BEATS["fullform"] < (3 if LONG else 2)
                         and ((i == 0 and j == k - 1 and k >= 2) or (i >= 1 and j == 0))
-                        and not _DOC_BEATS.get(f"ff_line_{i}")):
+                        and not yes(style.get("nitish_doc_mode", "haan")) and not _DOC_BEATS.get(f"ff_line_{i}")):
                     try:
                         from cine import doc_cards as _dc_ff, bible as _bib_ff
                         from translit import word as _tw_ff
@@ -1754,7 +1754,7 @@ def main():
                     _vf_used += 1
                     _vf_block = _vf_used >= _vf_cap
                 if (_doc_forced is None and not _vf_block and yes(style.get("documentary_mode", "haan")) and not _has_whole_tag and j == 0
-                        and 1 <= i <= len(sents) - 2 and (i - _DOC_BEATS["last_line"]) >= _min_beat_gap):
+                        and not yes(style.get("nitish_doc_mode", "haan")) and 1 <= i <= len(sents) - 2 and (i - _DOC_BEATS["last_line"]) >= _min_beat_gap):
                     _ltxt = str(s.get("script") or s["text"] or "")
                     _kw_i = str(sources.KEYW.get(i) or "")
                     _dur_b = max(1.6, pts[j + 1] - pts[j] + 0.15)

@@ -133,3 +133,36 @@ v6.38 — MULTI-SUBJECT ACCURATE HINTS (';') + SMART 10-15% AI RULE
   * Splits " ; " multi-subject hints into per-beat clean queries inside director.STATE["beats"]
     so each subject in the line is searched accurately and shown in sequence.
 - Switch: multi_subject_hints = haan (default).
+
+================================================================================
+v6.39 — ZERO-FILLER HINTS + AUTO-PUBLISH FIX + YOUTUBE-SAFE VIRAL FILTER + SPEED
+================================================================================
+- cloudflare_worker.js & app/writer.py:
+  * Strict Zero-Filler 1-to-1 Subject Hint Lock (no random tourist landmarks like
+    "india gate"/"parliament" unless spoken; exact concrete spoken subjects separated by " ; ").
+  * Fixed Auto-Publish skip when qcOk === true and vscore === null (offline CLIP pass).
+- app/viral_clip_maker.py:
+  * Strict YouTube-Safe Anti-Fight / Anti-Violence / Anti-Harassment filter in VCM_BANNED_RE
+    and X_QUERIES["crime"] (blocks fights, brawls, slaps, punches, beatings, harassment, blood;
+    keeps clean theft/CCTV, police chases, wildlife, science, history).
+- app/cine/scene_director.py:
+  * ai_scene_engine default switched to "nahi" (saves Gemini quota & speeds up renders 2-3x
+    while pro_story_composer handles fast 0ms-Chrome multi-layer documentary editing).
+
+================================================================================
+v6.40 — NITISH RAJPUT DOCUMENTARY MODE (100% Reversible Switch: nitish_doc_mode)
+================================================================================
+- Master Switch: nitish_doc_mode = haan (set "nahi" in style.txt to instantly restore old style!)
+- app/make_video.py:
+  * Cleanly bypasses old clashing doc_cards (stat_slam, year_reveal, news_highlight, fullform)
+    when nitish_doc_mode = haan — eliminates ALL double-text collisions (e.g. compare_split over stat_slam).
+- app/render.py:
+  * Full-Screen 9:16 Real Photos in _photo_3d() (ZERO ugly top/bottom blur-bars!).
+  * Disables cheesy floating white dust dots (layer="nahi") for clean Netflix/Nitish cinema look.
+  * Wires pure-instrumental Nitish Dark Investigative BGM (assets/music/nitish_investigative.wav,
+    ZERO human voice) when no custom user music is placed.
+- app/pro_composer.py:
+  * Fixed duplicate option label bug in evidence_board (prev_label != card_label).
+  * Upgraded to TRUE animated slide-in + left-to-right reveal wipe for yellow marker sweep & dashed arrow.
+- app/sfx_synth.py:
+  * Added make_nitish_bgm() — pure-instrumental dark minor investigative documentary BGM.

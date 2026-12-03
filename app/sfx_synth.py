@@ -172,3 +172,37 @@ def make_pro_pack(out=OUT):
             _save(p, x.astype(np.float32))
             made.append(p)
     return made
+
+
+# ------------------------------------------------------------------ v6.40: Nitish Rajput Pure-Instrumental Dark Investigative BGM (ZERO human voice)
+def make_nitish_bgm(out_path=None, dur=32.0):
+    """Pure-instrumental dark investigative documentary BGM (deep minor drone + subtle suspense pulse + soft tick)."""
+    if out_path is None:
+        out_path = OUT.parent / "music" / "nitish_investigative.wav"
+    out_path = Path(out_path)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    t = _t(dur)
+    n = len(t)
+    # 1) Deep warm D-minor investigative sub-drone (D2=73.4Hz, A2=110Hz, F2=87.3Hz slow chord shift)
+    f_root = np.where((t % 16.0) < 8.0, 73.42, np.where((t % 16.0) < 12.0, 65.41, 69.30))
+    phase = 2 * np.pi * np.cumsum(f_root) / SR
+    sub = 0.34 * np.sin(phase) + 0.14 * np.sin(phase * 2.0)
+    # 2) Atmospheric dark minor pad (fifth + minor third with slow LFO breath)
+    lfo = 0.65 + 0.35 * np.sin(2 * np.pi * 0.125 * t)
+    pad = (0.14 * np.sin(2 * np.pi * 146.83 * t)
+           + 0.10 * np.sin(2 * np.pi * 174.61 * t)
+           + 0.11 * np.sin(2 * np.pi * 220.00 * t)) * lfo
+    # 3) Subtle investigative documentary pulse (120 BPM soft muted bass throb every 0.5s)
+    beat_t = t % 0.50
+    pulse_env = np.exp(-beat_t * 14.0) * (0.55 + 0.45 * ((t % 2.0) < 0.5))
+    pulse = 0.24 * np.sin(2 * np.pi * 55.0 * t) * pulse_env
+    # 4) Soft investigative clock/plucked harmonic tick every 1.0s (Nitish/Vox tension feel)
+    tick_t = t % 1.0
+    tick = 0.09 * np.sin(2 * np.pi * 880.0 * tick_t) * np.exp(-tick_t * 38.0)
+    x = _lp(sub + pad + pulse, 0.12) + tick
+    # Smooth loop crossfade edges
+    x = _fade(x, 0.25, 0.25)
+    pk = float(np.max(np.abs(x)) or 1.0)
+    x = (x / pk * 0.42).astype(np.float32)
+    _save(out_path, x)
+    return out_path
