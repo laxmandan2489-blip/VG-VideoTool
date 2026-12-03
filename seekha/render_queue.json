@@ -1,1 +1,10 @@
-[]
+[
+ {
+  "workflowFile": "make_video.yml",
+  "inputs": {
+   "script": "MODE: science\nTITLE: पनबिजली बांधों का खतरनाक सच! 😳⚡ #shorts | पानी से बिजली क्या आपने कभी सोचा है कि बड़े बांधों के अंदर पानी से बिजली कैसे बनती है? [impact]\nकरोड़ों लीटर पानी को बहुत ऊँचाई से नीचे गिराया जाता है। || roaring water pressure control gates\nयह पानी हज़ारों टन वजनी बड़े टरबाइन से टकराता है। [explain: high pressure water spinning massive turbine blades] || huge hydro turbine generator spinning\nतेज़ पानी के दबाव से टरबाइन बहुत तेज़ी से घूमने लगता है। || heavy steel turbine rotating fast\nइस घूमने वाले टरबाइन से बड़े जनरेटर जुड़े होते हैं। || industrial copper wire generator coils\nजनरेटर के अंदर घूमते चुंबक से भारी मात्रा में बिजली पैदा होती है। [impact] || spinning magnetic rotor power generation\nयह बिजली ट्रांसफार्मर से होकर सीधे हमारे घरों तक पहुँचती है। [news: National Power Grid Transmission Upgraded] || high voltage power transmission towers\nलेकिन एक छोटी सी गलती से पूरा बांध टूट सकता है। || cracked concrete dam wall danger\nपानी का दबाव इतना ज़्यादा होता है कि कंक्रीट फट सकता है। || gushing water flooding spillway gates\nइसलिए इंजीनियर हर सेकंड पानी के बहाव पर नज़र रखते हैं। || control room computer monitors digital graphs\nक्या आप जानते हैं भारत का सबसे बड़ा बांध कौन सा है? [map: Tehri Dam Uttarakhand] || huge earth rock fill dam\nटिहरी बांध उत्तराखंड में भागीरथी नदी पर बना हुआ है। || flowing bhirathi river valley mountains\nयह बांध 260 मीटर से भी ज़्यादा ऊँचा है। || massive tall dam structure height view\nइतनी भारी मात्रा में ऊर्जा पैदा करना वाकई इंजीनियरिंग का चमत्कार है। || engineering blueprint technical drawing\nऐसे ही कमाल के विज्ञान के फैक्ट्स के लिए अभी सब्सक्राइब करें। || massive concrete hydroelectric dam wall surging water",
+   "mode": "SHORT"
+  },
+  "added_at": 1796281164267
+ }
+]
