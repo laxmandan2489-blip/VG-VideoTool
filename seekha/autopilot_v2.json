@@ -91,6 +91,14 @@
   "failed": 4,
   "missed": 0
  },
- "job": null,
+ "job": {
+  "id": "mx9ltppw",
+  "started_ms": 1796426281076,
+  "kind": "fact",
+  "mode": "LONG",
+  "label": "8:30 AM IST",
+  "key": "20261205_0830",
+  "dispatched": false
+ },
  "v711_legends": true
 }
