@@ -39,7 +39,8 @@
    "m": 30,
    "kind": "viral",
    "cat": "crime",
-   "tries": 0
+   "tries": 0,
+   "late_warned": true
   }
  },
  "reminders_today": 0,
