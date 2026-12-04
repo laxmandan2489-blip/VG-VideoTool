@@ -140,11 +140,43 @@ def register_run_log(tg_token, tg_chat, title, mode, status_str, elapsed_str, vr
                 "log_file_id": str(log_fid or ""),
                 "vrep_file_id": str(vrep_fid or ""),
                 "tail": tail[-1800:],
+                "ap_job": AP_JOB,
             },
             timeout=20,
         )
     except Exception as e:
         print("register_run_log skip:", e)
+
+
+AP_JOB = ""   # v7.11: Auto-Pilot job tag ("id|kind|mode") — worker ko wapas bhejte hain
+
+
+def split_multi_keys():
+    """v7.11: GitHub secret me comma se kai keys (key1,key2,key3) -> KEY, KEY_2, KEY_3 ...
+    Taaki har module ko ek saaf key mile aur quota khatam hone par agli key lage."""
+    for name in ("GEMINI_KEY", "NVIDIA_API_KEY", "HF_TOKEN", "FAL_KEY", "CF_API_TOKEN", "GROQ_KEY",
+                 "PEXELS_KEY", "PIXABAY_KEY", "OPENROUTER_KEY", "POLLINATIONS_API_KEY"):
+        raw = (os.environ.get(name) or "").strip()
+        if "," not in raw:
+            continue
+        parts = [x.strip() for x in raw.split(",") if x.strip()]
+        if not parts:
+            continue
+        os.environ[name] = parts[0]
+        for i, k in enumerate(parts[1:], start=2):
+            if not (os.environ.get(f"{name}_{i}") or "").strip():
+                os.environ[f"{name}_{i}"] = k
+        print(f"🔑 {name}: {len(parts)} keys mili (rotation chalu)")
+
+
+def tg_delete(token, chat_id, msg_id):
+    if not (token and chat_id and msg_id):
+        return
+    try:
+        requests.post(f"https://api.telegram.org/bot{token}/deleteMessage",
+                      data={"chat_id": chat_id, "message_id": msg_id}, timeout=15)
+    except Exception:
+        pass
 
 
 _LAST_TG_PHOTO_FILE_ID = ""
@@ -403,6 +435,15 @@ def main():
     if not script_text:
         print("ERROR: Script khali hai!")
         sys.exit(1)
+
+    # v7.11: Auto-Pilot tag (script ka hissa nahi — bola nahi jayega)
+    global AP_JOB
+    _ap_lines = [l for l in script_text.splitlines() if l.strip().upper().startswith("AP_JOB:")]
+    if _ap_lines:
+        AP_JOB = _ap_lines[-1].split(":", 1)[1].strip()
+        script_text = "\n".join(l for l in script_text.splitlines() if not l.strip().upper().startswith("AP_JOB:")).strip()
+        print(f"🤖 Auto-Pilot job: {AP_JOB}")
+    split_multi_keys()
 
     # v3.79: "meri awaaz" – worker script ke upar VOICE_FILE_ID line jodta hai -> Telegram se recording
     voice_path = None
@@ -786,18 +827,23 @@ def main():
         except Exception as _pqe:
             print(f"⚠️ v7.8 pre-gate score read skip: {_pqe}")
 
-        if _strict85 and ((not _pre_qc_ok) or (_pre_vscore is not None and _pre_vscore < _min_sc)):
-            _why_rj = f"QC Fail ({', '.join(str(x) for x in _pre_qc_probs[:2])})" if not _pre_qc_ok else f"Score {_pre_vscore}/100 (< {_min_sc})"
+        _ap_fact_noscore = bool(AP_JOB) and "|viral|" not in f"{AP_JOB}|" and _pre_vscore is None
+        if _strict85 and ((not _pre_qc_ok) or _ap_fact_noscore or (_pre_vscore is not None and _pre_vscore < _min_sc)):
+            _why_rj = (f"QC Fail ({', '.join(str(x) for x in _pre_qc_probs[:2])})" if not _pre_qc_ok
+                       else ("Score nahi mila (85+ pakka nahi)" if _pre_vscore is None else f"Score {_pre_vscore}/100 (< {_min_sc})"))
             print(f"🚫 v7.8 Pre-Telegram Gate REJECT ({_why_rj}) — discarding video without sending to user.")
             try:
                 out_mp4.unlink(missing_ok=True)
                 art.unlink(missing_ok=True)
             except Exception:
                 pass
-            tg_edit_text(
-                tg_token, tg_chat, status_id,
-                f"🚫 [{video_mode}] {first_line}\n{_why_rj} — वीडियो डिस्कार्ड कर दी (Telegram पर नहीं भेजी)। नया टॉपिक शुरू हो रहा है..."
-            )
+            if AP_JOB:
+                tg_delete(tg_token, tg_chat, status_id)   # v7.11: Auto-Pilot ki 85 se kam video ka koi message nahi
+            else:
+                tg_edit_text(
+                    tg_token, tg_chat, status_id,
+                    f"🚫 [{video_mode}] {first_line}\n{_why_rj} — वीडियो डिस्कार्ड कर दी (Telegram पर नहीं भेजी)।"
+                )
             try:
                 _pub_url = os.environ.get("VG_WORKER_URL", "https://vg-bots.laxmandan2489.workers.dev").rstrip("/") + "/register-publish"
                 if tg_token:
@@ -814,11 +860,18 @@ def main():
                             "qc_ok": _pre_qc_ok,
                             "qc_problems": _pre_qc_probs[:5],
                             "rejected_silent": True,
+                            "ap_job": AP_JOB,
                         },
                         timeout=25,
                     )
             except Exception as _rje:
                 print("v7.8 reject notify skip:", _rje)
+            try:                                          # v7.11: queue me agla render turant
+                _q_url = os.environ.get("VG_WORKER_URL", "https://vg-bots.laxmandan2489.workers.dev").rstrip("/") + "/queue-next"
+                if tg_token:
+                    requests.post(_q_url, json={"_vg_queue_next": True, "auth": tg_token[:16], "chat_id": tg_chat}, timeout=20)
+            except Exception as _qe2:
+                print("queue-next skip:", _qe2)
             register_run_log(tg_token, tg_chat, first_line, video_mode, f"rejected_lt_{_min_sc}", _fmt_elapsed(time.time() - t0))
             sys.exit(0)
 
@@ -936,9 +989,10 @@ def main():
                         "tags": _tags_csv,
                         "mode": video_mode,
                         "category": vid_cat,
-                        "vscore": _vscore,
+                        "vscore": _vscore if _vscore is not None else locals().get("_pre_vscore"),
                         "qc_ok": _qc_ok,
                         "qc_problems": _qc_probs[:5],
+                        "ap_job": AP_JOB,
                     },
                     timeout=25,
                 )

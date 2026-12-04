@@ -1,3 +1,22 @@
+v7.11: AUTO-PILOT PIPELINE — HAR SLOT SE PEHLE 85+ VIDEO + EXACT TIME PUBLISH + FACEBOOK KIT (Claude)
+- cloudflare_worker.js:
+  * Naya Auto-Pilot pipeline (apxTick / apxStartJob / apxOnResult): video lagaatar banti hai (ek ke baad ek),
+    85 se kam -> chupchaap hatao + turant naya topic. 5-video wali daily limit HATA DI.
+  * 85+ video -> sabse pehle khaali slot me (aaj + kal subah tak, 24 ghante aage) -> EXACT slot time par
+    YouTube + Instagram auto-publish. Sab slot bhar gaye to 2 backup video stock me.
+  * Slot se 1 ghanta pehle preview video + [🔄 Badlo] [⏭ Roko]. Kuch nahi dabaya to time par publish.
+  * Facebook: publish ke baad Telegram par video + caption + hashtags (khud post karne ke liye).
+  * Quota/script fail par Telegram ALERT (kaunsi API), roz subah kal ka hisaab (kitni bani / hati / fail).
+  * Fact category ek baar apne aap LEGENDS par (pehle science thi). Legends khaali -> business -> facts.
+  * Cron order: publish pehle, phir Auto-Pilot, sprint check aakhir me (Cloudflare 50-subrequest limit).
+  * Apni (manual) video 85 se kam -> sirf message, apne aap trend video nahi.
+  * /autopilot -> naya status (aaj/kal ke slot, stock, abhi kya ban raha hai).
+- cloud_run.py:
+  * AP_JOB tag (Auto-Pilot video pehchaan), Auto-Pilot ki 85 se kam video ka Telegram message delete.
+  * Auto-Pilot fact video ka score na mile to bhi reject (85+ pakka hona chahiye).
+  * Reject ke baad queue ka agla render turant.
+  * Secret me comma se kai keys (GEMINI_KEY = key1,key2,key3) -> har key alag, quota khatam par agli.
+
 v7.10: SMART LIVE-TREND CATEGORY AUTO-SWITCHER + 20-VIDEO CHECKPOINT (LEGENDS #1)
 - cloudflare_worker.js:
   * pickHottestTrendCategory (NAYA): agar current sprint category ke views kam aayein, to fixed order me jaane ke bajaye baaki sabhi Fact categories ka live YouTube viral/outlier views scan karke jo category sabse zyada trend me chal rahi ho usi par auto-switch karega.
