@@ -85,7 +85,7 @@
  "plan": {},
  "stock": [],
  "stats": {
-  "day": "",
+  "day": "2026-12-04",
   "made": 0,
   "rejected": 0,
   "failed": 0,
@@ -99,5 +99,6 @@
   "label": "9:45 PM IST",
   "key": "20261204_2145",
   "dispatched": false
- }
+ },
+ "v711_legends": true
 }
