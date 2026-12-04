@@ -91,6 +91,14 @@
   "failed": 0,
   "missed": 0
  },
- "job": null,
+ "job": {
+  "id": "mx97pd42",
+  "started_ms": 1796402563490,
+  "kind": "fact",
+  "mode": "SHORT",
+  "label": "9:45 PM IST",
+  "key": "20261204_2145",
+  "dispatched": false
+ },
  "v711_legends": true
 }
