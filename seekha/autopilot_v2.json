@@ -88,17 +88,9 @@
   "day": "2026-12-05",
   "made": 0,
   "rejected": 1,
-  "failed": 2,
+  "failed": 3,
   "missed": 0
  },
- "job": {
-  "id": "mx9fbkhj",
-  "started_ms": 1796415356791,
-  "kind": "fact",
-  "mode": "LONG",
-  "label": "8:30 AM IST",
-  "key": "20261205_0830",
-  "dispatched": true
- },
+ "job": null,
  "v711_legends": true
 }
