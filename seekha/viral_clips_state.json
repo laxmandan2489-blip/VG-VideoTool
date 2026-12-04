@@ -2,12 +2,13 @@
  "enabled": true,
  "daily_limit": 3,
  "used_ids": [
+  "yt_7V_-PFOzXyY",
   "yt_9YkGamJhwFc",
   "yt_ylb2G0YMjwA",
   "yt_77_Oo9NqfEc"
  ],
- "today": "2026-12-02",
- "today_count": 3,
- "last_run_ms": 1796219159870,
+ "today": "2026-12-04",
+ "today_count": 1,
+ "last_run_ms": 1796364060481,
  "cat_idx": 0
 }
