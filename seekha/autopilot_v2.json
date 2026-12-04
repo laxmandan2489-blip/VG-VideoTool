@@ -87,18 +87,10 @@
  "stats": {
   "day": "2026-12-05",
   "made": 0,
-  "rejected": 1,
+  "rejected": 2,
   "failed": 4,
   "missed": 0
  },
- "job": {
-  "id": "mx9jlvj9",
-  "started_ms": 1796422556133,
-  "kind": "fact",
-  "mode": "LONG",
-  "label": "8:30 AM IST",
-  "key": "20261205_0830",
-  "dispatched": true
- },
+ "job": null,
  "v711_legends": true
 }
