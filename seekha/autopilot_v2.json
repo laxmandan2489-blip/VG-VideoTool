@@ -91,6 +91,14 @@
   "failed": 0,
   "missed": 0
  },
- "job": null,
+ "job": {
+  "id": "mx98ewmn",
+  "started_ms": 1796403755183,
+  "kind": "fact",
+  "mode": "SHORT",
+  "label": "9:45 PM IST",
+  "key": "20261204_2145",
+  "dispatched": false
+ },
  "v711_legends": true
 }
