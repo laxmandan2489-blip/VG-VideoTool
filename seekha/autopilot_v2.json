@@ -20,51 +20,16 @@
    "cat": "tech"
   }
  ],
- "date": "2026-12-02",
+ "date": "2026-12-04",
  "day": {
-  "4:30 PM IST": {
-   "status": "failed",
-   "started_ms": 1796205661545,
-   "h": 16,
+  "10:30 AM IST": {
+   "status": "rendering",
+   "started_ms": 1796357757764,
+   "h": 10,
    "m": 30,
    "kind": "fact",
    "cat": "science",
    "tries": 0
-  },
-  "6:30 PM IST": {
-   "status": "rendering",
-   "started_ms": 1796212856758,
-   "h": 18,
-   "m": 30,
-   "kind": "fact",
-   "cat": "science",
-   "tries": 0,
-   "late_warned": true
-  },
-  "8:15 PM IST": {
-   "status": "skipped",
-   "started_ms": 1796219156778,
-   "h": 20,
-   "m": 15,
-   "kind": "viral",
-   "cat": "crime",
-   "tries": 0,
-   "pub_id": "67c8d6",
-   "ready_ms": 1796220554037,
-   "reminded": 0
-  },
-  "9:45 PM IST": {
-   "status": "ready",
-   "started_ms": 1796224556983,
-   "h": 21,
-   "m": 45,
-   "kind": "fact",
-   "cat": "science",
-   "tries": 0,
-   "late_warned": true,
-   "pub_id": "6ebitn",
-   "ready_ms": 1796232278441,
-   "reminded": 0
   }
  },
  "reminders_today": 0,
@@ -85,6 +50,6 @@
    "ts": 1796220554037
   }
  ],
- "minutes_warn_day": "2026-12-02",
+ "minutes_warn_day": "2026-12-04",
  "mix_viral": false
 }
