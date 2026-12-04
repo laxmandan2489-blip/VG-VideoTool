@@ -87,18 +87,10 @@
  "stats": {
   "day": "2026-12-04",
   "made": 0,
-  "rejected": 2,
+  "rejected": 3,
   "failed": 1,
   "missed": 0
  },
- "job": {
-  "id": "mx99fdsz",
-  "started_ms": 1796405457059,
-  "kind": "fact",
-  "mode": "SHORT",
-  "label": "9:45 PM IST",
-  "key": "20261204_2145",
-  "dispatched": true
- },
+ "job": null,
  "v711_legends": true
 }
