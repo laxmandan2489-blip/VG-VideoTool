@@ -1,3 +1,26 @@
+v7.10: SMART LIVE-TREND CATEGORY AUTO-SWITCHER + 20-VIDEO CHECKPOINT (LEGENDS #1)
+- cloudflare_worker.js:
+  * pickHottestTrendCategory (NAYA): agar current sprint category ke views kam aayein, to fixed order me jaane ke bajaye baaki sabhi Fact categories ka live YouTube viral/outlier views scan karke jo category sabse zyada trend me chal rahi ho usi par auto-switch karega.
+  * sprintCheckViewsAndSwitch: 20-video checkpoint (SPRINT_TARGET = 20) — achhe views aane par current category (pehle `legends`) kabhi band nahi hogi (+20 continue); kam aane par live hottest trend category par switch + Telegram report.
+  * Is ZIP me v7.8 + v7.9 ke sabhi updates (Strict 85+ Pre-Telegram Gate, YT+IG Auto-Publish + FB Share Reminder, 90-min lead time, 50-subrequest crash fix, Multi-Key Rotation, `legends` #1 category) shaamil hain.
+
+v7.9: LEGENDS' BIG DECISIONS CATEGORY (30-VIDEO SPRINT #1 PRIORITY)
+- cloudflare_worker.js:
+  * Nayi top-priority category `legends` (TREND_CATEGORIES.legends + SPRINT_ORDER[0]): Ratan Tata, Anil/Mukesh/Nita Ambani, Narendra Modi, Salman Khan, SRK, Dhoni, Kohli, Kalam jaise bade personalities ke wo ek bada faisla / turning point (jo unke liye bahut faydemand ya nuksaandayak raha).
+  * triggerSingleAutoPilotSlot: `legends` sprint me trending videos me se pehle famous personalities / big decision / comeback / downfall topics pick honge.
+  * Telegram par `/sprint legends` se turant 30-video sprint chalu kar sakte hain (baaki sabhi v7.8 fixes — Strict 85+ Gate, YT+IG + FB Reminder, 90-min lead time, Multi-Key Rotation — shaamil hain).
+
+v7.8: STRICT 85+ GATE + IG->FB REMINDER + 30-VIDEO SPRINT (BUSINESS & ARMY) + MULTI-KEY ROTATION + 8-SLOT FIX
+- cloudflare_worker.js:
+  * Auto-Pilot Fact slot crash fix: scanCompetitorTrends me maxHandles=5 (Cloudflare 50-subrequest limit safe) + runAutoPilotV2 me 90-min lead time (slot time se pehle 85+ video ready) aur error par Telegram alert.
+  * Strict 85+ Gate (registerPublishCard + handleLowScoreRejectAndRetry): <85 ya QC fail hone par auto-discard + naya trending topic retry (max 5/day); 85+ pass par aapka review/approval card (ap2AttachVideo) aayega.
+  * YouTube + Instagram Auto-Publish + Facebook Manual Share Reminder (runScheduledPublishes + finishPendingIgReels): IG upload hote hi Telegram par Facebook share reminder aayega.
+  * Night Batch (nbTick) permanently disabled.
+  * 30-Video Category Sprint (SPRINT_TARGET = 30) + Business (Ratan Tata/Ambani/Adani) aur Indian Army (TREND_CATEGORIES.army) categories shuruat me added + auto-trend scan.
+  * Multi-key rotation (getGeminiKeys / getGroqKeys / vpGemini): comma-separated keys + _2/_3/_4 secrets support.
+- cloud_run.py: Pre-Telegram Strict 85+ Gate (style.txt: strict_85_gate = haan, min_publish_score = 85) — 85 se kam ya QC fail video Telegram par bheje bina discard + auto-retry trigger.
+- app/ai.py + app/cloud_visuals.py + app/vision_judge.py: Multi-key rotation (comma-separated keys + _2/_3 env vars) for GEMINI_KEY, CF_API_TOKEN, NVIDIA_API_KEY, HF_TOKEN, FAL_KEY, GROQ_KEY.
+
 v7.7: GALAT PHOTO WALA EXPLAINER HATAYA
 - ai_explainer.py: v7.0 ka "asli photo explainer" default BAND – wo shabd ko andhadhundh search karta tha
   ("RAM V SUTAR" -> bakri (ram), "IRON MAN" -> Buddha ki murti, Sardar Patel ki aadhi kati photo).

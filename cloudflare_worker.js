@@ -612,6 +612,16 @@ export default {
         await tgReply(env.TG_TOKEN, chatId, rep, false);
         return new Response("ok", { status: 200 });
       }
+      if (arg && SPRINT_ORDER.includes(arg)) {
+        const { data, sha } = await sprintRead(env);
+        const prev = data.active_cat;
+        data.active_idx = SPRINT_ORDER.indexOf(arg);
+        data.active_cat = arg;
+        data.target = SPRINT_TARGET;
+        await writeGhJson(env, SPRINT_PATH, data, sha, `v7.8 sprint set ${arg}`);
+        await tgReply(env.TG_TOKEN, chatId, `✅ Fact Category Sprint set: ${prev.toUpperCase()} → ${arg.toUpperCase()} (target: ${SPRINT_TARGET} videos)`, false);
+        return new Response("ok", { status: 200 });
+      }
       const stTxt = await sprintStatusText(env);
       await tgReply(env.TG_TOKEN, chatId, stTxt, false);
       return new Response("ok", { status: 200 });
@@ -1207,12 +1217,26 @@ const TREND_CATEGORIES = {
     shortHandles: null, // uses saved /competitors list (DEFAULT_COMPETITORS)
     longHandles: ["@FactTechz", "@GauravThakur-GSF", "@GetsetflySCIENCE", "@AntarikshTV", "@zemtv", "@VigyanTvIndia", "@dhruvrathee", "@NitishRajput", "@ThinkSchool", "@MohakMangal"],
   },
+  legends: {
+    label: "👑 Legends' Big Decisions (Tata/Ambani/Modi/Stars)",
+    modeHint: "business | history | influencer | general",
+    visualRule: "CRITICAL FOR LEGENDS' TURNING-POINT DECISIONS (Ratan Tata, Mukesh/Anil/Nita Ambani, Narendra Modi, Salman Khan, Shah Rukh Khan, MS Dhoni, Virat Kohli, APJ Abdul Kalam, Elon Musk): Frame the ENTIRE script around ONE bold/shocking real-life decision or turning point they made that either brought massive success/comeback OR caused a huge setback/loss. Hook in the first 3 seconds with the exact decision & stakes! In every '||' hint, name the exact famous person, brand, event, or place (e.g., 'ratan tata portrait ; jaguar land rover car', 'anil ambani reliance', 'salman khan stage event', 'narendra modi speech').",
+    shortHandles: ["@A2Motivation", "@ThinkSchool", "@NitishRajput", "@AbhiandNiyu", "@dhruvrathee", "@RighttoShiksha", "@FactTechz", "@GauravThakur-GSF"],
+    longHandles: ["@NitishRajput", "@dhruvrathee", "@ThinkSchool", "@GauravThakur-GSF", "@MohakMangal", "@AbhiandNiyu", "@StudyIQEducationLtd"],
+  },
   business: {
-    label: "💼 Business & History",
+    label: "💼 Business, Billionaires & History",
     modeHint: "business | history | mystery",
-    visualRule: "CRITICAL FOR BUSINESS/HISTORY (Nitish Rajput / Dhruv Rathee style): Name the exact company, founder, monument, map, or news event (e.g., 'tata motors factory line', 'indian parliament building delhi').",
-    shortHandles: ["@ThinkSchool", "@A2Motivation", "@NitishRajput", "@dhruvrathee", "@LabourLawAdvisor", "@warikoo"],
-    longHandles: ["@NitishRajput", "@dhruvrathee", "@ThinkSchool", "@GauravThakur-GSF", "@MohakMangal", "@StudyIQEducationLtd"],
+    visualRule: "CRITICAL FOR BUSINESS/BILLIONAIRES (Ratan Tata / Ambani / Adani / Think School / Nitish Rajput style): Name the exact founder, company, brand, deal, or factory (e.g., 'ratan tata portrait', 'tata motors factory line', 'mukesh ambani antilia mumbai', 'jaguar land rover car').",
+    shortHandles: ["@ThinkSchool", "@A2Motivation", "@NitishRajput", "@dhruvrathee", "@LabourLawAdvisor", "@warikoo", "@AbhiandNiyu", "@CasestudybyShubham"],
+    longHandles: ["@NitishRajput", "@dhruvrathee", "@ThinkSchool", "@GauravThakur-GSF", "@MohakMangal", "@StudyIQEducationLtd", "@AbhiandNiyu"],
+  },
+  army: {
+    label: "🪖 Indian Army & Defence",
+    modeHint: "army | history | news",
+    visualRule: "CRITICAL FOR INDIAN ARMY & DEFENCE: Name the exact regiment, soldier, war hero, jet, tank, submarine, or border location (e.g., 'indian army soldiers parade', 'rafale fighter jet india', 'ins vikrant aircraft carrier', 'siachen glacier indian army').",
+    shortHandles: ["@DefenceSquad", "@MajorGauravArya", "@NitishRajput", "@AbhiandNiyu", "@StudyIQEducationLtd", "@A2Motivation"],
+    longHandles: ["@NitishRajput", "@StudyIQEducationLtd", "@AbhiandNiyu", "@DefenceSquad", "@MohakMangal", "@GauravThakur-GSF"],
   },
   influencer: {
     label: "🔥 Influencer & Creator News",
@@ -1508,7 +1532,7 @@ async function discoverFreshOutliers(env, catKey, excludeIds, isLongFmt) {
   }
 }
 
-async function scanCompetitorTrends(env, catKey = "facts", excludeIds = [], fmt = "SHORT") {
+async function scanCompetitorTrends(env, catKey = "facts", excludeIds = [], fmt = "SHORT", maxHandles = 12) {
   const ytKey = (env.YOUTUBE_KEY || "").trim();
   if (!ytKey) return { items: [], recycled: false };
   const isLongFmt = String(fmt || "SHORT").toUpperCase() === "LONG";
@@ -1519,9 +1543,9 @@ async function scanCompetitorTrends(env, catKey = "facts", excludeIds = [], fmt 
     const saved = Array.isArray(cur.data) && cur.data.length ? cur.data : DEFAULT_COMPETITORS;
     // Merge user's saved competitors with DEFAULT_COMPETITORS so 15-day scan always has a strong 12-channel pool
     const merged = Array.from(new Set([...saved, ...DEFAULT_COMPETITORS]));
-    handles = merged.slice(0, 12);
+    handles = merged.slice(0, maxHandles);
   } else {
-    handles = handles.slice(0, 12);
+    handles = handles.slice(0, maxHandles);
   }
   const seenSet = new Set((excludeIds || []).map(String));
 
@@ -1807,11 +1831,23 @@ async function handleTrendsCommand(env, chatId) {
 }
 
 function getGeminiKeys(env) {
-  return String(env.GEMINI_KEY || "").split(",").map(s => s.trim()).filter(Boolean);
+  const out = [];
+  for (const raw of [env.GEMINI_KEY, env.GEMINI_KEY_2, env.GEMINI_KEY_3, env.GEMINI_KEY_4]) {
+    for (const k of String(raw || "").split(",").map(s => s.trim()).filter(Boolean)) {
+      if (!out.includes(k)) out.push(k);
+    }
+  }
+  return out;
 }
 
 function getGroqKeys(env) {
-  return String(env.GROQ_KEY || "").split(",").map(s => s.trim()).filter(Boolean);
+  const out = [];
+  for (const raw of [env.GROQ_KEY, env.GROQ_KEY_2, env.GROQ_KEY_3]) {
+    for (const k of String(raw || "").split(",").map(s => s.trim()).filter(Boolean)) {
+      if (!out.includes(k)) out.push(k);
+    }
+  }
+  return out;
 }
 
 function sleepMs(ms) {
@@ -2473,33 +2509,21 @@ async function registerPublishCard(env, payload) {
   };
   await writeGhJson(env, PUB_PATH, store, cur.sha, `register publish ${id}`);
 
-  // v6.32: Strict 80+ Visual Score & Clean QC Gate -> Fixed Daytime Auto-Schedule (NEVER midnight/2AM)
+  // v7.8: Strict 85+ Visual Score & Clean QC Gate -> <85 silently rejected & retried, 85+ sent for user review!
   const vscore = (payload.vscore !== undefined && payload.vscore !== null) ? Number(payload.vscore) : null;
   const qcOk = payload.qc_ok !== false;
   const qcProbs = Array.isArray(payload.qc_problems) ? payload.qc_problems : [];
   store[id].vscore = vscore;
   store[id].qc_ok = qcOk;
-  const gatePass = qcOk && (vscore === null ? true : vscore >= 80);
+  const gatePass = qcOk && (vscore === null ? true : vscore >= 85);
   if (!gatePass) {
-    const why = !qcOk ? `QC Fail (${qcProbs.slice(0, 2).join(", ") || "blank/text defect"})` : `Score ${vscore}/100 (< 80)`;
+    const why = !qcOk ? `QC Fail (${qcProbs.slice(0, 2).join(", ") || "blank/text defect"})` : `Score ${vscore}/100 (< 85)`;
     await handleLowScoreRejectAndRetry(env, chatId, store[id], why);
     return;
   }
-  // Pass (>= 80 & QC clean): reset daily fail streak and auto-schedule into next fixed daytime IST slot
+  // Pass (>= 85 & QC clean): reset daily fail streak & send review/approval card (never publish without user review!)
   try { await resetDailyQcFails(env); } catch (e) {}
-  // v6.39 FIX: Also auto-schedule when qcOk === true and vscore === null (offline CLIP pass when Vision quota hit)
-  if (qcOk && (vscore === null || vscore >= 80)) {
-    try {
-      await scheduleVideoAuto(env, chatId, null, id);
-      const _scLbl = vscore !== null ? `${vscore}/100` : "QC Clean (Offline CLIP)";
-      await tgReply(env.TG_TOKEN, chatId, `🏆 Quality Gate PASS (${_scLbl} • QC Clean ✓)!
-📅 Agle fixed daytime IST slot par Auto-Schedule kar diya gaya (YouTube 25m Auto-PUBLIC + Instagram).`, false);
-      return;
-    } catch (e) {
-      console.log("v6.39 auto-schedule err:", e);
-    }
-  }
-  if (await ap2AttachVideo(env, chatId, id, store[id])) return;   // v6.3: Auto-Pilot slot ki video -> approval card
+  if (await ap2AttachVideo(env, chatId, id, store[id])) return;   // v7.8: Auto-Pilot 85+ video -> approval card
   const isLong = mode === "LONG";
   const kb = buildPublishKeyboard(id, isLong);
 
@@ -2843,7 +2867,7 @@ async function finishPendingIgReels(env) {
         }, 12000);
         const pj = await pub.json();
         if (pub.ok && pj.id) {
-          if (chatId) await tgReply(env.TG_TOKEN, chatId, `✅ Instagram Reel apne aap Published! (auto-retry)\n🎬 ${x.title}`, false);
+          if (chatId) await tgReply(env.TG_TOKEN, chatId, `✅ Instagram Reel Published!\n🎬 ${x.title}\n\n📲 *Facebook Reminder:* Instagram app khol kar is Reel ko seedha Facebook par Share/Cross-post kar dein!`, false);
           continue;
         }
         x.tries = (x.tries || 0) + 1;
@@ -3656,9 +3680,9 @@ async function scheduleVideoAuto(env, chatId, msgId, id) {
     if (msgId) await tgApi(env, "editMessageText", { chat_id: chatId, message_id: msgId, text: `📅 Ye video pehle se scheduled hai!\n⏰ ${already.slot_ist}\n🎬 ${String(item.title || "").slice(0, 75)}` });
     return;
   }
-  try {                                          // v6.3: manual Auto-Schedule bhi wahi 3 (seekhe hue) slot
+  try {                                          // v7.8: full 8 daytime slots from ap2TodaySlots
     const a2 = (await ap2Read(env)).ap;
-    DAILY_SLOTS_IST = (a2.slots || AP2_DEFAULT_SLOTS).map(x => ({ h: x.h, m: x.m, label: ap2Label(x.h, x.m) }));
+    DAILY_SLOTS_IST = ap2TodaySlots(a2, ap2IstNow().today).map(x => ({ h: x.h, m: x.m, label: x.label }));
   } catch (e) {}
   const slot = findNextFreeIstSlot(pending, Date.now());
   const entry = {
@@ -3772,13 +3796,16 @@ async function runScheduledPublishes(env) {
 
       const chatId = String(env.ALLOWED_CHAT_ID || env.TG_CHAT_ID || "").trim();
       if (chatId) {
+        const fbShareHint = (!isLong && igRes && igRes.ok)
+          ? `\n\n📲 Facebook Reminder (${item.slot_ist}): Instagram par upload ho gaya! Ab Instagram app khol kar ise seedha Facebook par Share kar dein.`
+          : "";
         const msg =
           `⏰ Scheduled Auto-Publish Triggered!\n` +
           `🎬 ${item.title}\n` +
           `🗓️ Slot: ${item.slot_ist}\n` +
           `▶️ YouTube: ${ytOk ? "25m Auto-Public shuru ✓" : "fail"}\n` +
           `${fbRes ? fbRes.msg : ""}\n` +
-          `${igRes ? igRes.msg : ""}`.trim();
+          `${igRes ? igRes.msg : ""}${fbShareHint}`.trim();
         await tgReply(env.TG_TOKEN, chatId, msg, true);
       }
     }
@@ -4280,10 +4307,12 @@ async function triggerSingleAutoPilotSlot(env, chatId, slotObj, isManual = false
   const slotMode = String(slotObj.mode || "SHORT").toUpperCase() === "LONG" ? "LONG" : "SHORT";
   const isLongSlot = slotMode === "LONG";
   const usedIds = Array.isArray(ap.used_topic_ids) ? ap.used_topic_ids : [];
-  const scanRes = await scanCompetitorTrends(env, targetCat, usedIds, slotMode);
+  const scanRes = await scanCompetitorTrends(env, targetCat, usedIds, slotMode, 5);
   const trends = Array.isArray(scanRes) ? scanRes : ((scanRes && scanRes.items) || []);
   if (!trends.length) return false;
-  const breakout = trends.find(v => Number(v.outlierMult || v.mult || v.ratio || 0) >= 3.0);
+  const _legendRe = /(tata|ambani|adani|modi|salman|shah\s*rukh|srk|dhoni|kohli|kalam|musk|decision|faisla|badla|comeback|downfall|barbad|mistake|galti|empire|billionaire|story|kahani|secret|sach)/i;
+  const legendHit = targetCat === "legends" ? trends.find(v => _legendRe.test(String((v && v.title) || ""))) : null;
+  const breakout = legendHit || trends.find(v => Number(v.outlierMult || v.mult || v.ratio || 0) >= 3.0);
   const picked = Object.assign({}, breakout || trends[0], { fmt: slotMode, catKey: targetCat });
   const scriptRes = await callGeminiTrendScript(env, picked, false);
   const rawScript = (typeof scriptRes === "string") ? scriptRes : ((scriptRes && scriptRes.text) || "");
@@ -4297,7 +4326,7 @@ async function triggerSingleAutoPilotSlot(env, chatId, slotObj, isManual = false
   const ok = await dispatchGH(env, "make_video.yml", { script: finalScript, mode: slotMode });
   if (ok && chatId && env.TG_TOKEN) {
     await tgReply(env.TG_TOKEN, chatId,
-      `🤖 Auto-Pilot (${slotObj.label}) — Nitish Rajput ${isLongSlot ? "LONG 16:9" : "SHORT 9:16"} ${LAST_GH_QUEUED ? "Queue mein" : "shuru"}!\n📂 Sprint: ${targetCat.toUpperCase()}${breakout ? " 🔥 (3x+ Breakout!)" : ""}\n🎬 ${String(picked.title || "").slice(0, 75)}\n(80+ & QC Clean hone par fixed daytime slot par Auto-Publish hoga)`, false);
+      `🤖 Auto-Pilot (${slotObj.label}) — Nitish Rajput ${isLongSlot ? "LONG 16:9" : "SHORT 9:16"} ${LAST_GH_QUEUED ? "Queue mein" : "shuru"}!\n📂 Sprint: ${targetCat.toUpperCase()}${breakout ? " 🔥 (3x+ Breakout!)" : ""}\n🎬 ${String(picked.title || "").slice(0, 75)}\n(85+ & QC Clean hone par review card aayega — slot time se pehle ready!)`, false);
   }
   return ok;
 }
@@ -4716,16 +4745,23 @@ async function runAutoPilotV2(env) {
     for (const s of ap2TodaySlots(ap, today)) {
       const st = ap.day[s.label];
       const lead = s.h * 60 + s.m - nowMin;
-      if (!st && !triggered && lead <= 60 && lead >= -45) {
+      if (!st && !triggered && lead <= 90 && lead >= -30) {
         ap.day[s.label] = { status: "rendering", started_ms: nowMs, h: s.h, m: s.m, kind: s.kind, cat: s.cat, tries: 0 };
         dirty = true; triggered = true;          // ek cron me ek hi render (queue bhi sequential hai)
         await ap2Write(env, ap, sha, `autopilot start ${s.label}`);
-        const ok = await triggerSingleAutoPilotSlot(env, chatId, { label: s.label, kind: s.kind, mode: s.mode || "SHORT", cat: s.cat }, false);
+        let ok = false;
+        let errTxt = "";
+        try {
+          ok = await triggerSingleAutoPilotSlot(env, chatId, { label: s.label, kind: s.kind, mode: s.mode || "SHORT", cat: s.cat }, false);
+        } catch (err) {
+          errTxt = String(err && err.message ? err.message : err).slice(0, 120);
+          console.log("triggerSingleAutoPilotSlot err:", errTxt);
+        }
         const again = await ap2Read(env);
         if (!ok && again.ap.day && again.ap.day[s.label]) {
           again.ap.day[s.label].status = "failed";
           await ap2Write(env, again.ap, again.sha, `autopilot fail ${s.label}`);
-          await tgReply(env.TG_TOKEN, chatId, `⚠️ Auto-Pilot ${s.label}: topic/render shuru nahi ho paya. /planner se manual try karo.`, false);
+          await tgReply(env.TG_TOKEN, chatId, `⚠️ Auto-Pilot ${s.label}: topic/render shuru nahi ho paya${errTxt ? ` (${errTxt})` : ""}. /planner se manual try karo.`, false);
         }
         return;                                  // state dobara likhi ja chuki
       }
@@ -4901,9 +4937,9 @@ function vpParseScript(raw) {
 }
 
 async function vpGemini(env, prompt, timeoutMs = 25000) {
-  const key = String(env.GEMINI_KEY || "").trim();
+  const gKeys = getGeminiKeys(env);
   const models = ["gemini-flash-latest", "gemini-flash-lite-latest"];
-  if (key) {
+  for (const key of gKeys) {
     for (const m of models) {
       try {
         const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), timeoutMs);
@@ -5605,7 +5641,7 @@ async function nbRunNow(env, chatId, nb, sha, today, dayNum, reason = "auto") {
   return { ok, count: items.length };
 }
 
-async function nbTick(env) {
+async function nbTick(env) { return; // v7.8: Night Batch permanently removed (sirf Auto-Pilot)
   const { nb, sha } = await nbRead(env);
   if (!nb.enabled) return;
   const { today, h, m, dayNum } = nbIstNow();
@@ -5714,9 +5750,9 @@ async function handleNightBatchCallback(env, cq) {
 // =========================================================================
 const SPRINT_PATH = "/contents/seekha/category_sprint.json";
 const QC_RETRY_PATH = "/contents/seekha/qc_retry_state.json";
-const SPRINT_ORDER = ["science", "history", "business", "technology", "mystery", "army", "crime", "sports", "news"];
+const SPRINT_ORDER = ["legends", "army", "science", "history", "business", "technology", "mystery", "crime", "sports", "news"];
 const VIRAL_SPRINT_ORDER = ["crime", "science", "history", "animals"];
-const SPRINT_TARGET = 15;
+const SPRINT_TARGET = 20;
 
 function sprintDefault() {
   return {
@@ -5797,6 +5833,31 @@ async function sprintForceNext(env) {
   return `🔄 Fact Category Sprint switched: ${prev.toUpperCase()} → ${data.active_cat.toUpperCase()} (target: ${data.target || SPRINT_TARGET} videos)`;
 }
 
+async function pickHottestTrendCategory(env, excludeCat = "") {
+  // v7.10: Live YouTube trend scan across Fact categories to pick whichever is getting highest viral views right now
+  const pool = ["legends", "army", "facts", "business", "tech", "influencer", "movies", "socialnews"]
+    .filter(c => c !== String(excludeCat || "").toLowerCase() && TREND_CATEGORIES[c]);
+  const candidates = pool.slice(0, 5); // <= 25 subrequests total (Cloudflare 50-limit safe)
+  let best = null;
+  for (const cat of candidates) {
+    try {
+      const scanRes = await scanCompetitorTrends(env, cat, [], "SHORT", 2);
+      const items = Array.isArray(scanRes) ? scanRes : ((scanRes && scanRes.items) || []);
+      if (!items.length) continue;
+      const top3 = items.slice(0, 3);
+      const avgViews = Math.round(top3.reduce((a, b) => a + Number(b.views || 0), 0) / top3.length);
+      const maxOutlier = Math.max(...top3.map(x => Number(x.outlierMult || 1)));
+      const score = avgViews * Math.min(5, Math.max(1, maxOutlier / 2));
+      if (!best || score > best.score) {
+        best = { cat, avgViews, maxOutlier: Number(maxOutlier.toFixed(1)), topTitle: String((top3[0] && top3[0].title) || "").slice(0, 65), score };
+      }
+    } catch (e) {
+      console.log("pickHottestTrendCategory err:", cat, e);
+    }
+  }
+  return best;
+}
+
 async function sprintCheckViewsAndSwitch(env, force = false) {
   try {
     if (!env.YOUTUBE_KEY) return "⚠️ YOUTUBE_KEY set nahi hai.";
@@ -5856,13 +5917,22 @@ async function sprintCheckViewsAndSwitch(env, force = false) {
       const win = avgViews >= Math.max(1200, Math.round(baseline * 1.15));
       data.history.push({ cat: act, count: updatedAct.length, avg_views: avgViews, sub_delta: subDelta, decision: win ? "continue" : "switch", day: istDay });
       if (win) {
-        data.target = targetN + 15;
-        msg += `\n\n✅ Fact Decision: ${act.toUpperCase()} jeet rahi hai — agle 15 videos bhi ${act.toUpperCase()}!`;
+        data.target = targetN + SPRINT_TARGET;
+        msg += `\n\n✅ Fact Decision: ${act.toUpperCase()} achha chal rahi hai — BAND NAHI hogi, agle ${SPRINT_TARGET} videos bhi ${act.toUpperCase()} continue!`;
       } else {
-        data.active_idx = (Number(data.active_idx || 0) + 1) % SPRINT_ORDER.length;
-        data.active_cat = SPRINT_ORDER[data.active_idx];
-        data.target = SPRINT_TARGET;
-        msg += `\n\n🔄 Fact Decision: Ab ${data.active_cat.toUpperCase()} (15 videos) par switch!`;
+        const hot = await pickHottestTrendCategory(env, act);
+        if (hot && hot.cat) {
+          data.active_cat = hot.cat;
+          const hi = SPRINT_ORDER.indexOf(hot.cat);
+          data.active_idx = hi >= 0 ? hi : (Number(data.active_idx || 0) + 1) % SPRINT_ORDER.length;
+          data.target = SPRINT_TARGET;
+          msg += `\n\n🔥 Smart Trend Switch: Abhi YouTube par *${hot.cat.toUpperCase()}* sabse zyada viral chal rahi hai (avg ${hot.avgViews} views, ${hot.maxOutlier}x breakout) — ab agle ${SPRINT_TARGET} videos ${hot.cat.toUpperCase()} par switch!`;
+        } else {
+          data.active_idx = (Number(data.active_idx || 0) + 1) % SPRINT_ORDER.length;
+          data.active_cat = SPRINT_ORDER[data.active_idx];
+          data.target = SPRINT_TARGET;
+          msg += `\n\n🔄 Fact Decision: Ab ${data.active_cat.toUpperCase()} (${SPRINT_TARGET} videos) par switch!`;
+        }
       }
     }
     const vTargetN = Number(data.viral_target || SPRINT_TARGET);
@@ -5870,13 +5940,13 @@ async function sprintCheckViewsAndSwitch(env, force = false) {
       const vWin = vAvg >= Math.max(1200, Math.round(vBase * 1.15));
       data.viral_history.push({ cat: vact, count: updVAct.length, avg_views: vAvg, decision: vWin ? "continue" : "switch", day: istDay });
       if (vWin) {
-        data.viral_target = vTargetN + 15;
-        msg += `\n✅ Viral Decision: ${vact.toUpperCase()} jeet rahi hai — agle 15 clips bhi ${vact.toUpperCase()}!`;
+        data.viral_target = vTargetN + SPRINT_TARGET;
+        msg += `\n✅ Viral Decision: ${vact.toUpperCase()} jeet rahi hai — agle ${SPRINT_TARGET} clips bhi ${vact.toUpperCase()} continue!`;
       } else {
         data.viral_active_idx = (Number(data.viral_active_idx || 0) + 1) % VIRAL_SPRINT_ORDER.length;
         data.viral_active_cat = VIRAL_SPRINT_ORDER[data.viral_active_idx];
         data.viral_target = SPRINT_TARGET;
-        msg += `\n🔄 Viral Decision: Ab ${data.viral_active_cat.toUpperCase()} (15 clips) par switch!`;
+        msg += `\n🔄 Viral Decision: Ab ${data.viral_active_cat.toUpperCase()} (${SPRINT_TARGET} clips) par switch!`;
       }
     }
     data.last_subs = curSubs;
@@ -5914,11 +5984,11 @@ async function handleLowScoreRejectAndRetry(env, chatId, item, why) {
   await writeGhJson(env, QC_RETRY_PATH, { day: istDay, fails }, cur.sha, `v6.33 qc reject #${fails}`);
   const sp = (await sprintRead(env)).data;
   const actCat = sp.active_cat || item.category || "science";
-  if (fails >= 3) {
+  if (fails >= 5) {
     await tgReply(
       env.TG_TOKEN,
       chatId,
-      `🛑 Quality Gate Blocked (${why})\n🎬 ${String(item.title || "").slice(0, 65)}\n\n⚠️ Lagatar ${fails} videos 80+ / QC pass nahi hui — API quota bachane ke liye aaj ruk gaya hoon. Kal quota reset hone par naye topics par dobara try karunga.`,
+      `🛑 Quality Gate Blocked (${why})\n🎬 ${String(item.title || "").slice(0, 65)}\n\n⚠️ Lagatar ${fails} videos 85+ / QC pass nahi hui — API quota bachane ke liye abhi ruk gaya hoon.`,
       false
     );
     return;
@@ -5926,7 +5996,7 @@ async function handleLowScoreRejectAndRetry(env, chatId, item, why) {
   await tgReply(
     env.TG_TOKEN,
     chatId,
-    `🚫 Publish Roka Gaya (${why})\n🎬 ${String(item.title || "").slice(0, 65)}\n\n🔄 Same script par retry nahi — ${actCat.toUpperCase()} me ek NAYA topic utha kar agla video bana raha hoon (Attempt ${fails}/3)...`,
+    `🚫 Video Discard (${why}) — Telegram par nahi bheji\n🎬 ${String(item.title || "").slice(0, 65)}\n\n🔄 ${actCat.toUpperCase()} me NAYA trending topic utha kar 85+ video dobara bana raha hoon (Attempt ${fails}/5)...`,
     false
   );
   try {

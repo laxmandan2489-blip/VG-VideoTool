@@ -746,6 +746,82 @@ def main():
         if _gh_url:
             cap += f"\n⬇️ Direct HD: {_gh_url}"
 
+        # v7.8 STRICT 85+ PRE-TELEGRAM GATE (style.txt: strict_85_gate = haan, min_publish_score = 85)
+        _strict85 = True
+        _min_sc = 85
+        try:
+            _st_p = ROOT / "style.txt"
+            if _st_p.exists():
+                for _ln in _st_p.read_text(encoding="utf-8", errors="ignore").splitlines():
+                    if "=" not in _ln or _ln.strip().startswith("#"): continue
+                    _sk, _sv = _ln.split("=", 1)
+                    _sk = _sk.strip().lower()
+                    _sv = _sv.split("(")[0].split("#")[0].strip().lower()
+                    if _sk == "strict_85_gate":
+                        _strict85 = _sv not in ("nahi", "no", "false", "0", "off")
+                    elif _sk == "min_publish_score" and _sv.isdigit():
+                        _min_sc = int(_sv)
+        except Exception as _ste:
+            print(f"⚠️ style.txt strict_85_gate read skip: {_ste}")
+
+        _pre_vscore = None
+        _pre_qc_ok = True
+        _pre_qc_probs = []
+        try:
+            if dir_rep.get("score") is not None:
+                _pre_vscore = int(round(float(dir_rep["score"])))
+            elif review_sc is not None:
+                _pre_vscore = int(round(float(review_sc)))
+            _vp_pre = Path(str(vid_path)) if "vid_path" in locals() and vid_path else out_mp4
+            _vs_pre = _vp_pre.with_name(_vp_pre.stem + "_visual_script.md")
+            if _pre_vscore is None and _vs_pre.exists():
+                _m_pre = re.search(r"Visual Script\s*[–-]\s*(\d{1,3})/100", _vs_pre.read_text(encoding="utf-8", errors="ignore"))
+                if _m_pre:
+                    _pre_vscore = int(_m_pre.group(1))
+            _qc_pre = _vp_pre.with_name(_vp_pre.stem + "_QC.json")
+            if _qc_pre.exists():
+                _qd_pre = json.loads(_qc_pre.read_text(encoding="utf-8", errors="ignore"))
+                _pre_qc_probs = list(_qd_pre.get("problems") or [])
+                _pre_qc_ok = len(_pre_qc_probs) == 0
+        except Exception as _pqe:
+            print(f"⚠️ v7.8 pre-gate score read skip: {_pqe}")
+
+        if _strict85 and ((not _pre_qc_ok) or (_pre_vscore is not None and _pre_vscore < _min_sc)):
+            _why_rj = f"QC Fail ({', '.join(str(x) for x in _pre_qc_probs[:2])})" if not _pre_qc_ok else f"Score {_pre_vscore}/100 (< {_min_sc})"
+            print(f"🚫 v7.8 Pre-Telegram Gate REJECT ({_why_rj}) — discarding video without sending to user.")
+            try:
+                out_mp4.unlink(missing_ok=True)
+                art.unlink(missing_ok=True)
+            except Exception:
+                pass
+            tg_edit_text(
+                tg_token, tg_chat, status_id,
+                f"🚫 [{video_mode}] {first_line}\n{_why_rj} — वीडियो डिस्कार्ड कर दी (Telegram पर नहीं भेजी)। नया टॉपिक शुरू हो रहा है..."
+            )
+            try:
+                _pub_url = os.environ.get("VG_WORKER_URL", "https://vg-bots.laxmandan2489.workers.dev").rstrip("/") + "/register-publish"
+                if tg_token:
+                    requests.post(
+                        _pub_url,
+                        json={
+                            "_vg_register_publish": True,
+                            "auth": tg_token[:16],
+                            "chat_id": tg_chat,
+                            "title": (vid_meta.get("yt_title") or first_line).strip(),
+                            "mode": video_mode,
+                            "category": vid_cat,
+                            "vscore": _pre_vscore,
+                            "qc_ok": _pre_qc_ok,
+                            "qc_problems": _pre_qc_probs[:5],
+                            "rejected_silent": True,
+                        },
+                        timeout=25,
+                    )
+            except Exception as _rje:
+                print("v7.8 reject notify skip:", _rje)
+            register_run_log(tg_token, tg_chat, first_line, video_mode, f"rejected_lt_{_min_sc}", _fmt_elapsed(time.time() - t0))
+            sys.exit(0)
+
         sent_vid = tg_send_video(tg_token, tg_chat, out_mp4, caption=cap)
         dl_link, dl_err = public_link(out_mp4)
         if dl_link:

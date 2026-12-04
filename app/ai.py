@@ -91,9 +91,29 @@ def models(key, kind="text"):
     return [m for m in found if m not in _dead]
 
 
+def _gemini_key_pool(primary_key):
+    """v7.8: Multi-key rotation supporting comma-separated GEMINI_KEY + GEMINI_KEY_2/3/4."""
+    pool = []
+    for raw in (primary_key, os.environ.get("GEMINI_KEY_2"), os.environ.get("GEMINI_KEY_3"),
+                os.environ.get("GEMINI_KEY_4")):
+        for k in str(raw or "").split(","):
+            k = k.strip()
+            if k and k not in pool:
+                pool.append(k)
+    return pool or ([primary_key] if primary_key else [])
+
+
 def _post(key, model, body, timeout=90):
-    return requests.post(URL.format(m=model), headers={"x-goog-api-key": key, "Content-Type": "application/json"},
-                         params={"key": key}, json=body, timeout=timeout)
+    pool = _gemini_key_pool(key)
+    last_r = None
+    for idx, k in enumerate(pool):
+        r = requests.post(URL.format(m=model), headers={"x-goog-api-key": k, "Content-Type": "application/json"},
+                          params={"key": k}, json=body, timeout=timeout)
+        last_r = r
+        if r.status_code not in (429, 403) or idx + 1 >= len(pool):
+            return r
+        log(f"  🔑 Gemini key #{idx+1} quota/limit ({r.status_code}) -> switching to key #{idx+2}", show=False)
+    return last_r
 
 
 BUSY = {"flag": False}

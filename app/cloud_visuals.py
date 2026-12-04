@@ -432,12 +432,28 @@ def _generate_scene_image(scene_desc, out_dir, topic="", W=1080, H=1920, keys=No
 
     errors = []
 
-    # 1. PRIMARY (v4.31): Cloudflare Workers AI FLUX.1-schnell Direct (10,000 Neurons/day FREE, zero card!)
-    cf_tok = (keys.get("CF_API_TOKEN") or keys.get("CLOUDFLARE_API_TOKEN")
-              or os.environ.get("CF_API_TOKEN") or os.environ.get("CLOUDFLARE_API_TOKEN") or "").strip()
-    cf_acc = (keys.get("CF_ACCOUNT_ID") or keys.get("CLOUDFLARE_ACCOUNT_ID")
-              or os.environ.get("CF_ACCOUNT_ID") or os.environ.get("CLOUDFLARE_ACCOUNT_ID") or _DEFAULT_CF_ACCOUNT_ID).strip()
-    if cf_tok:
+    def _key_pool(primary, *extra_envs):
+        out = []
+        for raw in (primary, *[keys.get(e) or os.environ.get(e) for e in extra_envs]):
+            for item in str(raw or "").split(","):
+                item = item.strip()
+                if item and item not in out:
+                    out.append(item)
+        return out
+
+    # 1. PRIMARY (v4.31 + v7.8 multi-key): Cloudflare Workers AI FLUX.1-schnell Direct
+    cf_toks = _key_pool(
+        keys.get("CF_API_TOKEN") or keys.get("CLOUDFLARE_API_TOKEN")
+        or os.environ.get("CF_API_TOKEN") or os.environ.get("CLOUDFLARE_API_TOKEN"),
+        "CF_API_TOKEN_2", "CF_API_TOKEN_3",
+    )
+    cf_accs = _key_pool(
+        keys.get("CF_ACCOUNT_ID") or keys.get("CLOUDFLARE_ACCOUNT_ID")
+        or os.environ.get("CF_ACCOUNT_ID") or os.environ.get("CLOUDFLARE_ACCOUNT_ID") or _DEFAULT_CF_ACCOUNT_ID,
+        "CF_ACCOUNT_ID_2", "CF_ACCOUNT_ID_3",
+    ) or [_DEFAULT_CF_ACCOUNT_ID]
+    for _ci, cf_tok in enumerate(cf_toks):
+        cf_acc = cf_accs[_ci] if _ci < len(cf_accs) else cf_accs[0]
         try:
             res = _try_cloudflare_direct(prompt, out_path, cf_tok, cf_acc, W=W, H=H,
                                          seed=(int(hashlib.md5(prompt.encode("utf-8")).hexdigest()[:6], 16) + int(variation or 0) * 7919))
@@ -445,7 +461,7 @@ def _generate_scene_image(scene_desc, out_dir, topic="", W=1080, H=1920, keys=No
                 log(f"   🎨 Cloudflare FLUX 35mm visual ready ✓ ({out_path.name})", show=False)
                 return res
         except Exception as e:
-            errors.append(f"CF-Direct: {str(e)[:90]}")
+            errors.append(f"CF-Direct#{_ci+1}: {str(e)[:80]}")
 
     # 1b. Cloudflare Worker /ai-image Proxy (if VG_WORKER_URL + TG_TOKEN available)
     w_url = (keys.get("VG_WORKER_URL") or os.environ.get("VG_WORKER_URL") or "").strip()
@@ -482,38 +498,35 @@ def _generate_scene_image(scene_desc, out_dir, topic="", W=1080, H=1920, keys=No
             if "402" in str(e) or "401" in str(e):
                 _DEAD.add("pollinations"); ERRS["Pollinations"] = _why(402)
 
-    # 4. Optional Hugging Face Free Inference
-    hf_tok = (keys.get("HF_TOKEN") or os.environ.get("HF_TOKEN") or "").strip()
-    if hf_tok:
+    # 4. Optional Hugging Face Free Inference (v7.8 multi-key rotation)
+    for _hi, hf_tok in enumerate(_key_pool(keys.get("HF_TOKEN") or os.environ.get("HF_TOKEN"), "HF_TOKEN_2", "HF_TOKEN_3")):
         try:
             res = _try_huggingface(prompt, out_path, hf_tok, W=W, H=H)
             if res:
                 log(f"   🎨 HuggingFace FLUX visual ready ✓ ({out_path.name})", show=False)
                 return res
         except Exception as e:
-            errors.append(f"HF: {str(e)[:70]}")
+            errors.append(f"HF#{_hi+1}: {str(e)[:65]}")
 
-    # 5. Optional NVIDIA NIM Free API (v6.24)
-    nv_key = (keys.get("NVIDIA_API_KEY") or os.environ.get("NVIDIA_API_KEY") or "").strip()
-    if nv_key:
+    # 5. Optional NVIDIA NIM Free API (v6.24 + v7.8 multi-key rotation)
+    for _ni, nv_key in enumerate(_key_pool(keys.get("NVIDIA_API_KEY") or os.environ.get("NVIDIA_API_KEY"), "NVIDIA_API_KEY_2", "NVIDIA_API_KEY_3")):
         try:
             res = _try_nvidia_nim(prompt, out_path, nv_key, W=W, H=H)
             if res:
                 log(f"   🎨 NVIDIA NIM visual ready ✓ ({out_path.name})", show=False)
                 return res
         except Exception as e:
-            errors.append(f"NVIDIA: {str(e)[:70]}")
+            errors.append(f"NVIDIA#{_ni+1}: {str(e)[:65]}")
 
-    # 6. Optional Fal.ai FLUX (v6.24)
-    fal_key = (keys.get("FAL_KEY") or os.environ.get("FAL_KEY") or "").strip()
-    if fal_key:
+    # 6. Optional Fal.ai FLUX (v6.24 + v7.8 multi-key rotation)
+    for _fi, fal_key in enumerate(_key_pool(keys.get("FAL_KEY") or os.environ.get("FAL_KEY"), "FAL_KEY_2", "FAL_KEY_3")):
         try:
             res = _try_fal(prompt, out_path, fal_key, W=W, H=H)
             if res:
                 log(f"   🎨 Fal.ai FLUX visual ready ✓ ({out_path.name})", show=False)
                 return res
         except Exception as e:
-            errors.append(f"Fal: {str(e)[:70]}")
+            errors.append(f"Fal#{_fi+1}: {str(e)[:65]}")
 
     # Loud diagnostic log ONCE so user immediately knows why AI fell back to Stock
     if not ERRS and errors:

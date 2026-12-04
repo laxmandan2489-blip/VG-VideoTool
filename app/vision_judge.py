@@ -173,10 +173,15 @@ def judge(cands, thumb_fn, line_hi, must_show, avoid=(), emotion="neutral", keys
         + 'Return ONLY JSON: {"best": [1], "reject": [2]}'
     )
     res = None
-    if gkey:
-        res = _ask_groq_vision(gkey, prompt, [_to_b64_jpg(r) for r in raws])
-    if res is None and gem:
-        res = _ask_gemini_vision(gem, prompt, raws)
+    for _gk in [x.strip() for x in str(gkey or "").split(",") if x.strip()]:
+        res = _ask_groq_vision(_gk, prompt, [_to_b64_jpg(r) for r in raws])
+        if res is not None:
+            break
+    if res is None:
+        for _mk in [x.strip() for x in str(gem or "").split(",") if x.strip()]:
+            res = _ask_gemini_vision(_mk, prompt, raws)
+            if res is not None:
+                break
     if not isinstance(res, dict):
         return cands
 
