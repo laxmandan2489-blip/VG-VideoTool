@@ -88,12 +88,12 @@
   "day": "2026-12-05",
   "made": 0,
   "rejected": 1,
-  "failed": 1,
+  "failed": 2,
   "missed": 0
  },
  "job": {
-  "id": "mx9e2zyw",
-  "started_ms": 1796413277336,
+  "id": "mx9fbkhj",
+  "started_ms": 1796415356791,
   "kind": "fact",
   "mode": "LONG",
   "label": "8:30 AM IST",
