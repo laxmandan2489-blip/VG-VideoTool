@@ -71,7 +71,8 @@
   "story_url": "",
   "slot_utc_ms": 1796398200000,
   "slot_ist": "Fri, 4 Dec — 9:00 PM IST",
-  "status": "pending",
-  "queued_at": 1796364430720
+  "status": "done",
+  "queued_at": 1796364430720,
+  "done_at": 1796398256411
  }
 ]
