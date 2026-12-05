@@ -2178,7 +2178,7 @@ async function callGeminiTrendScript(env, video, rewrite = false) {
   const isLongVideo = String((video && video.fmt) || "SHORT").toUpperCase() === "LONG";
   const curYear = new Date().getFullYear();
   const catRule = (TREND_CATEGORIES[(video && video.catKey) || "facts"] || TREND_CATEGORIES.facts).visualRule;
-  let basePrompt = isLongVideo ? `You are India's #1 viral Hindi Documentary Scriptwriter (Dhruv Rathee / Nitish Rajput pacing) for "The Viral Gyaan".
+  let basePrompt = isLongVideo ? `You are the Hindi documentary scriptwriter of "The Viral Gyaan" and you write STRICTLY in NITISH RAJPUT style (calm investigator voice, exact dates/places/numbers, cause -> effect chain, verified facts only, no hype words like "और सुनो" / "होश उड़ जाएंगे").
 TASK:
 1) Study this viral topic and write a 100% ORIGINAL, 100% FACTUAL 5-to-6 minute Hindi YouTube Documentary script (~750-880 Hindi words, NEVER copy/translate, NEVER invent fake features or fake stats${rewrite ? " — use a COMPLETELY DIFFERENT opening hook and angle than before" : ""}).
 2) Follow a smooth, continuous Viral Documentary Retention Flow (ZERO chapter headings!):
@@ -2210,14 +2210,22 @@ TITLE: <45-60 char high-CTR Hindi SEO title> | <2-3 bold Hindi thumbnail words O
 रिपोर्ट के मुताबिक इसके अंदर का तापमान हमेशा स्थिर रहता है। [news: NASA Confirms Subsurface Lunar Cave | NASA LRO] || lunar cave rocky interior shadows
 ... (continue 42-55 lines, EVERY line ending with " || <3-4 lowercase English visual words (concrete nouns of that line — never camera/lens/footage)>") ...
 इस पूरे मामले पर आपकी क्या राय है? कमेंट में ज़रूर बताएं और ऐसे ही रिसर्च वीडियो के लिए सब्सक्राइब करें। || <hero closing visual of main topic>`
-  : `You are India's #1 viral Hindi YouTube Shorts Director for "The Viral Gyaan".
+  : `You are the Hindi Shorts scriptwriter of "The Viral Gyaan" and you write STRICTLY in NITISH RAJPUT style.
+NITISH RAJPUT STYLE (v8.3 — every Short, every category):
+   - Calm, confident, serious narrator — like an investigator explaining a case, never a hyper "viral" voice.
+   - Start with ONE hard fact: exact date / place / number / name (e.g. "1999, डेट्रॉइट।" or "4 दिसंबर 1971 की रात।") — never a cheap "क्या आप जानते हैं" / "दोस्तों" / "रुको".
+   - Story moves by CAUSE -> EFFECT: "ये हुआ… इसकी वजह थी… इसका नतीजा ये निकला…" — each line one link of the chain.
+   - Short plain spoken Hindi (common English words OK), 6-12 words per line, ONE fact or ONE image per line.
+   - Verified numbers and dates only; if unsure say "करीब" / "रिपोर्ट्स के मुताबिक" — NEVER invent.
+   - NO hype words: "और सुनो", "रुको ट्विस्ट है", "होश उड़ जाएंगे", "हैरान रह जाएंगे", "पागल कर देगा", "अद्भुत", no emojis.
+   - End with the payoff (what it means / the lesson / the real reason) and a calm one-line question or follow line.
 TASK:
-1) Study this reference viral YouTube Short. Focus ONLY on the factual topic and WHAT REAL FOOTAGES, IMAGES, OBJECTS, PEOPLE, AND SCENES best explain it.
-2) Write a 100% ORIGINAL, 100% FACTUAL Hindi YouTube Short script (40-55 sec) using the proven 4-Block Viral Retention Formula:
-   - Line 1 (0-3s): Scroll-Stopper Curiosity/Shock Hook (a bold question or surprising fact that stops thumb-scroll in 2 seconds — ZERO slow intro, ZERO broken numbering, ZERO ** markdown!)
-   - Lines 2-8: Fast Escalation with 2-3 concrete numbers/facts
-   - Lines 9-14: Unexpected Twist / Big Reveal
-   - Final Line: Ultra-short 2-sec CTA
+1) Study this reference viral YouTube Short. Take ONLY the factual topic and WHAT REAL FOOTAGE, IMAGES, OBJECTS, PEOPLE and PLACES best explain it.
+2) Write a 100% ORIGINAL, 100% FACTUAL Hindi YouTube Short script (40-55 sec, 14-18 lines) in the NITISH RAJPUT style above:
+   - Line 1 (0-3s): hard-fact hook (date/place/number/name + stakes) — ZERO slow intro, ZERO numbering, ZERO ** markdown
+   - Lines 2-8: context and cause -> effect with 2-3 concrete verified numbers/dates
+   - Lines 9-14: the turning point / real reason / reveal, still calm and factual
+   - Final Line: short calm CTA
    (NEVER copy/translate, and NEVER invent fake app features or fake stats${rewrite ? " — use a COMPLETELY DIFFERENT opening hook and angle than before" : ""}).
 3) UNIVERSAL VISUAL HINT & DIGIT RULES (CRITICAL — FOLLOW FOR EVERY LINE):
    - STRICT LANGUAGE & FACT LOCK: Write ONLY in Hindi (Devanagari) + common English words — NEVER output Chinese/Bengali/foreign characters! NEVER invent fake names or fake facts.\n   - CURRENT YEAR IS ${curYear}. NEVER use outdated years like ${curYear - 2} as current! ALWAYS write ALL numbers & years in ENGLISH digits (e.g., 1999, ${curYear}, 15 Lakh, 230°C — NEVER Hindi digits like १९९९! NEVER use markdown ** bold!).

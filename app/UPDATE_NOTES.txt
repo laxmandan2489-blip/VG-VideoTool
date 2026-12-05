@@ -1,3 +1,10 @@
+v8.3.1: HAR SCRIPT NITISH RAJPUT STYLE (Claude, 6 Dec)
+- cloudflare_worker.js: /trends + Auto-Pilot ki SHORT script ka prompt pehle "viral director" (tez hook, twist)
+  tha -> ab NITISH RAJPUT: shaant investigator awaaz, pakki tareekh/jagah/ank se shuru, wajah -> nateeja ki
+  kadi, sirf sacche facts, "और सुनो / रुको ट्विस्ट / होश उड़ जाएंगे" jaise shabd mana. Long prompt bhi isi niyam par.
+- app/writer.py: TOPIC se banne wali Short ("dost se baat" wala tareeka) -> Nitish Rajput style + hint me
+  "/ doosra raasta".
+
 v8.3: V-EDITOR + DRAFT (kuch phenka nahi) + PRO EDITING + BINA-AI SAMAJH (Claude, 5 Dec raat)
 - V-PLAN HATAYA -> V-EDITOR (cloudflare_worker.js /veditor, app/veditor_runner.py, app/veditor_pack.py):
   har video ke baad uska project (har line: text, time, kaunsi photo/clip, effect, caption font/rang, look) –
