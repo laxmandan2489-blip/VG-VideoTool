@@ -1,4 +1,4 @@
-name: 📦 Apply Telegram Update / Rollback (+ Auto Cloudflare Deploy)
+name: 📦 Apply Telegram Update / Rollback (+ Auto Cloudflare Deploy + v8.3 kachra saaf)
 
 on:
   workflow_dispatch:
@@ -107,9 +107,23 @@ jobs:
                       sys.exit(1)
 
           FORBID = {".env", "api keys.txt", "api_keys.txt", "style.txt"}
+          # v8.3: ZIP me _HATAO.txt ho to usme likhi purani / bekaar files repo se hatao (kachra saaf)
+          removed = []
+          hp = src / "_HATAO.txt"
+          if hp.exists():
+              for ln in hp.read_text(encoding="utf-8", errors="ignore").splitlines():
+                  rel = ln.split("#")[0].strip().replace("\\", "/")
+                  if not rel or rel.startswith("/") or ".." in rel.split("/") or rel.startswith(".github") \
+                          or rel.split("/")[0].lower() in FORBID or rel.lower() in FORBID or (rel.startswith("seekha/") and not rel.startswith("seekha/vplans")):
+                      continue
+                  t = pathlib.Path(rel)
+                  if t.is_dir():
+                      shutil.rmtree(t, ignore_errors=True); removed.append(rel)
+                  elif t.exists():
+                      t.unlink(); removed.append(rel)
           cf_changed = False
           for item in src.iterdir():
-              if item.name.lower() in FORBID or item.name == ".github":
+              if item.name.lower() in FORBID or item.name == ".github" or item.name == "_HATAO.txt":
                   continue
               if item.name == "cloudflare_worker.js":
                   cf_changed = True
@@ -131,7 +145,7 @@ jobs:
           if st:
               subprocess.run(["git", "commit", "-m", f"Telegram cloud update v{ver}"], check=True)
               subprocess.run(["git", "push"], check=True)
-              tg(f"✅ Cloud VideoTool update ho gaya! (v{ver}){cf_msg}\nAb naya video bana sakte ho.")
+              tg(f"✅ Cloud VideoTool update ho gaya! (v{ver}){cf_msg}" + (f"\n🧹 {len(removed)} purani/bekaar cheezein hatayi" if removed else "") + "\nAb naya video bana sakte ho.")
           elif cf_msg:
               tg(f"✅ Worker update ho gaya! (v{ver}){cf_msg}")
           else:
