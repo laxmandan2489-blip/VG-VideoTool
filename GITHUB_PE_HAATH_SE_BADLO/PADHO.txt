@@ -8,3 +8,24 @@ Gemini ki free limit khatam hone par bhi sahi hoti rahegi. (Bot ZIP se .github f
 4. Saara text hatao -> paste -> "Commit changes" -> "Commit changes"
 
 Bas. Koi nayi key nahi chahiye – GitHub apna token khud deta hai.
+
+=== v8.3 EK BAAR KA KAAM (2 minute, phone se) — kachra saaf karne ke liye ===
+Bot ZIP se files jod/badal sakta hai par HATA nahi sakta tha. Naya apply_update.yml ZIP ke andar ki
+_HATAO.txt padh kar purani/bekaar files (V-Plan, dohri sounds, WAV music) hata deta hai.
+
+1. GitHub repo kholo -> GITHUB_PE_HAATH_SE_BADLO -> apply_update.yml
+2. Upar daayein "Copy raw file" (📋) dabao
+3. Repo -> .github -> workflows -> apply_update.yml -> pencil ✏️
+4. Saara text hatao -> paste -> "Commit changes" -> "Commit changes"
+5. Ab v8.3 wali ZIP Telegram par DOBARA bhejo (caption: update) -> "🧹 N purani cheezein hatayi" aayega.
+
+Ye na bhi karo to tool poora chalega – bas repo thoda bhaari rahega.
+
+=== v8.3 LOCAL BRAIN (optional, 5 minute) — model ki apni copy ===
+Local Brain (bina API) ke model Hugging Face se aate hain. Apni repo me copy rakhni ho (Hugging Face band ho
+tab bhi chale):
+1. Repo -> Add file -> Create new file -> naam: .github/workflows/local_models_mirror.yml
+2. GITHUB_PE_HAATH_SE_BADLO/local_models_mirror.yml ka text copy karke paste -> Commit
+3. Actions -> "🧠 Local Brain models..." -> Run workflow (5-10 min)
+4. Releases me "local-models" dikhega. Bas.
+Test: style.txt me  sirf_local = haan  -> ek video banao (saari API chhod kar banegi) -> phir wapas  = nahi

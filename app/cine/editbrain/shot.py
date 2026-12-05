@@ -4,6 +4,8 @@ Har move = camera + parat (layers) + shabd pe hone wali harkat. Move ke saare 'n
 kitna tirchha, kis rang ka gola, label kahan) seed + photo ke andar ka subject tay karte hain — fixed layout nahi.
 
 Moves: focus_push, spotlight, mark, cutout_pop, print, collage, compare, year, counter
+v8.3 (After Effects / CapCut jaise): text_behind (bada shabd insaan ke PEECHHE), freeze_frame (video ruki + safed
+outline + flash), speed_ramp (tez -> bolte shabd pe slow-mo), camera motion blur, jhatke pe chromatic glitch
 Accents (kisi bhi move par): naam ka label, saal, ginti, green-screen dhuaan/dhamaka, jhatka (shake)
 Entry: drop / slide / tear / flash / whip / none
 """
@@ -216,7 +218,13 @@ class Shot:
         W, H = self.W, self.H
         self.vsrc = None
         if kind == "video":
-            self.vsrc = VideoSrc(sp["path"], int(W * 1.18), int(H * 1.18), self.fps, self.dur, sp.get("ss"))
+            _mv0 = sp.get("move")
+            _sd = self.dur
+            if _mv0 == "speed_ramp":                       # pehle 2x tez (zyada footage chahiye), phir 0.5x
+                _sd = self.focus * 2 + max(0.0, self.dur - self.focus) * 0.5 + 0.4
+            elif _mv0 == "freeze_frame":
+                _sd = self.focus + 0.5
+            self.vsrc = VideoSrc(sp["path"], int(W * 1.18), int(H * 1.18), self.fps, _sd, sp.get("ss"))
             first = self.vsrc.next()
             if first is None:
                 raise RuntimeError("video frame nahi mila")
@@ -247,9 +255,7 @@ class Shot:
             for i in range(self.n):
                 t = i / self.fps
                 if self.vsrc is not None and i > 0:
-                    fr = self.vsrc.next()
-                    if fr is not None:
-                        self.src = fr
+                    self._advance(i, t)
                 frame = self.frame(t, i)
                 p.stdin.write(np.ascontiguousarray(frame).tobytes())
             p.stdin.close()
@@ -293,6 +299,26 @@ class Shot:
             self._prep_prints()
         if move == "cutout_pop":
             self._prep_cutout()
+        if move == "text_behind":
+            if self.vsrc is not None or not self._big_word():
+                self.move = "focus_push"
+            else:
+                self.move_len = r.uniform(0.9, 1.4)          # dheema push – shabd padhne ka samay
+                (ca, sa), (cb, sb) = self.cam_a, self.cam_b   # kam zoom: peechhe ki jagah dikhe (shabd wahin)
+                self.cam_b = (cb, min(sb, sa * 1.07))
+                self._prep_cutout()
+                if self.move == "text_behind" and self.cut is None:
+                    self.move = "focus_push"
+        if move in ("freeze_frame", "speed_ramp") and self.vsrc is None:
+            self.move = "focus_push"
+        if self.move == "freeze_frame":
+            self.move_start = self.focus
+            self.move_len = 0.45
+            self._fcut = None
+            self._frozen = False
+        if self.move == "speed_ramp":
+            self.move_start = self.focus
+            self.move_len = r.uniform(0.6, 0.9)
 
     # ---------------- prints (photo ko chhapa hua kagaz banao)
     def _print_card(self, img, max_w, max_h, border=0.035):
@@ -353,6 +379,63 @@ class Shot:
         return out
 
     # ---------------- cutout (insaan ko photo se alag)
+    def _cut_mask(self, img):
+        """rembg se insaan/subject ka mask (img ke size ka) ya None."""
+        from rembg import remove, new_session
+        from PIL import Image
+        sh, sw = img.shape[:2]
+        s = 900 / max(sh, sw)
+        small = cv2.resize(img, (int(sw * s), int(sh * s))) if s < 1 else img
+        pil = Image.fromarray(cv2.cvtColor(small, cv2.COLOR_BGR2RGB))
+        names = (["u2net_human_seg", "u2net"] if L.looks_like_person(self.sp.get("subject"), self.sp.get("who"))
+                 else ["u2net"])
+        for nm in names:
+            with _RB_LOCK:
+                if nm not in _REMBG:
+                    _REMBG[nm] = new_session(nm)
+                al = np.asarray(remove(pil, session=_REMBG[nm]))[:, :, 3]
+            frac = (al > 128).mean()
+            if 0.03 <= frac <= 0.85:
+                return cv2.resize(al, (sw, sh), interpolation=cv2.INTER_LINEAR)
+        return None
+
+    def _big_word(self):
+        w = str(self.sp.get("big_word") or self.sp.get("label") or self.sp.get("year") or "").strip()
+        return C.safe_text(w)[:16] if w else ""
+
+    # ---------------- v8.3: video ko aage badhao (freeze / speed ramp / normal)
+    def _advance(self, i, t):
+        mv = self.move
+        if mv == "freeze_frame" and t >= self.focus:
+            if not self._frozen:
+                self._frozen = True
+                try:                                     # ruki hui tasveer me subject dobara dhoondho + mask
+                    loc = L.locate(self.src, self.sp.get("subject", ""), self.sp.get("who", ""),
+                                   key=(self.sp["path"], "freeze", i))
+                    self.box = loc["box"]
+                    x0, y0, x1, y1 = self.box
+                    self.cam_b = (((x0 + x1) / 2, (y0 + y1) / 2), self.cam_b[1])
+                    self._fcut = self._cut_mask(self.src)
+                except Exception as e:
+                    self.log(f"   (freeze cutout skip: {str(e)[:60]})", show=False)
+                    self._fcut = None
+            return
+        if mv == "speed_ramp":
+            if t < self.focus:
+                a = self.vsrc.next(); b = self.vsrc.next()
+                if a is not None and b is not None:
+                    self.src = cv2.addWeighted(a, 0.5, b, 0.5, 0)      # 2x tez + asli motion blur
+                elif b is not None or a is not None:
+                    self.src = b if b is not None else a
+            elif i % 2 == 0:
+                fr = self.vsrc.next()
+                if fr is not None:
+                    self.src = fr
+            return
+        fr = self.vsrc.next()
+        if fr is not None:
+            self.src = fr
+
     def _prep_cutout(self):
         self.cut = None
         try:
@@ -381,6 +464,7 @@ class Shot:
         except Exception as e:
             self.log(f"   (cutout skip -> spotlight: {str(e)[:60]})", show=False)
             self.move = "spotlight"
+            self.cut = None
 
     # ---------------- per-frame
     def camera(self, t):
@@ -406,7 +490,12 @@ class Shot:
             M = self.camera(t)
             fr = warp(self.src, M, W, H)
             sbox = proj_box(self.box, M)
-            if mv == "cutout_pop" and self.cut is not None:
+            fr = self._motion_blur(fr, M)
+            if mv == "text_behind" and getattr(self, "cut", None) is not None:
+                fr = self._text_behind_frame(t, M, fr, sbox)
+            elif mv == "freeze_frame":
+                fr = self._freeze_frame(t, M, fr)
+            elif mv == "cutout_pop" and self.cut is not None:
                 fr = self._cutout_frame(t, M, fr)
             elif mv == "spotlight":
                 p = C.ease_out(C.prog(t, self.focus, 0.45))
@@ -427,6 +516,99 @@ class Shot:
         g = self._grain_i16[i % len(self._grain_i16)]
         f = fr.astype(np.int16) + g[:, :, None]
         return np.clip(f, 0, 255).astype(np.uint8)
+
+    # ---------------- v8.3 pro moves
+    def _motion_blur(self, fr, M):
+        """Camera tez chale to pichhle frame se halka mel = asli camera jaisa motion blur (After Effects jaisa)."""
+        prev = getattr(self, "_mb_prev", None)
+        self._mb_prev = (M.copy(), fr)
+        if prev is None or str(self.sp.get("motion_blur", "1")) == "0":
+            return fr
+        pm, pf = prev
+        d = abs(float(M[0, 2] - pm[0, 2])) + abs(float(M[1, 2] - pm[1, 2])) + abs(float(M[0, 0] - pm[0, 0])) * self.W
+        if d < self.W * 0.004:
+            return fr
+        k = min(0.45, d / (self.W * 0.04))
+        return cv2.addWeighted(fr, 1 - k, pf, k, 0)
+
+    def _text_behind_frame(self, t, M, fr, sbox):
+        W, H = self.W, self.H
+        p = C.ease_back(C.prog(t, self.focus, 0.5))
+        if p <= 0:
+            return fr
+        if not hasattr(self, "_tb_lay"):
+            word = self._big_word().upper()
+            size = int(W * (0.24 if self.portrait else 0.15))
+            lay = C.text_layer(word, self.look.get("big_font", "Anton-Regular.ttf"), size, fill="#ffffff",
+                               stroke=0)
+            if lay is not None and lay.shape[1] > W * 0.94:
+                lay = C.scale_rgba(lay, W * 0.94 / lay.shape[1])
+            self._tb_lay = lay
+            self._tb_col = np.array(self.acc_bgr, np.float32)
+        lay = self._tb_lay
+        if lay is None:
+            return fr
+        a = warp(self.cut, M, W, H).astype(np.float32) / 255.0
+        if not hasattr(self, "_tb_y"):
+            # shabd wahan jahan peechhe ki jagah sabse zyada khaali ho (insaan ke sir ke aas-paas) – warna aage
+            lh, lw = lay.shape[0], lay.shape[1]
+            xa, xb = int(max(0, W / 2 - lw / 2)), int(min(W, W / 2 + lw / 2))
+            best = None
+            for y in np.linspace(H * 0.06, max(H * 0.06, self.safe_bottom - lh), 14):
+                cov = float(a[int(y):int(y) + lh, xa:xb].mean()) if lh > 0 else 1.0
+                # thoda insaan ke peechhe (0.15-0.5 dhaka) sabse sundar; bilkul dhaka (>0.6) nahi
+                score = abs(cov - 0.3) + (1.0 if cov > 0.6 else 0.0) + (y / H) * 0.15
+                if best is None or score < best[0]:
+                    best = (score, y, cov)
+            self._tb_y = best[1] if best else H * 0.1
+            self._tb_front = (best is None) or best[2] > 0.6
+        ty = self._tb_y
+        sc = max(0.05, min(1.0, 0.85 + 0.15 * p))
+        v = C.scale_rgba(lay, sc)
+        base = fr.copy()
+        C.over(base, v, W / 2 - v.shape[1] / 2, ty + (1 - min(1.0, p)) * H * 0.04, min(1.0, max(0.0, p)))
+        if self._tb_front:
+            return base
+        a3 = a[:, :, None]
+        return np.clip(base.astype(np.float32) * (1 - a3) + fr.astype(np.float32) * a3, 0, 255).astype(np.uint8)
+
+    def _freeze_frame(self, t, M, fr):
+        if t < self.focus:
+            return fr
+        W, H = self.W, self.H
+        p = C.ease_out(C.prog(t, self.focus, 0.35))
+        fl = 1 - C.prog(t, self.focus, 0.16)              # shutter flash
+        cut = getattr(self, "_fcut", None)
+        out = fr.astype(np.float32)
+        if cut is not None:
+            a = warp(cut, M, W, H).astype(np.float32) / 255.0
+            g = saturate(fr, 0.1).astype(np.float32) * 0.55
+            a3 = a[:, :, None]
+            out = out * (a3 + (1 - a3) * (1 - p)) + g * (1 - a3) * p
+            if not hasattr(self, "_fk"):
+                self._fk = np.ones((max(3, W // 180) * 2 + 1,) * 2, np.uint8)
+            m8 = (a > 0.5).astype(np.uint8)
+            ring = (cv2.dilate(m8, self._fk) - m8).astype(np.float32)[:, :, None] * p
+            out = out * (1 - ring) + 255.0 * ring
+        if fl > 0:
+            out = out * (1 - 0.7 * fl) + 255.0 * 0.7 * fl
+        return np.clip(out, 0, 255).astype(np.uint8)
+
+    def _chroma(self, fr, t):
+        """Jhatke wale shabd pe RGB split + glitch line (CapCut 'impact' jaisa)."""
+        p = C.prog(t, self.focus, 0.28)
+        if not (0 < p < 1):
+            return fr
+        k = int((1 - p) * self.W * 0.012) + 1
+        b, g, r = cv2.split(fr)
+        b = np.roll(b, -k, axis=1); r = np.roll(r, k, axis=1)
+        out = cv2.merge([b, g, r])
+        if p < 0.5:
+            rr = random.Random(int(self.sp.get("seed", 1)) + int(t * 100))
+            for _ in range(3):
+                y = rr.randrange(0, self.H - 8); h = rr.randrange(4, max(5, self.H // 40))
+                out[y:y + h] = np.roll(out[y:y + h], rr.randrange(-k * 4, k * 4 + 1), axis=1)
+        return out
 
     def _cutout_frame(self, t, M, fr):
         W, H = self.W, self.H
@@ -720,6 +902,8 @@ class Shot:
     def _entry(self, fr, t):
         if self.sp.get("shake"):
             fr = self._shake(fr, t)
+            if str(self.sp.get("glitch", "1")) != "0":
+                fr = self._chroma(fr, t)
         if self.sp.get("no_entry"):
             return fr
         e = self.entry

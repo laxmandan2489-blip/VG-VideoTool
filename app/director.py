@@ -726,6 +726,15 @@ def judge(rows, keys, batch=10, threads=2):
     res, who = {}, set()
     if not rows:
         return res
+    try:                                                 # v8.3: sirf_local test -> sirf CLIP (bina API)
+        import local_brain as _lb
+        if _lb.sirf_local():
+            r = _clip_judge(rows)
+            if r:
+                STATE["judge"] = "clip"
+            return r or {}
+    except Exception:
+        pass
     chunks = [rows[a:a + batch] for a in range(0, len(rows), batch)]
     if _gh_token():
         with ThreadPoolExecutor(max_workers=threads) as ex:

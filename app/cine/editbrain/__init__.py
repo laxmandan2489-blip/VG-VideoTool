@@ -64,7 +64,31 @@ class Session:
             pass
         self.mem = LK.load_memory(self.tool_root)
         hindi_caps = str(self.style.get("caption_lipi", "hinglish")).lower() == "hindi"
-        self.look = LK.pick(category or topic, self.seed, self.mem, self._trend_weights(), hindi_caps)
+        _lock = self._json_style("_eb_look_lock")           # v8.3: V-Editor re-render -> wahi look (wahi seed)
+        if isinstance(_lock, dict) and _lock.get("world"):
+            self.look = LK.pick(category or topic, self.seed, {"looks": []}, {}, hindi_caps)   # kami wali keys bharo
+            self.look.update({k: v for k, v in _lock.items() if v not in (None, "")})
+            try:
+                self.seed = int(_lock.get("seed") or self.seed)
+                self.rng = random.Random(self.seed)
+            except Exception:
+                pass
+        else:
+            self.look = LK.pick(category or topic, self.seed, self.mem, self._trend_weights(), hindi_caps)
+            _pref = self._json_style("_eb_look_pref")     # v8.3: 'aage bhi yahi' wali pasand (world/grade/...)
+            if isinstance(_pref, dict):
+                for _k, _v in _pref.items():
+                    if _k in ("world", "palette", "grade", "tag_style", "mark", "entry", "big_font", "tag_font") and _v:
+                        self.look[_k] = _v
+        self.moves_lock = {}
+        self.line_moves = {}
+        _mv = self._json_style("_eb_moves")
+        if isinstance(_mv, dict):
+            for _k, _v in _mv.items():
+                try:
+                    self.moves_lock[int(_k)] = str(_v)
+                except Exception:
+                    pass
         self.lplan = []
         self.plan_src = "off"
         self.line_shots = {}
@@ -82,6 +106,23 @@ class Session:
         self.prepared = False
 
     # ------------------------------------------------------------ setup
+    def _json_style(self, key):
+        v = self.style.get(key)
+        if not v:
+            return None
+        if isinstance(v, (dict, list)):
+            return v
+        try:
+            return json.loads(v)
+        except Exception:
+            return None
+
+    def look_for_project(self):
+        """V-Editor project me rakhne ke liye (re-render me wahi look)."""
+        d = {k: v for k, v in (self.look or {}).items() if isinstance(v, (str, int, float))}
+        d["seed"] = self.seed
+        return d
+
     def _trend_weights(self):
         if not self.on or not _yes(self.style.get("edit_brain_trends", "haan")):
             return {}
@@ -95,7 +136,13 @@ class Session:
         """style me caption font/rang (har video alag) — render.write_ass padhta hai."""
         if not (self.on and _yes(self.style.get("edit_brain_captions", "haan"))):
             return {}
-        return {"_eb_capfont": self.look.get("cap_font"), "caption_rang": self.look.get("cap_color", "peela")}
+        out = {"_eb_capfont": self.look.get("cap_font"), "caption_rang": self.look.get("cap_color", "peela")}
+        if self.style.get("_cap_lock_font") and self.style.get("_eb_capfont"):       # v8.3: aapki pakki pasand
+            out["_eb_capfont"] = self.style["_eb_capfont"]
+        if self.style.get("_cap_lock_color") and self.style.get("caption_rang"):
+            out["caption_rang"] = self.style["caption_rang"]
+        self.look["cap_font"], self.look["cap_color"] = out["_eb_capfont"], out["caption_rang"]
+        return out
 
     def begin_round(self):
         """QC ka har round same faisle de (naya random nahi) — per-round state reset."""
@@ -178,8 +225,16 @@ class Session:
         recent = self.last_moves[-4:]
         img = kind == "image"
 
+        pro = _yes(self.style.get("edit_brain_pro", "haan"))       # v8.3: AE/CapCut wale naye moves
+
         def ok(mv):
-            if not img and mv in ("cutout_pop", "collage", "compare"):
+            if not img and mv in ("cutout_pop", "collage", "compare", "text_behind"):
+                return False
+            if img and mv in ("freeze_frame", "speed_ramp"):
+                return False
+            if mv in ("freeze_frame", "speed_ramp", "text_behind") and not pro:
+                return False
+            if mv == "text_behind" and not ((lp or {}).get("label") or (lp or {}).get("year")):
                 return False
             if mv == "cutout_pop" and not _yes(self.style.get("edit_brain_cutout", "haan")):
                 return False
@@ -195,7 +250,12 @@ class Session:
         if ty == "compare" and k >= 1 and img and self._prev_image(li, n):
             return "compare"
         if ty == "person_intro":
-            prefs = ["cutout_pop", "spotlight", "focus_push"] if person else ["focus_push", "mark"]
+            if not img:
+                prefs = ["freeze_frame", "focus_push", "spotlight"]
+            elif person:
+                prefs = r.sample(["cutout_pop", "text_behind"], 2) + ["spotlight", "focus_push"]
+            else:
+                prefs = ["focus_push", "mark"]
         elif ty == "time_jump":
             prefs = ["year", "print", "focus_push"] if k == 0 else ["print", "focus_push"]
         elif ty == "number":
@@ -203,9 +263,9 @@ class Session:
         elif ty == "proof":
             prefs = ["print", "mark", "spotlight"]
         elif ty == "impact":
-            prefs = ["spotlight", "focus_push", "cutout_pop"]
+            prefs = (["speed_ramp", "freeze_frame", "focus_push"] if not img else ["spotlight", "focus_push", "cutout_pop"])
         elif ty == "place":
-            prefs = ["mark", "focus_push", "print"]
+            prefs = (["text_behind", "mark", "focus_push", "print"] if r.random() < 0.4 else ["mark", "focus_push", "print"])
         elif ty == "cause_effect":
             prefs = ["mark", "spotlight", "print"]
         elif ty == "compare":
@@ -214,6 +274,8 @@ class Session:
             prefs = ["print", "mark", "focus_push"]
         else:
             prefs = r.sample(["focus_push", "print", "spotlight", "mark", "focus_push", "cutout_pop" if person else "print"], 6)
+            if not img and r.random() < 0.3:
+                prefs = ["speed_ramp"] + prefs
         for mv in prefs:
             if ok(mv):
                 return mv
@@ -260,6 +322,12 @@ class Session:
                 str(self.sents[li].get("script") or self.sents[li].get("text") or "")):
             return it
         locked = self.line_lock.get(li)
+        _user_mv = self.moves_lock.get(li)                # v8.3: V-Editor me aapne effect chuna
+        if _user_mv == "plain":
+            self.plain_run += 1; self.eb_run = 0
+            return it
+        if _user_mv and not locked:
+            locked = _user_mv
         if not locked and (self.eb_run >= 4 or (self.plain_run == 0 and self.rng.random() > self.ratio)):
             self.plain_run += 1; self.eb_run = 0
             return it
@@ -274,7 +342,13 @@ class Session:
         who = str(self._who().get(li) or "")
         from . import locate as L
         person = L.looks_like_person(subject, who)
-        mv = locked if (locked and kind == "image") else self._choose(lp, k, m, kind, person, n, new_line, li)
+        if locked and (kind == "image" or locked in ("focus_push", "spotlight", "mark", "year", "counter", "freeze_frame",
+                                                    "speed_ramp", "text_behind")):
+            mv = locked
+            if kind != "image" and mv in ("cutout_pop", "collage", "compare", "print"):
+                mv = "focus_push"
+        else:
+            mv = self._choose(lp, k, m, kind, person, n, new_line, li)
         if mv == "collage":
             self.line_lock[li] = "collage"
         cands = [b.get("phrase", "")] + list(lp.get("focus") or [])
@@ -294,6 +368,11 @@ class Session:
             "focus_t": ft, "seed": self.seed + n * 7919, "line_seed": self.seed + li * 104729,
             "type": lp.get("type"),
         }
+        if mv == "text_behind":                       # v8.3: bada shabd insaan ke peechhe (label dobara nahi)
+            spec["big_word"] = str(lp.get("label") or lp.get("year") or "").strip()[:16]
+            self.label_done.add(li)
+        if mv == "freeze_frame" and effects is not None:
+            effects.append((t0 + ft, "sfx", ("click", 0.36)))
         # label: line me ek baar
         lab = str(lp.get("label") or "").strip()
         if lab and li not in self.label_done and mv not in ("year", "counter", "compare"):
@@ -343,6 +422,10 @@ class Session:
         # SFX — bheed nahi: aas-paas pehle se awaaz ho to nahi
         self._sfx(effects, t0, ft, spec, new_line)
         it = dict(it, eb=spec)
+        try:
+            self.line_moves.setdefault(int(li), mv)       # v8.3: V-Editor me dikhane ke liye
+        except Exception:
+            pass
         self.moves_used.append(mv)
         self.last_moves.append(mv)
         self.eb_run += 1; self.plain_run = 0

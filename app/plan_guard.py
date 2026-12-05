@@ -5,7 +5,7 @@
       door wala alag hissa -> (kuch na mile) pichhla shot thoda lamba.
 2) SHORTS MAX 2 SECOND: koi bhi photo/clip 2.0s se zyada screen pe nahi (style: short_max_shot = 2.0).
       Lamba shot tukdon me – har naye tukde pe NAYA, usi line se juda visual (wahi clip ka agla second nahi).
-3) Map / explainer / news card / kinetic card / aapki footage / chehra / Visual Planner (vplan) ke shot nahi chhedta.
+3) Map / explainer / news card / kinetic card / aapki footage / chehra / V-Editor (user_pick) ke shot nahi chhedta.
 
 Band: style.txt  plan_guard = nahi
 """
@@ -17,13 +17,13 @@ from pathlib import Path
 from common import log
 
 EXEMPT_SRC = ("kinetic", "map", "news", "tweet", "explainer", "ai explainer", "blender", "chehra", "aapki", "remotion",
-              "name card", "film trailer", "doc", "safe fallback", "vplan")
+              "name card", "film trailer", "doc", "safe fallback", "aapka chuna")
 
 
 def _exempt(it):
     if not isinstance(it, dict):
         return True
-    if it.get("whole") or it.get("face") or it.get("vplan") or it.get("namecard"):
+    if it.get("whole") or it.get("face") or it.get("user_pick") or it.get("namecard"):
         return True
     src = str(it.get("src", "")).lower()
     if src.startswith(EXEMPT_SRC):

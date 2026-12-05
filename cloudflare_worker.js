@@ -9,10 +9,10 @@
 
 const KEYBOARD = {
   keyboard: [
-    [{ text: "🔥 /trends" }, { text: "🎬 /viralclips" }, { text: "📈 /planner" }],
+    [{ text: "🔥 /trends" }, { text: "👑 /sprint" }, { text: "📈 /planner" }],
     [{ text: "📂 /republish" }, { text: "📜 /log" }, { text: "📊 /status" }],
     [{ text: "🎬 /vmode" }, { text: "🎨 /vfilter" }, { text: "🛑 /rok" }],
-    [{ text: "🗂 /vplan" }, { text: "🤖 /autopilot" }, { text: "📅 /schedule" }],
+    [{ text: "✏️ /veditor" }, { text: "🤖 /autopilot" }, { text: "📅 /schedule" }],
     [{ text: "🏁 /sprint" }, { text: "🖥️ /comfy" }, { text: "🩺 /jaanch" }],
     [{ text: "📖 /guide" }, { text: "▶️ Aaj shuru karo (5 Prompt)" }],
     [{ text: "▶️ Aaj shuru karo (5 Prompt)" }, { text: "🎬 Long Prompt" }],
@@ -23,8 +23,8 @@ const KEYBOARD = {
 
 const BOT_COMMANDS = [
   { command: "trends", description: "🔥 SHORT & LONG viral topics (YouTube + X/IG/FB News + Influencer)" },
-  { command: "viralclips", description: "🎬 Auto Hindi Countdown Viral Clips (Animals/Chor/Science/News)" },
-  { command: "vplan", description: "🗂 Visual Planner: har line ka visual khud chuno (1-15 scripts)" },
+  { command: "veditor", description: "✏️ V-Editor: bani video ki photo/clip/effect/caption badlo" },
+  { command: "test", description: "🧪 Test: /test 6 = 6 alag category ki video (publish nahi, sirf report)" },
   { command: "series", description: "📺 5-6 Min Long Series Parts (Chori/Police/Karma/Shocking/Janwar)" },
   { command: "sprint", description: "🏁 15-Video Category Sprint + Auto Views/Subs Status" },
   { command: "planner", description: "📈 Auto-Pilot Winner Category & Views Tracker" },
@@ -159,21 +159,21 @@ const GUIDE_TEXT = `📖 VIRAL GYAAN CLOUD BOT (24×7)
 • 📂 /republish: Aakhri 10 videos (Cover+Story sahit) 1-tap dobara upload.
 • 📤 Video bhejo (<20MB) ya /publish <catbox_link> | <Title> (20-200MB).
 • 🎬 /vmode: AI Cinematic Mode (100% script-matched realistic visuals) vs Purana Stock Search.
-• 📘 /fb off | /fb on: Facebook auto-post band/chalu.\n• 🎨 /textcard off | on: Hindi text cards band (visual-first) / chalu.\n• 🎨 /vfilter: Visual Quality Filter ON/OFF.\n• 🗂 /vplan: Visual Planner – har line ke visual (1/2/3 tap), mood, AI Explainer aur Thumbnail khud chuno, phir Render All.
+• 📘 /fb off | /fb on: Facebook auto-post band/chalu.\n• 🎨 /textcard off | on: Hindi text cards band (visual-first) / chalu.\n• 🎨 /vfilter: Visual Quality Filter ON/OFF.\n• ✏️ /veditor: V-Editor – bani video ke frame (photo/clip), effect, caption rang/font badlo → wahi awaaz me dobara render. Har video ke saath Edit link bhi aata hai.\n• 🧪 /test 6: 6 alag category ki test video (publish nahi, sirf score + kamzor lines ki report).
 • 📦 Update: Koi bhi nayi .zip file caption "update" ke saath bhejo -> cloud 30 sec me update!
 • ⏪ /purana: Pichhle version par wapas jaane ke liye.`;
 
 export default {
   async fetch(request, env, ctx) {
-    // v6.6: Visual Planner page + API (HMAC-signed, sirf owner)
+    // v8.3: V-Editor page + API (HMAC-signed, sirf owner) + cloud_run project register
     try {
-      const _vpPath = new URL(request.url).pathname;
-      if (_vpPath === "/vplan" || _vpPath.startsWith("/vplan/api/")) {
-        const _vpRes = await handleVplanHttp(request, env);
-        if (_vpRes) return _vpRes;
+      const _vePath = new URL(request.url).pathname;
+      if (_vePath === "/veditor" || _vePath === "/veditor-register" || _vePath.startsWith("/veditor/api/")) {
+        const _veRes = await handleVeditorHttp(request, env);
+        if (_veRes) return _veRes;
       }
     } catch (e) {
-      return new Response("vplan error: " + String(e).slice(0, 120), { status: 500 });
+      return new Response("veditor error: " + String(e).slice(0, 120), { status: 500 });
     }
     // v4.31: FREE Cloudflare Workers AI FLUX.1-schnell proxy route for GitHub Actions (authenticated by TG_TOKEN)
     if (request.method === "POST" && new URL(request.url).pathname === "/ai-image") {
@@ -274,11 +274,6 @@ export default {
     // v6.32 CATEGORY SPRINT: yt_publish.py reports each uploaded YouTube video ID + category
     if (update && update._vg_yt_published && env.TG_TOKEN && update.auth === env.TG_TOKEN.slice(0, 16)) {
       await sprintRecordPublished(env, update);
-      return new Response("ok", { status: 200 });
-    }
-    // v6.7 VISUAL PLANNER: GitHub par tool ki poori khoj ke nateeje (har script alag file)
-    if (update && update._vg_vplan_cands && env.TG_TOKEN && update.auth === env.TG_TOKEN.slice(0, 16)) {
-      await vpStoreCands(env, update);
       return new Response("ok", { status: 200 });
     }
     // v4.02 LAST-RUN LOG: cloud_run.py saves downloadable log_url & vrep_file_id for instant /log command
@@ -412,7 +407,7 @@ export default {
     if (tl === "/start" || tl === "/menu") {
       await tgApi(env, "setMyCommands", { commands: BOT_COMMANDS });
       await tgReply(env.TG_TOKEN, chatId,
-        "☁️ VideoTool Cloud v6.6 (Visual Planner /vplan + Mood BGM + Zero-Repeat) LIVE hai!\n✅ Short/Long alag Trends, Influencer category, Full-Screen Shorts aur Realistic Newspaper sab active hain:", true);
+        "☁️ VideoTool Cloud v8.3 (V-Editor /veditor + Draft + Test Mode) LIVE hai!\n✅ Short/Long alag Trends, Influencer category, Full-Screen Shorts aur Realistic Newspaper sab active hain:", true);
       return new Response("ok", { status: 200 });
     }
     if (tl === "/comfy" || tl.startsWith("/comfy ") || text.includes("/comfy")) {
@@ -467,14 +462,30 @@ export default {
       return new Response("ok", { status: 200 });
     }
     // 2b.5) v5.4: 🎬 /viralclips (100% Automatic Hindi Countdown Viral Clips Menu + Auto-Hunt 3-4/Day)
-    if (tl === "/viralclips" || tl.startsWith("/viralclips ") || text.includes("/viralclips")) {
+    if (tl === "/viralclips" || tl.startsWith("/viralclips ") || tl === "/xclip" || tl.startsWith("/xclip ")) {
+      await tgReply(env.TG_TOKEN, chatId, "🚫 Viral clip videos band hain (v8.3). Auto-Pilot ab roz 8 FACT videos banata hai: 2 LONG + 6 SHORT. Category: /sprint", false);
+      return new Response("ok", { status: 200 });
+    }
+    if (false) {
       const p = handleViralClipsCommand(env, chatId);
       if (ctx && ctx.waitUntil) ctx.waitUntil(p); else await p;
       return new Response("ok", { status: 200 });
     }
-    // 2b.55) v6.6: 🗂 /vplan – Visual Planner (signed mobile page)
-    if (tl === "/vplan" || tl.startsWith("/vplan ") || tl === "vplan" || text.includes("/vplan")) {
-      await handleVplanCommand(env, chatId, new URL(request.url).origin);
+    // 2b.55) v8.3: ✏️ /veditor – pichhli videos ke Edit link (V-Plan hata diya)
+    if (tl === "/veditor" || tl.startsWith("/veditor ") || tl === "/vplan" || tl.startsWith("/vplan ")) {
+      await handleVeditorCommand(env, chatId);
+      return new Response("ok", { status: 200 });
+    }
+    // 2b.56) v8.3: 🧪 /test N – alag category ki test videos (publish nahi, sirf report)
+    if (tl === "/test" || tl.startsWith("/test ")) {
+      const n = Math.max(1, Math.min(12, parseInt((tl.split(/\s+/)[1] || "6"), 10) || 6));
+      const base = Math.floor(Math.random() * 24);
+      const items = [];
+      for (let k = 0; k < n; k++) items.push({ script: `VG_TEST_SCRIPT: ${(base + k * 2) % 24}`, mode: "SHORT", ts: Date.now() });
+      const res = await enqueueOrStart(env, items);
+      await tgReply(env.TG_TOKEN, chatId, (res.started + res.queued) > 0
+        ? `🧪 Test: ${res.started} shuru + ${res.queued} queue me (har video alag category). Har ek ke baad score + kamzor lines ki report aayegi. Publish kuch nahi hoga.`
+        : "❌ Test shuru nahi hua (GH_TOKEN / queue).", false);
       return new Response("ok", { status: 200 });
     }
     // 2b.6) v6.5: 📺 /series (Category-wise 5-6 Min Long Countdown Parts — Manual Default, Auto-Pilot OFF)
@@ -1744,6 +1755,7 @@ async function showTrendCategoryMenu(env, chatId, editMsgId = null, fmt = "SHORT
         { text: isLong ? "⚡ Switch to SHORT (9:16)" : "✅ SHORT (9:16)", callback_data: "tr:fmt:SHORT" },
         { text: isLong ? "✅ LONG (5-6m 16:9)" : "🎬 Switch to LONG (5-6m)", callback_data: "tr:fmt:LONG" },
       ],
+      [{ text: "👑 Legends (bade faisle)", callback_data: `tr:cat:legends:${modeTag}` }, { text: "🪖 Army & Defence", callback_data: `tr:cat:army:${modeTag}` }],
       [{ text: "🧠 Facts & Science", callback_data: `tr:cat:facts:${modeTag}` }, { text: "💼 Business & History", callback_data: `tr:cat:business:${modeTag}` }],
       [{ text: "🔥 Influencer News", callback_data: `tr:cat:influencer:${modeTag}` }, { text: "📱 Tech & AI Updates", callback_data: `tr:cat:tech:${modeTag}` }],
       [{ text: "🎬 Movies & Reviews", callback_data: `tr:cat:movies:${modeTag}` }, { text: "🌐 X/IG/FB Viral News", callback_data: `tr:cat:socialnews:${modeTag}` }],
@@ -4190,6 +4202,7 @@ async function handleViralClipCallback(env, cq) {
 }
 
 async function runAutoViralCountdownCron(env, cronExpr = "") {
+  return;                                       // v8.3: viral clip videos aapne band karwaye (sirf fact videos)
   try {
     const chatId = String(env.ALLOWED_CHAT_ID || "").trim();
     if (!chatId || !env.TG_TOKEN || !env.GH_TOKEN) return;
@@ -4341,9 +4354,17 @@ async function triggerSingleAutoPilotSlot(env, chatId, slotObj, isManual = false
   if (apTag) picked.extraRule = await apxRecipeRule(env, slotMode);      // v8.2: visual-first + 85+ misaal
   const scriptRes = await callGeminiTrendScript(env, picked, false);
   const rawScript = (typeof scriptRes === "string") ? scriptRes : ((scriptRes && scriptRes.text) || "");
-  if (!rawScript) { LAST_AP_FAIL_REASON = "no_script"; return false; }
-  const parsed = parseTrendGeminiOutput(rawScript);
-  let finalScript = (parsed && parsed.script) ? parsed.script : rawScript;
+  let finalScript = "";
+  if (!rawScript) {
+    // v8.3 LOCAL BRAIN: yahan (Cloudflare) Gemini nahi mila -> topic GitHub ko bhejo, wahan apna local model likhega
+    const tp = String(picked.title || picked.topic || "").replace(/[\r\n]+/g, " ").replace(/#\S+/g, "").trim().slice(0, 140);
+    if (!tp) { LAST_AP_FAIL_REASON = "no_script"; return false; }
+    const angle = targetCat === "legends" ? " (ek bade insaan ka ek bada faisla – beizzati/haar se comeback, sach aur tathya)" : "";
+    finalScript = isLongSlot ? `LONG\nLONG_DOC: ${tp}${angle}` : `TOPIC: ${tp}${angle}`;
+  } else {
+    const parsed = parseTrendGeminiOutput(rawScript);
+    finalScript = (parsed && parsed.script) ? parsed.script : rawScript;
+  }
   if (apTag) finalScript = `${finalScript.trim()}\nAP_JOB: ${apTag}`;
 
   ap.used_topic_ids = [picked.id || picked.videoId || picked.title, ...usedIds].slice(0, 150);
@@ -4428,11 +4449,11 @@ const AP2_PATH = "seekha/autopilot_v2.json";
 const AP2_DEFAULT_SLOTS = [
   { h: 8,  m: 30, kind: "fact",  mode: "LONG",  cat: "science" },
   { h: 10, m: 30, kind: "fact",  mode: "SHORT", cat: "science" },
-  { h: 12, m: 30, kind: "viral", mode: "SHORT", cat: "crime" },
+  { h: 12, m: 30, kind: "fact",  mode: "SHORT", cat: "science" },
   { h: 14, m: 30, kind: "fact",  mode: "SHORT", cat: "science" },
   { h: 16, m: 30, kind: "fact",  mode: "SHORT", cat: "science" },
   { h: 18, m: 30, kind: "fact",  mode: "LONG",  cat: "science" },
-  { h: 20, m: 15, kind: "viral", mode: "SHORT", cat: "crime" },
+  { h: 20, m: 15, kind: "fact",  mode: "SHORT", cat: "science" },
   { h: 21, m: 45, kind: "fact",  mode: "SHORT", cat: "science" },
 ];
 const AP2_EXPLORE_MIN = [0, -90, 90];        // naye ghante bhi aazmao (data aane tak)
@@ -4459,7 +4480,7 @@ function ap2TodaySlots(ap, today) {
   return base.map((s, idx) => {
     const mins = Math.max(8 * 60, Math.min(22 * 60 + 30, Number(s.h || 9) * 60 + Number(s.m || 0)));
     const h = Math.floor(mins / 60), m = mins % 60;
-    const kind = s.kind || "fact";
+    const kind = "fact";                        // v8.3: viral clip videos band – roz 8 FACT (2 LONG + 6 SHORT)
     const mode = String(s.mode || "SHORT").toUpperCase();
     return { idx, h, m, label: ap2Label(h, m), kind, mode, cat: kind === "viral" ? (s.cat || "crime") : (s.cat || "science") };
   });
@@ -4820,253 +4841,130 @@ async function handleSeriesCallback(env, cq) {
 }
 
 // =====================================================================================================
-// v6.6 VISUAL PLANNER (/vplan) – HMAC-signed mobile page: 1-15 scripts -> har line ke beats + mood -> 4-6 asli
-// visual (Pexels / Pixabay / Wikimedia / Openverse) + ✨ AI FLUX + ✨ AI Explainer preview -> 1/2/3 tap (kram lock)
-// -> Thumbnail Check -> Save (seekha/vplans/<id>.json) -> Render All (enqueueOrStart FIFO: "VPLAN_ID: id:k").
+// v8.3 V-EDITOR (/veditor) – V-Plan ki jagah. Bani hui video ko phone se InShot jaisa edit karo:
+// har line (frame) ki photo/clip badlo (phone se / khoj / AI), effect badlo, caption ka font/rang badlo,
+// "aage ki videos me bhi yahi" -> seekha/user_prefs.json. Render = wahi awaaz + wahi timing, sirf badlav.
+// Project: cloud_run.py -> /veditor-register -> seekha/projects/<pid>.json (files Telegram me, repo halka).
 // =====================================================================================================
-const VPLAN_TTL_SEC = 3 * 24 * 3600;
+const VE_TTL_SEC = 14 * 24 * 3600;
+const VE_MOVES = ["focus_push", "spotlight", "mark", "cutout_pop", "print", "collage", "compare", "year", "counter",
+  "text_behind", "freeze_frame", "speed_ramp", "plain"];
+const VE_COLORS = ["peela", "hara", "laal", "neela", "safed", "orange", "gulabi", "baingani", "aasmani"];
 
-async function vpHmac(env, msg) {
+async function veHmac(env, msg) {
   const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(String(env.TG_TOKEN || "")),
     { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
   const sig = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(msg));
   return Array.from(new Uint8Array(sig)).map(b => b.toString(16).padStart(2, "0")).join("").slice(0, 40);
 }
 
-async function vpMakeLink(env, origin, chatId) {
-  const exp = Math.floor(Date.now() / 1000) + VPLAN_TTL_SEC;
-  const s = await vpHmac(env, `vplan.${chatId}.${exp}`);
-  return `${origin}/vplan?c=${encodeURIComponent(chatId)}&e=${exp}&s=${s}`;
+async function veMakeLink(env, origin, chatId, pid) {
+  const exp = Math.floor(Date.now() / 1000) + VE_TTL_SEC;
+  const s = await veHmac(env, `veditor.${chatId}.${pid}.${exp}`);
+  return `${origin}/veditor?c=${encodeURIComponent(chatId)}&p=${encodeURIComponent(pid)}&e=${exp}&s=${s}`;
 }
 
-async function vpVerify(env, c, e, s) {
-  if (!env.TG_TOKEN || !c || !e || !s) return false;
+async function veVerify(env, c, p, e, s) {
+  if (!env.TG_TOKEN || !c || !p || !e || !s) return false;
+  if (!/^[A-Za-z0-9_\-]{6,40}$/.test(String(p))) return false;
   if (Number(e) < Math.floor(Date.now() / 1000)) return false;
   if (env.ALLOWED_CHAT_ID && String(c) !== String(env.ALLOWED_CHAT_ID).trim()) return false;
-  const want = await vpHmac(env, `vplan.${c}.${e}`);
+  const want = await veHmac(env, `veditor.${c}.${p}.${e}`);
   if (want.length !== String(s).length) return false;
   let d = 0;
   for (let i = 0; i < want.length; i++) d |= want.charCodeAt(i) ^ String(s).charCodeAt(i);
   return d === 0;
 }
 
-function vpJson(obj, status = 200) {
+function veJson(obj, status = 200) {
   return new Response(JSON.stringify(obj), {
     status, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" },
   });
 }
 
-async function handleVplanCommand(env, chatId, origin) {
-  const link = await vpMakeLink(env, origin, chatId);
-  await tgApi(env, "sendMessage", {
-    chat_id: chatId,
-    text: "🗂 VISUAL PLANNER (sirf aapke liye, 3 din valid)\n\n" +
-      "1) 1-15 scripts paste karo (=== se alag) → Short/Long chuno\n" +
-      "2) Har line ke beats + mood apne-aap → 4-6 visual har line pe\n" +
-      "3) Tap = visual (2-3 tap = us KRAM me 2-3 shot) • ✨ AI • ✨ Explainer\n" +
-      "4) Thumbnail Check → 💾 Save & Next → 🚀 Render All\n\n" +
-      "Pexels/Pixabay ke liye Cloudflare Worker me PEXELS_KEY / PIXABAY_KEY daalo (na ho to Wikimedia + Openverse + AI chalega).",
-    reply_markup: { inline_keyboard: [[{ text: "🗂 Visual Planner kholo", url: link }]] },
-  });
+function veStripCamera(t) {
+  return String(t || "").replace(/\b(close[- ]?up|wide shot|medium shot|aerial|drone|cinematic|4k|hd|b-roll|shot of|footage of)\b/gi, " ")
+    .replace(/\s+/g, " ").trim();
 }
 
-function vpStripCamera(t) {
-  return String(t || "")
-    .replace(/\b(?:shot|captured|filmed|taken)\s+(?:on|with)\s+[^,.;]{0,40}/gi, "")
-    .replace(/\b\d{2,3}\s*mm\b(?:\s+lens)?/gi, "")
-    .replace(/\b(camera|lens|dslr|tripod|photographer|photojournalism|cinematographer|film crew|bokeh|footage|cinematic|stock)\b/gi, "")
-    .replace(/\s{2,}/g, " ").replace(/^[\s,]+|[\s,]+$/g, "");
-}
-
-function vpLocalMood(t) {
-  const s = String(t || "");
-  if (/(मौत|मर गए|मर गया|मारे गए|हादसे|शहीद|दुख|दर्द|आंसू|आँसू|त्रासदी|हादसा|बर्बाद|तबाह|अनाथ|बेघर|भूख|मासूम|died|death|tragedy|grief)/i.test(s)) return "sad";
-  if (/(रहस्य|राज़|सीक्रेट|छुपा|अजीब|सोचो|कल्पना|क्यों|कैसे|कौन|सवाल|पहेली|असली सच|लेकिन|मगर|अचानक|गायब|\?|mystery|secret|why|how)/i.test(s)) return "curious";
-  if (/(सबसे बड़|रिकॉर्ड|पहली बार|जबरदस्त|धमाका|विस्फोट|लॉन्च|हमला|युद्ध|मिसाइल|करोड़|अरब|खुलासा|खतरनाक|record|biggest|launch|attack|war)/i.test(s)) return "engaging";
-  return "normal";
-}
-
-function vpParseScript(raw) {
-  const out = { title: "", mode: "", fmt: "", lines: [] };
-  for (let ln of String(raw || "").split(/\n/)) {
-    ln = ln.trim();
-    if (!ln) continue;
-    const up = ln.toUpperCase();
-    if (/^(LONG|LAMBI)\b/.test(up) && !out.lines.length) { out.fmt = "long"; continue; }
-    if (/^(SHORT|SHORTS)\b/.test(up) && !out.lines.length) { out.fmt = "short"; continue; }
-    if (up.startsWith("TITLE:")) { out.title = ln.slice(6).trim(); continue; }
-    if (/^(MODE|CATEGORY|STYLE):/.test(up)) { out.mode = ln.split(":").slice(1).join(":").trim(); continue; }
-    if (ln.startsWith("#") || /^(KEYWORDS|HOOK TEXT|FACT CHECK)/.test(up)) continue;
-    let hint = "";
-    if (ln.includes("||")) { const p = ln.split("||"); ln = p[0].trim(); hint = p.slice(1).join(" ").trim(); }
-    hint = hint.replace(/^AI\s*:\s*/i, "");
-    const text = ln.replace(/\[[^\]]{0,120}\]/g, " ").replace(/\*{2,}/g, "").replace(/\s{2,}/g, " ").trim();
-    if (!text || !/[\u0900-\u097F]/.test(text)) continue;
-    out.lines.push({ text, hint });
-  }
-  return out;
-}
-
-async function vpGemini(env, prompt, timeoutMs = 25000) {
-  const gKeys = getGeminiKeys(env);
-  const models = ["gemini-flash-latest", "gemini-flash-lite-latest"];
-  for (const key of gKeys) {
-    for (const m of models) {
-      try {
-        const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), timeoutMs);
-        const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${encodeURIComponent(key)}`, {
-          method: "POST", signal: ctl.signal, headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }],
-            generationConfig: { temperature: 0.25, responseMimeType: "application/json" } }),
-        });
-        clearTimeout(tm);
-        if (!r.ok) continue;
-        const j = await r.json();
-        const txt = (((j.candidates || [])[0] || {}).content || {}).parts?.map(p => p.text || "").join("") || "";
-        const obj = vpParseJson(txt);
-        if (obj) return obj;
-      } catch (e) {}
-    }
-  }
-  const gk = (getGroqKeys(env)[0] || "").trim();   // v7.11: comma wali keys
-  if (gk) {
-    try {
-      const r = await fetch("https://api.groq.com/openai/v1/chat/completions", {
-        method: "POST", headers: { "Authorization": `Bearer ${gk}`, "Content-Type": "application/json" },
-        body: JSON.stringify({ model: "llama-3.3-70b-versatile", temperature: 0.25, response_format: { type: "json_object" },
-          messages: [{ role: "user", content: prompt }] }),
-      });
-      if (r.ok) {
-        const j = await r.json();
-        const obj = vpParseJson(((j.choices || [])[0] || {}).message?.content || "");
-        if (obj) return obj;
-      }
-    } catch (e) {}
-  }
-  return null;
-}
-
-function vpParseJson(t) {
-  try { return JSON.parse(t); } catch (e) {}
-  const m = String(t || "").match(/\{[\s\S]*\}/);
-  if (m) { try { return JSON.parse(m[0]); } catch (e) {} }
-  return null;
-}
-
-const VP_BEAT_PROMPT = `You are the B-roll editor of a Hindi documentary channel. For EVERY numbered Hindi narration line,
-break it into visual beats IN SPOKEN ORDER and give each beat a concrete English STOCK SEARCH phrase (2-5 words)
-that literally shows those words. Every named country/city/person/object gets its own beat
-(e.g. "जापान का जहाज़" -> "japanese warship at sea", never a camera). Short line (<7 words) = 1-2 beats, longer = 2-4.
-Banned words in beats: camera, lens, shutter, footage, cinematic, stock, shot, scene, video, abstract, concept.
-Also give the line's mood: curious (mystery/question/twist), sad (tragic/serious/loss), engaging (hook/reveal/record/action), normal (calm fact).
-Also "explain": true only if an animated diagram explains the line better (process, rule, comparison, how-it-works).
-Return ONLY JSON: {"lines":[{"n":1,"beats":["..",".."],"mood":"curious","explain":false}]}
-LINES:
-`;
-
-async function vpBreakdown(env, body) {
-  const fmt = body.fmt === "long" ? "long" : "short";
-  const parsed = vpParseScript(body.script || "");
-  if (!parsed.lines.length) return { ok: false, error: "Is script me Hindi lines nahi mili" };
-  const L = parsed.lines.slice(0, 70);
-  const res = L.map((x) => ({ text: x.text, beats: x.hint ? [x.hint] : [], mood: vpLocalMood(x.text), explain: false, picks: [] }));
-  for (let a = 0; a < L.length; a += 18) {
-    const chunk = L.slice(a, a + 18);
-    const body_ = chunk.map((x, k) => `${a + k + 1}. ${x.text}${x.hint ? "   (editor hint: " + x.hint + ")" : ""}`).join("\n");
-    const obj = await vpGemini(env, VP_BEAT_PROMPT + body_);
-    for (const r of ((obj && obj.lines) || [])) {
-      const i = Number(r.n) - 1;
-      if (!(i >= a && i < a + chunk.length)) continue;
-      const beats = (r.beats || []).map(b => vpStripCamera(b)).filter(b => b && b.length >= 3).slice(0, 4);
-      if (beats.length) res[i].beats = Array.from(new Set((L[i].hint ? [L[i].hint] : []).concat(beats))).slice(0, 4);
-      if (["curious", "sad", "engaging", "normal"].includes(String(r.mood || "").toLowerCase())) res[i].mood = String(r.mood).toLowerCase();
-      res[i].explain = !!r.explain;
-    }
-  }
-  for (const r of res) {                                   // AI na chale to bhi kuch to khoje (Latin shabd / line)
-    if (!r.beats.length) {
-      const lat = (r.text.match(/[A-Za-z0-9]{3,}/g) || []).join(" ");
-      r.beats = [lat || r.text.split(/\s+/).slice(0, 5).join(" ")];
-    }
-  }
-  if (res.length && res[0].mood === "normal") res[0].mood = "engaging";
-  return { ok: true, fmt: parsed.fmt || fmt, title: parsed.title, mode: parsed.mode, lines: res };
-}
-
-async function vpFetchJson(url, headers = {}, ms = 9000) {
+async function veFetchJson(url, headers = {}, ms = 9000) {
   try {
     const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), ms);
-    const r = await fetch(url, { headers: Object.assign({ "User-Agent": "VG-VideoTool/6.6 (vplan; personal)" }, headers), signal: ctl.signal });
+    const r = await fetch(url, { headers: Object.assign({ "User-Agent": "VG-VideoTool/8.3 (veditor; personal)" }, headers), signal: ctl.signal });
     clearTimeout(tm);
     if (!r.ok) return null;
     return await r.json();
   } catch (e) { return null; }
 }
 
-async function vpSearch(env, body) {
-  const q = vpStripCamera(String(body.q || "")).slice(0, 80);
+// Khoj: Pixabay (video+photo) + Wikimedia (asli log/jagah) + Openverse — Pexels band hai
+async function veSearch(env, body) {
+  const q = veStripCamera(String(body.q || "")).slice(0, 80);
   if (!q) return { ok: true, items: [] };
-  const vertical = body.fmt !== "long";
   const page = Math.max(1, Math.min(8, Number(body.page || 1)));
   const jobs = [];
-  const pk = String(env.PEXELS_KEY || "").trim();
   const xk = String(env.PIXABAY_KEY || "").trim();
-  if (pk) {
-    jobs.push(vpFetchJson(`https://api.pexels.com/videos/search?query=${encodeURIComponent(q)}&per_page=4&page=${page}&orientation=${vertical ? "portrait" : "landscape"}`, { Authorization: pk }).then(j => ((j && j.videos) || []).map(v => {
-      const files = (v.video_files || []).filter(f => (f.file_type || "").includes("mp4") && f.width && f.height);
-      files.sort((a, b) => Math.abs(Math.max(a.width, a.height) - 1920) - Math.abs(Math.max(b.width, b.height) - 1920));
-      const f = files[0];
-      return f ? { type: "video", url: f.link, thumb: v.image, src: "pexels", dur: v.duration, credit: `Pexels / ${(v.user || {}).name || ""}` } : null;
-    })));
-    jobs.push(vpFetchJson(`https://api.pexels.com/v1/search?query=${encodeURIComponent(q)}&per_page=2&page=${page}&orientation=${vertical ? "portrait" : "landscape"}`, { Authorization: pk }).then(j => ((j && j.photos) || []).map(p => ({
-      type: "image", url: (p.src || {}).large2x || (p.src || {}).original, thumb: (p.src || {}).medium, src: "pexels", credit: `Pexels / ${p.photographer || ""}` }))));
-  }
   if (xk) {
-    jobs.push(vpFetchJson(`https://pixabay.com/api/videos/?key=${encodeURIComponent(xk)}&q=${encodeURIComponent(q)}&per_page=3&page=${page}&safesearch=true`).then(j => ((j && j.hits) || []).map(h => {
+    jobs.push(veFetchJson(`https://pixabay.com/api/videos/?key=${encodeURIComponent(xk)}&q=${encodeURIComponent(q)}&per_page=4&page=${page}&safesearch=true`).then(j => ((j && j.hits) || []).map(h => {
       const v = (h.videos || {}); const m = v.medium || v.small || v.large || {};
-      return m.url ? { type: "video", url: m.url, thumb: m.thumbnail || (v.tiny || {}).thumbnail || "", src: "pixabay", dur: h.duration, credit: `Pixabay / ${h.user || ""}` } : null;
+      return m.url ? { type: "video", url: m.url, thumb: m.thumbnail || (v.tiny || {}).thumbnail || "", src: "pixabay", credit: `Pixabay / ${h.user || ""}` } : null;
     })));
-    jobs.push(vpFetchJson(`https://pixabay.com/api/?key=${encodeURIComponent(xk)}&q=${encodeURIComponent(q)}&per_page=3&page=${page}&image_type=photo&safesearch=true`).then(j => ((j && j.hits) || []).map(h => ({
+    jobs.push(veFetchJson(`https://pixabay.com/api/?key=${encodeURIComponent(xk)}&q=${encodeURIComponent(q)}&per_page=4&page=${page}&image_type=photo&safesearch=true`).then(j => ((j && j.hits) || []).map(h => ({
       type: "image", url: h.largeImageURL, thumb: h.webformatURL, src: "pixabay", credit: `Pixabay / ${h.user || ""}` }))));
   }
-  jobs.push(vpFetchJson(`https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=4&gsroffset=${(page - 1) * 4}&gsrsearch=${encodeURIComponent(q + " filetype:bitmap")}&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=480`).then(j => Object.values(((j && j.query) || {}).pages || {}).map(p => {
+  jobs.push(veFetchJson(`https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=4&gsroffset=${(page - 1) * 4}&gsrsearch=${encodeURIComponent(q + " filetype:bitmap")}&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=480`).then(j => Object.values(((j && j.query) || {}).pages || {}).map(p => {
     const ii = (p.imageinfo || [])[0] || {};
     const art = String(((ii.extmetadata || {}).Artist || {}).value || "").replace(/<[^>]+>/g, "").slice(0, 60);
-    return ii.url ? { type: "image", url: ii.thumburl && ii.width > 1600 ? ii.url : ii.url, thumb: ii.thumburl || ii.url, src: "wikimedia", credit: `Wikimedia Commons / ${art}` } : null;
+    return ii.url ? { type: "image", url: ii.url, thumb: ii.thumburl || ii.url, src: "wikimedia", credit: `Wikimedia Commons / ${art}` } : null;
   })));
-  if (!pk && !xk) {
-    jobs.push(vpFetchJson(`https://api.openverse.org/v1/images/?q=${encodeURIComponent(q)}&page_size=4&page=${page}&mature=false`).then(j => ((j && j.results) || []).map(r => ({
+  if (page === 1) {                                   // Wikipedia ki mukhya photo (asli insaan / jagah)
+    jobs.push(veFetchJson(`https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrsearch=${encodeURIComponent(q)}&gsrlimit=3&prop=pageimages&piprop=original|thumbnail&pithumbsize=480`).then(j => Object.values(((j && j.query) || {}).pages || {}).map(p => {
+      const o = (p.original || {}).source; const t = (p.thumbnail || {}).source;
+      return o ? { type: "image", url: o, thumb: t || o, src: "wikipedia", credit: `Wikipedia: ${String(p.title || "").slice(0, 60)}` } : null;
+    })));
+  }
+  if (!xk) {
+    jobs.push(veFetchJson(`https://api.openverse.org/v1/images/?q=${encodeURIComponent(q)}&page_size=4&page=${page}&mature=false`).then(j => ((j && j.results) || []).map(r => ({
       type: "image", url: r.url, thumb: r.thumbnail || r.url, src: "openverse", credit: `${r.creator || "Openverse"} (${r.license || "cc"})` }))));
   }
-  let all = (await Promise.all(jobs)).flat().filter(x => x && x.url && x.thumb);
-  const words = q.split(/\s+/).filter(Boolean);
-  if (all.length < 3 && words.length > 2 && !body._relaxed) {        // v6.7: lambi query pe kuch nahi -> chhoti se dobara
-    const r2 = await vpSearch(env, Object.assign({}, body, { q: words.slice(0, 2).join(" "), _relaxed: true }));
-    all = all.concat(r2.items || []);
-  }
+  const all = (await Promise.all(jobs)).flat().filter(x => x && x.url && x.thumb);
   const vids = all.filter(x => x.type === "video"), ims = all.filter(x => x.type === "image");
   const items = [];
-  while ((vids.length || ims.length) && items.length < 8) {
+  while ((vids.length || ims.length) && items.length < 12) {
     if (vids.length) items.push(vids.shift());
-    if (ims.length && items.length < 8) items.push(ims.shift());
+    if (ims.length && items.length < 12) items.push(ims.shift());
   }
   return { ok: true, q, items };
 }
 
-function vpB64ToBytes(b64) {
+function veB64ToBytes(b64) {
   const bin = atob(b64); const u = new Uint8Array(bin.length);
   for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
   return u;
 }
 
-async function vpAi(env, body, chatId) {
-  const prompt = vpStripCamera(String(body.prompt || "")).slice(0, 600);
+async function veTgStore(env, chatId, blob, name) {
+  // Telegram me rakh ke message turant delete -> file_id (repo bhaari nahi)
+  const fd = new FormData();
+  fd.append("chat_id", String(chatId));
+  fd.append("disable_notification", "true");
+  fd.append("disable_content_type_detection", "true");
+  fd.append("document", blob, name);
+  const r = await fetch(`https://api.telegram.org/bot${env.TG_TOKEN}/sendDocument`, { method: "POST", body: fd });
+  const j = await r.json();
+  const res = j.result || {};
+  const fid = ((res.document || res.video || {}).file_id) || "";
+  if (res.message_id) { try { await tgApi(env, "deleteMessage", { chat_id: chatId, message_id: res.message_id }); } catch (e) {} }
+  return fid;
+}
+
+async function veAi(env, body, chatId) {
+  const prompt = veStripCamera(String(body.prompt || "")).slice(0, 600);
   if (!prompt) return { ok: false, error: "prompt khaali" };
-  const vertical = body.fmt !== "long";
-  const full = `Photorealistic real-world scene: ${prompt}. ${vertical ? "Vertical composition, main subject large and centered." : "Wide composition."} Natural light, realistic colors, sharp focus, true-to-life detail.`;
+  const vertical = body.fmt !== "LONG";
+  const full = `Photorealistic real-world scene: ${prompt}. ${vertical ? "Vertical composition, main subject large and centered." : "Wide composition."} Natural light, realistic colors, sharp focus, true-to-life detail. No text, no watermark.`;
   const seed = Number(body.seed || 0) || Math.floor(Math.random() * 1e9);
   let b64 = "";
-  // v6.7: 1) Worker AI binding  2) Cloudflare REST (Worker secret CF_API_TOKEN)  3) render ke waqt GitHub pe banegi
   if (env.AI) {
     try { const o = await env.AI.run("@cf/black-forest-labs/flux-1-schnell", { prompt: full, steps: 6, seed }); b64 = (o && o.image) || ""; } catch (e) {}
   }
@@ -5080,422 +4978,342 @@ async function vpAi(env, body, chatId) {
       if (r.ok) { const j = await r.json(); b64 = ((j && j.result) || {}).image || ""; }
     } catch (e) {}
   }
-  if (!b64) return { ok: true, deferred: true, prompt };
+  if (!b64) return { ok: true, deferred: true, item: { type: "ai_prompt", prompt, src: "AI (render par banegi)" } };
   let fid = "";
-  try {                                               // Telegram me rakh ke turant delete -> file_id (repo bhaari nahi)
-    const fd = new FormData();
-    fd.append("chat_id", String(chatId));
-    fd.append("disable_notification", "true");
-    fd.append("document", new Blob([vpB64ToBytes(b64)], { type: "image/jpeg" }), "vplan_ai.jpg");
-    const r = await fetch(`https://api.telegram.org/bot${env.TG_TOKEN}/sendDocument`, { method: "POST", body: fd });
-    const j = await r.json();
-    fid = ((j.result || {}).document || {}).file_id || "";
-    const mid = (j.result || {}).message_id;
-    if (mid) await tgApi(env, "deleteMessage", { chat_id: chatId, message_id: mid });
-  } catch (e) {}
-  return { ok: true, img: "data:image/jpeg;base64," + b64, tg_file_id: fid, prompt };
+  try { fid = await veTgStore(env, chatId, new Blob([veB64ToBytes(b64)], { type: "image/jpeg" }), "veditor_ai.jpg"); } catch (e) {}
+  if (!fid) return { ok: true, deferred: true, item: { type: "ai_prompt", prompt, src: "AI (render par banegi)" } };
+  return { ok: true, item: { type: "image", tg_file_id: fid, src: "AI", credit: "AI image" }, img: "data:image/jpeg;base64," + b64 };
 }
 
-const VP_EXP_PROMPT = `Design a premium Hindi documentary explainer card for this narration line.
-Line (Hindi): {LINE}
-Visual beat: {BEAT}
-Return ONLY JSON {"headline":"2-5 Hindi words","steps":["2-5 Hindi words","2-5 Hindi words","(optional 3rd)"],"subject":"English: one concrete real photo subject for the background (no text, no camera)"}
-Steps = cause -> effect in order, ONLY facts/numbers present in the line.`;
-
-async function vpExplainer(env, body) {
-  const line = String(body.line || "").slice(0, 400);
-  const obj = await vpGemini(env, VP_EXP_PROMPT.replace("{LINE}", line).replace("{BEAT}", String(body.beat || "")), 20000);
-  if (obj && obj.headline && Array.isArray(obj.steps) && obj.steps.length >= 2) {
-    return { ok: true, headline: String(obj.headline).slice(0, 40), steps: obj.steps.map(s => String(s).slice(0, 40)).slice(0, 3),
-      subject: vpStripCamera(obj.subject || body.beat || "") };
-  }
-  const parts = line.replace(/[।?!]/g, "").split(/,|\s(?:और|लेकिन|मगर|क्योंकि|इसलिए|तो)\s/).map(s => s.trim().split(/\s+/).slice(0, 5).join(" ")).filter(s => s.split(" ").length >= 2).slice(0, 3);
-  return { ok: true, headline: line.split(/\s+/).slice(0, 4).join(" "), steps: parts.length >= 2 ? parts : [line.split(/\s+/).slice(0, 5).join(" ")], subject: vpStripCamera(body.beat || "") };
-}
-
-function vpCleanPick(p) {
+function veCleanItem(p) {
   if (!p || typeof p !== "object") return null;
   const t = String(p.type || "");
-  if (t === "explainer") {
-    return { type: "explainer", headline: String(p.headline || "").slice(0, 60), steps: (p.steps || []).map(s => String(s).slice(0, 60)).slice(0, 3),
-      subject: String(p.subject || "").slice(0, 200), bg: vpCleanPick(p.bg) };
-  }
-  if (t === "ai") return p.tg_file_id ? { type: "ai", tg_file_id: String(p.tg_file_id), prompt: String(p.prompt || "").slice(0, 300) } : null;
-  if (t === "ai_prompt") return p.prompt ? { type: "ai_prompt", prompt: String(p.prompt).slice(0, 400) } : null;
-  if (t === "map") return p.place ? { type: "map", place: String(p.place).slice(0, 60), style: p.style === "route" ? "route" : "zoom", to: String(p.to || "").slice(0, 60) } : null;
-  if ((t === "video" || t === "image") && /^https:\/\//.test(String(p.url || ""))) {
-    const o = { type: t, url: String(p.url), thumb: /^https:\/\//.test(String(p.thumb || "")) ? String(p.thumb) : "", src: String(p.src || "").slice(0, 24), credit: String(p.credit || "").slice(0, 160) };
-    if (p.yt && /^[A-Za-z0-9_-]{6,15}$/.test(String(p.yt))) o.yt = String(p.yt);
-    if (Number(p.ss) > 0) o.ss = Math.min(36000, Math.round(Number(p.ss) * 10) / 10);
-    return o;
-  }
-  return null;
+  if (t === "ai_prompt") return p.prompt ? { type: "ai_prompt", prompt: String(p.prompt).slice(0, 400), src: "AI" } : null;
+  if (t !== "video" && t !== "image") return null;
+  const o = { type: t, src: String(p.src || "").slice(0, 40), credit: String(p.credit || "").slice(0, 160) };
+  if (p.tg_file_id && /^[A-Za-z0-9_\-]{10,200}$/.test(String(p.tg_file_id))) o.tg_file_id = String(p.tg_file_id);
+  if (/^https:\/\//.test(String(p.url || ""))) o.url = String(p.url).slice(0, 600);
+  if (/^https:\/\//.test(String(p.thumb || ""))) o.thumb = String(p.thumb).slice(0, 600);
+  if (Number(p.ss) > 0) o.ss = Math.min(36000, Math.round(Number(p.ss) * 100) / 100);
+  if (Number.isInteger(p.tile) && p.tile >= 0) o.tile = p.tile;
+  if (p.yt && /^[A-Za-z0-9_-]{6,15}$/.test(String(p.yt))) o.yt = String(p.yt);
+  return (o.tg_file_id || o.url) ? o : null;
 }
 
-async function vpSave(env, body) {
-  const id = /^[A-Za-z0-9_\-]{6,40}$/.test(String(body.batch_id || "")) ? String(body.batch_id) :
-    ("vp" + new Date().toISOString().slice(0, 16).replace(/[-:T]/g, "") + Math.random().toString(36).slice(2, 6));
-  const scripts = (body.scripts || []).slice(0, 15).map(sc => ({
-    title: String(sc.title || "").slice(0, 120), mode: String(sc.mode || "").slice(0, 30),
-    fmt: sc.fmt === "long" ? "long" : "short",
-    lines: (sc.lines || []).slice(0, 80).map(l => ({
-      text: String(l.text || "").slice(0, 500), mood: ["curious", "sad", "engaging", "normal"].includes(l.mood) ? l.mood : "",
-      beats: (l.beats || []).map(b => String(b).slice(0, 80)).slice(0, 4),
-      picks: (l.picks || []).map(vpCleanPick).filter(Boolean).slice(0, 3),
-    })),
-    thumb: sc.thumb ? { bg: vpCleanPick(sc.thumb.bg), text: String(sc.thumb.text || "").slice(0, 60),
-      subject: String(sc.thumb.subject || "").slice(0, 80), arrow: sc.thumb.arrow !== false } : null,
+function veCleanProject(p) {
+  const lines = (p.lines || []).slice(0, 120).map(l => ({
+    text: String(l.text || "").slice(0, 600),
+    start: Number(l.start) || 0, end: Number(l.end) || 0,
+    items: (l.items || []).map(veCleanItem).filter(Boolean).slice(0, 3),
+    move: VE_MOVES.includes(String(l.move || "")) ? String(l.move) : "",
+    auto_move: String(l.auto_move || "").slice(0, 20),
+    changed: !!l.changed,
   }));
-  const path = `/contents/seekha/vplans/${id}.json`;
-  const cur = await readGhJson(env, path, null);
-  const ok = await writeGhJson(env, path, { batch_id: id, saved: Date.now(), scripts }, cur.sha, `vplan save ${id} (${scripts.length})`);
-  return ok ? { ok: true, batch_id: id, n: scripts.length } : { ok: false, error: "GitHub save fail (GH_TOKEN Contents: write?)" };
+  const cap = p.caption || {};
+  return {
+    v: 1, ts: Number(p.ts) || Date.now() / 1000 | 0, mode: String(p.mode || "SHORT").toUpperCase() === "LONG" ? "LONG" : "SHORT",
+    title: String(p.title || "").slice(0, 120), category: String(p.category || "").slice(0, 30),
+    voice_fid: /^[A-Za-z0-9_\-]{10,200}$/.test(String(p.voice_fid || "")) ? String(p.voice_fid) : "",
+    duration: Number(p.duration) || 0,
+    look: (p.look && typeof p.look === "object") ? Object.fromEntries(Object.entries(p.look).filter(([k, v]) => /^[a-z_]{2,20}$/.test(k) && ["string", "number"].includes(typeof v)).slice(0, 30)) : {},
+    caption: { font: String(cap.font || "").slice(0, 40), color: VE_COLORS.includes(String(cap.color || "")) ? String(cap.color) : "" },
+    sprite_fid: /^[A-Za-z0-9_\-]{10,200}$/.test(String(p.sprite_fid || "")) ? String(p.sprite_fid) : "",
+    sprite: p.sprite && typeof p.sprite === "object" ? { cols: Number(p.sprite.cols) || 10, tw: Number(p.sprite.tw) || 144, th: Number(p.sprite.th) || 256, n: Number(p.sprite.n) || 0 } : null,
+    score: (p.score === null || p.score === undefined) ? null : Number(p.score),
+    weak_lines: (p.weak_lines || []).map(Number).filter(n => n > 0).slice(0, 30),
+    lines,
+  };
 }
 
-async function vpLoad(env, body) {
-  const id = String(body.batch_id || "");
-  if (!/^[A-Za-z0-9_\-]{6,40}$/.test(id)) return { ok: false, error: "galat batch id" };
-  const cur = await readGhJson(env, `/contents/seekha/vplans/${id}.json`, null);
-  return cur.data ? { ok: true, data: cur.data } : { ok: false, error: "batch nahi mila" };
+async function veRegister(env, request) {
+  let u = {};
+  try { u = await request.json(); } catch (e) { return veJson({ ok: false, error: "bad json" }, 400); }
+  if (!(u && u._vg_veditor_register && env.TG_TOKEN && u.auth === env.TG_TOKEN.slice(0, 16))) return veJson({ ok: false }, 403);
+  const proj = veCleanProject(u.project || {});
+  if (!proj.lines.length || !proj.voice_fid) return veJson({ ok: false, error: "project khaali" }, 400);
+  const pid = "ve" + new Date().toISOString().slice(2, 16).replace(/[-:T]/g, "") + Math.random().toString(36).slice(2, 6);
+  proj.pid = pid;
+  const ok = await writeGhJson(env, `/contents/seekha/projects/${pid}.json`, proj, undefined, `veditor project ${pid}`);
+  if (!ok) return veJson({ ok: false, error: "GitHub save fail" }, 500);
+  const chatId = String(u.chat_id || env.ALLOWED_CHAT_ID || "");
+  const url = await veMakeLink(env, new URL(request.url).origin, chatId, pid);
+  try {                                               // repo halka: sirf aakhri 40 project, purane 2-2 karke hatao
+    const ls = await ghFetch(env, "/contents/seekha/projects");
+    if (ls.ok) {
+      const files = (await ls.json()).filter(x => /^ve.*\.json$/.test(x.name)).sort((a, b) => a.name < b.name ? -1 : 1);
+      for (const f of files.slice(0, Math.max(0, Math.min(2, files.length - 40)))) {
+        await ghFetch(env, `/contents/seekha/projects/${f.name}`, "DELETE", { message: `veditor purana project hataya ${f.name}`, sha: f.sha, branch: "main" });
+      }
+    }
+  } catch (e) {}
+  return veJson({ ok: true, pid, url });
 }
 
-async function vpRender(env, body, chatId) {
-  const saved = await vpSave(env, body);
-  if (!saved.ok) return saved;
-  const sc = (body.scripts || []).slice(0, 15);
-  const items = sc.map((s, k) => ({ script: `VPLAN_ID: ${saved.batch_id}:${k}`, mode: s.fmt === "long" ? "LONG" : "SHORT", ts: Date.now() }));
-  const res = await enqueueOrStart(env, items);
+async function veLoad(env, pid) {
+  const cur = await readGhJson(env, `/contents/seekha/projects/${pid}.json`, null);
+  return cur;
+}
+
+async function veSave(env, pid, body, chatId) {
+  const cur = await veLoad(env, pid);
+  if (!cur.data) return { ok: false, error: "project nahi mila" };
+  const inc = veCleanProject(Object.assign({}, cur.data, body.project || {}));
+  inc.pid = pid; inc.voice_fid = cur.data.voice_fid; inc.sprite_fid = cur.data.sprite_fid; inc.sprite = cur.data.sprite;
+  inc.edited_ts = Date.now();
+  const ok = await writeGhJson(env, `/contents/seekha/projects/${pid}.json`, inc, cur.sha, `veditor save ${pid}`);
+  if (!ok) return { ok: false, error: "GitHub save fail" };
+  let prefMsg = "";
+  if (body.prefs && (body.prefs.caption || body.prefs.look)) {        // "aage ki videos me bhi yahi"
+    const pp = await readGhJson(env, "/contents/seekha/user_prefs.json", {});
+    const pr = (pp.data && typeof pp.data === "object") ? pp.data : {};
+    if (body.prefs.caption) pr.caption = { font: inc.caption.font, color: inc.caption.color };
+    if (body.prefs.look) {
+      const lk = {};
+      for (const k of ["world", "grade", "palette"]) if (inc.look[k]) lk[k] = inc.look[k];
+      pr.look = lk;
+    }
+    if (body.prefs.clear) { delete pr.caption; delete pr.look; }
+    pr.ts = Date.now();
+    const ok2 = await writeGhJson(env, "/contents/seekha/user_prefs.json", pr, pp.sha, "veditor: pakki pasand");
+    prefMsg = ok2 ? "pasand pakki ✓" : "pasand save fail";
+  }
+  return { ok: true, pid, prefs: prefMsg, project: inc };
+}
+
+async function veRender(env, pid, body, chatId) {
+  const sv = await veSave(env, pid, body, chatId);
+  if (!sv.ok) return sv;
+  const p = sv.project;
+  if (!p.voice_fid) return { ok: false, error: "awaaz ka file_id nahi" };
+  const script = `VOICE_FILE_ID: ${p.voice_fid}\nVEDIT_ID: ${pid}`;
+  const res = await enqueueOrStart(env, [{ script, mode: p.mode === "LONG" ? "LONG" : "SHORT", ts: Date.now() }]);
   const tot = res.started + res.queued;
   await tgReply(env.TG_TOKEN, chatId, tot > 0
-    ? `🗂 Visual Planner batch ${saved.batch_id}: ${res.started} video shuru + ${res.queued} queue me.\nAapke chune visuals, mood aur thumbnail hi lagenge. /status se haal dekho.`
-    : "❌ Visual Planner render shuru nahi hua (GH_TOKEN / queue).", true);
-  return { ok: tot > 0, batch_id: saved.batch_id, started: res.started, queued: res.queued };
+    ? `✏️ V-Editor: "${String(p.title || pid).slice(0, 60)}" dobara ban rahi hai (${res.started ? "shuru" : "queue me"}).\nWahi awaaz + aapke badlav. /status se haal dekho.`
+    : "❌ V-Editor render shuru nahi hua (GH_TOKEN / queue).", false);
+  return { ok: tot > 0, started: res.started, queued: res.queued };
 }
 
-async function vpDeepSearch(env, body) {
-  const saved = await vpSave(env, body);
-  if (!saved.ok) return saved;
-  const ok = await dispatchGH(env, "make_video.yml", { script: `VPLAN_SEARCH: ${saved.batch_id}`, mode: "SHORT" });
-  return ok ? { ok: true, batch_id: saved.batch_id, queued: LAST_GH_QUEUED } : { ok: false, error: "GitHub khoj shuru nahi hui: " + (LAST_GH_DISPATCH_ERR || "") };
+async function veUpload(env, request, chatId) {
+  const fd = await request.formData();
+  const f = fd.get("file");
+  if (!f || typeof f === "string") return { ok: false, error: "file nahi mili" };
+  if (f.size > 19 * 1024 * 1024) return { ok: false, error: "19 MB se badi file nahi (Telegram limit). Video chhota karke bhejo." };
+  const isVid = /^video\//.test(f.type || "") || /\.(mp4|mov|webm|m4v)$/i.test(f.name || "");
+  const fid = await veTgStore(env, chatId, f, isVid ? "veditor_upload.mp4" : "veditor_upload.jpg");
+  if (!fid) return { ok: false, error: "Telegram me upload fail" };
+  return { ok: true, item: { type: isVid ? "video" : "image", tg_file_id: fid, src: "aapka phone", credit: "" } };
 }
 
-async function vpReadRaw(env, path) {
-  try {
-    const r = await fetch(`https://api.github.com/repos/${env.GH_REPO}/contents/${path}?ref=main&t=${Date.now()}`, {
-      headers: { Authorization: `Bearer ${env.GH_TOKEN}`, Accept: "application/vnd.github.raw", "User-Agent": "VideoTool-Cloud-Worker" } });
-    if (!r.ok) return null;
-    return JSON.parse(await r.text());
-  } catch (e) { return null; }
-}
-
-async function vpStoreCands(env, u) {
-  const id = String(u.batch_id || "");
-  if (!/^[A-Za-z0-9_\-]{6,40}$/.test(id)) return;
-  if (u.done) {
-    const path = `/contents/seekha/vplans/${id}_status.json`;
-    const cur = await readGhJson(env, path, null);
-    await writeGhJson(env, path, { done: true, n: u.n || 0, stats: u.stats || {}, t: Date.now() }, cur.sha, `vplan khoj done ${id}`);
+async function handleVeditorCommand(env, chatId) {
+  const cur = await ghFetch(env, "/contents/seekha/projects");
+  let names = [];
+  try { if (cur.ok) names = (await cur.json()).map(x => x.name).filter(n => /^ve.*\.json$/.test(n)).sort().reverse().slice(0, 6); } catch (e) {}
+  if (!names.length) {
+    await tgReply(env.TG_TOKEN, chatId, "✏️ V-Editor: abhi koi project nahi. Har nayi video ke saath 'Edit' link apne-aap aata hai.", false);
     return;
   }
-  const k = Math.max(0, Math.min(14, Number(u.k || 0)));
-  const lines = (u.lines || []).slice(0, 80).map(l => ({ cands: (l.cands || []).slice(0, 30).map(c => {
-    const t = String(c.type || "");
-    if (t === "map") return { type: "map", place: String(c.place || "").slice(0, 60), style: "zoom", src: "map", beat: String(c.beat || "").slice(0, 60) };
-    const o = vpCleanPick(c);
-    if (!o) return null;
-    if (c.dur) o.dur = Number(c.dur) || null;
-    if (c.beat) o.beat = String(c.beat).slice(0, 60);
-    if (c.title) o.title = String(c.title).slice(0, 90);
-    return o;
-  }).filter(Boolean) }));
-  const path = `/contents/seekha/vplans/${id}_c${k}.json`;
-  const cur = await readGhJson(env, path, null);
-  await writeGhJson(env, path, { k, lines, t: Date.now() }, cur.sha, `vplan khoj ${id} #${k + 1}`);
+  const rows = [];
+  for (const n of names) {
+    const pid = n.replace(/\.json$/, "");
+    rows.push([{ text: `✏️ ${pid.slice(2, 12)}`, url: await veMakeLink(env, WORKER_PUBLIC_ORIGIN, chatId, pid) }]);
+  }
+  await tgApi(env, "sendMessage", { chat_id: chatId, text: "✏️ V-EDITOR – pichhli videos (naya sabse upar). Kholo aur photo/clip/effect/caption badlo:", reply_markup: { inline_keyboard: rows } });
 }
 
-async function vpCands(env, body) {
-  const id = String(body.batch_id || "");
-  if (!/^[A-Za-z0-9_\-]{6,40}$/.test(id)) return { ok: false, error: "batch id nahi" };
-  const k = Math.max(0, Math.min(14, Number(body.k || 0)));
-  const [st, c] = await Promise.all([vpReadRaw(env, `seekha/vplans/${id}_status.json`), vpReadRaw(env, `seekha/vplans/${id}_c${k}.json`)]);
-  return { ok: true, done: !!(st && st.done), stats: (st && st.stats) || null, lines: (c && c.lines) || null };
-}
-
-async function handleVplanHttp(request, env) {
+async function handleVeditorHttp(request, env) {
   const u = new URL(request.url);
-  if (request.method === "GET" && u.pathname === "/vplan") {
-    const ok = await vpVerify(env, u.searchParams.get("c"), u.searchParams.get("e"), u.searchParams.get("s"));
-    if (!ok) return new Response("Link expire / galat. Telegram me /vplan dobara bhejo.", { status: 403 });
-    return new Response(VPLAN_HTML, { status: 200, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store",
+  if (request.method === "POST" && u.pathname === "/veditor-register") return veRegister(env, request);
+  if (request.method === "GET" && u.pathname === "/veditor") {
+    const ok = await veVerify(env, u.searchParams.get("c"), u.searchParams.get("p"), u.searchParams.get("e"), u.searchParams.get("s"));
+    if (!ok) return new Response("Link expire / galat. Telegram me /veditor bhejo.", { status: 403 });
+    return new Response(VEDITOR_HTML, { status: 200, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store",
       "X-Robots-Tag": "noindex", "Referrer-Policy": "no-referrer" } });
   }
-  if (request.method === "POST" && u.pathname.startsWith("/vplan/api/")) {
+  if (request.method === "POST" && u.pathname.startsWith("/veditor/api/")) {
+    const act = u.pathname.slice("/veditor/api/".length);
+    if (act === "upload") {
+      const a = { c: u.searchParams.get("c"), p: u.searchParams.get("p"), e: u.searchParams.get("e"), s: u.searchParams.get("s") };
+      if (!(await veVerify(env, a.c, a.p, a.e, a.s))) return veJson({ ok: false, error: "auth" }, 403);
+      try { return veJson(await veUpload(env, request, a.c)); } catch (e) { return veJson({ ok: false, error: String(e).slice(0, 160) }, 500); }
+    }
     let body = {};
-    try { body = await request.json(); } catch (e) { return vpJson({ ok: false, error: "bad json" }, 400); }
+    try { body = await request.json(); } catch (e) { return veJson({ ok: false, error: "bad json" }, 400); }
     const a = body.auth || {};
-    if (!(await vpVerify(env, a.c, a.e, a.s))) return vpJson({ ok: false, error: "auth" }, 403);
-    const act = u.pathname.slice("/vplan/api/".length);
+    if (!(await veVerify(env, a.c, a.p, a.e, a.s))) return veJson({ ok: false, error: "auth" }, 403);
     try {
-      if (act === "breakdown") return vpJson(await vpBreakdown(env, body));
-      if (act === "search") return vpJson(await vpSearch(env, body));
-      if (act === "ai") return vpJson(await vpAi(env, body, a.c));
-      if (act === "explainer") return vpJson(await vpExplainer(env, body));
-      if (act === "save") return vpJson(await vpSave(env, body));
-      if (act === "load") return vpJson(await vpLoad(env, body));
-      if (act === "render") return vpJson(await vpRender(env, body, a.c));
-      if (act === "deepsearch") return vpJson(await vpDeepSearch(env, body));
-      if (act === "cands") return vpJson(await vpCands(env, body));
-    } catch (e) { return vpJson({ ok: false, error: String(e).slice(0, 160) }, 500); }
-    return vpJson({ ok: false, error: "unknown action" }, 404);
+      if (act === "load") { const cur = await veLoad(env, a.p); return veJson(cur.data ? { ok: true, project: cur.data } : { ok: false, error: "project nahi mila" }); }
+      if (act === "search") return veJson(await veSearch(env, body));
+      if (act === "ai") return veJson(await veAi(env, body, a.c));
+      if (act === "save") return veJson(await veSave(env, a.p, body, a.c));
+      if (act === "render") return veJson(await veRender(env, a.p, body, a.c));
+    } catch (e) { return veJson({ ok: false, error: String(e).slice(0, 160) }, 500); }
+    return veJson({ ok: false, error: "unknown action" }, 404);
   }
   return null;
 }
 
-const VPLAN_HTML = `<!DOCTYPE html><html lang="hi"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>VG Visual Planner</title><meta name="robots" content="noindex">
+const VEDITOR_HTML = `<!DOCTYPE html><html lang="hi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
+<title>VG V-Editor</title><meta name="robots" content="noindex"><meta name="theme-color" content="#0f1115">
 <style>
-:root{--bg:#0b0f19;--card:#141a29;--card2:#1b2336;--line:#2a3550;--tx:#eef2ff;--mut:#9aa6c2;--acc:#facc15;--ok:#22c55e;--bad:#ef4444;--cur:#38bdf8;--sad:#a78bfa;--eng:#fb923c;--nor:#94a3b8}
-*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif;font-size:15px}
-body{padding:env(safe-area-inset-top,0) 0 calc(86px + env(safe-area-inset-bottom,0))}
-header{position:sticky;top:0;z-index:20;background:rgba(11,15,25,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:10px 12px}
-h1{font-size:17px;margin:0 0 4px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-button{font:inherit;border:1px solid var(--line);background:var(--card2);color:var(--tx);border-radius:10px;padding:9px 12px;min-height:40px}
-button.pri{background:var(--acc);color:#111;border-color:var(--acc);font-weight:700}button.on{outline:2px solid var(--acc)}
-button:disabled{opacity:.5}textarea,input{font:inherit;width:100%;background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:10px}
-textarea{min-height:190px}.wrap{padding:12px;max-width:900px;margin:0 auto}
-.tabs{display:flex;gap:6px;overflow-x:auto;padding:6px 0 2px}.tabs button{flex:0 0 auto;padding:6px 11px;min-height:34px}
-.tabs .done{border-color:var(--ok)}
-.deep{display:flex;gap:8px;align-items:center;margin-top:6px}.deep button{flex:0 0 auto;padding:7px 11px;min-height:36px;font-size:13px;background:#1e3a5f;border-color:#38bdf8}
-.deep span{font-size:12px;color:var(--mut)}
-.lc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px;margin:12px 0}
-.lt{font-size:16px;line-height:1.45;margin:2px 0 8px}.ln{color:var(--mut);font-size:12px}
-.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px 0 4px}
-.slot{position:relative;border:2px dashed var(--line);border-radius:10px;aspect-ratio:9/12;overflow:hidden;background:#0a0e18;display:flex;align-items:center;justify-content:center;color:var(--mut);font-size:12px;text-align:center}
-.long .slot{aspect-ratio:16/10}.slot.f{border-style:solid;border-color:var(--acc)}
-.slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.slot .n{position:absolute;left:4px;top:4px;background:var(--acc);color:#111;font-weight:800;border-radius:50%;width:22px;height:22px;display:flex;align-items:center;justify-content:center;font-size:12px}
-.slot .sl{position:absolute;left:0;right:0;bottom:0;background:rgba(0,0,0,.72);font-size:10px;padding:2px 3px;color:#fff}
-.slot .ctl{position:absolute;right:3px;top:3px;display:flex;gap:3px}.slot .ctl b{background:rgba(0,0,0,.75);border-radius:6px;padding:1px 6px;font-size:13px;color:#fff}
-.hint{font-size:11px;color:var(--mut);margin-bottom:6px}
-.moods button{padding:4px 9px;min-height:30px;font-size:13px;border-radius:20px}
-.moods .curious.on{background:var(--cur);color:#04121b}.moods .sad.on{background:var(--sad);color:#120a24}.moods .engaging.on{background:var(--eng);color:#1f0c00}.moods .normal.on{background:var(--nor);color:#0b1220}
-.beats,.filt{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.beats button,.filt button{padding:4px 10px;min-height:30px;font-size:13px;border-radius:20px}
-.filt button{font-size:12px;padding:3px 9px;min-height:28px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}@media(min-width:640px){.grid{grid-template-columns:repeat(4,1fr)}}
-.tile{position:relative;border-radius:10px;overflow:hidden;background:#000;border:2px solid transparent;aspect-ratio:9/16}
-.long .tile{aspect-ratio:16/9}.tile img{width:100%;height:100%;object-fit:cover;display:block}
-.tile .tag{position:absolute;left:4px;bottom:4px;font-size:10px;background:rgba(0,0,0,.75);padding:1px 5px;border-radius:6px}
-.tile .tag.yt{background:#c4302b}.tile .tag.x{background:#111;border:1px solid #555}.tile .tag.pinterest{background:#bd081c}.tile .tag.map{background:#0e7490}
-.tile .ord{position:absolute;right:4px;top:4px;width:26px;height:26px;border-radius:50%;background:var(--acc);color:#111;font-weight:800;display:none;align-items:center;justify-content:center}
-.tile.sel{border-color:var(--acc)}.tile.sel .ord{display:flex}
-.tile .eye{position:absolute;left:4px;top:4px;background:rgba(0,0,0,.78);border-radius:8px;padding:3px 7px;font-size:12px}
-.tile .dur{position:absolute;right:4px;bottom:4px;font-size:10px;background:rgba(0,0,0,.75);padding:1px 5px;border-radius:6px}
-.mapt{width:100%;height:100%;background:radial-gradient(circle at 50% 40%,#0e7490,#06121f 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:13px;padding:6px}
-.mapt i{font-style:normal;font-size:28px}.mapt small{font-weight:500;font-size:10px;color:#a5f3fc}
-.aip{width:100%;height:100%;background:linear-gradient(160deg,#3b0764,#0b0f19);display:flex;align-items:center;justify-content:center;text-align:center;font-size:11px;padding:8px}
-.exp{position:relative;width:100%;height:100%;background:#0a0f1c center/cover no-repeat}
-.exp .h{position:absolute;left:6%;right:6%;top:9%;font-size:10px;font-weight:800;text-align:center;background:rgba(8,12,24,.78);border:1px solid var(--acc);border-radius:8px;padding:3px}
-.exp .st{position:absolute;left:8%;right:8%;top:28%;display:flex;flex-direction:column;gap:4px}
-.long .exp .st{flex-direction:row}.exp .st div{font-size:9px;font-weight:700;background:rgba(10,14,26,.85);border:1px solid rgba(250,204,21,.7);border-radius:6px;padding:3px}
-.tools{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.tools button{padding:6px 10px;min-height:34px;font-size:13px}
-.qrow{display:flex;gap:6px;margin-top:6px}.qrow input{padding:7px}.qrow button{flex:0 0 auto}
-.foot{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(11,15,25,.97);border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom,0));display:flex;gap:8px}
-.foot button{flex:1}.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#111827;border:1px solid var(--line);padding:9px 14px;border-radius:12px;z-index:60;display:none;max-width:92vw}
-.thumb{background:var(--card);border:1px solid var(--acc);border-radius:14px;padding:11px;margin:16px 0}
-.tp{position:relative;width:min(100%,260px);aspect-ratio:9/16;border-radius:12px;overflow:hidden;background:#111 center/cover no-repeat;margin:8px auto}
-.long .tp{width:100%;aspect-ratio:16/9}.tp .tt{position:absolute;left:6%;right:6%;top:24%;background:#ffee00;color:#111;font-weight:900;text-align:center;font-size:22px;border:3px solid #000;border-radius:8px;padding:6px;line-height:1.15}
-.long .tp .tt{top:auto;bottom:10%;right:40%}.tp .ar{position:absolute;right:10%;bottom:22%;font-size:13px;background:rgba(239,68,68,.9);padding:3px 7px;border-radius:8px;display:none}
-.small{font-size:12px;color:var(--mut)}.hide{display:none!important}label.sw{display:flex;gap:8px;align-items:center}
-.modal{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.86);display:none;align-items:center;justify-content:center;padding:14px}
-.modal .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;width:min(520px,100%);max-height:92vh;overflow:auto}
-.modal video,.modal iframe,.modal img{width:100%;max-height:56vh;border:0;border-radius:10px;background:#000;display:block}
-.modal .row{margin-top:10px}
+:root{--bg:#0f1115;--p:#181b22;--p2:#222632;--t:#eef0f4;--m:#9aa3b2;--a:#ffcc00;--r:#ff5a5f;--g:#3ddc84;--b:#4aa8ff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--t);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif}
+header{position:sticky;top:0;z-index:5;background:rgba(15,17,21,.96);backdrop-filter:blur(6px);padding:10px 14px 8px;border-bottom:1px solid #222}
+h1{font-size:16px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sub{color:var(--m);font-size:12px;margin-top:2px;display:flex;gap:8px;flex-wrap:wrap}
+.badge{display:inline-block;padding:1px 8px;border-radius:99px;background:var(--p2);font-size:12px}
+.badge.bad{background:#3a1d20;color:#ff9a9d}.badge.ok{background:#173322;color:#8ff0b5}
+#preview{margin:10px 14px 0;border-radius:14px;overflow:hidden;background:#000;position:relative;display:flex;align-items:center;justify-content:center}
+#preview img,#preview video{width:100%;height:100%;object-fit:cover;display:block}
+#pvcap{position:absolute;left:8px;right:8px;bottom:14%;text-align:center;font-weight:800;font-size:18px;text-shadow:0 2px 4px #000,0 0 2px #000;pointer-events:none}
+.strip{display:flex;gap:6px;overflow-x:auto;padding:12px 14px 6px;scroll-snap-type:x proximity}
+.fr{flex:0 0 auto;scroll-snap-align:start;border-radius:10px;overflow:hidden;background:var(--p);border:2px solid transparent;position:relative;cursor:pointer}
+.fr.weak{border-color:var(--r)}.fr.sel{border-color:var(--a)}.fr.chg::after{content:"✎";position:absolute;top:2px;right:4px;font-size:12px;color:var(--a)}
+.fr .th{width:100%;height:100%;background-size:cover;background-position:center}
+.fr .n{position:absolute;left:4px;bottom:3px;font-size:11px;background:rgba(0,0,0,.6);padding:0 5px;border-radius:6px}
+.ruler{color:var(--m);font-size:11px;padding:0 14px}
+.sec{background:var(--p);margin:10px 14px;border-radius:14px;padding:12px}
+.sec h2{font-size:13px;margin:0 0 8px;color:var(--m);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+textarea,input[type=text],select{width:100%;background:var(--p2);color:var(--t);border:1px solid #2c3140;border-radius:10px;padding:10px;font:inherit}
+textarea{min-height:64px;resize:vertical}
+.shots{display:flex;gap:8px;flex-wrap:wrap}
+.shot{width:86px;border-radius:10px;overflow:hidden;background:var(--p2);position:relative}
+.shot .th{width:86px;height:120px;background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--m);text-align:center}
+.shot .src{font-size:10px;color:var(--m);padding:2px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shot .x{position:absolute;top:3px;right:3px;width:24px;height:24px;border-radius:50%;background:rgba(0,0,0,.7);border:0;color:#fff;font-size:14px}
+.shot.add .th{border:2px dashed #3a4050;font-size:26px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{padding:7px 11px;border-radius:99px;background:var(--p2);border:1px solid #2c3140;color:var(--t);font-size:13px}
+.chip.on{background:var(--a);color:#111;border-color:var(--a);font-weight:700}
+.sw{width:30px;height:30px;border-radius:50%;border:3px solid transparent;display:inline-block}
+.sw.on{border-color:#fff}
+.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}
+label.ck{display:flex;gap:8px;align-items:center;font-size:14px;margin-top:8px}
+label.ck input{width:20px;height:20px}
+.bar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(15,17,21,.97);border-top:1px solid #222;z-index:6}
+button{font:inherit}
+.btn{flex:1;padding:13px;border-radius:12px;border:0;font-weight:700;font-size:15px}
+.btn.s{background:var(--p2);color:var(--t)}.btn.r{background:var(--a);color:#111}
+.sheet{position:fixed;left:0;right:0;bottom:0;max-height:86vh;overflow:auto;background:#151820;border-radius:18px 18px 0 0;z-index:9;transform:translateY(105%);transition:transform .22s;padding:6px 14px calc(16px + env(safe-area-inset-bottom))}
+.sheet.open{transform:none}.grab{width:44px;height:5px;border-radius:9px;background:#3a4050;margin:6px auto 10px}
+.dim{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:8;display:none}.dim.open{display:block}
+.tabs{display:flex;gap:6px;margin-bottom:10px}.tabs .chip{flex:1;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.cand{border-radius:10px;overflow:hidden;background:var(--p2);aspect-ratio:9/14;background-size:cover;background-position:center;position:relative;border:0}
+.cand i{position:absolute;left:4px;bottom:4px;font-style:normal;font-size:10px;background:rgba(0,0,0,.65);padding:0 5px;border-radius:5px}
+.toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);background:#000;color:#fff;padding:9px 14px;border-radius:10px;z-index:20;display:none;max-width:90vw;text-align:center}
+.hint{color:var(--m);font-size:12px;margin-top:6px}
+.pad{height:90px}
 </style></head><body>
-<header><h1>🗂 Visual Planner</h1><div class="small" id="hdr">Script paste karo → Breakdown</div><div class="tabs" id="tabs"></div>
-<div class="deep hide" id="deepbar"><button id="bDeep">🔎 Tool ki poori khoj</button><span id="deepst">YouTube · X · Pinterest · Pixabay · Wikimedia · NASA · Archive · Map</span></div></header>
-<div class="wrap" id="app"></div>
-<div class="foot"><button id="bSave">💾 Save &amp; Next</button><button class="pri" id="bRender">🚀 Render All</button></div>
+<header><h1 id="ttl">V-Editor</h1><div class="sub" id="sub"></div></header>
+<div id="preview"><div id="pvmedia" style="width:100%;height:100%"></div><div id="pvcap"></div></div>
+<div class="strip" id="strip"></div><div class="ruler" id="ruler"></div>
+<div class="sec" id="lineSec"></div>
+<div class="sec"><h2>🎨 Caption</h2>
+ <div class="row"><select id="capFont"></select></div>
+ <div class="chips" id="capCol" style="margin-top:10px"></div>
+ <label class="ck"><input type="checkbox" id="prefCap"> Aage ki <b>sab videos</b> me bhi yahi caption</label>
+</div>
+<div class="sec"><h2>🎞 Look (poori video)</h2>
+ <div class="row"><select id="lkWorld"></select><select id="lkGrade"></select></div>
+ <label class="ck"><input type="checkbox" id="prefLook"> Aage ki videos me bhi yahi look</label>
+ <div class="hint">Look = background duniya + rang (DaVinci jaisa grade). Timing / awaaz kabhi nahi badalti.</div>
+</div>
+<div class="pad"></div>
+<div class="bar"><button class="btn s" id="bSave">💾 Save</button><button class="btn r" id="bRender">🚀 Render</button></div>
+<div class="dim" id="dim"></div>
+<div class="sheet" id="sheet"><div class="grab"></div><div id="sheetBody"></div></div>
+<input type="file" id="file" accept="image/*,video/*" style="display:none">
 <div class="toast" id="toast"></div>
-<div class="modal" id="modal"><div class="box" id="mbox"></div></div>
 <script>
-var P=new URLSearchParams(location.search);var AUTH={c:P.get("c"),e:P.get("e"),s:P.get("s")};
-var KEY="vgvp_"+AUTH.c;var ST=load()||{batch_id:"",fmt:"short",raw:"",scripts:[],cur:0,deep:null};
-var MOODS=[["curious","🤔 Curious"],["sad","😢 Sad"],["engaging","⚡ Engaging"],["normal","📘 Normal"]];
-var FILTERS=[["all","Sab"],["video","🎥 Video"],["youtube","YouTube"],["x","X"],["pinterest","Pinterest"],["image","🖼 Photo"],["map","🗺 Map"]];
-var CAND={},FILT={},DEEP={},POLL=null;
-function load(){try{return JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){return null}}
-function persist(){try{var c=JSON.parse(JSON.stringify(ST));c.scripts.forEach(function(s){s.lines.forEach(function(l){l.picks.forEach(strip)});if(s.thumb&&s.thumb.bg)strip(s.thumb.bg)});localStorage.setItem(KEY,JSON.stringify(c))}catch(e){}}
-function strip(p){if(!p)return;if(p.thumb&&String(p.thumb).indexOf("data:")===0)p.thumb="";if(p.bg)strip(p.bg)}
-function toast(t,ms){var e=document.getElementById("toast");e.textContent=t;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(function(){e.style.display="none"},ms||2800)}
-function api(a,b){b=b||{};b.auth=AUTH;return fetch("/vplan/api/"+a,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)}).then(function(r){return r.json()}).catch(function(e){return{ok:false,error:String(e)}})}
-function esc(t){return String(t||"").replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-function el(h){var d=document.createElement("div");d.innerHTML=h;return d.firstElementChild}
-function cur(){return ST.scripts[ST.cur]}
-function kind(it){var s=String(it.src||"").toLowerCase();if(it.type==="map")return"map";if(s.indexOf("youtube")===0)return"youtube";if(s==="x")return"x";if(s==="pinterest")return"pinterest";return it.type}
-function same(a,b){if(!a||!b||a.type!==b.type)return false;if(a.type==="map")return a.place===b.place&&a.style===b.style;if(a.type==="explainer")return a.headline===b.headline&&String(a.steps)===String(b.steps);if(a.type==="ai_prompt")return a.prompt===b.prompt;
- return !!(a.yt&&a.yt===b.yt)||!!(a.url&&a.url===b.url)||!!(a.tg_file_id&&a.tg_file_id===b.tg_file_id)}
-function renderInput(){var a=document.getElementById("app");document.getElementById("tabs").innerHTML="";document.getElementById("deepbar").className="deep hide";a.className="wrap";
- a.innerHTML='<div class="row" style="margin-bottom:8px"><button id="fS">📱 Short 9:16</button><button id="fL">📺 Long 16:9</button><button id="addS">+ Add Script</button></div>'+
- '<textarea id="raw" placeholder="1 se 15 scripts paste karo. Har script ke beech ek line me ===\\n\\nTITLE: ...\\nपहली लाइन...\\nदूसरी लाइन..."></textarea>'+
- '<div class="row" style="margin-top:10px"><button class="pri" id="go" style="flex:1">⚡ Breakdown (beats + mood + visuals)</button></div>'+
- '<p class="small">Breakdown ke baad upar <b>🔎 Tool ki poori khoj</b> dabao – aapka VideoTool GitHub pe YouTube, X, Pinterest, Pixabay, Wikimedia, NASA, Archive se har line ke visual laayega (3-5 min).</p>'+
- (ST.scripts.length?'<button id="back" style="width:100%">↩️ Pichhla plan kholo ('+ST.scripts.length+' scripts)</button>':'');
- document.getElementById("raw").value=ST.raw||"";
- function fm(){document.getElementById("fS").className=ST.fmt==="short"?"on":"";document.getElementById("fL").className=ST.fmt==="long"?"on":""}fm();
- document.getElementById("fS").onclick=function(){ST.fmt="short";fm()};document.getElementById("fL").onclick=function(){ST.fmt="long";fm()};
- document.getElementById("addS").onclick=function(){var r=document.getElementById("raw");r.value=r.value.replace(/\\s+$/,"")+"\\n===\\n";r.focus()};
- if(document.getElementById("back"))document.getElementById("back").onclick=function(){renderPlan()};
- document.getElementById("go").onclick=breakdown}
-function breakdown(){var raw=document.getElementById("raw").value;ST.raw=raw;
- var parts=raw.split(/\\n\\s*={3,}\\s*\\n/).map(function(s){return s.trim()}).filter(function(s){return s.length>=10}).slice(0,15);
- if(!parts.length){toast("Script khaali hai");return}
- ST.scripts=[];ST.batch_id="";ST.cur=0;ST.deep=null;DEEP={};CAND={};var btn=document.getElementById("go");btn.disabled=true;var k=0;
- (function next(){if(k>=parts.length){btn.disabled=false;persist();renderPlan();toast("Ab upar 🔎 Tool ki poori khoj dabao – YouTube/X/Pinterest video bhi aayenge",5000);return}
-  btn.textContent="⏳ Script "+(k+1)+"/"+parts.length+" samajh raha hoon...";
-  api("breakdown",{script:parts[k],fmt:ST.fmt}).then(function(r){
-   if(r&&r.ok){ST.scripts.push({title:r.title||"",mode:r.mode||"",fmt:r.fmt||ST.fmt,lines:r.lines,thumb:{bg:null,text:(r.title||"").split("|").pop().trim(),subject:"",arrow:true},done:false})}
-   else toast("Script "+(k+1)+": "+((r&&r.error)||"fail"));k++;next()})})()}
-function renderTabs(){var t=document.getElementById("tabs");t.innerHTML="";
- var b0=el('<button>✏️ Scripts</button>');b0.onclick=renderInput;t.appendChild(b0);
- ST.scripts.forEach(function(s,i){var b=el('<button class="'+(i===ST.cur?"on ":"")+(s.done?"done":"")+'">S'+(i+1)+(s.done?" ✓":"")+'</button>');b.onclick=function(){ST.cur=i;renderPlan();window.scrollTo(0,0)};t.appendChild(b)});
- document.getElementById("deepbar").className="deep";deepStatus()}
-function deepStatus(m){var s=document.getElementById("deepst");if(m){s.textContent=m;return}
- if(!ST.deep)s.textContent="YouTube · X · Pinterest · Pixabay · Wikimedia · NASA · Archive · Map";
- else if(ST.deep.done)s.textContent="✅ Khoj poori – har line pe naye visuals";else s.textContent="⏳ Khoj chal rahi hai (GitHub pe, 3-5 min)... page khula rakho ya baad me kholo"}
-function renderPlan(){if(!ST.scripts.length){renderInput();return}renderTabs();var s=cur();var a=document.getElementById("app");
- a.className="wrap "+(s.fmt==="long"?"long":"");a.innerHTML="";
- document.getElementById("hdr").textContent="Script "+(ST.cur+1)+"/"+ST.scripts.length+" • "+(s.fmt==="long"?"Long 16:9":"Short 9:16")+" • "+s.lines.length+" lines"+(s.title?" • "+s.title.slice(0,40):"");
- s.lines.forEach(function(l,i){a.appendChild(lineCard(s,l,i))});a.appendChild(thumbPanel(s));
- var q=s.lines.map(function(l,i){return i}).filter(function(i){return !CAND[ST.cur+":"+i]});var run=0;
- (function pump(){while(run<2&&q.length){var i=q.shift();run++;loadCands(i,s.lines[i].beats[0]||s.lines[i].text,1,function(){run--;pump()})}})();
- if(ST.deep&&ST.batch_id)pollDeep(true)}
-function slotsHtml(l){var h="";for(var k=0;k<3;k++){var p=l.picks[k];
-  if(!p){h+='<div class="slot">+ Shot '+(k+1)+'<br>neeche se tap</div>';continue}
-  h+='<div class="slot f" data-k="'+k+'">'+miniThumb(p)+'<span class="n">'+(k+1)+'</span><span class="ctl">'+(k>0?'<b data-a="l">◀</b>':'')+(k<l.picks.length-1?'<b data-a="r">▶</b>':'')+'<b data-a="x">✖</b></span><span class="sl">'+esc(label(p))+'</span></div>'}
- return h}
-function label(p){var k=kind(p);if(k==="map")return"🗺 "+p.place+(p.style==="route"&&p.to?" → "+p.to:"");if(p.type==="explainer")return"✨ Explainer";if(p.type==="ai"||p.type==="ai_prompt")return"✨ AI";
- return (k==="youtube"?"YouTube":k==="x"?"X":k==="pinterest"?"Pinterest":(p.src||p.type))+(p.ss?" @"+p.ss+"s":"")}
-function miniThumb(p){if(p.type==="map")return'<div class="mapt"><i>🗺</i>'+esc(p.place)+'</div>';if(p.type==="explainer")return tileHtml(p);if(p.type==="ai_prompt")return'<div class="aip">✨ AI</div>';return p.thumb?'<img src="'+esc(p.thumb)+'">':'<div class="aip">'+esc(p.src||"")+'</div>'}
-function lineCard(s,l,i){var c=el('<div class="lc" id="lc'+i+'"></div>');
- c.innerHTML='<div class="ln">Line '+(i+1)+'</div><div class="lt">'+esc(l.text)+'</div>'+
- '<div class="small">🎬 Shots – isi kram me lagenge (line ka samay inme barabar batega):</div><div class="shots" id="sh'+i+'"></div>'+
- '<div class="hint">Beat badlo / khoj karo / 🗺 Map – jo chun liya wo yahin bana rahega. ◀ ▶ se kram badlo.</div>'+
- '<div class="row moods">'+MOODS.map(function(m){return '<button class="'+m[0]+(l.mood===m[0]?" on":"")+'" data-m="'+m[0]+'">'+m[1]+'</button>'}).join("")+'</div>'+
- '<div class="beats">'+l.beats.map(function(b,k){return '<button data-b="'+k+'">'+(k+1)+') '+esc(b)+'</button>'}).join("")+'<button data-map="1">🗺 Map</button></div>'+
- '<div class="filt" id="f'+i+'"></div><div class="grid" id="g'+i+'"><div class="small">⏳ visuals aa rahe hain...</div></div>'+
- '<div class="tools"><button data-t="more">🔄 More</button><button data-t="ai">✨ AI FLUX</button><button data-t="exp">✨ AI Explainer</button><button data-t="clr">✖ Clear</button></div>'+
- '<div class="qrow"><input id="q'+i+'" placeholder="apna search (English) – optional"><button data-t="q">🔎</button></div>';
- c.querySelectorAll(".moods button").forEach(function(b){b.onclick=function(){l.mood=b.getAttribute("data-m");c.querySelectorAll(".moods button").forEach(function(x){x.classList.toggle("on",x===b)});persist()}});
- c.querySelectorAll(".beats button[data-b]").forEach(function(b){b.onclick=function(){var k=+b.getAttribute("data-b");loadCands(i,l.beats[k],1)}});
- c.querySelector(".beats button[data-map]").onclick=function(){var guess=(l.beats.join(" ").match(/\\b[A-Za-z][a-z]{3,}\\b/g)||[]).filter(function(w){return !/^(airport|construction|building|india|view|aerial|outline|site|map|landscape|stack|currency|machine|passenger|terminal)$/i.test(w)})[0]||"";
-  var place=prompt("Kis jagah ka cinematic map? (English, jaise: Assam, India)",guess?guess.charAt(0).toUpperCase()+guess.slice(1)+", India":"");if(!place)return;
-  var to=prompt("Route chahiye to kahan tak? (khaali chhodo = sirf zoom)","")||"";addCand(i,{type:"map",place:place.trim(),style:to.trim()?"route":"zoom",to:to.trim(),src:"map"},true)};
- c.querySelectorAll(".tools button,.qrow button").forEach(function(b){b.onclick=function(){var t=b.getAttribute("data-t");
-  var key=ST.cur+":"+i;var st=CAND[key]||{q:l.beats[0],page:1,items:[]};
-  if(t==="more")loadCands(i,st.q,(st.page||1)+1,null,true);
-  if(t==="q"){var v=document.getElementById("q"+i).value.trim();if(v)loadCands(i,v,1)}
-  if(t==="clr"){l.picks=[];drawGrid(i);persist()}
-  if(t==="ai"){b.disabled=true;b.textContent="⏳ AI...";var pr=(st.q||l.beats[0]||l.text);
-   api("ai",{prompt:pr,fmt:s.fmt}).then(function(r){b.disabled=false;b.textContent="✨ AI FLUX";
-    if(r.ok&&r.deferred){addCand(i,{type:"ai_prompt",prompt:r.prompt,src:"AI"},true);toast("AI photo video bante waqt GitHub pe isi prompt se banegi ✓")}
-    else if(r.ok){addCand(i,{type:"ai",tg_file_id:r.tg_file_id,thumb:r.img,prompt:r.prompt,src:"AI"},true)}else toast("AI: "+r.error)})}
-  if(t==="exp"){b.disabled=true;b.textContent="⏳ Explainer...";
-   api("explainer",{line:l.text,beat:l.beats[0]||""}).then(function(r){b.disabled=false;b.textContent="✨ AI Explainer";
-    if(r.ok){var bg=l.picks.filter(function(p){return(p.type==="image"||p.type==="ai")&&p.thumb})[0]||allItems(i).filter(function(x){return x.type==="image"&&x.thumb})[0]||null;
-     addCand(i,{type:"explainer",headline:r.headline,steps:r.steps,subject:r.subject,bg:bg?JSON.parse(JSON.stringify(bg)):null,src:"Explainer"},true);toast("Explainer preview bana aur shot me jud gaya")}else toast("Explainer fail")})}}});
- setTimeout(function(){drawGrid(i)},0);return c}
-function allItems(i){var key=ST.cur+":"+i;var st=CAND[key]||{items:[]};var d=DEEP[key]||[];var out=[];
- (st.extra||[]).concat(d,st.items).forEach(function(x){if(!out.some(function(y){return same(x,y)}))out.push(x)});return out}
-function loadCands(i,q,page,cb,append){var s=cur();var key=ST.cur+":"+i;var g=document.getElementById("g"+i);
- if(g&&!append&&!(DEEP[key]||[]).length)g.innerHTML='<div class="small">⏳ "'+esc(q)+'" ...</div>';
- api("search",{q:q,fmt:s.fmt,page:page}).then(function(r){var prev=CAND[key]||{items:[],extra:[]};
-  CAND[key]={q:q,page:page,extra:prev.extra||[],items:(append?prev.items:[]).concat((r&&r.items)||[])};drawGrid(i);if(cb)cb()})}
-function addCand(i,it,sel){var key=ST.cur+":"+i;CAND[key]=CAND[key]||{q:"",page:1,items:[],extra:[]};CAND[key].extra=[it].concat(CAND[key].extra||[]);
- if(sel){var l=cur().lines[i];if(l.picks.length<3)l.picks.push(it);else toast("3 shot bhar gaye – pehle ek ✖ karo");persist()}drawGrid(i)}
-function tileHtml(it){if(it.type==="explainer"){var bg=it.bg&&it.bg.thumb?'background-image:url('+esc(it.bg.thumb)+')':"";
-  return '<div class="exp" style="'+bg+'"><div class="h">'+esc(it.headline)+'</div><div class="st">'+(it.steps||[]).map(function(s,k){return "<div>"+(k+1)+". "+esc(s)+"</div>"}).join("")+'</div></div>'}
- if(it.type==="map")return'<div class="mapt"><i>🗺</i>'+esc(it.place)+'<small>'+(it.style==="route"&&it.to?"route → "+esc(it.to):"cinematic satellite zoom")+'</small></div>';
- if(it.type==="ai_prompt")return'<div class="aip">✨ AI photo<br>(video bante waqt)<br><br>'+esc(String(it.prompt).slice(0,60))+'</div>';
- return '<img loading="lazy" src="'+esc(it.thumb)+'">'}
-function drawFilters(i){var f=document.getElementById("f"+i);if(!f)return;var items=allItems(i);var cur_=FILT[ST.cur+":"+i]||"all";f.innerHTML="";
- FILTERS.forEach(function(x){var n=x[0]==="all"?items.length:items.filter(function(it){var k=kind(it);return x[0]==="video"?(it.type==="video"):x[0]==="image"?(it.type==="image"||it.type==="ai"):k===x[0]}).length;
-  if(x[0]!=="all"&&!n)return;var b=el('<button class="'+(cur_===x[0]?"on":"")+'">'+x[1]+' '+n+'</button>');b.onclick=function(){FILT[ST.cur+":"+i]=x[0];drawGrid(i)};f.appendChild(b)})}
-function drawShots(i){var l=cur().lines[i];var sh=document.getElementById("sh"+i);if(!sh)return;sh.innerHTML=slotsHtml(l);
- sh.querySelectorAll(".slot.f").forEach(function(sl){var k=+sl.getAttribute("data-k");sl.querySelectorAll("b").forEach(function(b){b.onclick=function(ev){ev.stopPropagation();var a=b.getAttribute("data-a");
-  if(a==="x")l.picks.splice(k,1);if(a==="l"){var t=l.picks[k-1];l.picks[k-1]=l.picks[k];l.picks[k]=t}if(a==="r"){var t2=l.picks[k+1];l.picks[k+1]=l.picks[k];l.picks[k]=t2}persist();drawGrid(i)}});
-  sl.onclick=function(){openPreview(i,l.picks[k],true)}})}
-function drawGrid(i){var g=document.getElementById("g"+i);if(!g)return;var l=cur().lines[i];var fl=FILT[ST.cur+":"+i]||"all";
- var items=allItems(i).filter(function(it){var k=kind(it);return fl==="all"||(fl==="video"?it.type==="video":fl==="image"?(it.type==="image"||it.type==="ai"):k===fl)});g.innerHTML="";
- if(!items.length)g.innerHTML='<div class="small">Yahan kuch nahi – 🔎 Tool ki poori khoj, doosra beat, apna search ya ✨ AI</div>';
- items.forEach(function(it){var idx=-1;l.picks.forEach(function(p,k){if(same(p,it))idx=k});var k=kind(it);
-  var t=el('<div class="tile'+(idx>=0?" sel":"")+'">'+tileHtml(it)+(it.type==="video"||it.yt?'<span class="eye">▶ dekho</span>':'<span class="eye">👁</span>')+
-   '<span class="tag '+k+'">'+esc(k==="youtube"?(it.type==="image"?"YouTube 📸":"YouTube"):k==="x"?"X":k==="pinterest"?"Pinterest":(it.src||it.type))+'</span>'+(it.dur?'<span class="dur">'+Math.round(it.dur)+'s</span>':'')+'<span class="ord">'+(idx+1)+'</span></div>');
-  t.querySelector(".eye").onclick=function(ev){ev.stopPropagation();openPreview(i,it,false)};
-  t.onclick=function(){togglePick(i,it)};g.appendChild(t)});
- drawFilters(i);drawShots(i);if(window.TH_REFRESH)window.TH_REFRESH()}
-function togglePick(i,it){var l=cur().lines[i];var k=-1;l.picks.forEach(function(p,j){if(same(p,it))k=j});
- if(k>=0)l.picks.splice(k,1);else if(l.picks.length<3)l.picks.push(JSON.parse(JSON.stringify(it)));else{toast("Max 3 shot ek line pe – pehle ek ✖ karo");return}persist();drawGrid(i)}
-function openPreview(i,it,isPick){var m=document.getElementById("modal"),b=document.getElementById("mbox");var k=kind(it);var media="";
- if(k==="youtube")media='<iframe allow="autoplay; encrypted-media" allowfullscreen src="https://www.youtube.com/embed/'+esc(it.yt)+'?start='+Math.floor(it.ss||0)+'&autoplay=1&mute=1&playsinline=1"></iframe>';
- else if(it.type==="video"&&k!=="x"&&k!=="pinterest")media='<video src="'+esc(it.url)+'" controls autoplay muted playsinline loop></video>';
- else if(it.type==="map")media=tileHtml(it).replace('class="mapt"','class="mapt" style="height:220px;border-radius:10px"');
- else if(it.type==="explainer"||it.type==="ai_prompt")media='<div style="height:300px">'+tileHtml(it)+'</div>';
- else media='<img src="'+esc(it.thumb)+'">';
- var canSec=(it.type==="video"||!!it.yt);
- b.innerHTML=media+'<div class="small" style="margin-top:8px">'+esc(it.title||it.credit||it.beat||"")+'</div>'+
-  ((k==="x"||k==="pinterest")?'<div class="row"><a href="'+esc(it.url)+'" target="_blank" style="color:#38bdf8">↗ '+(k==="x"?"X":"Pinterest")+' pe poori video dekho</a></div>':'')+
-  (canSec?'<div class="row"><span class="small">Kis second se shuru:</span><input id="mss" type="number" min="0" step="0.5" style="width:110px" value="'+(it.ss||0)+'"></div>':'')+
-  (it.type==="map"?'<div class="row"><input id="mpl" value="'+esc(it.place)+'" placeholder="jagah"><input id="mto" value="'+esc(it.to||"")+'" placeholder="route kahan tak (optional)"></div>':'')+
-  '<div class="row"><button class="pri" id="mok" style="flex:1">'+(isPick?"✓ Theek hai":"✓ Shot me jodo")+'</button><button id="mx">Band</button></div>';
- m.style.display="flex";
- function close(){m.style.display="none";b.innerHTML=""}
- document.getElementById("mx").onclick=close;m.onclick=function(ev){if(ev.target===m)close()};
- document.getElementById("mok").onclick=function(){var l=cur().lines[i];var target=it;
-  if(!isPick){var k2=-1;l.picks.forEach(function(p,j){if(same(p,it))k2=j});if(k2<0){if(l.picks.length>=3){toast("3 shot bhar gaye");return}l.picks.push(JSON.parse(JSON.stringify(it)));k2=l.picks.length-1}target=l.picks[k2]}
-  var ss=document.getElementById("mss");if(ss)target.ss=Math.max(0,Number(ss.value)||0);
-  var pl=document.getElementById("mpl");if(pl){target.place=pl.value.trim()||target.place;var to=document.getElementById("mto").value.trim();target.to=to;target.style=to?"route":"zoom"}
-  persist();close();drawGrid(i)}}
-function thumbPanel(s){var th=s.thumb=s.thumb||{bg:null,text:"",subject:"",arrow:true};
- var c=el('<div class="thumb"><b>🖼 Thumbnail Check</b><div class="small">BG chuno (chune shots me se) ya ✨ AI Thumb</div><div class="grid" id="tbg" style="margin-top:6px"></div>'+
- '<div class="tools"><button id="tai">✨ AI Thumb</button></div><div style="margin-top:8px"><input id="ttx" placeholder="Hook text (2-4 Hindi shabd)"></div>'+
- '<div style="margin-top:6px"><input id="tsb" placeholder="Subject focus (jaise: airport terminal)"></div><label class="sw" style="margin-top:8px"><input type="checkbox" id="tar" style="width:auto"> Red arrow / tracker sirf is subject pe</label>'+
- '<div class="tp" id="tpv"><div class="tt" id="tpt"></div><div class="ar" id="tpa">➜ arrow</div></div></div>');
- var ttx=c.querySelector("#ttx"),tsb=c.querySelector("#tsb"),tar=c.querySelector("#tar");ttx.value=th.text||"";tsb.value=th.subject||"";tar.checked=th.arrow!==false;
- function pv(){c.querySelector("#tpv").style.backgroundImage=th.bg&&th.bg.thumb?"url("+th.bg.thumb+")":"none";c.querySelector("#tpt").textContent=th.text||"HOOK TEXT";
-  var a=c.querySelector("#tpa");a.style.display=th.arrow!==false&&th.subject?"block":"none";a.textContent="➜ arrow: "+(th.subject||"")}
- function grid(){var g=c.querySelector("#tbg");g.innerHTML="";var opts=[];s.lines.forEach(function(l){l.picks.forEach(function(p){if(p.thumb&&(p.type==="image"||p.type==="video"||p.type==="ai"))opts.push(p)})});if(th.bg&&!opts.some(function(o){return same(o,th.bg)}))opts.unshift(th.bg);
-  if(!opts.length)g.innerHTML='<div class="small">Pehle lines ke shots chuno</div>';
-  opts.slice(0,12).forEach(function(o){var t=el('<div class="tile'+(same(o,th.bg)?" sel":"")+'"><img src="'+esc(o.thumb)+'"><span class="ord">✓</span></div>');t.onclick=function(){th.bg=same(o,th.bg)?null:JSON.parse(JSON.stringify(o));persist();grid();pv()};g.appendChild(t)})}
- ttx.oninput=function(){th.text=ttx.value;pv();persist()};tsb.oninput=function(){th.subject=tsb.value;pv();persist()};tar.onchange=function(){th.arrow=tar.checked;pv();persist()};
- c.querySelector("#tai").onclick=function(){var b=this;b.disabled=true;b.textContent="⏳...";
-  var pr=(th.subject||"")+" "+((s.lines[0]||{}).beats||[""])[0]+", dramatic thumbnail background, high contrast, one big clear subject";
-  api("ai",{prompt:pr,fmt:s.fmt}).then(function(r){b.disabled=false;b.textContent="✨ AI Thumb";
-   if(r.ok&&!r.deferred){th.bg={type:"ai",tg_file_id:r.tg_file_id,thumb:r.img,prompt:r.prompt,src:"AI"};persist();grid();pv()}else if(r.ok)toast("AI thumb abhi nahi bani – koi chuna shot BG bana do");else toast("AI: "+r.error)})};
- window.TH_REFRESH=function(){grid();pv()};setTimeout(function(){grid();pv()},0);return c}
-function payload(){return{batch_id:ST.batch_id,scripts:ST.scripts.map(function(s){return{title:s.title,mode:s.mode,fmt:s.fmt,thumb:s.thumb,lines:s.lines.map(function(l){return{text:l.text,mood:l.mood,beats:l.beats,picks:l.picks}})}})}}
-function pollDeep(once){if(!ST.batch_id)return;clearTimeout(POLL);
- api("cands",{batch_id:ST.batch_id,k:ST.cur}).then(function(r){if(r&&r.ok){
-  if(r.lines){r.lines.forEach(function(L,i){DEEP[ST.cur+":"+i]=(L&&L.cands)||[];drawGrid(i)})}
-  if(r.done){var wasDone=ST.deep&&ST.deep.done;ST.deep={done:true};persist();deepStatus();
-   if(!wasDone){var s=r.stats||{};toast("✅ Khoj poori: "+(s.video||0)+" video (YouTube "+(s.youtube||0)+", X "+(s.x||0)+", Pinterest "+(s.pinterest||0)+"), "+(s.image||0)+" photo, "+(s.map||0)+" map",6000)}
-   if(!r.lines)POLL=setTimeout(function(){pollDeep(true)},8000);return}}
-  deepStatus();POLL=setTimeout(function(){pollDeep(false)},20000)})}
-document.getElementById("bDeep").onclick=function(){if(!ST.scripts.length){toast("Pehle Breakdown karo");return}
- if(!confirm("Aapka VideoTool GitHub pe har line ke visual dhoondhega (YouTube, X, Pinterest, Pixabay, Wikimedia, NASA, Archive, Map).\\n3-5 min lagenge (zyada scripts = zyada). Koi video chal rahi ho to uske baad shuru hoga.\\nShuru karun?"))return;
- var b=this;b.disabled=true;b.textContent="⏳...";api("deepsearch",payload()).then(function(r){b.disabled=false;b.textContent="🔎 Tool ki poori khoj";
-  if(r.ok){ST.batch_id=r.batch_id;ST.deep={done:false,t:Date.now()};persist();deepStatus(r.queued?"🕒 Abhi ek video ban rahi hai – uske baad khoj shuru hogi":null);toast("🔎 Khoj shuru – Telegram pe bhi batayega",4000);POLL=setTimeout(function(){pollDeep(false)},30000)}
-  else toast("Khoj shuru nahi hui: "+(r.error||""),5000)})};
-document.getElementById("bSave").onclick=function(){if(!ST.scripts.length){toast("Pehle Breakdown karo");return}var b=this;b.disabled=true;
- api("save",payload()).then(function(r){b.disabled=false;if(r.ok){ST.batch_id=r.batch_id;cur().done=true;persist();toast("💾 Save ✓ ("+r.batch_id+")");if(ST.cur<ST.scripts.length-1){ST.cur++}renderPlan();window.scrollTo(0,0)}else toast("Save fail: "+r.error,4000)})};
-document.getElementById("bRender").onclick=function(){if(!ST.scripts.length){toast("Pehle Breakdown karo");return}
- var none=ST.scripts.reduce(function(n,s){return n+s.lines.filter(function(l){return !l.picks.length}).length},0);
- if(!confirm(ST.scripts.length+" video render karun?"+(none?"\\n("+none+" lines pe aapne shot nahi chuna – unpe auto visual lagega)":"")))return;
- var b=this;b.disabled=true;b.textContent="⏳...";api("render",payload()).then(function(r){b.disabled=false;b.textContent="🚀 Render All";
-  if(r.ok){ST.batch_id=r.batch_id;ST.scripts.forEach(function(s){s.done=true});persist();toast("🚀 "+r.started+" shuru + "+r.queued+" queue me. Telegram dekho!",5000);renderTabs()}else toast("Render fail: "+(r.error||""),5000)})};
-if(ST.scripts.length)renderPlan();else renderInput();
-</script></body></html>
-`;
+var Q=new URLSearchParams(location.search);var AUTH={c:Q.get("c"),p:Q.get("p"),e:Q.get("e"),s:Q.get("s")};
+var P=null,CUR=0,PREF={caption:false,look:false},REPL=null;
+var MOVES=[["","🤖 Auto"],["focus_push","🔍 Zoom"],["spotlight","🔦 Spotlight"],["mark","⭕ Gola"],["cutout_pop","🧍 Cutout"],["text_behind","🅰 Text peechhe"],["print","🖼 Photo print"],["collage","🧩 Collage"],["compare","⚔ VS"],["year","📅 Saal"],["counter","🔢 Ginti"],["freeze_frame","⏸ Freeze"],["speed_ramp","⏩ Speed ramp"],["plain","▫ Saaf (koi effect nahi)"]];
+var FONTS=["Poppins ExtraBold","Poppins Black","Archivo Black","Kanit Black","Russo One","Anton","Mukta ExtraBold","Sarpanch Black","Khand","Hind","Rozha One","Yatra One"];
+var COLS=[["peela","#ffdd00"],["hara","#3ce65a"],["laal","#ff3c3c"],["neela","#3caaff"],["safed","#ffffff"],["orange","#ff8c2a"],["gulabi","#ff50b4"],["baingani","#aa5aff"],["aasmani","#00dcff"]];
+var WORLDS=[["","🤖 Auto"],["dark","Andhera"],["paper","Kagaz"],["desk","Lakdi mez"],["chalk","Chalkboard"],["news","Akhbaar"],["blueprint","Blueprint"],["studio","Studio rang"]];
+var GRADES=[["","🤖 Auto"],["warm_doc","Garam doc"],["teal_orange","Teal-Orange (film)"],["bw_accent","B&W + rang"],["faded_film","Purani film"],["punchy","Tez rang"],["cold_doc","Thanda"]];
+function $(i){return document.getElementById(i)}
+function toast(t,ms){var e=$("toast");e.textContent=t;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(function(){e.style.display="none"},ms||2600)}
+function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function api(a,b){b=b||{};b.auth=AUTH;return fetch("/veditor/api/"+a,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)}).then(function(r){return r.json()}).catch(function(e){return{ok:false,error:String(e)}})}
+function media(fid,ext){return "/media/tg/"+encodeURIComponent(fid)+"."+ext}
+function portrait(){return P.mode!=="LONG"}
+function tileCss(it){if(!it)return"";if(it.thumb)return"background-image:url('"+esc(it.thumb)+"')";if(it._data)return"background-image:url('"+it._data+"')";
+ if(Number.isInteger(it.tile)&&P.sprite_fid&&P.sprite){var s=P.sprite,c=it.tile%s.cols,r=Math.floor(it.tile/s.cols),rows=Math.ceil(s.n/s.cols);
+  return"background-image:url('"+media(P.sprite_fid,"jpg")+"');background-size:"+(s.cols*100)+"% "+(rows*100)+"%;background-position:"+(s.cols>1?c/(s.cols-1)*100:0)+"% "+(rows>1?r/(rows-1)*100:0)+"%"}
+ if(it.type==="image"&&it.tg_file_id)return"background-image:url('"+media(it.tg_file_id,"jpg")+"')";return""}
+function label(it){if(!it)return"";if(it.type==="ai_prompt")return"✨ AI (render par)";return(it.type==="video"?"🎞 ":"🖼 ")+(it.src||"")}
+function load(){api("load").then(function(r){if(!r.ok){document.body.innerHTML="<p style='padding:20px'>❌ "+esc(r.error||"load fail")+"</p>";return}P=r.project;P.caption=P.caption||{};P.look=P.look||{};draw();pick(firstWeak())})}
+function firstWeak(){var w=(P.weak_lines||[])[0];return w?Math.max(0,Math.min(P.lines.length-1,w-1)):0}
+function draw(){$("ttl").textContent="✏️ "+(P.title||P.pid);
+ var sc=P.score;$("sub").innerHTML=(sc!=null?'<span class="badge '+(sc>=85?"ok":"bad")+'">🎯 '+sc+'/100</span>':"")+'<span class="badge">'+(portrait()?"9:16 Short":"16:9 Long")+'</span><span class="badge">'+P.lines.length+' frames</span>'+((P.weak_lines||[]).length?'<span class="badge bad">🔎 kamzor: '+P.weak_lines.slice(0,8).join(", ")+'</span>':"");
+ var pv=$("preview");pv.style.aspectRatio=portrait()?"9/16":"16/9";pv.style.maxHeight=portrait()?"46vh":"30vh";pv.style.width=portrait()?"auto":"";if(portrait()){pv.style.marginLeft="auto";pv.style.marginRight="auto";pv.style.height="46vh"}
+ drawStrip();drawGlobal()}
+function drawStrip(){var st=$("strip");st.innerHTML="";var weak=new Set((P.weak_lines||[]).map(Number));var tot=P.duration||1;
+ P.lines.forEach(function(l,i){var d=Math.max(.6,(l.end-l.start)||2);var w=Math.max(54,Math.min(140,d*26));var h=portrait()?96:60;
+  var e=document.createElement("div");e.className="fr"+(i===CUR?" sel":"")+(weak.has(i+1)?" weak":"")+(l.changed?" chg":"");e.style.width=w+"px";e.style.height=h+"px";
+  e.innerHTML='<div class="th" style="'+tileCss(l.items[0])+'"></div><span class="n">'+(i+1)+" · "+d.toFixed(1)+"s</span>";e.onclick=function(){pick(i)};st.appendChild(e)});
+ $("ruler").textContent="Kul "+(P.duration||0).toFixed(1)+" sec • laal kinara = kamzor frame • tap karke badlo"}
+function pick(i){CUR=i;drawStrip();var fr=$("strip").children[i];if(fr)fr.scrollIntoView({behavior:"smooth",inline:"center",block:"nearest"});drawLine();preview(P.lines[i].items[0]);$("pvcap").textContent=P.lines[i].text;$("pvcap").style.color=(COLS.find(function(c){return c[0]===P.caption.color})||["","#ffdd00"])[1]}
+function preview(it){var m=$("pvmedia");m.innerHTML="";if(!it)return;
+ if(it.type==="video"&&(it.tg_file_id||it.url)){var v=document.createElement("video");v.src=it.tg_file_id?media(it.tg_file_id,"mp4"):it.url;v.muted=true;v.autoplay=true;v.loop=true;v.playsInline=true;v.setAttribute("playsinline","");if(it.ss)v.addEventListener("loadedmetadata",function(){try{v.currentTime=it.ss}catch(e){}});m.appendChild(v);return}
+ var src=it._data||(it.tg_file_id?media(it.tg_file_id,"jpg"):(it.url||""));if(src){var im=document.createElement("img");im.src=src;m.appendChild(im)}else{m.innerHTML='<div style="color:#9aa3b2;padding:20px;text-align:center">'+esc(label(it))+"</div>"}}
+function drawLine(){var l=P.lines[CUR];var s=$("lineSec");
+ var h='<h2>Frame '+(CUR+1)+" · "+l.start.toFixed(1)+"–"+l.end.toFixed(1)+'s</h2><textarea id="lt" placeholder="Caption text">'+esc(l.text)+'</textarea><div class="hint">Awaaz wahi rahegi – sirf screen ka caption text badlega (spelling theek karne ke liye).</div>';
+ h+='<h2 style="margin-top:14px">Visuals (kram me – max 3)</h2><div class="shots">';
+ l.items.forEach(function(it,k){h+='<div class="shot" data-k="'+k+'"><div class="th" style="'+tileCss(it)+'">'+(tileCss(it)?"":esc(label(it)))+'</div><div class="src">'+esc(label(it))+'</div><button class="x" data-del="'+k+'">×</button></div>'});
+ if(l.items.length<3)h+='<div class="shot add" data-add="1"><div class="th">＋</div><div class="src">jodo</div></div>';
+ h+='</div><div class="hint">Tap = badlo • × = hatao. Effect neeche chuno.</div><h2 style="margin-top:14px">Effect</h2><div class="chips" id="mv"></div>';
+ if(l.auto_move)h+='<div class="hint">Tool ne lagaya tha: '+esc((MOVES.find(function(m){return m[0]===l.auto_move})||["",l.auto_move])[1])+"</div>";
+ s.innerHTML=h;
+ $("lt").oninput=function(){l.text=this.value;l.changed=true;$("pvcap").textContent=l.text};
+ s.querySelectorAll("[data-del]").forEach(function(b){b.onclick=function(ev){ev.stopPropagation();l.items.splice(+b.dataset.del,1);l.changed=true;drawLine();drawStrip()}});
+ s.querySelectorAll(".shot[data-k]").forEach(function(b){b.onclick=function(){preview(l.items[+b.dataset.k]);openReplace(+b.dataset.k)}});
+ var ad=s.querySelector("[data-add]");if(ad)ad.onclick=function(){openReplace(l.items.length)};
+ var mv=$("mv");MOVES.forEach(function(m){var c=document.createElement("button");c.className="chip"+((l.move||"")===m[0]?" on":"");c.textContent=m[1];c.onclick=function(){l.move=m[0];l.changed=true;drawLine();drawStrip()};mv.appendChild(c)})}
+function drawGlobal(){var f=$("capFont");f.innerHTML='<option value="">🤖 Auto font</option>'+FONTS.map(function(x){return'<option'+(P.caption.font===x?" selected":"")+">"+x+"</option>"}).join("");
+ f.onchange=function(){P.caption.font=this.value;P._capChanged=true};
+ var c=$("capCol");c.innerHTML="";COLS.forEach(function(x){var b=document.createElement("button");b.className="sw"+(P.caption.color===x[0]?" on":"");b.style.background=x[1];b.title=x[0];b.onclick=function(){P.caption.color=x[0];P._capChanged=true;drawGlobal();$("pvcap").style.color=x[1]};c.appendChild(b)});
+ var w=$("lkWorld");w.innerHTML=WORLDS.map(function(x){return'<option value="'+x[0]+'"'+((P.look.world||"")===x[0]&&P._lkW?" selected":"")+">"+x[1]+"</option>"}).join("");if(!P._lkW)w.value="";
+ w.onchange=function(){P._lkW=true;if(this.value)P.look.world=this.value};
+ var g=$("lkGrade");g.innerHTML=GRADES.map(function(x){return'<option value="'+x[0]+'"'+((P.look.grade||"")===x[0]&&P._lkG?" selected":"")+">"+x[1]+"</option>"}).join("");if(!P._lkG)g.value="";
+ g.onchange=function(){P._lkG=true;if(this.value)P.look.grade=this.value};
+ $("prefCap").onchange=function(){PREF.caption=this.checked};$("prefLook").onchange=function(){PREF.look=this.checked}}
+function openSheet(html){$("sheetBody").innerHTML=html;$("sheet").classList.add("open");$("dim").classList.add("open")}
+function closeSheet(){$("sheet").classList.remove("open");$("dim").classList.remove("open")}
+$("dim").onclick=closeSheet;
+function setItem(k,it){var l=P.lines[CUR];l.items[k]=it;l.items=l.items.filter(Boolean);l.changed=true;closeSheet();drawLine();drawStrip();preview(it);toast("✓ Frame "+(CUR+1)+" badla")}
+function openReplace(k){REPL=k;var l=P.lines[CUR];
+ openSheet('<div class="tabs"><button class="chip on" id="tS">🔎 Khoj</button><button class="chip" id="tP">📱 Phone se</button><button class="chip" id="tA">✨ AI</button></div><div id="rb"></div>');
+ $("tS").onclick=function(){tab("S")};$("tP").onclick=function(){tab("P")};$("tA").onclick=function(){tab("A")};tab("S")}
+function tab(t){["S","P","A"].forEach(function(x){$("t"+x).className="chip"+(x===t?" on":"")});var rb=$("rb");var l=P.lines[CUR];
+ if(t==="S"){rb.innerHTML='<div class="row"><input type="text" id="q" placeholder="English me likho: e.g. Ratan Tata, Mumbai skyline"><button class="chip" id="go" style="flex:0 0 auto">Dhoondho</button></div><div class="hint">Pixabay video/photo + Wikipedia/Wikimedia (asli log, jagah).</div><div class="grid" id="res" style="margin-top:10px"></div>';
+  $("go").onclick=function(){search(1)};$("q").onkeydown=function(e){if(e.key==="Enter")search(1)};$("q").focus()}
+ if(t==="P"){rb.innerHTML='<button class="btn r" id="up" style="width:100%">📱 Gallery se photo / video chuno</button><div class="hint">19 MB tak. Video us frame ke time jitna hi chalega.</div><div id="ups" class="hint"></div>';
+  $("up").onclick=function(){$("file").click()}}
+ if(t==="A"){rb.innerHTML='<textarea id="ap" placeholder="English me scene likho: e.g. ancient Indian army with elephants charging, dust, sunset"></textarea><button class="btn r" id="ag" style="width:100%;margin-top:8px">✨ AI photo banao</button><div class="hint">Asli insaan ka nakli chehra mat banwao – scene / cheez likho.</div><div id="ar" style="margin-top:10px"></div>';
+  $("ag").onclick=aiGen}}
+function search(pg){var q=$("q").value.trim();if(!q)return;var res=$("res");res.innerHTML='<div class="hint">dhoondh raha hoon…</div>';
+ api("search",{q:q,page:pg,fmt:P.mode}).then(function(r){res.innerHTML="";(r.items||[]).forEach(function(it){var b=document.createElement("button");b.className="cand";b.style.backgroundImage="url('"+it.thumb+"')";b.innerHTML="<i>"+(it.type==="video"?"🎞 ":"🖼 ")+esc(it.src)+"</i>";b.onclick=function(){setItem(REPL,it)};res.appendChild(b)});
+  if(!(r.items||[]).length)res.innerHTML='<div class="hint">Kuch nahi mila – chhote / dusre shabd try karo.</div>';else{var m=document.createElement("button");m.className="chip";m.textContent="aur dikhao";m.style.gridColumn="1/-1";m.onclick=function(){m.remove();api("search",{q:q,page:pg+1,fmt:P.mode}).then(function(r2){(r2.items||[]).forEach(function(it){var b=document.createElement("button");b.className="cand";b.style.backgroundImage="url('"+it.thumb+"')";b.innerHTML="<i>"+esc(it.src)+"</i>";b.onclick=function(){setItem(REPL,it)};res.appendChild(b)})})};res.appendChild(m)}})}
+$("file").onchange=function(){var f=this.files[0];this.value="";if(!f)return;if(f.size>19*1024*1024){toast("19 MB se badi file nahi chalegi",3500);return}
+ var st=$("ups");if(st)st.textContent="upload ho raha hai…";var fd=new FormData();fd.append("file",f);
+ var qs="?c="+encodeURIComponent(AUTH.c)+"&p="+encodeURIComponent(AUTH.p)+"&e="+AUTH.e+"&s="+AUTH.s;
+ fetch("/veditor/api/upload"+qs,{method:"POST",body:fd}).then(function(r){return r.json()}).then(function(r){if(!r.ok){toast("❌ "+(r.error||"upload fail"),4000);if(st)st.textContent="";return}
+  var it=r.item;if(it.type==="image"){var rd=new FileReader();rd.onload=function(){it._data=rd.result;setItem(REPL,it)};rd.readAsDataURL(f)}else setItem(REPL,it)}).catch(function(e){toast("❌ "+e)})};
+function aiGen(){var pr=$("ap").value.trim();if(!pr)return;$("ar").innerHTML='<div class="hint">AI photo ban rahi hai (10-20 sec)…</div>';
+ api("ai",{prompt:pr,fmt:P.mode}).then(function(r){if(!r.ok){$("ar").innerHTML='<div class="hint">❌ '+esc(r.error||"fail")+"</div>";return}
+  var it=r.item;if(r.img)it._data=r.img;$("ar").innerHTML=(r.img?'<img src="'+r.img+'" style="width:100%;border-radius:10px">':'<div class="hint">Abhi AI busy hai – ye prompt render ke time GitHub par banega.</div>')+'<button class="btn r" id="ause" style="width:100%;margin-top:8px">✓ Ye lagao</button>';
+  $("ause").onclick=function(){setItem(REPL,it)}})}
+function payload(){var p=JSON.parse(JSON.stringify(P));p.lines.forEach(function(l){l.items.forEach(function(it){delete it._data})});if(!P._lkW)delete p.look.__w;return{project:p,prefs:{caption:PREF.caption,look:PREF.look}}}
+$("bSave").onclick=function(){toast("save ho raha hai…");api("save",payload()).then(function(r){toast(r.ok?("✓ Save"+(r.prefs?" • "+r.prefs:"")):("❌ "+(r.error||"fail")),3000)})};
+$("bRender").onclick=function(){var n=P.lines.filter(function(l){return l.changed}).length;if(!confirm("Render karun? "+n+" frame badle hain. Wahi awaaz, aapke badlav ke saath nayi video Telegram par aayegi."))return;
+ toast("render bhej raha hoon…");api("render",payload()).then(function(r){toast(r.ok?"🚀 Render shuru – Telegram dekho":("❌ "+(r.error||"fail")),4000)})};
+load();
+</script></body></html>`;
 
 
 // ============================================================================
@@ -5723,7 +5541,7 @@ const SPRINT_PATH = "/contents/seekha/category_sprint.json";
 const QC_RETRY_PATH = "/contents/seekha/qc_retry_state.json";
 const SPRINT_ORDER = ["legends", "army", "science", "history", "business", "technology", "mystery", "crime", "sports", "news"];
 const VIRAL_SPRINT_ORDER = ["crime", "science", "history", "animals"];
-const SPRINT_TARGET = 20;
+const SPRINT_TARGET = 30;                       // v8.3: ek category ki 30 video, phir views dekh kar faisla
 
 function sprintDefault() {
   return {
@@ -5757,7 +5575,10 @@ async function sprintRecordPublished(env, payload) {
     const vid = String(payload.yt_video_id || "").trim();
     if (!vid) return;
     const { data, sha } = await sprintRead(env);
-    const cat = String(payload.category || data.active_cat || "science").toLowerCase();
+    // v8.3: Auto-Pilot ki fact video us waqt ki sprint category (jaise LEGENDS) me gini jaaye – tool ka apna
+    // andaaza (business/history) nahi, warna 30 ki ginti kabhi poori nahi hoti
+    const _apFact = String(payload.ap_job || "") && !/\|viral\|/.test(String(payload.ap_job || "") + "|");
+    const cat = String((_apFact && data.active_cat) || payload.category || data.active_cat || "science").toLowerCase();
     const isViralCat = Boolean(VIRAL_CLIP_CATEGORIES && VIRAL_CLIP_CATEGORIES[cat]) && String(payload.mode || "SHORT").toUpperCase() !== "LONG";
     const bucket = isViralCat ? "viral_videos" : "videos";
     if (data[bucket].some(x => x && x.vid === vid)) return;
@@ -5786,7 +5607,7 @@ async function sprintStatusText(env) {
   const vavg = vVids.length ? Math.round(vVids.reduce((a, b) => a + Number(b.views || 0), 0) / vVids.length) : 0;
   return (
     `🏁 Category Sprint Status (v6.33 — 8 Videos/Day)\n\n` +
-    `📚 Fact Sprint (2 Long + 4 Short/day): ${act.toUpperCase()} (${actVids.length}/${data.target || SPRINT_TARGET}) | Avg Views: ${avg}\n` +
+    `📚 Fact Sprint (2 Long + 6 Short/day): ${act.toUpperCase()} (${actVids.length}/${data.target || SPRINT_TARGET}) | Avg Views: ${avg}\n` +
     `🎬 Viral Clip Sprint (2/day): ${vact.toUpperCase()} (${vVids.length}/${data.viral_target || SPRINT_TARGET}) | Avg Views: ${vavg}\n` +
     `👥 Last Channel Subs: ${data.last_subs || 0}\n` +
     `🔄 Fact Order: ${SPRINT_ORDER.join(" → ")}\n` +
@@ -5886,11 +5707,18 @@ async function sprintCheckViewsAndSwitch(env, force = false) {
     const targetN = Number(data.target || SPRINT_TARGET);
     if (updatedAct.length >= targetN) {
       const win = avgViews >= Math.max(1200, Math.round(baseline * 1.15));
-      data.history.push({ cat: act, count: updatedAct.length, avg_views: avgViews, sub_delta: subDelta, decision: win ? "continue" : "switch", day: istDay });
+      const secondChance = !win && data.second_chance_cat !== act;      // v8.3: na chali -> ek baar aur 30, phir switch
+      data.history.push({ cat: act, count: updatedAct.length, avg_views: avgViews, sub_delta: subDelta, decision: win ? "continue" : (secondChance ? "second_chance" : "switch"), day: istDay });
       if (win) {
         data.target = targetN + SPRINT_TARGET;
+        data.second_chance_cat = "";
         msg += `\n\n✅ Fact Decision: ${act.toUpperCase()} achha chal rahi hai — BAND NAHI hogi, agle ${SPRINT_TARGET} videos bhi ${act.toUpperCase()} continue!`;
+      } else if (secondChance) {
+        data.target = targetN + SPRINT_TARGET;
+        data.second_chance_cat = act;
+        msg += `\n\n🔁 Fact Decision: ${act.toUpperCase()} abhi utni nahi chali — EK MAUKA aur: agle ${SPRINT_TARGET} videos bhi ${act.toUpperCase()}. Phir bhi na chali to dusri category.`;
       } else {
+        data.second_chance_cat = "";
         const hot = await pickHottestTrendCategory(env, act);
         if (hot && hot.cat) {
           data.active_cat = hot.cat;
@@ -6245,8 +6073,8 @@ async function apxOnRunLog(env, payload) {
       ap.stats.failed = Number(ap.stats.failed || 0) + 1;
       ch = true;
     }
-    if (quotaDead) {                       // Gemini + judge/AI photo sab khatam -> 85 aa hi nahi sakta: Gemini reset tak ruko
-      const until = apxNextIstMs(13, 35);
+    if (quotaDead) {                       // v8.3: API khatam -> ROKO MAT (local brain), bas 40 min ka faasla
+      const until = Date.now() + 40 * 60e3;
       if (Number(ap.next_try_ms || 0) < until) {
         ap.next_try_ms = until;
         if (ap.pause_note_day !== apxIstDate(Date.now())) { ap.pause_note_day = apxIstDate(Date.now()); pauseNote = true; }
@@ -6260,7 +6088,7 @@ async function apxOnRunLog(env, payload) {
   }
   if (pauseNote) {
     const parts = [q.gemini ? "Gemini" : "", q.judge ? "Cloudflare judge (85 wala score)" : "", q.ai_img ? "AI photo services" : ""].filter(Boolean).join(" + ");
-    await tgReply(env.TG_TOKEN, chatId, `⏸ Auto-Pilot ruk gaya: ${parts} ki aaj ki limit khatam. Is haal me 85+ video ban hi nahi sakti, isliye bekaar me ghanton render nahi karunga.\n⏰ Dopahar 1:35 baje (Gemini reset) apne aap phir shuru.\nJaldi chahiye to nayi keys daalo aur /autopilot on bhejo.`, false);
+    await tgReply(env.TG_TOKEN, chatId, `🧠 ${parts} ki aaj ki limit khatam — Auto-Pilot RUKA NAHI: ab LOCAL BRAIN (GitHub ka apna model, bina API) se video ban rahi hain, har 40 min me ek. Score kam aa sakta hai -> Draft me aayengi, aap dekh ke publish/edit karo.\nDopahar 1:35 (Gemini reset) ke baad phir poori quality.`, false);
   }
   const txt = `${status} ${payload.tail || ""}`;
   if (!quotaDead && isFail && /429|quota|RESOURCE_EXHAUSTED|rate.?limit|limit khatam|exceeded/i.test(txt)) {
@@ -6350,7 +6178,7 @@ async function apxTick(env, chatId) {
       ap.stats = { day: today, made: 0, rejected: 0, failed: 0, missed: 0 };
       dirty = true;
     }
-    if (!ap.v711_legends) { ap.v711_legends = true; legends = true; dirty = true; }
+    if (!ap.v83_legends30) { ap.v83_legends30 = true; legends = true; dirty = true; }   // v8.3: LEGENDS ki 30 video
     assigns = apxAssign(ap, nowMs);
     if (assigns.length) dirty = true;
     for (const [k, p] of Object.entries(ap.plan)) {
@@ -6368,11 +6196,14 @@ async function apxTick(env, chatId) {
   if (legends) {
     try {
       const { data, sha } = await sprintRead(env);
-      if (data && data.active_cat !== "legends") {
+      if (data) {
         const prev = data.active_cat || "-";
-        data.active_cat = "legends"; data.active_idx = SPRINT_ORDER.indexOf("legends"); data.target = SPRINT_TARGET;
-        await writeGhJson(env, SPRINT_PATH, data, sha, "v7.11 sprint -> legends");
-        await tgReply(env.TG_TOKEN, chatId, `👑 Fact category ab LEGENDS (bade logon ke bade faisle) — pehle ${String(prev).toUpperCase()} thi. ${SPRINT_TARGET} video ke baad views dekh kar faisla hoga.`, false);
+        const done = (data.videos || []).filter(v => v && v.cat === "legends").length;
+        data.active_cat = "legends"; data.active_idx = SPRINT_ORDER.indexOf("legends");
+        data.target = Math.max(SPRINT_TARGET, done < SPRINT_TARGET ? SPRINT_TARGET : done + 10);
+        data.second_chance_cat = "";
+        await writeGhJson(env, SPRINT_PATH, data, sha, "v8.3 sprint -> legends 30");
+        await tgReply(env.TG_TOKEN, chatId, `👑 Fact category: LEGENDS (Ratan Tata–Ford jaise bade faisle, beizzati se comeback) — pehle ${String(prev).toUpperCase()} thi.\nPehle ${data.target} video (abhi ${done} bani). Achhi chali -> aur 30. Na chali -> ek mauka aur 30. Phir bhi na chali -> dusri category.\nRoz 8 fact video: 2 LONG + 6 SHORT (viral clip band).`, false);
       }
     } catch (e) { console.log("legends switch err:", e); }
   }

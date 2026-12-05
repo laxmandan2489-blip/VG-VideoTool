@@ -98,6 +98,9 @@ async def _tts_one(text, voice, rate, mp3, pitch="+0Hz"):
     return words
 
 
+AI_VOICE_DEAD = {"v": False}     # v8.3: edge-tts ek baar poora fail -> baaki lines seedha local (atakna nahi)
+
+
 def ai_voice(lines, style, work):
     voice = VOICES.get(style.get("ai_awaaz", "madhur"), VOICES["madhur"])
     sp = int(num(style, "ai_speed", -50, 50))
@@ -108,7 +111,12 @@ def ai_voice(lines, style, work):
     for i, text in enumerate(lines):
         mp3 = work / f"tts_{i:02d}.mp3"
         words = None
-        for attempt in range(3):
+        try:
+            import local_brain as _lb
+        except Exception:
+            _lb = None
+        _sl = bool(_lb and _lb.sirf_local())
+        for attempt in range(0 if (_sl or AI_VOICE_DEAD["v"]) else 3):
             try:
                 words = asyncio.run(_tts_one(text, voice, rate, mp3, pitch))
                 if mp3.exists() and mp3.stat().st_size > 1000:
@@ -116,7 +124,15 @@ def ai_voice(lines, style, work):
             except Exception as e:
                 log(f"  AI awaaz dobara try... ({e})", show=attempt == 2)
         if not mp3.exists() or mp3.stat().st_size < 1000:
-            fail("AI awaaz nahi ban payi. Internet check karo. Ya style.txt me voice = meri karke apni recording use karo.")
+            # v8.3: Microsoft edge-tts bhi band -> LOCAL awaaz (Piper, GitHub CPU par, bina API)
+            if not _sl:
+                AI_VOICE_DEAD["v"] = True
+            _pw = _lb.piper_tts(text, work / f"tts_{i:02d}_local.wav") if _lb else None
+            if _pw:
+                mp3 = _pw
+                words = None
+            else:
+                fail("AI awaaz nahi ban payi (online + local dono). Internet check karo. Ya style.txt me voice = meri karke apni recording use karo.")
         x = load_wav(mp3)
         # trim leading/trailing silence
         thr = 0.01; idx = np.where(np.abs(x) > thr)[0]

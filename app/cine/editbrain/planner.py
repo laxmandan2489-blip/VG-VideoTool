@@ -11,7 +11,7 @@ TYPES = ["person_intro", "compare", "time_jump", "number", "place", "cause_effec
          "proof", "impact", "explain"]
 IMPACTS = ["none", "smoke", "explosion", "fire", "dust", "sparks", "paper"]
 
-_YEAR = re.compile(r"(?<![\d.])((?:1[5-9]|20)\d\d)(?![\d.])")
+_YEAR = re.compile(r"(?<![\d.])((?:1[0-9]|20)\d\d)(?![\d.])")
 _DEV_DIG = str.maketrans("०१२३४५६७८९", "0123456789")
 _NUM = re.compile(r"(₹|\$|rs\.?\s*)?(\d[\d,]*(?:\.\d+)?)\s*(%|प्रतिशत|percent|करोड़|crore|लाख|lakh|हज़ार|हजार|"
                   r"thousand|million|billion|अरब|किलो|km|किलोमीटर|साल|years?|रुपये|रुपए|रुपया|rupees?)?", re.I)
@@ -19,19 +19,27 @@ _CMP = re.compile(r"(बनाम|vs\.?|versus|मुकाबल|तुलन�
 _CAUSE = re.compile(r"(क्योंकि|इसलिए|इसी\s*वजह|नतीजा|परिणाम|because|so\s+that|जिससे|जिसकी\s+वजह)", re.I)
 _IMPACT = re.compile(r"(धमाका|विस्फोट|हमला|आग|तबाह|बर्बाद|मौत|झटका|crash|blast|attack|war|युद्ध|गिर\s*गया|डूब)", re.I)
 _PROOF = re.compile(r"(रिपोर्ट|report|अखबार|ख़बर|खबर|सबूत|दस्तावेज़|document|court|अदालत|कोर्ट|FIR|आरोप)", re.I)
-_PLACE = re.compile(r"(शहर|देश|राज्य|गांव|गाँव|बॉर्डर|सीमा|city|country|state|पहाड़|नदी|समुद्र|map|नक्शा)", re.I)
+_PLACE = re.compile(r"(शहर|देश|(?<![\u0900-\u097F])राज्य|गांव|गाँव|बॉर्डर|सीमा|city|country|state|पहाड़|नदी|समुद्र|map|नक्शा)", re.I)
 
 
 def _year_of(txt):
-    m = _YEAR.search(str(txt or "").translate(_DEV_DIG))
-    return m.group(1) if m else ""
+    t = str(txt or "").translate(_DEV_DIG)
+    for m in _YEAR.finditer(t):                      # v8.3: '2000 billion' / '1500 करोड़' saal nahi
+        try:
+            import entity_rules as _ER
+            if not _ER.is_year_token(t, m.start(), m.end()):
+                continue
+        except Exception:
+            pass
+        return m.group(1)
+    return ""
 
 
 def _number_of(txt):
     t = str(txt or "").translate(_DEV_DIG)
     for m in _NUM.finditer(t):
         val = m.group(2).replace(",", "")
-        if not val or _YEAR.fullmatch(val):
+        if not val or (_YEAR.fullmatch(val) and not m.group(3)):
             continue
         try:
             v = float(val)
@@ -52,17 +60,28 @@ def _number_of(txt):
     return None
 
 
-def rules(lines, beats, who):
+def rules(lines, beats, who, eng=None):
     """Bina AI: regex + director ke subjects se andaaza."""
     out = []
+    intro_done = set()
     for i, txt in enumerate(lines):
         b = beats.get(i) or []
-        yr = _year_of(txt)
+        en = (eng[i] if eng and i < len(eng) else "") or ""
+        yr = _year_of(txt) or _year_of(en)
         num = _number_of(txt)
-        person = bool(who.get(i)) if isinstance(who, dict) else False
-        if _CMP.search(txt) and len(b) >= 2:
+        _w = str(who.get(i) or "").strip() if isinstance(who, dict) else ""
+        person = bool(_w) and _w.lower() not in intro_done      # v8.3: naam ka parichay ek hi baar, har line nahi
+        if person and en and _w.split()[-1].lower() not in en.lower():
+            person = False                                       # naam is line me bola hi nahi (sirf 'उन्होंने')
+        try:
+            import entity_rules as _ER
+            _ents = _ER.entities(en) if en else {}
+            _vs = _ER.has_versus(txt) or _ER.has_versus(en)
+        except Exception:
+            _ents, _vs = {}, False
+        if (_CMP.search(txt) and len(b) >= 2) or _vs:
             ty = "compare"
-        elif yr:
+        elif yr or re.search(r"(साल\s*(?:बाद|पहले)|सदी\s*बाद|years?\s+later|years?\s+ago|centur(?:y|ies)\s+later)", f"{txt} {en}", re.I):
             ty = "time_jump"
         elif num:
             ty = "number"
@@ -72,11 +91,12 @@ def rules(lines, beats, who):
             ty = "proof"
         elif person:
             ty = "person_intro"
+            intro_done.add(_w.lower())
         elif len(b) >= 3:
             ty = "list"
         elif _CAUSE.search(txt):
             ty = "cause_effect"
-        elif _PLACE.search(txt):
+        elif _PLACE.search(txt) or (_ents or {}).get("place"):
             ty = "place"
         else:
             ty = "explain"
@@ -156,7 +176,7 @@ def _clean(data, n, base):
 def plan(lines, eng, beats, who, keys, log=None):
     """Returns (list_of_line_plans, source_name)."""
     log = log or (lambda m, show=True: print(m))
-    base = rules(lines, beats, who)
+    base = rules(lines, beats, who, eng)
     if not lines:
         return base, "rules"
     pr = _prompt(lines, eng, beats)

@@ -1,3 +1,43 @@
+v8.3: V-EDITOR + DRAFT (kuch phenka nahi) + PRO EDITING + BINA-AI SAMAJH (Claude, 5 Dec raat)
+- V-PLAN HATAYA -> V-EDITOR (cloudflare_worker.js /veditor, app/veditor_runner.py, app/veditor_pack.py):
+  har video ke baad uska project (har line: text, time, kaunsi photo/clip, effect, caption font/rang, look) –
+  files Telegram me (file_id), chhota JSON seekha/projects/<id>.json (aakhri 40 hi). Telegram caption me
+  '✏️ Edit' link. Phone par InShot jaisa page: frame pattee (kamzor frame laal), tap -> photo/clip badlo
+  (🔎 Pixabay + Wikipedia/Wikimedia khoj / 📱 phone se / ✨ AI), effect chuno (13), caption text/font/rang,
+  look (duniya + grade). 'Aage ki sab videos me bhi yahi' -> seekha/user_prefs.json (har video me laagu).
+  Render = WAHI awaaz (VOICE_FILE_ID) + wahi timing + sirf aapke badlav; 85 wala gate nahi lagta.
+  /veditor = pichhli videos ke link. Band: style.txt veditor = nahi | veditor_prefs = nahi.
+- DRAFT (cloud_run.py): 85 se kam / score nahi mila -> video PHENKI NAHI, '📝 DRAFT' ke saath Telegram par
+  (publish list me nahi jaati, Auto-Pilot ki ginti waisi hi). Band: draft_mode = nahi | draft_autopilot = nahi.
+- TEST MODE: /test 6 -> app/test_scripts.json ki 6 alag category scripts; video + score + kamzor lines +
+  Visual Report aati hai, publish/approval kuch nahi.
+- PRO EDITING (cine/editbrain/shot.py): text_behind (bada shabd insaan ke PEECHHE, jagah khud dhoondhta hai),
+  freeze_frame (video rukti + safed outline + flash + click), speed_ramp (2x tez -> bolte shabd pe slow-mo),
+  camera motion blur, jhatke wale shabd pe RGB-split glitch. Band: edit_brain_pro = nahi.
+- BINA-AI SAMAJH (app/entity_rules.py + visual_brain.py + editbrain/planner.py): 150 scripts (12 category, 914
+  lines) ki jaanch me AI band hone par naam/jagah/company pehchaan 59% -> 99%, sahi raasta (asli photo vs AI)
+  73% -> 97%, editing type 75% -> 93%. Fix: 'Today Apple' jaise naam, ek-shabd company (Apple/ISRO/Reliance),
+  jagah kabhi na pehchaanna, '2000 billion' ko saal, 'बनाम' pe compare, 'साम्राज्य' ko jagah, 'कंपनी' = pichhli company,
+  'उन्होंने...' wali line pe AI scene ki ijaazat (asli chehra nahi), purane saal = itihaas.
+- archive.org khoj ek video me max ~2 min (log: 16 min me 10 min khoj).
+- AI photo: saari online services band -> GitHub ke CPU par local model (LCM Dreamshaper, max 6 photo/video,
+  ~20-40 sec each). Band: local_ai_image = nahi.
+- Music WAV -> MP3 (12 MB -> 4 MB). Naye caption rang: gulabi, baingani, aasmani.
+- Kachra saaf: _HATAO.txt + GITHUB_PE_HAATH_SE_BADLO/apply_update.yml (ek baar haath se, PADHO.txt).
+- LOCAL BRAIN (app/local_brain.py) — saari API band hon tab bhi video bane (GitHub ke CPU par, bina key):
+  dimaag/script/line-samajh = llama.cpp + Qwen2.5-3B (ai.ask ki aakhri seedhi; writer bina Gemini key bhi likhta
+  hai, script par '🧠 LOCAL BRAIN ne likhi – facts check karo'); Hindi->English = wahi model; awaaz = Piper
+  (hi_IN rohan/pratham) jab Gemini TTS + Microsoft dono band; photo-jaanch = CLIP; AI photo = local model.
+  Gemini awaaz na mile to video RUKTI NAHI (video_kabhi_na_ruke = nahi se purana 'ruko').
+  Worker: Cloudflare me Gemini na mile to topic GitHub ko (TOPIC:/LONG_DOC:) – wahan local brain likhega.
+  Auto-Pilot: limit khatam par 1:35 tak ruko -> ab 40 min faasla, rukta nahi (Draft me aati hain).
+  style: local_brain, sirf_local (test: saari API chhodo), local_brain_model = 3b|7b, local_brain_minutes = 15,
+  local_awaaz = rohan|pratham. Model ki apni copy: GITHUB_PE_HAATH_SE_BADLO/local_models_mirror.yml (ek baar).
+- VIRAL CLIP videos BAND: Auto-Pilot roz 8 FACT video (2 LONG + 6 SHORT), /viralclips /xclip band.
+- LEGENDS: /trends menu me 👑 Legends + 🪖 Army. Sprint ab 30 video: pehle LEGENDS ki 30 (Ratan Tata–Ford jaisi);
+  achhi chali -> aur 30; na chali -> EK MAUKA aur 30; phir bhi nahi -> dusri category. Auto-Pilot ki video sprint
+  category me gini jaati hai (pehle tool ka andaaza 'business' gin leta tha, 30 kabhi poora nahi hota).
+
 v8.2: EK BAAR ME 85+ — SUDHARO, PHENKO MAT + SAFAL TAREEKA YAAD (Claude)
 - app/director.py: SUDHAR step — visual score 85 se kam ho to poori video phenkne ki jagah sirf kamzor shots
   (7.5/10 se kam, max 14) badlo: (1) us beat ki AI photo, judge ne zyada number diya to lagao (asli insaan ki

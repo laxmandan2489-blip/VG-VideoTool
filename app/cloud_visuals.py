@@ -404,6 +404,82 @@ def _try_fal(prompt, out_path, fal_key, W=1080, H=1920, timeout=60):
 AI_CAP = {"n": 0, "max": None}
 
 
+# ------------------------------------------------------------------ v8.3: apna (local) AI – sab API band hon tab
+_LOCAL = {"pipe": None, "dead": False, "n": 0, "spent": 0.0, "max_n": 6, "max_s": 330.0}
+_LOCAL_MODEL = "SimianLuo/LCM_Dreamshaper_v7"     # CreativeML OpenRAIL-M, 4 step me photo (CPU par ~20-40 sec)
+
+
+def _local_on():
+    v = str(os.environ.get("VG_LOCAL_AI", "")).strip().lower()
+    if v in ("0", "nahi", "no", "off"):
+        return False
+    try:
+        from common import TOOL
+        st = (TOOL / "style.txt")
+        if st.exists():
+            for ln in st.read_text(encoding="utf-8", errors="ignore").splitlines():
+                if ln.strip().lower().startswith("local_ai_image") and "=" in ln:
+                    return ln.split("=", 1)[1].split("(")[0].split("#")[0].strip().lower() not in ("nahi", "no", "off", "0")
+    except Exception:
+        pass
+    return bool(os.environ.get("GITHUB_ACTIONS")) or v in ("1", "haan", "yes", "on")
+
+
+def _try_local_ai(prompt, out_path, W=1080, H=1920):
+    """Saari AI photo services band/limit khatam -> GitHub ke apne CPU par chhota AI model (bina API, bina key).
+    Dheema hai, isliye ek video me max 6 photo / ~5.5 min. Kuch bhi galat -> None (samjhane wala card)."""
+    if _LOCAL["dead"] or _LOCAL["n"] >= _LOCAL["max_n"] or _LOCAL["spent"] >= _LOCAL["max_s"] or not _local_on():
+        return None
+    t0 = time.time()
+    try:
+        try:
+            import psutil
+            if psutil.virtual_memory().available < 4.5 * 1024 ** 3:
+                _LOCAL["dead"] = True
+                log("   (local AI skip: RAM kam hai)", show=False)
+                return None
+        except Exception:
+            pass
+        if _LOCAL["pipe"] is None:
+            try:
+                import diffusers  # noqa
+            except Exception:
+                import subprocess, sys
+                log("   🧩 local AI: diffusers install ho raha hai (pehli baar ~1 min)…", show=True)
+                subprocess.run([sys.executable, "-m", "pip", "install", "-q", "diffusers>=0.27", "transformers>=4.40",
+                                "accelerate"], timeout=360, capture_output=True)
+            import torch
+            from diffusers import DiffusionPipeline
+            torch.set_num_threads(max(2, (os.cpu_count() or 4)))
+            pipe = DiffusionPipeline.from_pretrained(_LOCAL_MODEL, torch_dtype=torch.float32, safety_checker=None)
+            pipe.to("cpu")
+            try:
+                pipe.set_progress_bar_config(disable=True)
+            except Exception:
+                pass
+            _LOCAL["pipe"] = pipe
+            log(f"   🧩 local AI model taiyaar ({time.time() - t0:.0f}s)", show=True)
+        import torch
+        portrait = H >= W
+        w, h = (512, 768) if portrait else (768, 512)
+        seed = int(hashlib.md5(prompt.encode("utf-8")).hexdigest()[:8], 16)
+        img = _LOCAL["pipe"](prompt=prompt[:300] + ", photorealistic, documentary photo, natural light, sharp",
+                             num_inference_steps=4, guidance_scale=8.0, width=w, height=h,
+                             generator=torch.Generator("cpu").manual_seed(seed)).images[0]
+        buf = io.BytesIO()
+        img.save(buf, format="PNG")
+        res = _save_resized(buf.getvalue(), out_path, W, H)
+        _LOCAL["n"] += 1
+        log(f"   🧩 local AI photo ✓ ({time.time() - t0:.0f}s, {_LOCAL['n']}/{_LOCAL['max_n']}) – bina API", show=True)
+        return res
+    except Exception as e:
+        _LOCAL["dead"] = True
+        log(f"   (local AI band: {str(e)[:100]})", show=True)
+        return None
+    finally:
+        _LOCAL["spent"] += time.time() - t0
+
+
 def ai_cap_reset(max_n):
     AI_CAP["n"] = 0
     AI_CAP["max"] = None if max_n is None else max(0, int(max_n))
@@ -448,8 +524,14 @@ def _generate_scene_image(scene_desc, out_dir, topic="", W=1080, H=1920, keys=No
         return str(out_path)
 
     errors = []
+    try:                                                 # v8.3: sirf_local test -> seedha apna local AI
+        import local_brain as _lbx
+        if _lbx.sirf_local():
+            return _try_local_ai(prompt, out_path, W=W, H=H)
+    except Exception:
+        pass
     if _FAILS.get("_all_dead_logged"):
-        return None
+        return _try_local_ai(prompt, out_path, W=W, H=H)    # v8.3: online sab band -> apna local AI (ya None)
 
     def _key_pool(primary, *extra_envs):
         out = []
@@ -575,6 +657,14 @@ def _generate_scene_image(scene_desc, out_dir, topic="", W=1080, H=1920, keys=No
         except Exception as e:
             errors.append(f"Fal#{_fi+1}: {str(e)[:65]}")
             _svc_fail(_nm, e)
+
+    # v8.3: koi bhi online service nahi chali -> GitHub ke apne CPU par chhota AI model (bina API)
+    try:
+        _lres = _try_local_ai(prompt, out_path, W=W, H=H)
+        if _lres:
+            return _lres
+    except Exception as _le:
+        errors.append(f"local: {str(_le)[:60]}")
 
     # v8.1: sab service band ho gayi -> is video me aage AI photo ki koshish hi nahi (atakna band)
     _live = [n for n in list(_FAILS) if not n.startswith("_") and n not in _DEAD]

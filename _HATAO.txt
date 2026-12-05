@@ -1,0 +1,18 @@
+# v8.3 kachra saaf – ye cheezein repo se hategi (sirf naye apply_update.yml ke saath; GITHUB_PE_HAATH_SE_BADLO/PADHO.txt dekho)
+# V-Plan (ab V-Editor hai)
+app/vplan_runner.py
+app/vplan_search.py
+seekha/vplans
+# sound effects ki dohri copies / jaanch wale dher (code inhe kabhi nahi padhta)
+mere_sounds/_reel_se_kaate_BAND
+mere_sounds/_jaanch_karo
+mere_sounds/_kharab_files
+# music ab MP3 me (WAV ki jagah – 12 MB -> 4 MB)
+assets/music/curious.wav
+assets/music/default_bed.wav
+assets/music/engaging.wav
+assets/music/normal.wav
+assets/music/sad.wav
+# purane notes (code nahi padhta)
+V6.6_AUDIT_AUR_SETUP.txt
+CLOUD_FULL_SETUP_HINDI.txt

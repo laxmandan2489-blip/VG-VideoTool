@@ -627,7 +627,7 @@ def choreograph_script(sents, eng, found, keys, work, W, H, style, topic="", ski
         if i in skip_set:
             continue
         its = (found[i][0] if i < len(found) and found[i] else []) or []
-        if any(x.get("vplan") or x.get("whole") for x in its):
+        if any(x.get("user_pick") or x.get("whole") for x in its):
             continue
         line_str = str(s.get("script") or s.get("text") or "").strip()
         if i == len(sents) - 1 and i > 0 and re.search(r"(सब्सक्राइब|फॉलो|फोलो|subscribe|follow)", line_str.lower()):

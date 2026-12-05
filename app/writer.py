@@ -48,9 +48,29 @@ Return ONLY this JSON (no other text):
 """
 
 
+def _local_ok():
+    try:
+        import local_brain
+        return local_brain.enabled()
+    except Exception:
+        return False
+
+
+def _mark_local(data):
+    """Local brain ne likhi ho to nishaan (facts check karne ki yaad)."""
+    try:
+        import local_brain
+        if local_brain.ST.get("calls"):
+            data["_local"] = True
+            log("   🧠 Ye script LOCAL BRAIN ne likhi (Gemini nahi mila) – publish se pehle facts zaroor dekh lena", show=True)
+    except Exception:
+        pass
+    return data
+
+
 def write_script(topic, key, out_path):
     """Returns dict (script data) or None. Also rewrites out_path (script.txt)."""
-    if not key:
+    if not key and not _local_ok():                 # v8.3: key nahi to bhi LOCAL BRAIN likh sakta hai
         log("   TOPIC ke liye Gemini key chahiye (api keys.txt me GEMINI=...)")
         return None
     log(f"0) Gemini script likh raha hai: {topic}")
@@ -86,7 +106,7 @@ def write_script(topic, key, out_path):
     out_path.write_text("\n".join(body) + "\n", encoding="utf-8")
     log(f"   script ready: {len(lines)} lines ✓  (script.txt me save)")
     data["_topic"] = topic
-    return data
+    return _mark_local(data)
 
 
 def read_topic(path):
@@ -164,7 +184,7 @@ def _pick_next_long_framework(history_path=None):
 
 def write_long_investigative_script(topic, key, out_path, history_path=None):
     """v6.5: Generate a fresh 5-6 min Nitish Rajput / Dhruv Rathee style Hindi investigative Long script."""
-    if not key:
+    if not key and not _local_ok():                 # v8.3: key nahi to bhi LOCAL BRAIN likh sakta hai
         log("   LONG_DOC ke liye Gemini key chahiye (api keys.txt me GEMINI=...)")
         return None
     fw = _pick_next_long_framework(history_path=history_path)
@@ -228,4 +248,4 @@ TOPIC: {topic}
     log(f"   long script ready [{fw['id']}]: {len(lines)} lines ✓")
     data["_topic"] = topic
     data["_framework"] = fw["id"]
-    return data
+    return _mark_local(data)

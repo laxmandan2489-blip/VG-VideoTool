@@ -159,12 +159,19 @@ def _deep_fallback_on():
 
 
 def ask(key, parts, json_mode=False, search=False, temperature=0.7, timeout=120, tries=3, budget=300):
-    """v3.12: pehle Gemini; limit khatam / busy / timeout -> Groq ya OpenRouter (free) backup."""
+    """v3.12: pehle Gemini; limit khatam / busy / timeout -> Groq ya OpenRouter (free) backup.
+    v8.3: sab band -> LOCAL BRAIN (GitHub CPU par apna model, bina API). sirf_local = haan -> seedha local."""
+    try:
+        import local_brain as _lb
+        if _lb.sirf_local():
+            return _local_ask(parts, json_mode, temperature)
+    except Exception:
+        pass
     r = _ask_gemini(key, parts, json_mode, search, temperature, timeout, tries, budget)
     if r: return r
     bk = BACKUP["keys"]
     if not (bk.get("GROQ") or bk.get("OPENROUTER")):
-        return None
+        return _local_ask(parts, json_mode, temperature)
     try:
         import free_ai
         texts = [p for p in parts if isinstance(p, str)]
@@ -183,7 +190,20 @@ def ask(key, parts, json_mode=False, search=False, temperature=0.7, timeout=120,
             return txt
     except Exception as e:
         log(f"   (backup AI fail: {str(e)[:120]})", show=False)
-    return None
+    return _local_ask(parts, json_mode, temperature)
+
+
+def _local_ask(parts, json_mode=False, temperature=0.7):
+    """v8.3: sirf text wale sawaal local model se (photo/awaaz wale -> None, unhe CLIP / rules sambhalte hain)."""
+    try:
+        if any(isinstance(p, dict) for p in parts):
+            return None
+        import local_brain
+        return local_brain.ask("\n".join(p for p in parts if isinstance(p, str)), json_mode=json_mode,
+                               temperature=min(float(temperature or 0.6), 0.8))
+    except Exception as e:
+        log(f"   (local brain skip: {str(e)[:80]})", show=False)
+        return None
 
 
 def _ask_gemini(key, parts, json_mode=False, search=False, temperature=0.7, timeout=120, tries=3, budget=300):

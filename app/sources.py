@@ -204,9 +204,14 @@ _tr_dead = set()
 
 
 def translate(text):
-    """Hindi -> English. Tries Google, then MyMemory, then built-in word list."""
+    """Hindi -> English. Tries Google, then MyMemory, then (v8.3) LOCAL BRAIN, then built-in word list."""
+    try:
+        import local_brain as _lb
+        _sl = _lb.sirf_local()
+    except Exception:
+        _lb, _sl = None, False
     for name, fn in (("google", _gtx), ("mymemory", _mymemory)):
-        if name in _tr_dead:
+        if name in _tr_dead or _sl:
             continue
         try:
             t = fn(text)
@@ -215,6 +220,13 @@ def translate(text):
         except Exception as e:
             log(f"  translate ({name}) nahi hua: {e}", show=False)
             _tr_dead.add(name)
+    if _lb is not None and re.search(r"[\u0900-\u097F]", str(text or "")):
+        try:
+            _en = _lb.translate_lines([text])
+            if _en and _en[0].strip():
+                return _en[0].strip()
+        except Exception:
+            pass
     return _dict(text)
 
 

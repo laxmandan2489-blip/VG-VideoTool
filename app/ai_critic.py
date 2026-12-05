@@ -273,7 +273,7 @@ def pre_render_critic(found, sents, eng, keys, work, W, H, style, topic="", skip
 
     candidate_idxs = [
         i for i in range(min(len(sents), len(found)))
-        if i not in skip_set and not any(x.get("vplan") or x.get("whole") for x in ((found[i][0] if found[i] else []) or []))
+        if i not in skip_set and not any(x.get("user_pick") or x.get("whole") for x in ((found[i][0] if found[i] else []) or []))
     ]
     if not candidate_idxs:
         return rep

@@ -83,10 +83,22 @@ FX = {}                # v2.15: line -> [("map", "Chamoli"), ("label", "1:14 PM"
 
 USER_HINT = {}   # v3.18: line -> aapka (English) hint
 CONTENT_MODE = {"v": None}  # v3.66: script me "MODE: history" (auto / news / influencer / history / science ...)
-def _vplan_on():
+_VOICE_NOTE = {"v": ""}
+
+
+def _local_report():
     try:
-        import vplan_runner
-        return bool(vplan_runner.VP.get("on"))
+        import local_brain
+        return local_brain.report()
+    except Exception:
+        return ""
+
+
+def _vplan_on():
+    """v8.3: V-Editor ki script (line index pakka – koi split/jod nahi). Naam purana rakha (andar use hota hai)."""
+    try:
+        import veditor_runner
+        return bool(veditor_runner.VP.get("on"))
     except Exception:
         return False
 
@@ -417,14 +429,15 @@ def main():
     if not sp:
         fail("script.txt kahin nahi mili (tool folder / Documents / Downloads / Desktop). Script Notepad me 'script.txt' naam se save karo.")
     log(f"1) Script: {sp}")
-    # v6.6 VISUAL PLANNER: "VPLAN_ID: batch:index" -> aapke chune visuals / mood / thumbnail wali script
+    # v8.3 V-EDITOR: "VEDIT_ID: <project>" -> bani video ke aapke badle hue visuals / effect / caption wali script
     try:
-        import vplan_runner
-        _vp_sp = vplan_runner.prepare(sp, style)
+        import veditor_runner
+        veditor_runner.apply_prefs(style)              # aapki pakki pasand (caption rang/font) har video me
+        _vp_sp = veditor_runner.prepare(sp, style)
         if _vp_sp:
             sp = _vp_sp
     except Exception as _vpe:
-        fail(f"Visual Planner plan load nahi hua: {_vpe}")
+        fail(f"V-Editor project load nahi hua: {_vpe}")
     # v5.4: 100% Automatic Hindi Countdown Viral Clips Mode (VIRAL_CLIP: <url>)
     try:
         _raw_sc = sp.read_text(encoding="utf-8", errors="ignore")
@@ -491,6 +504,9 @@ def main():
             script_data = writer.write_script(topic, keys.get("GEMINI"), sp)
         if not script_data:
             fail("Script nahi ban payi. Gemini key check karo ya thodi der baad chalao.")
+        if isinstance(script_data, dict) and script_data.get("_local"):
+            _VOICE_NOTE["v"] = ((_VOICE_NOTE["v"] + "\n") if _VOICE_NOTE["v"] else "") + \
+                "🧠 Script LOCAL BRAIN ne likhi (Gemini band tha) – publish se pehle facts check karo"
         if yes(style.get("script_pehle_dikhao", "nahi")):
             log("\n   Script script.txt me likh di hai. Padh lo, kuch badalna ho to badlo, phir 2_VIDEO_BANAO dobara chalao.")
             if os.name == "nt":
@@ -654,7 +670,16 @@ def main():
                 res = gemini_wait(lambda: (section_voice(lines, style, work, keys["GEMINI"]) if LONG and len(SECTIONS) >= 2
                                            else None) or voice.gemini_voice_checked(lines, style, work, keys["GEMINI"]),
                                   style, "awaaz")
-            if not res and yes(style.get("awaaz_gate", "haan")) and not os.environ.get("VG_ALLOW_MS"):
+            try:                                       # v8.3: video kabhi na ruke – local brain on ho to awaaz badal ke chalo
+                import local_brain as _lbv
+                _never_stop = _lbv.enabled() and yes(style.get("video_kabhi_na_ruke", "haan"))
+            except Exception:
+                _never_stop = False
+            if not res and _never_stop:
+                log("   ⚠️ Gemini awaaz nahi mili – video rokne ki jagah Microsoft / LOCAL awaaz se bana raha hoon "
+                    "(style: video_kabhi_na_ruke = nahi se purana 'ruko' tareeka)", show=True)
+                _VOICE_NOTE["v"] = "🗣 Gemini awaaz limit – is video me dusri awaaz"
+            if not res and not _never_stop and yes(style.get("awaaz_gate", "haan")) and not os.environ.get("VG_ALLOW_MS"):
                 # v2.17c: awaaz chupchaap nahi badlegi – rukko aur poochho
                 why = ("Aapki Gemini key ki AAJ ki awaaz limit khatam ho gayi hai." if voice.TTS_QUOTA["out"]
                        else "Gemini ki awaaz abhi nahi mil rahi (busy / internet).")
@@ -693,7 +718,7 @@ def main():
         sources.CHECK["on"] = False
     gq = sources.gemini_queries([s.get("script") or s["text"] for s in sents], keys.get("GEMINI"))
     import ai
-    GEM_NOTE = ""
+    GEM_NOTE = _VOICE_NOTE["v"] or ""             # v8.3: awaaz badli ho to note
     if keys.get("GEMINI") and not gq and ai.BUSY["flag"] and not os.environ.get("VG_NO_GEMINI_WAIT"):
         gq = gemini_wait(lambda: sources.gemini_queries([s.get("script") or s["text"] for s in sents],
                                                        keys.get("GEMINI")), style, "footage")
@@ -1140,16 +1165,16 @@ def main():
 
     def job2(i):
         txt_i = (sents[i].get("script") or sents[i]["text"]).lower()
-        try:                                           # v6.6: Visual Planner me aapne chuna -> wahi, kuch aur nahi
-            import vplan_runner as _vpr
+        try:                                           # v8.3: V-Editor me pakka kiya -> wahi, kuch aur nahi
+            import veditor_runner as _vpr
             if _vpr.locked(i):
                 _its = _vpr.materialize(i, sents[i].get("script") or sents[i]["text"], spans[i], W, H, style, keys,
                                         work, fps=render.FPS)
                 if _its:
                     return (_its, [])
-                log(f"   ⚠️ line {i+1}: Visual Planner ke visual download nahi hue – auto visual lagega")
+                log(f"   ⚠️ line {i+1}: V-Editor ke visual download nahi hue – auto visual lagega")
         except Exception as _vpe2:
-            log(f"   ⚠️ line {i+1}: vplan visual fail ({str(_vpe2)[:80]}) – auto visual lagega")
+            log(f"   ⚠️ line {i+1}: V-Editor visual fail ({str(_vpe2)[:80]}) – auto visual lagega")
         if i == len(sents) - 1 and i > 0 and i not in user_assign and re.search(r"(फॉलो|फोलो|सब्सक्राइब|subscribe|follow)", txt_i):
             return ([], [])       # v2.17c: aakhri "follow" line – pichhli achhi clip + ek hi subscribe button (stock nahi)
         if i in face_lines:
@@ -1488,7 +1513,7 @@ def main():
         try:                                           # v5.0 HYBRID DIRECTOR: har beat ki asli jaanch + AI fill (ek hi try)
             import director as _dir2
             _skip = set(user_assign) | set(face_lines) | {i_ for i_ in range(len(sents))
-                                                              if any(x_.get("vplan") for x_ in (found[i_][0] or []))}
+                                                              if any(x_.get("user_pick") for x_ in (found[i_][0] or []))}
             for i_ in range(len(sents)):
                 _t_ = str(sents[i_].get("script") or sents[i_]["text"] or "").lower()
                 pass   # v5.3: subscribe/CTA line bhi Director bharta hai (pehle purani kamzor photo dobara aati thi)
@@ -1623,7 +1648,7 @@ def main():
                 if (i_ - 1 in _keep and i_ - 2 in _keep) or (i_ + 1 in _keep and i_ + 2 in _keep) or \
                         (i_ - 1 in _keep and i_ + 1 in _keep):
                     continue
-                if any(x_.get("face") or x_.get("vplan") or str(x_.get("src", "")) == "aapki footage"
+                if any(x_.get("face") or x_.get("user_pick") or str(x_.get("src", "")) == "aapki footage"
                        for x_ in (found[i_][0] or [])):
                     continue
                 _keep.add(i_)
@@ -1813,7 +1838,7 @@ def main():
                 # (StatCounterPro, Giant YearReveal + Red Stamp, NewsHighlight yellow sweep, 2.5D CutoutParallax)
                 # NEVER overrides explicit whole-line tags ([explain:], [route:], [tweet:], [news:], map)
                 _doc_forced = None
-                _has_whole_tag = bool(items and (items[0].get("whole") or items[0].get("vplan")))
+                _has_whole_tag = bool(items and (items[0].get("whole") or items[0].get("user_pick")))
                 _min_beat_gap = 3 if LONG else 2
                 # v4.30: Universal Auto Full-Form Callout (e.g. "आरएसी यानी रिजर्वेशन अगेंस्ट कैंसिलेशन" / "TTE यानी...")
                 _ltxt_ff = str(s.get("script") or s["text"] or "")
@@ -2473,7 +2498,7 @@ def main():
             if not it.get("look") and yes(style.get("mood_look", "haan")) and MOODS_V:
                 try:                                   # v6.6: mood ka rang (sad = thanda/kam rang, curious = teal)
                     _lk = _mood_m.LOOK.get(_mood_of(_cur_line(n)))
-                    if _lk and _lk in render.LOOKS and not it.get("vplan_nolook"):
+                    if _lk and _lk in render.LOOKS and not it.get("user_pick_nolook"):
                         it = dict(it, look=_lk)
                 except Exception:
                     pass
@@ -2991,25 +3016,6 @@ def main():
                 if it.get("face") or str(it.get("path", "")).find("card_") >= 0 or it.get("src") == "news card": continue
                 if (str(it["path"]), it["kind"]) not in tsrc: tsrc.append((str(it["path"]), it["kind"]))
         _th_topic = ", ".join([e for e in eng[:2] if e] + list(topic_kw)[:2])
-        try:                                           # v6.6: Visual Planner ka Thumbnail Check (BG / text / subject / arrow)
-            import vplan_runner as _vpt
-            _tov = _vpt.thumb_override()
-            if _tov:
-                if _tov.get("text"):
-                    md["thumb_text"] = str(_tov["text"]).strip()
-                if isinstance(_tov.get("bg"), dict):
-                    _tbg = _vpt.fetch_pick(_tov["bg"], work, "thumb_bg")
-                    if _tbg:
-                        tsrc = [(str(_tbg), "video" if str(_tbg).lower().endswith((".mp4", ".webm", ".mov")) else "image")]
-                        style["thumb_ai"] = "nahi"     # aapne BG chuna – AI apni marzi ka BG nahi banayega
-                if _tov.get("subject"):
-                    _th_topic = str(_tov["subject"]).strip()   # red arrow / gola SIRF isi cheez pe
-                if _tov.get("arrow") is False:
-                    style["thumb_subject_lock"] = "nahi"; style["thumb_gola"] = "nahi"
-                log(f"   🖼 thumbnail: aapka chuna (text: {md.get('thumb_text', '')[:30]}, subject: {_th_topic[:30]}, "
-                    f"arrow: {'haan' if _tov.get('arrow') is not False else 'nahi'})")
-        except Exception as _tve:
-            log(f"   (vplan thumbnail skip: {_tve})", show=False)
         kit = meta.upload_kit(out, md, credits, style, work, ai_voice=style.get("voice") != "meri", frame_src=joined,
                               chapters=chapters, srcs=tsrc, key=keys.get("GEMINI"),
                               topic=_th_topic)
@@ -3078,8 +3084,16 @@ def main():
         shutil.copy(wav, jd / "voice.wav")
         (jd / "sents.json").write_text(json.dumps(sents, ensure_ascii=False), encoding="utf-8")
         items = {str(i): [{"kind": it["kind"], "path": str(it["path"]), "url": it.get("url"), "credit": it.get("credit", ""),
-                           "src": it.get("src", ""), "whole": bool(it.get("whole"))}
+                           "src": it.get("src", ""), "whole": bool(it.get("whole")),
+                           "ss": it.get("ss"), "yt": it.get("yt")}                    # v8.3: V-Editor ke liye
                           for it in found[i][0] if not it.get("face")] for i in range(len(found))}
+        _eb_proj = {}
+        try:                                           # v8.3: V-Editor – look + har line ka effect
+            if EBS.get("s") is not None:
+                _eb_proj = {"look": EBS["s"].look_for_project(),
+                            "line_moves": {str(k_): v_ for k_, v_ in (EBS["s"].line_moves or {}).items()}}
+        except Exception:
+            _eb_proj = {}
         over = {k: v for k, v in style.items() if k in ("voice",) or (FB and k in FB["style"])}
         if PREV: over = dict(PREV.get("style_over") or {}, **over)
         Path(os.environ["VG_RESULT"]).write_text(json.dumps({
@@ -3098,7 +3112,8 @@ def main():
                                                                    "ai_shots", "video_shots", "ai_fail", "ai_why")} if DIRECTOR_REP else {},
             "timing": (lambda tp: f"⏱ {tp[0]/60:.1f} min: " + ", ".join(f"{n_} {t_/60:.1f}" for n_, t_ in tp[1][:4] if t_ >= 5))(stage_report()),
             "voice_cache": {"wav": str(jd / "voice.wav"), "sents": str(jd / "sents.json")},
-            "note": "\n".join(x for x in ((FB["note"] if FB else ""), GEM_NOTE,
+            "editbrain": _eb_proj, "veditor": bool(_vplan_on()),
+            "note": "\n".join(x for x in ((FB["note"] if FB else ""), GEM_NOTE, _local_report(),
                                            (f"🧠 {LEARN_NOTE} laga" if LEARN else ""), STYLE_NOTE) if x),
             "env": {k: os.environ[k] for k in ("VG_FOOTAGE", "VG_NOTES", "VG_VOICE", "VG_FACE", "VG_STYLE_JSON")
                     if os.environ.get(k)}}, ensure_ascii=False, default=_jsafe), encoding="utf-8")

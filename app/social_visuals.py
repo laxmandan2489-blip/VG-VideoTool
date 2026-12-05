@@ -40,9 +40,16 @@ def _ddg_links(query, limit=6):
         return []
 
 
+_ARCHIVE_BUDGET = {"spent": 0.0, "max": 120.0}      # v8.3: ek video me archive.org par max ~2 min (log: 10 min khoj)
+
+
 def archive_videos(q, limit=4):
     """Search Internet Archive (archive.org) for public documentary/historical MP4 clips."""
     out = []
+    if _ARCHIVE_BUDGET["spent"] >= _ARCHIVE_BUDGET["max"]:
+        return out                                      # dheemi/purani footage ka samay khatam – baaki raaste
+    import time as _t_ar
+    _t0_ar = _t_ar.time()
     try:
         params = {
             "q": f"({q}) AND mediatype:movies AND format:MPEG4",
@@ -75,6 +82,7 @@ def archive_videos(q, limit=4):
                 })
     except Exception as e:
         log(f"  archive.org skip: {e}", show=False)
+    _ARCHIVE_BUDGET["spent"] += _t_ar.time() - _t0_ar
     return out
 
 
@@ -557,3 +565,4 @@ def reset():
         STATUS["search"].clear(); STATUS["t0"] = None
         GEM.update(on=True, calls=0, why=""); GEM["cache"].clear(); GEM["dead"] = set()
         GROQ_S.update(on=True, calls=0); GROQ_S["dead"] = set(); _AI_CACHE.clear()
+    _ARCHIVE_BUDGET["spent"] = 0.0

@@ -55,7 +55,8 @@ _R = {
              r"murder|crime|theft|robbery|police|investigation|mystery|missing|case|cbi|court|forensic|unsolved|scam|"
              r"घोटाला|धोखा|fraud)",
     "sports": r"(क्रिकेट|फुटबॉल|ओलंपिक|मैच|वर्ल्ड कप|विश्व कप|खिलाड़ी|शतक|विकेट|गोल|टूर्नामेंट|आईपीएल|cricket|football|"
-              r"olympics?|match|world cup|player|century|wicket|goal|tournament|ipl|fifa|medal|मेडल|athlete|record)",
+              r"olympics?|match|world cup|player|century|wicket|goal|tournament|ipl|fifa|medal|मेडल|athlete|record|"
+              r"ओवर|रन\b|स्टेडियम|फाइनल|पारी|गेंद|stadium|\bover\b|\bruns?\b|innings|final\b|bowler|batsman|javelin)",
     "geography": r"(देश|शहर|नदी|पहाड़|पर्वत|रेगिस्तान|जंगल|द्वीप|ज्वालामुखी|भूकंप|बाढ़|सुनामी|country|city|river|"
                  r"mountain|desert|forest|island|volcano|earthquake|flood|tsunami|glacier|border)",
 }
@@ -254,20 +255,47 @@ def build(lines, eng, keys, mode="auto", main="", raw_plan=None, use_ai=True, wo
         if cat not in CATS: cat = detect(l, e)
         if forced: cat = forced if cat == "general" or forced != "general" else cat
         names = _names(e)
+        _er = {}
+        try:                                                # v8.3: bina-AI naam/jagah/company pehchaan (entity_rules)
+            import entity_rules as _ERM
+            _er = _ERM.entities(e)
+        except Exception:
+            _er = {}
         who = _s(rp.get("who"), 60)
         wtype = _s(rp.get("who_type"), 12).lower()
         person = _s(x.get("person"), 60) or (who if wtype == "person" else "")
         org = _s(x.get("org"), 60) or (who if wtype == "brand" else "")
         place = _s(x.get("place"), 60) or (who if wtype == "place" else "")
-        if not (person or org) and names and not data:
+        if not data and _er:                                # v8.3: offline – 'Today Apple' jaisa kachra naam nahi
+            if not (person or org):
+                person = (_er.get("person") or [""])[0]
+                org = (_er.get("org") or [""])[0]
+            if not place:
+                place = (_er.get("place") or [""])[0]
+        elif not (person or org) and names and not data:
             person = names[0]                               # offline: English line me bada naam
+        if data and not place and _er.get("place"):         # v8.3: AI ne jagah chhod di -> rules wali jagah
+            place = _er["place"][0]
         yr = _YEAR_RE.search(f"{l} {e}")
+        try:                                                # v8.3: '2000 billion' saal nahi
+            import entity_rules as _ERY
+            _yv = _ERY.year_in(f"{l} {e}")
+            yr = re.search(re.escape(_yv), _yv) if _yv else None
+        except Exception:
+            pass
+        _carried = False
         _has_pron = bool(re.search(r"(उन्होंने|उसने|उनके|उनका|उनकी|उसका|उसकी|इसी|इसकी|इसमें|यहाँ|इसने|\b(?:he|she|his|her|they|their|it|its|this)\b)", f"{l} {e}", re.I))
         if not (person or org or place) and _has_pron and i > 0 and (i - 1) in PLAN:
             _prev = PLAN[i - 1]
-            if _prev.get("person"): person = _prev["person"]
-            elif _prev.get("org"): org = _prev["org"]
-            elif _prev.get("place"): place = _prev["place"]
+            if _prev.get("person"): person = _prev["person"]; _carried = True
+            elif _prev.get("org"): org = _prev["org"]; _carried = True
+            elif _prev.get("place"): place = _prev["place"]; _carried = True
+        if not (person or org) and i > 0 and re.search(r"(कंपनी|\bthe company\b|\bcompany's\b|\bthe firm\b)", f"{l} {e}", re.I):
+            for _j in range(i - 1, max(-1, i - 5), -1):     # v8.3: 'कंपनी' = pichhli company (asli logo/office footage)
+                if (PLAN.get(_j) or {}).get("org"):
+                    org = PLAN[_j]["org"]; break
+        if not data and yr and cat in ("general", "news") and int(re.sub(r"\D", "", yr.group(0)) or 0) < 1900:
+            cat = "history"                                 # v8.3: 1526 / 1757 wali line itihaas hai, khabar nahi
         _emo = _s(x.get("emotion"), 20).lower()
         if _emo not in ("neutral", "shock", "danger", "wonder", "proud", "sad", "curiosity"):
             _emo = _detect_emotion(f"{l} {e}")
@@ -275,12 +303,13 @@ def build(lines, eng, keys, mode="auto", main="", raw_plan=None, use_ai=True, wo
         _must = _s(x.get("must_show"), 90) or _s(x.get("subject")) or (person or org or place)
         p = {"line": i + 1, "text": l, "eng": e, "category": cat,
              "subject": _s(x.get("subject")) or _s(rp.get("subject")) or (person or org or place),
-             "person": person, "org": org, "event": _s(x.get("event")) or (_event(e) if not x else ""), "place": place,
+             "person": person, "org": org, "event": _s(x.get("event")) or (_event(e) if not x else "") or ((_er.get("event") or [""])[0] if not x else ""),
+             "place": place, "carried": _carried,
              "time": _s(x.get("time"), 40) or (yr.group(0) if yr else "") or _s(rp.get("time"), 40),
              "action": _s(x.get("action")) or _s(rp.get("action")),
              "emotion": _emo, "must_show": _must, "beats": _beats,
              "real": bool(x.get("real")) if "real" in x else bool(person or org or (cat in REAL_FIRST and names)
-                                                                   or (_event(e) and cat in REAL_FIRST | {"history"})),
+                                                                   or ((_event(e) or (_er.get("event") or [""])[0]) and cat in REAL_FIRST | {"history"})),
              "exact_q": _ql(x.get("exact_q")), "stock_q": _clean_stock_q(_ql(x.get("stock_q"), 2)),
              "avoid": _ql(x.get("avoid")), "shot": _s(x.get("shot"), 20), "fallback": _s(x.get("fallback"), 80),
              "how": "AI" if x else "rules"}
@@ -300,6 +329,9 @@ def build(lines, eng, keys, mode="auto", main="", raw_plan=None, use_ai=True, wo
             SCRIPT["category"] = top
         else:
             SCRIPT["category"] = maj_cat
+        if not data and SCRIPT["category"] in ("news", "general") and any(   # v8.3: purane saal = itihaas
+                (lambda y: y and int(y) < 1900)(re.sub(r"\D", "", str(p.get("time") or ""))[:4] or "") for p in PLAN.values()):
+            SCRIPT["category"] = "history"
         SCRIPT["mixed"] = len([k for k, v in c if v >= max(2, len(cats) // 5)]) >= 2
     if work:
         try:
@@ -504,6 +536,8 @@ def neg_relax(i):
 
 def is_real_line(i):
     p = PLAN.get(i) or {}
+    if p.get("carried") and p.get("how") == "rules":
+        return False             # v8.3: 'उन्होंने...' wali line = kahani ka drishya (naam nahi bola) -> AI scene chal sakta
     return bool(p.get("real") and (p.get("person") or p.get("org") or p.get("event") or p.get("category") in REAL_FIRST))
 
 

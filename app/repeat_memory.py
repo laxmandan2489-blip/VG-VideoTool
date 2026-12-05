@@ -63,7 +63,7 @@ def record(items, title=""):
         if not isinstance(it, dict):
             continue
         src = str(it.get("src", "")).lower()
-        if any(x in src for x in ("kinetic", "card", "map", "explainer", "chehra", "aapki", "vplan")):
+        if any(x in src for x in ("kinetic", "card", "map", "explainer", "chehra", "aapki", "aapka chuna")):
             continue
         k = _key(it)
         if k:

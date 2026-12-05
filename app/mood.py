@@ -143,9 +143,10 @@ def track_for(mood, tool_dir, assets_dir, rng=None):
         fs = sorted(p for p in user.iterdir() if p.suffix.lower() in exts and p.stat().st_size > 20000)
         if fs:
             return rng.choice(fs)
-    p = Path(assets_dir) / "music" / f"{mood}.wav"
-    if p.exists():
-        return p
+    for ext in (".mp3", ".wav"):                   # v8.3: built-in music ab MP3 (repo halka)
+        p = Path(assets_dir) / "music" / f"{mood}{ext}"
+        if p.exists():
+            return p
     return None
 
 

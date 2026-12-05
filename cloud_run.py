@@ -2,6 +2,7 @@
 import datetime
 import json
 import os
+import re
 import subprocess
 import sys
 import time
@@ -160,6 +161,43 @@ def register_run_log(tg_token, tg_chat, title, mode, status_str, elapsed_str, vr
 
 
 AP_JOB = ""   # v7.11: Auto-Pilot job tag ("id|kind|mode") — worker ko wapas bhejte hain
+TEST_RUN = {"on": False, "name": ""}   # v8.3: /test – video banegi, publish/approval nahi, sirf report
+VEDIT = {"on": False, "pid": ""}       # v8.3: V-Editor se dobara bani video (85 wala gate nahi – aapne khud badla)
+
+
+def _style_val(key, default=""):
+    """style.txt se ek value (cloud_run ke liye)."""
+    try:
+        _st = ROOT / "style.txt"
+        if _st.exists():
+            for _ln in _st.read_text(encoding="utf-8", errors="ignore").splitlines():
+                if "=" not in _ln or _ln.strip().startswith("#"):
+                    continue
+                k, v = _ln.split("=", 1)
+                if k.strip().lower() == key:
+                    return v.split("(")[0].split("#")[0].strip().lower()
+    except Exception:
+        pass
+    return default
+
+
+def _yes_st(key, default="haan"):
+    return _style_val(key, default) not in ("nahi", "no", "false", "0", "off", "band")
+
+
+def _veditor_pack(data, tg_token, tg_chat, video_mode, title, score, weak):
+    """v8.3: project -> Telegram + Worker. Kabhi exception bahar nahi. Return edit url ya ''."""
+    if not _yes_st("veditor", "haan") or not data:
+        return ""
+    try:
+        sys.path.insert(0, str(ROOT / "app"))
+        import veditor_pack
+        _w = os.environ.get("VG_WORKER_URL", "https://vg-bots.laxmandan2489.workers.dev")
+        pid, url = veditor_pack.build_and_register(data, tg_token, tg_chat, video_mode, title, score, weak, _w)
+        return url or ""
+    except Exception as e:
+        print("veditor pack skip:", e)
+        return ""
 
 
 def split_multi_keys():
@@ -456,6 +494,21 @@ def main():
         print(f"🤖 Auto-Pilot job: {AP_JOB}")
     split_multi_keys()
 
+    # v8.3 TEST MODE: "VG_TEST_SCRIPT: 3" -> app/test_scripts.json ki script #3 (publish nahi, sirf report)
+    _tl = [l for l in script_text.splitlines() if l.strip().upper().startswith("VG_TEST_SCRIPT:")]
+    if _tl:
+        try:
+            _k = int(re.sub(r"\D", "", _tl[-1].split(":", 1)[1]) or 0)
+            _ts = json.loads((ROOT / "app" / "test_scripts.json").read_text(encoding="utf-8"))
+            _sc = _ts[_k % len(_ts)]
+            TEST_RUN.update(on=True, name=f"#{_k + 1} {_sc.get('cat', '')}")
+            script_text = "\n".join(_sc["lines"])
+            print(f"🧪 TEST MODE: script {TEST_RUN['name']} ({len(_sc['lines'])} lines)")
+        except Exception as _te:
+            print("test script load fail:", _te)
+    if re.search(r"(?im)^\s*VEDIT_ID\s*:", script_text):
+        VEDIT.update(on=True, pid=re.search(r"(?im)^\s*VEDIT_ID\s*:\s*(\S+)", script_text).group(1))
+
     # v3.79: "meri awaaz" – worker script ke upar VOICE_FILE_ID line jodta hai -> Telegram se recording
     voice_path = None
     _lines0 = script_text.splitlines()
@@ -537,23 +590,6 @@ def main():
         tg_edit_text(tg_token, tg_chat, sid, msg[:4000]) if sid else tg_send_text(tg_token, tg_chat, msg)
         sys.exit(0)
 
-    # v6.7: Visual Planner "🔎 Tool ki poori khoj" -> video nahi, sirf har line ke visuals dhoondh ke planner ko bhejo
-    _vps = [l.strip() for l in script_text.splitlines() if l.strip().upper().startswith("VPLAN_SEARCH:")]
-    if _vps:
-        _bid = _vps[0].split(":", 1)[1].strip()
-        env_s = dict(os.environ, PYTHONIOENCODING="utf-8", PYTHONUNBUFFERED="1")
-        rc_s = subprocess.call([sys.executable, "-u", str(ROOT / "app" / "vplan_search.py"), _bid], cwd=str(ROOT), env=env_s)
-        try:
-            (JOBS / "tg_notified").write_text("1", encoding="utf-8")
-        except Exception:
-            pass
-        try:                                          # queue me koi video ho to aage badhe
-            _q_url = os.environ.get("VG_WORKER_URL", "https://vg-bots.laxmandan2489.workers.dev").rstrip("/") + "/queue-next"
-            if tg_token:
-                requests.post(_q_url, json={"_vg_queue_next": True, "auth": tg_token[:16], "chat_id": tg_chat}, timeout=20)
-        except Exception:
-            pass
-        sys.exit(0 if rc_s == 0 else 1)
 
     sp = JOBS / "script_cloud.txt"
     res = JOBS / "result_cloud.json"
@@ -562,6 +598,8 @@ def main():
     except Exception: pass
 
     first_line = next((l.strip() for l in script_text.splitlines() if l.strip() and l.strip().upper() not in ("LONG", "SHORT")), "Cloud Video")[:55]
+    if VEDIT["on"]:
+        first_line = f"✏️ V-Editor render ({VEDIT['pid']})"
 
     # v3.64: Create ONE live-updating Telegram progress card for THIS video!
     status_id = tg_send_text(
@@ -802,6 +840,27 @@ def main():
         if _gh_url:
             cap += f"\n⬇️ Direct HD: {_gh_url}"
 
+        # v8.3 V-EDITOR: har video ka project (Edit button) – gate se pehle, taaki Draft me bhi Edit mile
+        _edit_url = ""
+        try:
+            _data_v = json.loads(res.read_text(encoding="utf-8")) if res.exists() else {}
+        except Exception:
+            _data_v = {}
+        _sc_v = dir_rep.get("score") if dir_rep.get("score") is not None else review_sc
+        try:
+            _sc_v = int(round(float(_sc_v))) if _sc_v is not None else None
+        except Exception:
+            _sc_v = None
+        if not str(first_line).startswith(("🎬 Asli clip", "📺")):   # viral clip / series alag engine hai
+            _edit_url = _veditor_pack(_data_v, tg_token, tg_chat, video_mode, vid_meta.get("yt_title") or first_line,
+                                      _sc_v, dir_rep.get("weak_lines") or [])
+        if _edit_url:
+            cap += f"\n✏️ Edit (photo/clip/effect/caption badlo): {_edit_url}"
+        if VEDIT["on"]:
+            cap = "✏️ V-Editor se dobara bani (aapke badlav laage)\n" + cap
+        if TEST_RUN["on"]:
+            cap = f"🧪 TEST {TEST_RUN['name']} — publish nahi hogi\n" + cap
+
         # v7.8 STRICT 85+ PRE-TELEGRAM GATE (style.txt: strict_85_gate = haan, min_publish_score = 85)
         _strict85 = True
         _min_sc = 85
@@ -843,22 +902,63 @@ def main():
             print(f"⚠️ v7.8 pre-gate score read skip: {_pqe}")
 
         _ap_fact_noscore = bool(AP_JOB) and "|viral|" not in f"{AP_JOB}|" and _pre_vscore is None
-        if _strict85 and ((not _pre_qc_ok) or _ap_fact_noscore or (_pre_vscore is not None and _pre_vscore < _min_sc)):
-            _why_rj = (f"QC Fail ({', '.join(str(x) for x in _pre_qc_probs[:2])})" if not _pre_qc_ok
-                       else ("Score nahi mila (85+ pakka nahi)" if _pre_vscore is None else f"Score {_pre_vscore}/100 (< {_min_sc})"))
-            print(f"🚫 v7.8 Pre-Telegram Gate REJECT ({_why_rj}) — discarding video without sending to user.")
+        _gate_fail = _strict85 and ((not _pre_qc_ok) or _ap_fact_noscore or (_pre_vscore is not None and _pre_vscore < _min_sc))
+        if VEDIT["on"] and _gate_fail:
+            print("✏️ V-Editor video: 85 wala gate nahi (aapne khud badlav kiye) – normal bhej raha hoon")
+            _gate_fail = False
+        if TEST_RUN["on"]:                              # v8.3: test – hamesha bhejo, kabhi publish nahi
+            tg_send_video(tg_token, tg_chat, out_mp4, caption=cap)
+            _t_rep = (f"🧪 TEST {TEST_RUN['name']} report\n🎯 score: {_pre_vscore if _pre_vscore is not None else '—'}"
+                      f" | QC: {'saaf' if _pre_qc_ok else ', '.join(str(x) for x in _pre_qc_probs[:2])}\n"
+                      f"🔎 kamzor lines: {', '.join(str(x) for x in (dir_rep.get('weak_lines') or [])[:10]) or '—'}\n"
+                      f"🎞 {dir_rep.get('video_shots', 0)} asli video + {dir_rep.get('ai_shots', 0)} AI shot"
+                      + (f" | ⚠️ {dir_rep['ai_fail']} AI photo fail" if dir_rep.get("ai_fail") else "")
+                      + f"\n⏱ {_fmt_elapsed(time.time() - t0)}")
+            tg_send_text(tg_token, tg_chat, _t_rep)
+            if vrep_md:
+                try:
+                    tg_send_document(tg_token, tg_chat, vrep_md, "🧾 Visual Report (test)")
+                except Exception:
+                    pass
+            tg_edit_text(tg_token, tg_chat, status_id, f"🧪 [{video_mode}] TEST {TEST_RUN['name']} poora ✓")
             try:
-                out_mp4.unlink(missing_ok=True)
-                art.unlink(missing_ok=True)
+                _q_url = os.environ.get("VG_WORKER_URL", "https://vg-bots.laxmandan2489.workers.dev").rstrip("/") + "/queue-next"
+                requests.post(_q_url, json={"_vg_queue_next": True, "auth": tg_token[:16], "chat_id": tg_chat}, timeout=20)
             except Exception:
                 pass
-            if AP_JOB:
-                tg_delete(tg_token, tg_chat, status_id)   # v7.11: Auto-Pilot ki 85 se kam video ka koi message nahi
+            register_run_log(tg_token, tg_chat, first_line, video_mode, "test", _fmt_elapsed(time.time() - t0))
+            sys.exit(0)
+        if _gate_fail:
+            _why_rj = (f"QC Fail ({', '.join(str(x) for x in _pre_qc_probs[:2])})" if not _pre_qc_ok
+                       else ("Score nahi mila (85+ pakka nahi)" if _pre_vscore is None else f"Score {_pre_vscore}/100 (< {_min_sc})"))
+            # v8.3 DRAFT: video phenki nahi jaati – aapko dikhti hai (publish NAHI hogi), Edit se sudhaar sakte ho
+            _draft = _yes_st("draft_mode", "haan") and (not AP_JOB or _yes_st("draft_autopilot", "haan"))
+            if _draft:
+                print(f"📝 v8.3 DRAFT ({_why_rj}) — video aapko bhej raha hoon (publish nahi hogi).")
+                _dcap = (f"📝 DRAFT — {_why_rj}\nYe video publish list me NAHI jaayegi. "
+                         + ("Edit button se kamzor shot badlo, phir dobara render karo.\n" if _edit_url else "\n")
+                         + ("🤖 Auto-Pilot ki video\n" if AP_JOB else "") + cap)
+                try:
+                    tg_send_video(tg_token, tg_chat, out_mp4, caption=_dcap[:1020])
+                    if len(_dcap) > 1020:
+                        tg_send_text(tg_token, tg_chat, _dcap[1000:3900])
+                except Exception as _de:
+                    print("draft send fail:", _de)
+                tg_edit_text(tg_token, tg_chat, status_id, f"📝 [{video_mode}] {first_line}\nDraft bhej di ({_why_rj}).")
             else:
-                tg_edit_text(
-                    tg_token, tg_chat, status_id,
-                    f"🚫 [{video_mode}] {first_line}\n{_why_rj} — वीडियो डिस्कार्ड कर दी (Telegram पर नहीं भेजी)।"
-                )
+                print(f"🚫 v7.8 Pre-Telegram Gate REJECT ({_why_rj}) — discarding video without sending to user.")
+                try:
+                    out_mp4.unlink(missing_ok=True)
+                    art.unlink(missing_ok=True)
+                except Exception:
+                    pass
+                if AP_JOB:
+                    tg_delete(tg_token, tg_chat, status_id)   # v7.11: Auto-Pilot ki 85 se kam video ka koi message nahi
+                else:
+                    tg_edit_text(
+                        tg_token, tg_chat, status_id,
+                        f"🚫 [{video_mode}] {first_line}\n{_why_rj} — वीडियो डिस्कार्ड कर दी (Telegram पर नहीं भेजी)।"
+                    )
             try:
                 _pub_url = os.environ.get("VG_WORKER_URL", "https://vg-bots.laxmandan2489.workers.dev").rstrip("/") + "/register-publish"
                 if tg_token:

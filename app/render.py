@@ -8,7 +8,8 @@ from voice import load_wav, save_wav, SR
 
 FPS = 30
 COLORS = {"peela": (255, 221, 0), "hara": (60, 230, 90), "laal": (255, 60, 60),
-          "neela": (60, 170, 255), "safed": (255, 255, 255), "orange": (255, 140, 42)}
+          "neela": (60, 170, 255), "safed": (255, 255, 255), "orange": (255, 140, 42),
+          "gulabi": (255, 80, 180), "baingani": (170, 90, 255), "aasmani": (0, 220, 255)}   # v8.3: V-Editor rang
 FONT = ASSETS / "fonts" / "VTBaloo.ttf"
 
 
@@ -1215,7 +1216,8 @@ def file_sound(path, ss=0.0, maxlen=12.0):
 def _pick_non_repeating_bgm(mfiles):
     """v5.4.3: Avoid repeating the last 4 BGM tracks across consecutive videos (persisted in clip_library/recent_bgm.json)."""
     if not mfiles:
-        return ASSETS / "music" / "default_bed.wav"
+        _db = ASSETS / "music" / "default_bed.mp3"           # v8.3: MP3 (repo halka), purani WAV bhi chalegi
+        return _db if _db.exists() else ASSETS / "music" / "default_bed.wav"
     if len(mfiles) == 1:
         return mfiles[0]
     try:
