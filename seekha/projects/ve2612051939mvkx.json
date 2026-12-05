@@ -1,0 +1,379 @@
+{
+ "v": 1,
+ "ts": 1796499586,
+ "mode": "SHORT",
+ "title": "615 करोड़ में चाँद पर उतरा भारत: सच जानें",
+ "category": "general",
+ "voice_fid": "BQACAgUAAxkDAAIRY2sUaHDVPfZgVcL2k6-r2z6xvJH9AAJ5IgACstmhVPQq5CuSOKIPPQQ",
+ "duration": 45.98,
+ "look": {
+  "world": "paper",
+  "tint": "#d9ccb0",
+  "palette": "red_white",
+  "tag_style": "torn",
+  "tag_font": "AlfaSlabOne-Regular.ttf",
+  "big_font": "ArchivoBlack-Regular.ttf",
+  "mark": "circle",
+  "grade": "bw_accent",
+  "entry": "slide",
+  "grain": 6,
+  "vignette": 0.35,
+  "tilt": 3.335932330624072,
+  "cap_font": "Anton",
+  "cap_color": "hara",
+  "seed": 86856728,
+  "sig": "paper|red_white|torn|circle|bw_accent|slide"
+ },
+ "caption": {
+  "font": "Anton",
+  "color": "hara"
+ },
+ "sprite_fid": "BQACAgUAAxkDAAIRfGsUaIH3_RU5V7ydQoqNadnPhMb2AAKSIgACstmhVMLsDpo8IMiGPQQ",
+ "sprite": {
+  "cols": 10,
+  "tw": 144,
+  "th": 256,
+  "n": 24
+ },
+ "score": 84,
+ "weak_lines": [],
+ "lines": [
+  {
+   "text": "23 अगस्त 2023, शाम 6 बजकर 4 मिनट।",
+   "start": 0,
+   "end": 2.9,
+   "items": [
+    {
+     "type": "video",
+     "src": "youtube (youtube cc)",
+     "credit": "YouTube: \"CHANDRAYAN-2 MISSION || FINAL MOMENTS ON ISRO&#39;S CONTROL CENTRE\" – SKY WALKER (https://www.youtube.com/watch?v=AHW7isLNPpw&t=135)",
+     "tg_file_id": "BQACAgUAAxkDAAIRZGsUaHQUtNFdfAt7IQ4I6Kl4bAf8AAJ6IgACstmhVHJMhQTJ2EPzPQQ",
+     "url": "https://www.youtube.com/watch?v=AHW7isLNPpw&t=135",
+     "tile": 0
+    },
+    {
+     "type": "image",
+     "src": "youtube screenshot (copyright-safe)",
+     "credit": "YouTube: \"ISRO scientists gather at control centre in Bengaluru for Chandrayaan-\" – WION (https://www.youtube.com/watch?v=zjsJadybl30&t=46)",
+     "tg_file_id": "BQACAgUAAxkDAAIRZ2sUaHWBauLqrhPcOQF8HWWaDtvhAAJ9IgACstmhVO6rxk0jJ00wPQQ",
+     "url": "https://www.youtube.com/watch?v=zjsJadybl30&t=46",
+     "tile": 1
+    }
+   ],
+   "move": "",
+   "auto_move": "print",
+   "changed": false
+  },
+  {
+   "text": "भारत का विक्रम लैंडर चाँद की सतह पर उतरा।",
+   "start": 2.9,
+   "end": 6.08,
+   "items": [
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIRZWsUaHQ5l-C4YMiEEWW1NFtWqPOmAAJ7IgACstmhVPiakYmtreRzPQQ",
+     "tile": 2
+    },
+    {
+     "type": "video",
+     "src": "pixabay video (beat)",
+     "credit": "Pixabay – AiVreaSaStii (https://pixabay.com/videos/id-143019/)",
+     "tg_file_id": "BQACAgUAAxkDAAIRZmsUaHW7vPTY2bTy3uT09R8evFauAAJ8IgACstmhVC765YSmLLKsPQQ",
+     "url": "https://cdn.pixabay.com/video/2022/12/15/143019-781982534_large.mp4",
+     "tile": 3
+    }
+   ],
+   "move": "",
+   "auto_move": "speed_ramp",
+   "changed": false
+  },
+  {
+   "text": "जगह थी चाँद का दक्षिणी ध्रुव, जहाँ पहले कोई देश नहीं उतरा था।",
+   "start": 6.08,
+   "end": 9.8,
+   "items": [
+    {
+     "type": "image",
+     "src": "wikipedia real photo ✓",
+     "credit": "Wikipedia – Lunar south pole (https://en.wikipedia.org/wiki/Lunar_south_pole)",
+     "tg_file_id": "BQACAgUAAxkDAAIRaGsUaHb9D9FtwLz7f10ZWN5dcRqVAAJ-IgACstmhVOC8Ju3NR43WPQQ",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Shackleton_Crater.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+     "tile": 4
+    },
+    {
+     "type": "video",
+     "src": "nasa ✓",
+     "credit": "NASA – Tour of NASA Moon Rover South Pole Landing Site",
+     "tg_file_id": "BQACAgUAAxkDAAIRaWsUaHal_-7AU1khSd_rytqVC_X3AAJ_IgACstmhVHmebBUNWjzaPQQ",
+     "url": "https://images-assets.nasa.gov/video/ARC-20210920-AAV3366-VIPER-LandingSiteAnnouncement-YouTubeHD/ARC-20210920-AAV3366-VIPER-LandingSiteAnnouncement-YouTubeHD~medium.mp4",
+     "tile": 5
+    }
+   ],
+   "move": "",
+   "auto_move": "mark",
+   "changed": false
+  },
+  {
+   "text": "चार साल पहले यही कोशिश नाकाम हुई थी।",
+   "start": 9.8,
+   "end": 12.44,
+   "items": [
+    {
+     "type": "image",
+     "src": "wikimedia ✓",
+     "credit": "Wikimedia Commons – NASA – Public domain (https://commons.wikimedia.org/wiki/File:KSC-08pd3405_PSLV-C11.jpg)",
+     "tg_file_id": "BQACAgUAAxkDAAIRa2sUaHfcNYIS-BizosSWZwwTYYo3AAKBIgACstmhVGa6PeUCQdd8PQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/KSC-08pd3405_PSLV-C11.jpg/1920px-KSC-08pd3405_PSLV-C11.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 6
+    },
+    {
+     "type": "image",
+     "src": "library (nasa photo (beat))",
+     "credit": "NASA – NASA’s Evolved SLS Block 1B Crew Rocket Night Scene",
+     "tg_file_id": "BQACAgUAAxkDAAIRamsUaHczrH_QexttBpQp9d8JcASnAAKAIgACstmhVLmu_VvRV4QcPQQ",
+     "url": "https://images-assets.nasa.gov/image/B1B_Cargo_NightFall_Left/B1B_Cargo_NightFall_Left~medium.jpg",
+     "tile": 7
+    }
+   ],
+   "move": "",
+   "auto_move": "print",
+   "changed": false
+  },
+  {
+   "text": "2019 में चंद्रयान-2 का लैंडर आख़िरी पलों में क्रैश हो गया।",
+   "start": 12.44,
+   "end": 16.88,
+   "items": [
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIRbGsUaHiFHAABb4TqaFfUWCTILqHlCgACgiIAArLZoVQMDmlrNFLxbj0E",
+     "tile": 8
+    },
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIRbmsUaHgxKDllFsLqSIrU-CWc6wGVAAKEIgACstmhVKIQW6ZNAAGhXT0E",
+     "tile": 9
+    }
+   ],
+   "move": "",
+   "auto_move": "spotlight",
+   "changed": false
+  },
+  {
+   "text": "वजह थी, उतरते समय रफ़्तार कंट्रोल नहीं हो पाई।",
+   "start": 16.88,
+   "end": 19.93,
+   "items": [
+    {
+     "type": "image",
+     "src": "explain card",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIRbWsUaHgnPvMGBisb1uwKPKsD2vCjAAKDIgACstmhVGHbnAs1dTqrPQQ",
+     "tile": 10
+    }
+   ],
+   "move": "",
+   "auto_move": "mark",
+   "changed": false
+  },
+  {
+   "text": "इसलिए इस बार इसरो ने लैंडर के पैर मज़बूत किए।",
+   "start": 19.93,
+   "end": 22.91,
+   "items": [
+    {
+     "type": "video",
+     "src": "explainer (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIRb2sUaHqd4XWiTyxhb_z9fd2CZa-DAAKFIgACstmhVMmLeBstU-U2PQQ",
+     "tile": 11
+    }
+   ],
+   "move": "",
+   "auto_move": "focus_push",
+   "changed": false
+  },
+  {
+   "text": "और उतरने की जगह भी बड़ी चुनी गई।",
+   "start": 22.91,
+   "end": 24.42,
+   "items": [
+    {
+     "type": "image",
+     "src": "wikimedia ✓",
+     "credit": "Wikimedia Commons – NASA Johnson Space Center – Public domain (https://commons.wikimedia.org/wiki/File:Vertical_view_of_Apollo_16_landing_site_located_Descartes",
+     "tg_file_id": "BQACAgUAAxkDAAIRcmsUaHoAAd5KJWzNreSRzJ_xmFCbPgACiCIAArLZoVQT1f8dtXGwAj0E",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Vertical_view_of_Apollo_16_landing_site_located_Descartes_area_lunar_nearside_%28S71-44150%29.jpg/1920px-Vertical_view_of_Apollo_16_landing_site_located_Descartes_area_lunar_nearside_%28S71-44150%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 12
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "text": "14 जुलाई 2023 को श्रीहरिकोटा से लॉन्च हुआ।",
+   "start": 24.42,
+   "end": 28.15,
+   "items": [
+    {
+     "type": "image",
+     "src": "real photo (wiki/pinterest)",
+     "credit": "Wikimedia Commons – 02 GSLV Mk III D2 with GSAT-29 on Second Launch Pad of Satish Dhawan S",
+     "tg_file_id": "BQACAgUAAxkDAAIRcWsUaHph5ehVsqDaGGGuvU8epITOAAKHIgACstmhVLgKguZHDL1zPQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/02_GSLV_Mk_III_D2_with_GSAT-29_on_Second_Launch_Pad_of_Satish_Dhawan_Space_Centre%2C_Sriharikota_%28SDSC_SHAR%29.jpg/1280px-02_GSLV_Mk_III_D2_with_GSAT-29_on_Second_Launch_Pad_of_Satish_Dhawan_Space_Centre%2C_Sriharikota_%28SDSC_SHAR%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 13
+    },
+    {
+     "type": "image",
+     "src": "youtube screenshot (copyright-safe)",
+     "credit": "YouTube: \"Watch: ISRO launches India’s largest LVM3 rocket carrying 36 satellite\" – ThePrint (https://www.youtube.com/watch?v=I-R1GV-xDRM&t=77)",
+     "tg_file_id": "BQACAgUAAxkDAAIRcGsUaHpb73QWKc1QrY4il0IfqrTvAAKGIgACstmhVKd4HQPSOJMtPQQ",
+     "url": "https://www.youtube.com/watch?v=I-R1GV-xDRM&t=77",
+     "tile": 14
+    }
+   ],
+   "move": "",
+   "auto_move": "print",
+   "changed": false
+  },
+  {
+   "text": "उतरने के बाद प्रज्ञान रोवर बाहर निकला।",
+   "start": 28.15,
+   "end": 30.1,
+   "items": [
+    {
+     "type": "image",
+     "src": "youtube screenshot (copyright-safe)",
+     "credit": "YouTube: \"Pragyan Scores 'Century' On Moon Surface; Here Is What Will Happen Nex\" – Hindustan Times (https://www.youtube.com/watch?v=oHVUksBvyLU&t=40)",
+     "tg_file_id": "BQACAgUAAxkDAAIRc2sUaHvbBs7YA2v4o_6hfFoGeRe1AAKJIgACstmhVM9Ah1Ac5pNLPQQ",
+     "url": "https://www.youtube.com/watch?v=oHVUksBvyLU&t=40",
+     "tile": 15
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "text": "रोवर ने वहाँ सल्फर की मौजूदगी की पुष्टि की।",
+   "start": 30.1,
+   "end": 33.79,
+   "items": [
+    {
+     "type": "image",
+     "src": "real photo (wiki/pinterest)",
+     "credit": "Wikimedia Commons – Moon surface 10k.png",
+     "tg_file_id": "BQACAgUAAxkDAAIRdGsUaHy2XUyeJckm0SyhgmYFRzZyAAKKIgACstmhVP4Yyrt5fTf_PQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Moon_surface_10k.png/1280px-Moon_surface_10k.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 16
+    }
+   ],
+   "move": "",
+   "auto_move": "mark",
+   "changed": false
+  },
+  {
+   "text": "ये पूरा मिशन करीब 615 करोड़ रुपये में बना।",
+   "start": 33.79,
+   "end": 36.88,
+   "items": [
+    {
+     "type": "video",
+     "src": "pixabay video (beat)",
+     "credit": "Pixabay – vbharathan (https://pixabay.com/videos/id-302977/)",
+     "tg_file_id": "BQACAgUAAxkDAAIRd2sUaH2bTKU_2JZ0-bL8Gaq6MMEWAAKNIgACstmhVKk3wfHPF9-pPQQ",
+     "url": "https://cdn.pixabay.com/video/2025/09/10/302977_large.mp4",
+     "tile": 17
+    },
+    {
+     "type": "image",
+     "src": "library (wikimedia photo (bea)",
+     "credit": "Wikimedia Commons – Monito - Money Transfer Comparison – CC BY 2.0 (https://commons.wikimedia.org/wiki/File:Indian_100_and_2000_rupee_notes_(32190943222).jpg)",
+     "tg_file_id": "BQACAgUAAxkDAAIRdWsUaHzVhzKVNag_DTvKumI8OBZlAAKLIgACstmhVLiBcWN3qoEJPQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Indian_100_and_2000_rupee_notes_%2832190943222%29.jpg/1920px-Indian_100_and_2000_rupee_notes_%2832190943222%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 18
+    }
+   ],
+   "move": "",
+   "auto_move": "focus_push",
+   "changed": false
+  },
+  {
+   "text": "इतना ख़र्च तो कई हॉलीवुड फ़िल्मों पर होता है।",
+   "start": 36.88,
+   "end": 39.5,
+   "items": [
+    {
+     "type": "image",
+     "src": "explain card",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIRdmsUaH167NveywtlzJJXPVgK197hAAKMIgACstmhVG-t1zB_TFWhPQQ",
+     "tile": 19
+    }
+   ],
+   "move": "",
+   "auto_move": "mark",
+   "changed": false
+  },
+  {
+   "text": "दक्षिणी ध्रुव पर पानी की बर्फ़ मिली, तो आगे वहाँ रुकना आसान होगा।",
+   "start": 39.5,
+   "end": 43.85,
+   "items": [
+    {
+     "type": "image",
+     "src": "wikimedia ✓",
+     "credit": "Wikimedia Commons – NASA Goddard Space Flight Center from Greenbelt, MD, USA – Public domain (https://commons.wikimedia.org/wiki/File:Researchers_Estimate_Ice_C",
+     "tg_file_id": "BQACAgUAAxkDAAIReGsUaH0ocghvNZIiNrnRMEd5kXdlAAKOIgACstmhVETyO7rZTM4CPQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Researchers_Estimate_Ice_Content_of_Crater_at_Moon%27s_South_Pole_%287409487586%29.jpg/1920px-Researchers_Estimate_Ice_Content_of_Crater_at_Moon%27s_South_Pole_%287409487586%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 20
+    },
+    {
+     "type": "image",
+     "src": "wikimedia ✓",
+     "credit": "Wikimedia Commons – NASA’s Goddard Space Flight Center/Intuitive Machines – Public domain (https://commons.wikimedia.org/wiki/File:Early_morning_sunlight_illumi",
+     "tg_file_id": "BQACAgUAAxkDAAIRemsUaH8eMOxFk7cr1zDvE3h4HVLfAAKQIgACstmhVP_EZTbRuIjNPQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Early_morning_sunlight_illuminates_the_western_wall_of_this_unnamed_crater%2C_leaving_deep_shadows_on_the_ground_and_in_the_interior_%28good-morning-moon%29.jpg/1920px-Early_morning_sunlight_illuminates_the_western_wall_of_this_unnamed_crater%2C_leaving_deep_shadows_on_the_ground_and_in_the_interior_%28good-morning-moon%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 21
+    }
+   ],
+   "move": "",
+   "auto_move": "spotlight",
+   "changed": false
+  },
+  {
+   "text": "ऐसी ही सच्ची कहानियों के लिए फॉलो कीजिए।",
+   "start": 43.85,
+   "end": 45.98,
+   "items": [
+    {
+     "type": "video",
+     "src": "nasa video ✓",
+     "credit": "NASA – NISAR Mission Animation Reel",
+     "tg_file_id": "BQACAgUAAxkDAAIReWsUaH9TjfMdtXU6wu_Ki-46rQERAAKPIgACstmhVECHzcVzZUBHPQQ",
+     "url": "https://images-assets.nasa.gov/video/JPL-20250318-NISARf-0001-NISAR_Animation_Reel/JPL-20250318-NISARf-0001-NISAR_Animation_Reel~medium.mp4",
+     "tile": 22
+    },
+    {
+     "type": "image",
+     "src": "library (real photo (wiki/pin)",
+     "credit": "Wikipedia – SpaceX Starship (https://en.wikipedia.org/wiki/SpaceX_Starship)",
+     "tg_file_id": "BQACAgUAAxkDAAIRe2sUaH_RwnhAgTEfqexItsLP7mYgAAKRIgACstmhVMPXqW1ZyStnPQQ",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/4/4a/SpaceX_Starship_ignition_during_IFT-5.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+     "tile": 23
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  }
+ ],
+ "pid": "ve2612051939mvkx"
+}
