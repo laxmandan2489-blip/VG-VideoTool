@@ -793,6 +793,10 @@ def main():
                 cap += f"\n🔎 kamzor lines: {', '.join(str(x) for x in dir_rep['weak_lines'][:8])}"
         elif review_sc is not None:
             cap += f"\n🎯 Visual score: {review_sc}/100" + (" ✅" if float(review_sc) >= 80 else " (80 se kam – report dekho)")
+        if isinstance(dir_rep.get("fix"), dict) and dir_rep["fix"].get("before") is not None:   # v8.2
+            _fx = dir_rep["fix"]
+            cap += (f"\n🔧 Sudhar: {_fx.get('before')} -> {_fx.get('after')} ({_fx.get('ai', 0)} AI behtar, "
+                    f"{_fx.get('drop', 0)} galat shot hataye, {_fx.get('card', 0)} card)")
         if drive_info:
             cap += f"\n📁 Drive HD: {drive_info}"
         if _gh_url:
@@ -1004,6 +1008,7 @@ def main():
                         "qc_ok": _qc_ok,
                         "qc_problems": _qc_probs[:5],
                         "ap_job": AP_JOB,
+                        "script_sample": (script_text or "")[:1800],      # v8.2: 85+ wali script ka tareeka yaad
                     },
                     timeout=25,
                 )

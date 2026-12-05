@@ -1,3 +1,13 @@
+v8.2: EK BAAR ME 85+ — SUDHARO, PHENKO MAT + SAFAL TAREEKA YAAD (Claude)
+- app/director.py: SUDHAR step — visual score 85 se kam ho to poori video phenkne ki jagah sirf kamzor shots
+  (7.5/10 se kam, max 14) badlo: (1) us beat ki AI photo, judge ne zyada number diya to lagao (asli insaan ki
+  nakli photo kabhi nahi); (2) phir bhi 7 se kam aur line me doosra achha shot -> galat shot hatao;
+  (3) warna samjhane wala card. Phir naya score. style: fix_weak_shots = haan, fix_weak_max = 14.
+  Bug fix (v8.0): bina-jaanch AI photo / card ko score me 5.0 gina jaata tha (score girata tha) — ab nahi.
+- cloud_run.py: Telegram caption me '🔧 Sudhar: 78 -> 87 (...)'; pass hui script ka namoona worker ko.
+- cloudflare_worker.js: VISUAL-FIRST script niyam (har line ka hint photo-khinchne-laayak subject; abstract line ->
+  '|| AI:') + 85+ wali pichhli 2 scripts ka hint-tareeka Gemini ko misaal (seekha/success_recipes.json, last 8).
+
 v8.1: ATAKNA BAND + LONG CHHODO + LIMIT KHATAM TO RUKO (Claude) — v8.0 Editor Brain bhi isi me shaamil
 - app/cloud_visuals.py: AI photo services ka 'circuit breaker' — jo service band/limit khatam (401/402/403/404/410,
   4006, link band) wo is video me dobara nahi; 3 baar lagatar fail -> band. Saari band -> baaki beats turant

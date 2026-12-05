@@ -895,7 +895,7 @@ def judge_and_fill(found, sents, eng, keys, work, W, H, topic="", skip_lines=(),
     if long_mode and time_budget_s < 900:
         time_budget_s = 900   # v5.4.3: 15-min budget for 5-6 min Long videos (no 2nd-half cutoff!)
     user_ai = user_ai or {}
-    STATE["judge"] = "none"; STATE["ai_fail"] = 0
+    STATE["judge"] = "none"; STATE["ai_fail"] = 0; STATE["fix"] = None
     STATE["gemini_fail"] = 0; STATE["gemini_dead"] = False
     _st = style or {}
     def _on(k, d="haan"):
@@ -1414,7 +1414,7 @@ def judge_and_fill(found, sents, eng, keys, work, W, H, topic="", skip_lines=(),
             _st_clip_ok = V637_FIX and st is not None and "clip andaza" in str(st.get("why")) and st["s"] >= 5.0
             if ai_ok and (st is None or ai[0] >= st["s"] - 0.5) and not (REAL_FIRST and real_ok):
                 it = {"kind": "image", "path": Path(ai[1]), "credit": "", "src": "cloud flux (director)",
-                      "fullbleed": True, "score": 0.36, "dir": True, "vscore": ai[0] if AJ else None,
+                      "fullbleed": True, "score": 0.36, "dir": True, "vscore": ai[0] if (AJ and ai[3]) else None,
                       "vwhy": ai[2], "beat": j}
                 chosen[j] = it
                 if guard: guard.register(it)
@@ -1425,7 +1425,7 @@ def judge_and_fill(found, sents, eng, keys, work, W, H, topic="", skip_lines=(),
             elif ai and ai[0] >= 4.0:
                 # v7.4 user: subject ki asli footage nahi mili -> beat HATANE ki jagah uski AI photo (thodi kamzor bhi)
                 it = {"kind": "image", "path": Path(ai[1]), "credit": "", "src": "cloud flux (director)",
-                      "fullbleed": True, "score": 0.33, "dir": True, "vscore": ai[0] if AJ else None,
+                      "fullbleed": True, "score": 0.33, "dir": True, "vscore": ai[0] if (AJ and ai[3]) else None,
                       "vwhy": str(ai[2] or "") + " (asli nahi mila – AI)", "beat": j}
                 chosen[j] = it
                 if guard: guard.register(it)
@@ -1507,6 +1507,96 @@ def judge_and_fill(found, sents, eng, keys, work, W, H, topic="", skip_lines=(),
             found[i] = (fin, found[i][1])
         else:
             found[i] = ([], found[i][1])           # kamzor/galat visual nahi; purana system pichhla shot chalayega
+    # --- e2) v8.2 SUDHAR: score target se kam -> sirf KAMZOR shots badlo (poori video phenk kar 1 ghanta
+    # dobara banane ki jagah). Kram: kamzor shot ki AI photo (judge ne zyada number diya to lagao) -> phir bhi
+    # 7/10 se kam aur line me doosra achha shot hai -> galat shot hatao (pichhla achha shot lamba) -> warna
+    # samjhane wala card (galat visual se behtar).
+    try:
+        _tgt = float(str(_st.get("min_visual_score", "85")).split()[0]) / 10.0
+    except Exception:
+        _tgt = 8.5
+    if _on("fix_weak_shots") and STATE.get("judge") not in ("clip", "none", ""):
+        try:
+            def _cur():
+                vv = [float(c["vscore"]) for i_ in lines_todo for c in (found[i_][0] or [])
+                      if c.get("dir") and c.get("vscore") is not None]
+                return (sum(vv) / len(vv)) if vv else None
+            _t_before = _cur()
+            if _t_before is not None and _t_before < _tgt:
+                _weak = [(i_, k_, c) for i_ in lines_todo for k_, c in enumerate(found[i_][0] or [])
+                         if c.get("dir") and c.get("vscore") is not None and float(c["vscore"]) < 7.5]
+                _weak.sort(key=lambda x: float(x[2]["vscore"]))
+                try:
+                    _wmax = int(str(_st.get("fix_weak_max", "14")).split()[0])
+                except Exception:
+                    _wmax = 14
+                _weak = _weak[:_wmax]
+                log(f"   🔧 Sudhar: visual score {_t_before * 10:.0f} (< {_tgt * 10:.0f}) — {len(_weak)} kamzor shot "
+                    f"badal raha hoon (poori video phenkne ki jagah)", show=True)
+                _jobs = []
+                for i_, k_, c in _weak:
+                    j_ = int(c.get("beat") or 0)
+                    if i_ in STATE["beats"] and j_ < len(STATE["beats"][i_]) and not str(c.get("src", "")).startswith("cloud flux"):
+                        _jobs.append((i_, j_, None))
+                _gres = []
+                if _jobs:
+                    with ThreadPoolExecutor(max_workers=2) as ex:
+                        _gres = list(ex.map(_gen, _jobs))
+                _rows, _rmap = [], {}
+                for i_, j_, p_, pr_ in _gres:
+                    if p_ is None or pr_ == "EXPLAIN_CARD":
+                        continue
+                    im = _frame({"kind": "image", "path": p_})
+                    if im is None:
+                        continue
+                    cid = f"fix:{i_}:{j_}"
+                    _rmap[cid] = (i_, j_, p_)
+                    _rows.append((cid, _line_text(sents[i_]), _s(eng[i_] if i_ < len(eng) else "", 220),
+                                  [STATE["beats"][i_][j_]["show"]], im))
+                _FJ = judge(_rows, keys) if _rows else {}
+                _n_ai = _n_drop = _n_card = 0
+                for i_, k_, c in _weak:
+                    lst = found[i_][0] or []
+                    if c not in lst:
+                        continue
+                    j_ = int(c.get("beat") or 0)
+                    cid = f"fix:{i_}:{j_}"
+                    old = float(c["vscore"])
+                    ns = (_FJ.get(cid) or (None,))[0]
+                    if ns is not None and float(ns) >= max(old + 0.5, 7.5):
+                        lst[lst.index(c)] = {"kind": "image", "path": Path(_rmap[cid][2]), "credit": "",
+                                             "src": "cloud flux (director)", "fullbleed": True, "score": 0.36,
+                                             "dir": True, "vscore": float(ns),
+                                             "vwhy": f"sudhar: AI {old:.1f}->{float(ns):.1f}", "beat": j_}
+                        _n_ai += 1
+                        continue
+                    if old >= 7.0:
+                        continue
+                    others = [x for x in lst if x is not c and (x.get("vscore") is None or float(x.get("vscore") or 0) >= 7.5)]
+                    if others:
+                        lst.remove(c)                      # galat/kamzor shot hatao — pichhla achha shot lamba chalega
+                        _n_drop += 1
+                    elif _on("explain_card"):
+                        try:
+                            from cine.editbrain import cards as _ebc
+                            _cp = Path(work) / "ai_visuals" / f"fix_card_{i_}_{j_}.jpg"
+                            _cp.parent.mkdir(parents=True, exist_ok=True)
+                            _ebc.explain_card(STATE["beats"][i_][j_]["show"] if i_ in STATE["beats"] and j_ < len(STATE["beats"][i_]) else _line_text(sents[i_]),
+                                              W, H, _cp, seed=i_ * 131 + j_ + 7)
+                            lst[lst.index(c)] = {"kind": "image", "path": _cp, "credit": "", "src": "explain card",
+                                                 "fullbleed": True, "score": 0.3, "dir": True, "vscore": None,
+                                                 "vwhy": f"sudhar: kamzor shot ({old:.1f}) ki jagah samjhane wala card", "beat": j_}
+                            _n_card += 1
+                        except Exception as _fce:
+                            log(f"   (sudhar card skip: {str(_fce)[:60]})", show=True)
+                    found[i_] = (lst, found[i_][1])
+                _t_after = _cur()
+                STATE["fix"] = {"before": round(_t_before * 10), "after": round(_t_after * 10) if _t_after else None,
+                                "ai": _n_ai, "drop": _n_drop, "card": _n_card}
+                log(f"   🔧 Sudhar ka nateeja: {_t_before * 10:.0f} -> {(_t_after or 0) * 10:.0f} "
+                    f"({_n_ai} AI photo behtar, {_n_drop} galat shot hataye, {_n_card} samjhane wale card)", show=True)
+        except Exception as _fxe:
+            log(f"   ⚠️ Sudhar step skip: {str(_fxe)[:120]}", show=True)
     # --- f) asli score
     sc = []
     per_line = {}
@@ -1539,7 +1629,7 @@ def judge_and_fill(found, sents, eng, keys, work, W, H, topic="", skip_lines=(),
         ai_why = _cvr.last_error_summary()
     except Exception:
         ai_why = ""
-    STATE["report"] = {"score": total, "judge": STATE["judge"], "planner": STATE.get("planner"), "ai_fail": STATE["ai_fail"],
+    STATE["report"] = {"score": total, "judge": STATE["judge"], "fix": STATE.get("fix"), "planner": STATE.get("planner"), "ai_fail": STATE["ai_fail"],
                        "ai_why": ai_why if STATE["ai_fail"] else "",
                        "beats": len(sc), "lines": per_line, "weak_lines": weak,
                        "ai_shots": n_ai, "video_shots": n_vid, "special_lines": n - len(lines_todo),

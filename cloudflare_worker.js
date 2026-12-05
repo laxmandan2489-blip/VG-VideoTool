@@ -2043,7 +2043,7 @@ async function callGeminiTrendScript(env, video, rewrite = false) {
   const isLongVideo = String((video && video.fmt) || "SHORT").toUpperCase() === "LONG";
   const curYear = new Date().getFullYear();
   const catRule = (TREND_CATEGORIES[(video && video.catKey) || "facts"] || TREND_CATEGORIES.facts).visualRule;
-  const basePrompt = isLongVideo ? `You are India's #1 viral Hindi Documentary Scriptwriter (Dhruv Rathee / Nitish Rajput pacing) for "The Viral Gyaan".
+  let basePrompt = isLongVideo ? `You are India's #1 viral Hindi Documentary Scriptwriter (Dhruv Rathee / Nitish Rajput pacing) for "The Viral Gyaan".
 TASK:
 1) Study this viral topic and write a 100% ORIGINAL, 100% FACTUAL 5-to-6 minute Hindi YouTube Documentary script (~750-880 Hindi words, NEVER copy/translate, NEVER invent fake features or fake stats${rewrite ? " — use a COMPLETELY DIFFERENT opening hook and angle than before" : ""}).
 2) Follow a smooth, continuous Viral Documentary Retention Flow (ZERO chapter headings!):
@@ -2107,6 +2107,7 @@ TITLE: <45-60 char high-CTR Hindi SEO title> | <2-3 bold Hindi thumbnail words O
 ... (continue 14-17 short lines, EVERY line ending with " || <3-4 lowercase English visual words (concrete nouns of that line — never camera/lens/footage)>") ...
 ऐसे ही चौंकाने वाले फैक्ट्स के लिए अभी सब्सक्राइब करें और अगली वीडियो देखना मत भूलना। || <hero closing visual of main topic>`;
 
+  if (video && video.extraRule) basePrompt += "\n\n" + String(video.extraRule).slice(0, 3200);   // v8.2: visual-first + 85+ wali scripts ka tareeka
   const errs = [];
   let models = [];
   let vidFailedModel = "";
@@ -4337,6 +4338,7 @@ async function triggerSingleAutoPilotSlot(env, chatId, slotObj, isManual = false
   const legendHit = targetCat === "legends" ? trends.find(v => _legendRe.test(String((v && v.title) || ""))) : null;
   const breakout = legendHit || trends.find(v => Number(v.outlierMult || v.mult || v.ratio || 0) >= 3.0);
   const picked = Object.assign({}, breakout || trends[0], { fmt: slotMode, catKey: targetCat });
+  if (apTag) picked.extraRule = await apxRecipeRule(env, slotMode);      // v8.2: visual-first + 85+ misaal
   const scriptRes = await callGeminiTrendScript(env, picked, false);
   const rawScript = (typeof scriptRes === "string") ? scriptRes : ((scriptRes && scriptRes.text) || "");
   if (!rawScript) { LAST_AP_FAIL_REASON = "no_script"; return false; }
@@ -6211,6 +6213,7 @@ async function apxOnResult(env, chatId, payload, item) {
   }
   if (pass) {
     await apxEnqueue(env, assigns);
+    if (vscore !== null) await apxSaveRecipe(env, payload, vscore);
     const a = assigns.find(x => x.item.id === item.id);
     const sc = vscore !== null ? `${vscore}/100` : "QC clean";
     await tgReply(env.TG_TOKEN, chatId, a
@@ -6266,6 +6269,43 @@ async function apxOnRunLog(env, payload) {
     await apxAlert(env, chatId, `⚠️ Auto-Pilot ALERT: video banate waqt ${which} ka quota/limit khatam ho gaya.\nNayi key jodo (secret me comma laga ke: key1,key2). Tab tak tool koshish karta rahega.${r && r.ap ? apxNextEmptyText(r.ap) : ""}`);
   }
   // agla render cron (apxTick) shuru karega — yahan nahi (subrequest limit)
+}
+
+// v8.2: 85+ wali scripts ka TAREEKA yaad rakho (topic nahi — hint likhne ka dhang) -> agli script me misaal
+const RECIPE_PATH = "seekha/success_recipes.json";
+const VISUAL_FIRST_RULE = `VISUAL-FIRST RULE (v8.2 — this video is auto-scored on how well REAL footage matches EVERY line; it must reach 85/100 or it is thrown away):
+- Every spoken line's hint after "||" must name CONCRETE, PHOTOGRAPHABLE subjects that exist in news/stock/archive footage: a named person, building, company logo, vehicle, place/city, object, crowd, document, map.
+- NEVER abstract-only hints (success, decision, pressure, emotion, idea, growth). For an abstract or hypothetical line write "|| AI: <one concrete scene, no real person's face>".
+- Prefer a famous, well-photographed subject over an obscure one when both tell the story.
+- Max 2 subjects per hint, the first one is what the viewer must SEE.`;
+
+async function apxSaveRecipe(env, payload, vscore) {
+  try {
+    const sample = String(payload.script_sample || "").split("\n").filter(l => l.includes("||")).slice(0, 8).join("\n");
+    if (!sample) return;
+    for (let t = 0; t < 2; t++) {
+      const cur = await readGhJson(env, RECIPE_PATH, []);
+      const arr = Array.isArray(cur.data) ? cur.data : [];
+      arr.push({ ts: Date.now(), title: String(payload.title || "").slice(0, 90), vscore, mode: payload.mode || "SHORT",
+                 cat: payload.category || "", sample });
+      if (await writeGhJson(env, RECIPE_PATH, arr.slice(-8), cur.sha, `85+ recipe yaad (${vscore})`)) return;
+    }
+  } catch (e) { console.log("recipe save err:", e); }
+}
+
+async function apxRecipeRule(env, mode) {
+  let ex = "";
+  try {
+    const cur = await readGhJson(env, RECIPE_PATH, []);
+    const arr = (Array.isArray(cur.data) ? cur.data : []).filter(x => x && x.sample);
+    const pick = arr.filter(x => String(x.mode || "SHORT").toUpperCase() === mode).slice(-2);
+    const use = pick.length ? pick : arr.slice(-2);
+    if (use.length) {
+      ex = "\n\nThese earlier scripts of this channel scored 85+ on visual match — copy their HINT STYLE (how concrete the subjects after || are), NOT their topic or words:\n" +
+        use.map(x => `--- (${x.vscore}/100) ${x.title}\n${x.sample}`).join("\n");
+    }
+  } catch (e) {}
+  return VISUAL_FIRST_RULE + ex;
 }
 
 // v8.1: kisi slot ka render fail/reject -> gino; LONG 2 baar -> chhodo (warna 1-1 ghante ke LONG poori line rok dete)
