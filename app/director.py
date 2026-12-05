@@ -404,10 +404,15 @@ def plan(sents, eng, spans, keys, main="", long_mode=False, chunk=8):
                     _simple_q = " ".join(_toks[:3]).strip() if len(_toks) >= 2 else ""
                     _extra_q = [_simple_q] if (_simple_q and _simple_q.lower() != _sqc.lower()) else []
                     _old_qs = [q_ for q_ in (_base_b.get("q") or []) if q_ and q_.lower() not in (_sqc.lower(), _simple_q.lower())]
+                    # v8.3: script ka doosra raasta ("x / y") pehle, phir apne-aap chhota roop (aakhri 2 shabd)
+                    _alts_l = (STATE.get("multi_alts") or {}).get(_mi) or []
+                    _alt_q = [_clean_q(_s(a_, 60)) or _s(a_, 60) for a_ in (_alts_l[_bi] if _bi < len(_alts_l) else [])]
+                    _head = " ".join(_toks[-2:]) if len(_toks) >= 3 else ""
+                    _extra_q = [q_ for q_ in (_alt_q + _extra_q + ([_head] if _head else [])) if q_]
                     _ph_ = (_sw.get(_mi) or {}).get(_sq.strip().lower()) or _guess_word(sents[_mi], _sqc)
                     _aligned.append({
                         "show": _sqc,
-                        "q": ([_sqc] + _extra_q + _old_qs)[:4],
+                        "q": list(dict.fromkeys([_sqc] + _extra_q + _old_qs))[:5],
                         "ai": (_base_b.get("ai") if len(_msubs) >= 2 and _bi < len(_ex_bs) else "") or _sqc,
                         "phrase": _ph_ or "",
                         "real": True,

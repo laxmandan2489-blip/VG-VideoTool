@@ -755,10 +755,15 @@ def main():
         _multi_parts = []
         if h and i not in USER_AI_HINT and yes(style.get("multi_subject_hints", "haan")):
             _multi_parts = [p_.strip() for p_ in h.split(";") if p_.strip()][:3]
+            # v8.3: "subject / doosra raasta" – pehla na mile to doosra (wahi matlab, milne wala)
+            _multi_alts = [[a_.strip() for a_ in p_.split(" / ")[1:] if a_.strip()][:2] for p_ in _multi_parts]
+            _multi_parts = [p_.split(" / ")[0].strip() for p_ in _multi_parts]
             if len(_multi_parts) >= 1:                       # v7.6: 1 subject wali line bhi (beat = wahi subject)
                 try:
                     import director as _dir_mh
                     _dir_mh.STATE.setdefault("multi_hints", {})[i] = _multi_parts
+                    if any(_multi_alts):
+                        _dir_mh.STATE.setdefault("multi_alts", {})[i] = _multi_alts
                 except Exception:
                     pass
                 h = _multi_parts[0]

@@ -13,24 +13,24 @@ const KEYBOARD = {
     [{ text: "📂 /republish" }, { text: "📜 /log" }, { text: "📊 /status" }],
     [{ text: "🎬 /vmode" }, { text: "🎨 /vfilter" }, { text: "🛑 /rok" }],
     [{ text: "✏️ /veditor" }, { text: "🤖 /autopilot" }, { text: "📅 /schedule" }],
-    [{ text: "🏁 /sprint" }, { text: "🖥️ /comfy" }, { text: "🩺 /jaanch" }],
-    [{ text: "📖 /guide" }, { text: "▶️ Aaj shuru karo (5 Prompt)" }],
-    [{ text: "▶️ Aaj shuru karo (5 Prompt)" }, { text: "🎬 Long Prompt" }],
+    [{ text: "🧪 /test" }, { text: "🖥️ /comfy" }, { text: "🩺 /jaanch" }],
+    [{ text: "📖 /guide" }, { text: "▶️ Short Prompt" }, { text: "🎬 Long Prompt" }],
   ],
   resize_keyboard: true,
   is_persistent: true,
 };
 
 const BOT_COMMANDS = [
-  { command: "trends", description: "🔥 SHORT & LONG viral topics (YouTube + X/IG/FB News + Influencer)" },
+  { command: "trends", description: "🔥 Category ke trending topic (Legends/Army/Science/History/Business…)" },
+  { command: "prompt", description: "▶️ Short script prompt (ChatGPT/Gemini me paste karo)" },
+  { command: "longprompt", description: "🎬 Long script prompt (ChatGPT/Gemini me paste karo)" },
   { command: "veditor", description: "✏️ V-Editor: bani video ki photo/clip/effect/caption badlo" },
   { command: "test", description: "🧪 Test: /test 6 = 6 alag category ki video (publish nahi, sirf report)" },
   { command: "series", description: "📺 5-6 Min Long Series Parts (Chori/Police/Karma/Shocking/Janwar)" },
-  { command: "sprint", description: "🏁 15-Video Category Sprint + Auto Views/Subs Status" },
+  { command: "sprint", description: "👑 Category sprint (30 video) + views ka haal" },
   { command: "planner", description: "📈 Auto-Pilot Winner Category & Views Tracker" },
   { command: "republish", description: "📂 Last 10 videos (Cover+Story) 1-tap Re-Upload" },
-  { command: "autopilot", description: "🤖 Auto-Pilot 3/din (on / off / status)" },
-  { command: "xclip", description: "🐦 X/Twitter keyword se viral clip Short" },
+  { command: "autopilot", description: "🤖 Auto-Pilot 8 fact video/din (on / off / status)" },
   { command: "timing", description: "⏰ Kis ghante pe sabse zyada views" },
   { command: "schedule", description: "📅 Smart 3/Day Auto-Publish Schedule Queue (IST)" },
   { command: "publish", description: "📤 Purani 20-200MB video catbox link se publish" },
@@ -53,98 +53,87 @@ const SERIES_CATALOG = {
   janwar_kaand: { label: "🐾 Janwar Kaand", desc: "Wildlife & clever animal clips" },
 };
 
-const SHORTS_PROMPT = `MERA TOPIC (1 se 5 topic likho, ya "AUTO" rehne do to 5 alag-alag viral trending topics khud chuno):
-<<< AUTO >>>
+const SHORTS_PROMPT = `▶️ SHORT SCRIPT PROMPT (v8.3) — ye poora copy karke ChatGPT / Gemini me paste karo, upar TOPIC ya APNI SCRIPT bharo. Jo jawab aaye wo seedha Telegram bot ko bhej do.
 
-You are India's #1 Hindi Fact Shorts Director & Scriptwriter in STRICT NITISH RAJPUT documentary style (calm, authoritative, fact-backed, logical cause-and-effect, verified dates/numbers, zero clickbait) for "The Viral Gyaan". TOPIC RULE: Pick EITHER a genuine trending event from the LAST 15-20 DAYS in that category OR a very old, rare, unheard genuine fact that most people do NOT know.
-My automated VideoTool reads EVERY line, applies the EXACT category editing style you choose via MODE:, triggers real pro editing effects from your [tags], renders 30fps AI explainers & realistic AI scenes, and picks visuals STRICTLY from your "||" hints (verified by AI Vision Judge + CLIP!).
-Write 5 complete, high-retention Hindi Shorts scripts separated by a line with only ==== (each video MUST feel unique and matched to its category!).
+CATEGORY: <<< legends / army / science / history / business / mystery / crime / sports / technology / reviews >>>
+TOPIC: <<< yahan topic likho — ya khaali chhodo agar neeche apni script di hai >>>
+MERI SCRIPT (optional): <<< apni Hindi script yahan paste karo — tum use isi format me badlo, matlab aur facts wahi rakho >>>
 
-1) CHOOSE CATEGORY EDITING MODE (line 1 of EACH script — controls colour grade, cut speed, film/particle layer, and SFX):
-   MODE: science | army | news | business | history | mystery | sports | influencer | technology | general
+You write for an AUTOMATIC Hindi Shorts video tool ("The Viral Gyaan", Nitish Rajput style: calm, sure, fact-backed, cause-and-effect, zero clickbait lies). The tool reads your script LINE BY LINE: voice, captions, visuals and editing all come from it. Write ONE Short.
 
-2) STRICT MICRO-BEAT SCRIPT RULES (40-55 sec, 14-18 SHORT lines, 5-9 words per line — ONE single visual idea/emotion per line):
-   - NEVER mix 2 contrasting ideas in 1 line! Split into 2 short lines so each emotion/subject gets its OWN exact visual.
-   - HOOK (Line 1): Shocking/curious hook in first 2s. NEVER start with "दोस्तों" or "क्या आप जानते हैं".
-   - Write ALL numbers & years in ENGLISH digits (e.g., 1999, 2026, 15 Lakh — NEVER Hindi digits like १९९९, NEVER ** bold markdown, NEVER Chinese/Bengali characters!).
-   - Last line CTA MUST ALSO end with "|| <hero closing visual of main topic>" (NEVER "tv screen" or "phone in hand"!): ऐसे ही चौंकाने वाले फैक्ट्स के लिए अभी सब्सक्राइब करें और अगली वीडियो देखना मत भूलना। || <hero closing visual of main topic>
+CATEGORY -> MODE (kahani SIRF usi category ki): legends=business (bade insaan ka EK bada faisla / beizzati -> comeback, jaise Ratan Tata–Ford) • army=army (sena, yudh, veer) • science=science (vigyan, space, sharir) • history=history (raja, yudh, samrajya) • business=business (company, brand, ghotala) • mystery=mystery • crime=news • sports=sports • technology=technology • reviews=influencer (film/series ka original review).
 
-3) PRO EDITING TAGS (put at END of Hindi line, right BEFORE "||" — use tastefully per category, max 4-5 tags per script):
-   - [explain: <short mechanism/diagram/process to animate in 30fps>] -> dynamic 30fps HTML5/Canvas explainer (1-2 per Short on lines explaining HOW something works, comparisons, science/tech/finance/anatomy — NEVER on real living celebrities!)
-   - [route: PlaceA -> PlaceB | Stat] -> dark night-lights satellite route/flight/money-flow map!
-   - [map: Place, Country] -> animated 3D satellite map zoom (MAX 1 per Short — NEVER repeat the same country!)
-   - [news: Short Headline | Source] -> realistic newspaper proof card with yellow highlighter sweep (great for news/business/crime/history)
-   - [label: 2026 / 828m / ₹500 Cr] -> crisp red typewriter date/number badge (great for science/business/sports)
-   - [ink] -> dramatic red ink-splash transition on the biggest twist line!
-   - SFX tags (max 2-3 per script — NEVER write [riser], opening riser is automatic!): [impact] on shock/army/reveal, [whoosh] on fast jump, [ding] on stat/fact, [typing] on tech/news.
+SCRIPT RULES:
+- 14-18 lines, 40-55 second. Har line 5-10 shabd, EK hi baat / ek hi drishya.
+- Line 1 = hook (pehle 2 second me jhatka / sawaal). "दोस्तों" ya "क्या आप जानते हैं" se shuru NAHI.
+- Sirf sacche facts, sahi saal aur ank. Pakka na ho to mat likho.
+- Aakhri line: ऐसी ही सच्ची कहानियों के लिए सब्सक्राइब करें। || <kahani ka mukhya subject / doosra raasta>
 
-4) VISUAL HINT RULES (MOST IMPORTANT — EVERY SINGLE LINE INCLUDING LAST CTA MUST HAVE "||"):
-   - MULTI-SUBJECT ACCURATE HINTS (v6.39 — ZERO-FILLER 1-TO-1 SUBJECT LOCK): NEVER put random tourist/filler landmarks (like "india gate" or "parliament") unless that exact place is spoken in the line! Match EVERY concrete person/object/action spoken in the Hindi line in exact order separated by " ; " (e.g., if line says "15 din ka videshi paisa", write "reserve bank of india mumbai ; us dollar currency notes", NOT parliament!).  List EVERY concrete subject/person/place/object spoken in that line separated by " ; " (1 to 3 clean subjects max, 2-4 simple lowercase English words each — e.g., "narendra modi ; indian parliament ; constitution of india", "pakistan karachi street protest", "ratan tata ; tata nano 2008"). If the line has 1 subject, write 1 clean subject. NEVER use bare generic hints like "protest flag", "flag waving", "military statue", "tv screen", "phone in hand", "rock concert", "new year balloons", "shocked face", "question mark", "subscribe animation".
-   - v7.5 HOW THE TOOL USES YOUR HINT (write hints for THIS): the tool splits the hint at " ; " and treats EACH part as one SUBJECT, in the order spoken. For every subject it searches a REAL VIDEO first, then a REAL PHOTO; if neither exists it makes an AI photo of EXACTLY that subject. So every subject must be a concrete, photographable THING that exists on camera: a named person ("sardar vallabhbhai patel"), a named place/building ("statue of unity aerial view", "narmada river"), a real object/product ("indian rupee notes", "tata nano car"), or a visible action ("rocket launch sriharikota"). Never an event name or abstract idea alone ("inauguration", "jayanti", "success", "history"). Use " ; " ONLY between subjects — never commas, never "and" inside a hint.
-     GOOD: इसे बनाने में करीब ₹2,989 करोड़ खर्च हुए। || statue of unity construction ; indian rupee notes
-     BAD:  इसे बनाने में करीब ₹2,989 करोड़ खर्च हुए। || cost, money and budget
-   - SMART REAL vs AI RULE (MAX 20-25% lines — 2-3 lines per Short): Use "|| AI: <8-14 vivid photorealistic documentary words>" ONLY where NO real camera existed (secret closed-door meetings, pre-1850 ancient history, inside space/black hole/microscopic science, or rare unfilmed wildlife action). ALSO use "|| AI:" (v8.0) for SPECIFIC ACTION / METAPHOR / HYPOTHETICAL moments that no stock or news footage can show (e.g. an arrow hitting a target, a van with all four tyres punctured, money vanishing from a wallet, a man frozen at a crossroads deciding) — describe the scene concretely with NO real person's face.
-     * NEVER use "|| AI:" for real people (living or photographed historical), famous buildings/forts/cities, real products/weapons/documents, or news events!
-   - STRICTLY BANNED in "||" hints: "reconstruction", "reenactment", "examination", "prehistoric", "cinematic", "footage", "growth", "economy", "crisis", "secret", "interview", "podcast", "chart", "slide", "tv screen", "phone in hand", "[YT]", "[X]", emojis, hashtags, bold (**), or numbering.
+HINT RULES (sabse zaroori — tool har line ka visual SIRF "||" ke baad wale hint se dhoondhta hai):
+- EVERY line (aakhri CTA bhi) ke end me " || " + hint. Hint lowercase English.
+- Line me jitni concrete cheezein BOLI gayi, utne subject, BOLNE KE KRAM me, " ; " se alag (max 3). Tool har subject ka ALAG shot banata hai, usi shabd par jab wo bola jaata hai.
+- Har subject 2-5 shabd, camera me dikhne wali cheez: naam wala insaan ("ratan tata"), jagah/building ("bombay house mumbai"), cheez/product ("tata indica car 1998"), dikhne wala kaam ("rocket launch sriharikota"). Kabhi abstract nahi (success, decision, growth, crisis, history, economy, emotion).
+- Har subject ke baad " / " laga kar EK doosra raasta do — pehla na mile to tool doosra dhoondhega. Doosra raasta bhi WAHI matlab dikhaye, bas aasaani se milne wala:
+  "ratan tata / tata group logo" , "ford dearborn headquarters / ford logo building" , "tata indica car 1998 / tata indica car"
+- Jis line ka koi asli camera shot ho hi nahi sakta (purana itihaas bina photo, space ke andar, misaal / kalpana: teer nishane par, khali batua, aadmi chauraahe par) -> "|| AI: <8-14 shabd ka saaf drishya, kisi asli insaan ka chehra nahi>". Max 20-25% lines.
+- Asli insaan, mashhoor jagah, asli product, khabar -> kabhi "AI:" nahi.
+- Hint me mana: footage, cinematic, reconstruction, shocked face, question mark, tv screen, phone in hand, subscribe animation, emoji, hashtag, ** bold.
+- Saal aur ank English digits me (1998, 2008, ₹9,300 Crore). Devanagari digit nahi.
 
-OUTPUT EXACTLY THIS (copy-paste ready for Telegram Bot):
-MODE: <category>
-TITLE: <2-4 crisp words> | <2-4 hook words ONLY — NEVER add a 3rd pipe '|'>
-<hook line> [impact] || <exact country/entity-anchored visual hint>
-<line 2> [map: Place, Country] || <exact concrete visual hint>
-<explainer line> [explain: <mechanism/diagram to animate in 30fps>] || <fallback concrete visual hint>
-<wildlife/action line> || AI: <8-14 vivid photorealistic documentary words>
-<twist line> [ink] [impact] || <exact concrete visual hint>
+EDITING TAGS (optional, Hindi line ke end me, "||" se PEHLE; tool khud bhi editing karta hai, isliye kam):
+  [map: Place, Country] (max 1)  [news: Chhoti Headline | Source]  [label: 2008]  [explain: kaise kaam karta hai]  [impact] (jhatke wali line)
+
+GOOD:
+1999 में फोर्ड के मालिक ने रतन टाटा का मज़ाक उड़ाया। [label: 1999] || bill ford / ford motor company logo ; ratan tata / tata group logo
+
+OUTPUT (sirf ye, koi aur baat nahi):
+MODE: <upar wala mode>
+TITLE: <45-60 akshar ka Hindi title> | <2-3 bade thumbnail shabd>
+<line 1> || <subject / doosra> ; <subject / doosra>
+<line 2> || <...>
 ...
-ऐसे ही चौंकाने वाले फैक्ट्स के लिए अभी सब्सक्राइब करें और अगली वीडियो देखना मत भूलना। || <hero closing visual of main topic>
-====
-MODE: <different category for Script 2>
-TITLE: <Script 2> | <hook>
-...`;
+ऐसी ही सच्ची कहानियों के लिए सब्सक्राइब करें। || <mukhya subject / doosra>`;
 
-const LONG_PROMPT = `MERA TOPIC (Long News + Fact Documentary Video):
-<<< yahan apna topic ya breaking news + fact likho >>>
+const LONG_PROMPT = `🎬 LONG SCRIPT PROMPT (v8.3) — ye poora copy karke ChatGPT / Gemini me paste karo, upar TOPIC ya APNI SCRIPT bharo. Jo jawab aaye wo seedha Telegram bot ko bhej do.
 
-You are India's #1 Hindi Long-Form Documentary Director & Scriptwriter in STRICT NITISH RAJPUT style (calm, authoritative, verified numbers/dates/proof, logical storytelling, zero clickbait) for "The Viral Gyaan". TOPIC RULE: Pick EITHER a genuine major event from the LAST 15-20 DAYS OR a very old, rare, unheard genuine fact that most people do NOT know.
-My automated VideoTool renders 16:9 documentary videos with calm 5-second pacing, category-matched colour grading, dynamic 30fps AI explainers, glowing satellite route maps, realistic broadsheet news proof cards, and pinpoint country/person-anchored visuals from your "||" hints.
+CATEGORY: <<< legends / army / science / history / business / mystery / crime / sports / technology / reviews >>>
+TOPIC: <<< yahan topic likho — ya khaali chhodo agar neeche apni script di hai >>>
+MERI SCRIPT (optional): <<< apni Hindi script yahan paste karo — tum use isi format me badlo, matlab aur facts wahi rakho >>>
 
-STRUCTURE (STRICTLY 5-6 min, 42-55 lines, ~750-880 Hindi words, 10-16 words per line):
-- Line 1: LONG
-- Line 2: MODE: news | army | science | business | history | mystery | sports | influencer | technology
-- Line 3: TITLE: <45-60 char high-CTR Hindi title> | <2-3 bold Hindi thumbnail words ONLY — NEVER add a 3rd pipe '|'>
-- Cold Open Hook (0-25s) with high stakes -> Escalation with real numbers/dates/proof -> Big Reveal -> Short comment-question CTA.
-- Write ALL numbers & years in ENGLISH digits (e.g., 1999, 2026, 10 Billion — NEVER Hindi digits like १९९९, NEVER ** bold markdown, NEVER Chinese/Bengali characters!).
-- Only add "## Chapter Title" headings if you want clean named chapters (NEVER write "भाग 2" or generic numbers).
+You write for an AUTOMATIC Hindi 16:9 documentary tool ("The Viral Gyaan", Nitish Rajput / Dhruv Rathee style: calm, sure, verified numbers and dates, logical story, zero clickbait lies). The tool reads your script LINE BY LINE: voice, captions, visuals, maps, news cards and editing all come from it.
 
-PRO EDITING TAGS (put at END of Hindi line, right BEFORE "||"):
-- [explain: <clear mechanism/comparison/process to animate in 30fps>] -> dynamic 30fps HTML5/Canvas explainer (2-4 per Long script on lines explaining HOW something works, science/tech/finance/law/geopolitics/anatomy breakdowns — NEVER on real living celebrities!)
-- [route: PlaceA -> PlaceB | Stat] -> dark night-lights satellite route/flight/money-flow map (1-2 lines where movement/connection matters)
-- [map: Place, Country] -> MAX 2 times in the ENTIRE Long script (NEVER repeat the same country!)
-- [news: Short Headline | Official Source] -> realistic newspaper proof card with yellow highlighter sweep (2-3 proof/report/court/date lines)
-- [label: Year / Stat] -> 2-3 key timeline or number badges
-- [ink] or [impact] on major reveals (NEVER write [riser], opening riser is automatic!).
+CATEGORY -> MODE: legends=business (ek bada faisla, beizzati/haar se comeback) • army=army • science=science • history=history • business=business • mystery=mystery • crime=news • sports=sports • technology=technology • reviews=influencer. Kahani SIRF usi category ki.
 
-VISUAL HINT RULES (EVERY SINGLE LINE INCLUDING LAST CTA MUST HAVE "||"):
-- MULTI-SUBJECT ACCURATE HINTS (v6.39 — ZERO-FILLER 1-TO-1 SUBJECT LOCK): NEVER put random tourist/filler landmarks (like "india gate" or "parliament") unless that exact place is spoken in the line! Match EVERY concrete person/object/action spoken in the Hindi line in exact order separated by " ; " (e.g., if line says "15 din ka videshi paisa", write "reserve bank of india mumbai ; us dollar currency notes", NOT parliament!).  List EVERY concrete subject/person/place/object spoken in that line separated by " ; " (1 to 3 clean subjects max, 2-4 simple lowercase English words each — e.g., "narendra modi ; indian parliament ; constitution of india", "rbi vault gold bars ; mumbai airport night", "asim munir ; pakistan army headquarters"). If the line has 1 subject, write 1 clean subject. NEVER bare generic words like "protest flag", "flag waving", "military statue", "tv screen", "phone in hand", "rock concert", "new year 2025", "question mark", "subscribe animation", "economy", "growth", "crisis", "secret", "interview", "chart", "slide".
-- v7.5 HOW THE TOOL USES YOUR HINT (write hints for THIS): the tool splits the hint at " ; " and treats EACH part as one SUBJECT, in the order spoken. For every subject it searches a REAL VIDEO first, then a REAL PHOTO; if neither exists it makes an AI photo of EXACTLY that subject. So every subject must be a concrete, photographable THING that exists on camera: a named person ("sardar vallabhbhai patel"), a named place/building ("statue of unity aerial view", "narmada river"), a real object/product ("indian rupee notes", "tata nano car"), or a visible action ("rocket launch sriharikota"). Never an event name or abstract idea alone ("inauguration", "jayanti", "success", "history"). Use " ; " ONLY between subjects — never commas, never "and" inside a hint.
-  GOOD: इसे बनाने में करीब ₹2,989 करोड़ खर्च हुए। || statue of unity construction ; indian rupee notes
-  BAD:  इसे बनाने में करीब ₹2,989 करोड़ खर्च हुए। || cost, money and budget
-- SMART REAL vs AI RULE (MAX 20-25% of lines): Use "|| AI: <8-14 vivid photorealistic documentary words>" ONLY where NO real camera existed (secret closed-door meetings, pre-1850 ancient history, inside space/black hole/microscopic science, or rare unfilmed wildlife action). ALSO use "|| AI:" (v8.0) for SPECIFIC ACTION / METAPHOR / HYPOTHETICAL moments that no stock or news footage can show (e.g. an arrow hitting a target, a van with all four tyres punctured, money vanishing from a wallet, a man frozen at a crossroads deciding) — describe the scene concretely with NO real person's face.
-  * NEVER use "|| AI:" for real people (living or photographed historical), famous buildings/forts/cities, real products/weapons/documents, or news events!
-- Last CTA line MUST end with "|| <cinematic hero closing visual of main topic>" (NEVER "tv screen" or "phone in hand"!).
-- NO emojis, NO hashtags, NO bold (**), NO numbering, NO extra notes.
+STRUCTURE (5-6 min, 42-55 lines, har line 10-16 shabd):
+- Pehle 4 line = hook (pakki tareekh / jagah / jhatka, sawaal jo rok le).
+- Phir badhta tanaav: asli ank, saal, saboot -> bada khulasa -> aakhir me ek sawaal + subscribe.
+- Chahe to "## Chapter ka naam" (sirf naam, "भाग 2" nahi).
+- Sirf sacche facts. Pakka na ho to mat likho.
 
-OUTPUT EXACTLY:
+HINT RULES (sabse zaroori — tool har line ka visual SIRF "||" ke baad wale hint se dhoondhta hai):
+- EVERY line (aakhri CTA bhi) ke end me " || " + hint. Hint lowercase English.
+- Line me jitni concrete cheezein BOLI gayi, utne subject, BOLNE KE KRAM me, " ; " se alag (max 3). Tool har subject ka ALAG shot banata hai, usi shabd par jab wo bola jaata hai.
+- Har subject 2-5 shabd, camera me dikhne wali cheez: naam wala insaan ("ratan tata"), jagah/building ("bombay house mumbai"), cheez/product ("tata indica car 1998"), dikhne wala kaam ("rocket launch sriharikota"). Kabhi abstract nahi (success, decision, growth, crisis, history, economy, emotion).
+- Har subject ke baad " / " laga kar EK doosra raasta do — pehla na mile to tool doosra dhoondhega. Doosra raasta bhi WAHI matlab dikhaye, bas aasaani se milne wala:
+  "ratan tata / tata group logo" , "ford dearborn headquarters / ford logo building" , "tata indica car 1998 / tata indica car"
+- Jis line ka koi asli camera shot ho hi nahi sakta (purana itihaas bina photo, space ke andar, misaal / kalpana: teer nishane par, khali batua, aadmi chauraahe par) -> "|| AI: <8-14 shabd ka saaf drishya, kisi asli insaan ka chehra nahi>". Max 20-25% lines.
+- Asli insaan, mashhoor jagah, asli product, khabar -> kabhi "AI:" nahi.
+- Hint me mana: footage, cinematic, reconstruction, shocked face, question mark, tv screen, phone in hand, subscribe animation, emoji, hashtag, ** bold.
+- Saal aur ank English digits me (1998, 2008, ₹9,300 Crore). Devanagari digit nahi.
+
+EDITING TAGS (optional, Hindi line ke end me, "||" se PEHLE; tool khud bhi editing karta hai, isliye kam):
+  [map: Place, Country] (poori video me max 2)  [news: Chhoti Headline | Source]  [label: 2008]  [explain: kaise kaam karta hai]  [impact] (jhatke wali line)
+
+GOOD:
+1999 में फोर्ड के मालिक ने रतन टाटा का मज़ाक उड़ाया। [label: 1999] || bill ford / ford motor company logo ; ratan tata / tata group logo
+
+OUTPUT (sirf ye, koi aur baat nahi):
 LONG
-MODE: <category>
-TITLE: <documentary title> | <2-3 bold thumbnail words>
-<hook line> [impact] || <exact country/entity-anchored visual hint>
-<geography line> [map: Place, Country] || <exact concrete visual hint>
-<explainer line> [explain: <mechanism/diagram to animate in 30fps>] || <fallback concrete visual hint>
-<proof line> [news: Short Headline | Official Source] || <exact concrete visual hint>
-<wildlife/action line> || AI: <8-14 vivid photorealistic documentary words>
+MODE: <upar wala mode>
+TITLE: <45-60 akshar ka Hindi title> | <2-3 bade thumbnail shabd>
+<line 1> || <subject / doosra> ; <subject / doosra>
 ...
-इस पूरे मामले पर आपकी क्या राय है? कमेंट में ज़रूर बताएं और ऐसे ही रिसर्च वीडियो के लिए सब्सक्राइब करें। || <cinematic hero closing visual of main topic>`;
+इस कहानी पर आपकी क्या राय है? कमेंट में बताइए और ऐसी ही रिसर्च वीडियो के लिए सब्सक्राइब कीजिए। || <mukhya subject / doosra>`;
 
 const GUIDE_TEXT = `📖 VIRAL GYAAN CLOUD BOT (24×7)
 
@@ -399,9 +388,24 @@ export default {
       return new Response("ok", { status: 200 });
     }
 
-    const text = (msg.text || "").trim();
+    // v8.3: menu button "✏️ /veditor" / "👑 /sprint" -> "/veditor" (emoji aage ho to bhi command samjho);
+    // "/veditor@BotName" (group / menu) -> "/veditor"
+    let text = (msg.text || "").trim();
+    {
+      const mBtn = text.match(/^[^\p{L}\p{N}\/]{1,8}\s*(\/[A-Za-z_]+.*)$/su);
+      if (mBtn) text = mBtn[1].trim();
+      text = text.replace(/^(\/[A-Za-z_]+)@[A-Za-z0-9_]+/, "$1");
+    }
     const tl = text.toLowerCase();
     if (!text) return new Response("ok", { status: 200 });
+    // v8.3: "/" wali command list (veditor, test…) Telegram me apne-aap taaza (har naye worker version pe ek baar)
+    if (text.startsWith("/") && !globalThis.__VG_CMDS_SYNCED) {
+      globalThis.__VG_CMDS_SYNCED = true;
+      try {
+        const p = tgApi(env, "setMyCommands", { commands: BOT_COMMANDS });
+        if (ctx && ctx.waitUntil) ctx.waitUntil(p); else await p;
+      } catch (e) {}
+    }
 
     // 2) Start / Menu / Guide (+ auto-sync Telegram "/" command autocomplete menu!)
     if (tl === "/start" || tl === "/menu") {
@@ -519,15 +523,12 @@ export default {
     }
 
     // 3) 5-Shorts Master Prompt & Long Documentary Prompt
-    if (tl === "/aaj" || tl === "prompt" || tl === "प्रॉम्प्ट" || text.includes("Aaj shuru karo")) {
-      await tgReply(env.TG_TOKEN, chatId,
-        "📝 Neeche wala 5-Shorts Master Prompt COPY karo → ChatGPT ya Gemini me paste karo → jo script mile use yahan bhej do:", true);
+    // v8.3: prompt EK hi message me (pehle 2 message aate the) – ChatGPT/Gemini me paste -> script yahan bhejo
+    if (tl === "/prompt" || tl === "/aaj" || tl === "prompt" || tl === "प्रॉम्प्ट" || text.includes("Aaj shuru karo") || text.includes("Short Prompt")) {
       await tgReply(env.TG_TOKEN, chatId, SHORTS_PROMPT, false);
       return new Response("ok", { status: 200 });
     }
-    if (tl === "/aaj long" || tl === "long prompt" || tl === "लॉन्ग प्रॉम्प्ट" || text.includes("Long Prompt")) {
-      await tgReply(env.TG_TOKEN, chatId,
-        "🎬 Neeche wala Long News+Fact Prompt COPY karo → ChatGPT ya Gemini me paste karo → jawab yahan bhej do:", true);
+    if (tl === "/longprompt" || tl === "/aaj long" || tl === "long prompt" || tl === "लॉन्ग प्रॉम्प्ट" || text.includes("Long Prompt")) {
       await tgReply(env.TG_TOKEN, chatId, LONG_PROMPT, false);
       return new Response("ok", { status: 200 });
     }
@@ -1247,6 +1248,20 @@ const TREND_CATEGORIES = {
     shortHandles: ["@ThinkSchool", "@A2Motivation", "@NitishRajput", "@dhruvrathee", "@LabourLawAdvisor", "@warikoo", "@AbhiandNiyu", "@CasestudybyShubham"],
     longHandles: ["@NitishRajput", "@dhruvrathee", "@ThinkSchool", "@GauravThakur-GSF", "@MohakMangal", "@StudyIQEducationLtd", "@AbhiandNiyu"],
   },
+  science: {
+    label: "🔬 Science & Space",
+    modeHint: "science",
+    visualRule: "CRITICAL FOR SCIENCE & SPACE: name the exact planet, rocket, mission, telescope, scientist, lab experiment, body part, animal or natural phenomenon in every '||' hint (e.g., 'chandrayaan 3 lander moon', 'james webb telescope', 'human brain neurons 3d', 'black hole simulation'). Abstract science line -> '|| AI: <one concrete scene>'.",
+    shortHandles: ["@GetsetflySCIENCE", "@AntarikshTV", "@VigyanTvIndia", "@FactTechz", "@zemtv", "@ScienceJourney"],
+    longHandles: ["@GetsetflySCIENCE", "@AntarikshTV", "@VigyanTvIndia", "@FactTechz", "@zemtv", "@dhruvrathee"],
+  },
+  history: {
+    label: "📜 History",
+    modeHint: "history",
+    visualRule: "CRITICAL FOR HISTORY: name the exact king/leader, battle, fort, empire, year, map region or artefact in every '||' hint (e.g., 'panipat battle painting', 'chittorgarh fort aerial', 'mughal empire map', 'red fort 1947'). Old scenes with no photo -> '|| AI: <one concrete period scene, no real face>'.",
+    shortHandles: ["@GauravThakur-GSF", "@StudyIQEducationLtd", "@RighttoShiksha", "@NitishRajput", "@dhruvrathee", "@FactTechz"],
+    longHandles: ["@GauravThakur-GSF", "@StudyIQEducationLtd", "@NitishRajput", "@dhruvrathee", "@RighttoShiksha", "@MohakMangal"],
+  },
   army: {
     label: "🪖 Indian Army & Defence",
     modeHint: "army | history | news",
@@ -1433,6 +1448,31 @@ const OUTLIER_QUERIES = {
   tech: [
     "ai facts hindi", "future technology hindi shorts", "tech facts hindi",
   ],
+  legends: [
+    "ratan tata story hindi", "dhirubhai ambani story hindi", "biggest decision story hindi",
+    "insult to success story hindi", "billionaire comeback story hindi", "legend motivational story hindi",
+  ],
+  army: [
+    "indian army story hindi", "param vir chakra story hindi", "kargil war story hindi",
+    "indian air force facts hindi", "indian navy facts hindi", "surgical strike story hindi",
+  ],
+  science: [
+    "science facts hindi shorts", "space facts hindi shorts", "isro mission hindi", "nasa facts hindi",
+    "human body facts hindi", "universe facts hindi",
+  ],
+  history: [
+    "history facts hindi shorts", "indian history story hindi", "mughal history hindi",
+    "ancient india facts hindi", "world war history hindi", "king story history hindi",
+  ],
+  mystery: ["mystery facts hindi shorts", "unsolved mystery hindi", "rahasya hindi story", "haunted place india hindi"],
+  crime: ["crime story hindi", "real crime case hindi", "police case story hindi", "scam story hindi"],
+  sports: ["cricket facts hindi shorts", "sports story hindi", "olympic story hindi", "cricket record hindi"],
+  movies: [
+    "movie review hindi", "film explained hindi shorts", "bollywood movie review hindi", "web series review hindi",
+  ],
+  influencer: [
+    "youtuber news hindi", "influencer controversy hindi", "creator news hindi shorts",
+  ],
   mix: [
     "viral facts hindi", "unbelievable facts hindi", "india facts hindi shorts",
     "mystery explained hindi", "science documentary hindi",
@@ -1548,7 +1588,69 @@ async function discoverFreshOutliers(env, catKey, excludeIds, isLongFmt) {
   }
 }
 
+// v8.3: har category ke pakke shabd (English + Hindi + Hinglish). Title me ek bhi na ho -> us category ka nahi.
+const TREND_CAT_RE = {
+  legends: /(ratan\s*tata|tata|ambani|adani|birla|murthy|premji|modi|kalam|dhoni|kohli|sachin|tendulkar|salman|shah\s*rukh|srk|amitabh|akshay|elon|musk|jobs|bezos|gates|zuckerberg|billionaire|arabpati|legend|founder|ceo|decision|faisla|फैसला|फ़ैसला|insult|beizzat|बेइज्जत|बेइज़्ज़त|comeback|struggle|sangharsh|संघर्ष|success\s*story|safalta|सफलता|rags\s*to|garib|गरीब|journey|life\s*story|kahani\s*(?:of|ki)|biography|जीवनी|रतन|टाटा|अंबानी|अडानी|मोदी|धोनी|कोहली|कलाम|सलमान|शाहरुख|अमिताभ)/i,
+  army: /(army|sena|सेना|फौज|fauj|soldier|sainik|सैनिक|jawan|जवान|regiment|para\s*sf|commando|कमांडो|navy|नौसेना|air\s*force|वायुसेना|iaf|rafale|tejas|brahmos|missile|मिसाइल|tank|टैंक|submarine|पनडुब्बी|ins\s|vikrant|kargil|कारगिल|galwan|गलवान|siachen|सियाचिन|surgical\s*strike|\bborder\b|सीमा पर|\blac\b|\bloc\b|\bwar\b|युद्ध|jung|जंग|param\s*vir|परमवीर|drdo|defence|defense|रक्षा|bsf|crpf|nsg|agniveer|अग्निवीर|operation\s|ऑपरेशन|colonel|कर्नल|brigadier)/i,
+  science: /(science|vigyan|विज्ञान|scientist|वैज्ञानिक|space|antariksh|अंतरिक्ष|isro|इसरो|nasa|नासा|chandrayaan|चंद्रयान|gaganyaan|mangalyaan|rocket|रॉकेट|satellite|उपग्रह|planet|ग्रह|\bmoon\b|चांद|चाँद|\bmars\b|मंगल ग्रह|\bsun\b|surya|सूर्य|\bstars?\b|तारे|galaxy|universe|ब्रह्मांड|brahmand|black\s*hole|ब्लैक\s*होल|telescope|atom|परमाणु|quantum|physics|chemistry|biology|\bdna\b|कोशिका|\bbrain\b|दिमाग|human\s*body|शरीर|virus|bacteria|evolution|dinosaur|डायनासोर|ocean|समुद्र|earthquake|भूकंप|volcano|ज्वालामुखी|climate|experiment|प्रयोग|asteroid|comet|gravity|गुरुत्वाकर्षण|ऊर्जा|nuclear|light\s*year|प्रकाश)/i,
+  history: /(history|itihas|इतिहास|ancient|प्राचीन|empire|samrajya|साम्राज्य|king|raja|राजा|rani|रानी|maharaja|महाराजा|emperor|samrat|सम्राट|mughal|मुगल|मुग़ल|akbar|अकबर|aurangzeb|औरंगजेब|babur|shivaji|शिवाजी|maratha|मराठा|rajput|राजपूत|prithviraj|pratap|प्रताप|ashoka|अशोक|maurya|gupta|chola|british|अंग्रेज|angrez|1857|1947|azadi|आज़ादी|आजादी|freedom|partition|बंटवारा|battle|लड़ाई|yudh|fort|kila|किला|palace|mahal|महल|temple|मंदिर|civilization|सभ्यता|harappa|हड़प्पा|egypt|pyramid|roman|world\s*war|hitler|हिटलर|nazi|gandhi|गांधी|nehru|bhagat\s*singh|भगत|subhas|bose|purana|पुराना|sadi|सदी|century|year\s*\d{3,4}|\b1[0-9]{3}\b)/i,
+  business: /(business|vyapar|व्यापार|company|कंपनी|brand|ब्रांड|startup|स्टार्टअप|founder|ceo|billion|million|crore|करोड़|लाख|profit|मुनाफा|loss|घाटा|revenue|market|बाज़ार|बाजार|share|stock|ipo|investor|निवेश|invest|scam|घोटाला|bankrupt|दिवालिया|deal|acquisition|factory|फैक्ट्री|industry|उद्योग|economy|अर्थव्यवस्था|money|paisa|पैसा|rupee|रुपया|dollar|tata|reliance|adani|infosys|zomato|swiggy|paytm|flipkart|amazon|apple|google|tesla|case\s*study|marketing|sales|price|कीमत)/i,
+  tech: /(\btech\b|technology|टेक्नोलॉजी|\bai\b|artificial|chatgpt|gemini|openai|robot|रोबोट|\bphone\b|फोन|mobile|मोबाइल|iphone|android|samsung|laptop|computer|कंप्यूटर|\bapps?\b|ऐप|internet|इंटरनेट|\b5g\b|\b6g\b|\bchip\b|चिप|processor|nvidia|software|hacker|हैकर|cyber|gadget|गैजेट|camera|battery|\bev\b|electric\s*car|tesla|drone|ड्रोन|metaverse|smartphone)/i,
+  movies: /(movie|\bfilms?\b|फिल्म|फ़िल्म|cinema|सिनेमा|movie\s*review|film\s*review|रिव्यू|trailer|ट्रेलर|teaser|box\s*office|बॉक्स\s*ऑफिस|\bactor\b|अभिनेता|actress|bollywood|बॉलीवुड|hollywood|tollywood|web\s*series|वेब\s*सीरीज|netflix|\bott\b|climax|director|डायरेक्टर|villain|pushpa|kgf|marvel|\bdc\b|\bseason\s*\d|episode)/i,
+  mystery: /(mystery|रहस्य|rahasya|secret|राज़|unsolved|haunted|bhoot|भूत|bhutiya|भूतिया|ajeeb|अजीब|strange|bermuda|alien|एलियन|ufo|gayab|गायब|disappear|paranormal|curse|shrap|श्राप)/i,
+  crime: /(crime|अपराध|murder|हत्या|qatl|killer|police|पुलिस|case|केस|cbi|investigation|जांच|jail|जेल|court|अदालत|scam|घोटाला|chor|चोर|robbery|डकैती|kidnap|अपहरण|serial|gangster|गैंगस्टर|don|mafia|माफिया|fraud|ठगी)/i,
+  sports: /(cricket|क्रिकेट|ipl|world\s*cup|वर्ल्ड\s*कप|olympic|ओलंपिक|football|फुटबॉल|fifa|kabaddi|कबड्डी|hockey|हॉकी|tennis|chess|शतरंज|wwe|boxing|athlete|खिलाड़ी|khiladi|match|मैच|century|शतक|wicket|विकेट|virat|kohli|dhoni|rohit|sachin|bumrah|neeraj|medal|मेडल)/i,
+  influencer: /(youtuber|यूट्यूबर|influencer|इन्फ्लुएंसर|creator|vlogger|instagram|इंस्टाग्राम|reels|podcast|पॉडकास्ट|controversy|विवाद|roast|elvish|carry|bhuvan|dhruv\s*rathee|technical\s*guruji|triggered|samay\s*raina|ranveer|beerbiceps|uk07|sourav\s*joshi|bigg\s*boss|बिग\s*बॉस|subscriber|सब्सक्राइबर)/i,
+};
+
+const TREND_CAT_NEG = {                          // ye shabd ho to us category ka nahi (jaise Tata Nexon review = legends nahi)
+  legends: /(review|रिव्यू|unboxing|launch|price|specs|mileage|माइलेज|features|फीचर्स|trailer|ipl\s*20\d\d\s*auction)/i,
+  history: /(movie|film|फिल्म|trailer|review)/i,
+  science: /(movie|film|फिल्म|trailer|review)/i,
+};
+
+function trendCatMatch(catKey, title) {
+  const re = TREND_CAT_RE[catKey];
+  if (!re) return true;                          // facts / mix / socialnews = khuli category
+  const t = String(title || "");
+  if (TREND_CAT_NEG[catKey] && TREND_CAT_NEG[catKey].test(t)) return false;
+  return re.test(t);
+}
+
+// v8.3: YouTube par us category ka kuch na mile (ya YouTube quota khatam) -> category ke pakke evergreen topic
+const CATEGORY_SEED_TOPICS = {
+  legends: ["Ratan Tata ne Ford ki beizzati ka badla Jaguar Land Rover khareed kar kaise liya", "Dhirubhai Ambani petrol pump ke naukar se Reliance tak",
+    "APJ Abdul Kalam pilot nahi ban paaye – phir Missile Man kaise bane", "MS Dhoni ticket collector se World Cup captain", "Narayana Murthy ne patni se 10000 rupaye udhaar le kar Infosys kaise banayi",
+    "Amitabh Bachchan diwaliya hone ke baad KBC se comeback", "Shah Rukh Khan Delhi se 'King Khan' tak ka sabse bada faisla", "Steve Jobs ko apni hi company Apple se nikala gaya – phir wapsi",
+    "Kunal Shah aur CRED ka ajeeb faisla", "Elon Musk ne aakhri paisa Tesla aur SpaceX me lagaya", "Sachin Tendulkar ka 1999 World Cup ke beech pita ki maut ke baad century",
+    "Anand Mahindra aur Ford ki 1999 wali beizzati", "Falguni Nayar ne 50 saal ki umar me naukri chhod kar Nykaa banaya", "Kailash Katiyar ka Quick Heal 400 rupaye se", "Ritesh Agarwal ka OYO aur 19 saal ka faisla"],
+  army: ["Captain Vikram Batra – 'Yeh Dil Maange More' ki poori kahani", "Kargil war me Tiger Hill par kabza kaise hua", "1971 me Indian Navy ka Operation Trident – Karachi par hamla",
+    "Major Shaitan Singh aur Rezang La ki ladai", "Galwan valley 2020 me kya hua tha", "Surgical strike 2016 ki raat ki kahani", "Operation Meghdoot – Siachen par kabza",
+    "Param Vir Chakra Abdul Hamid ne 7 Patton tank kaise tode", "INS Vikrant – Bharat ka apna aircraft carrier", "BrahMos missile itni khatarnak kyon hai", "Balakot air strike 2019",
+    "Longewala ki ladai – 120 jawan vs 2000 dushman", "Rafale aur Tejas me kya fark hai", "Operation Blue Star nahi – Operation Cactus Maldives 1988", "Siachen – duniya ka sabse ooncha yudh maidan"],
+  science: ["Chandrayaan-3 chaand ke dakshini dhruv par kaise utra", "Black hole ke andar kya hota hai", "Insaan ka dimaag raat ko sapne kyon dikhata hai",
+    "Mangalyaan sabse sasta Mars mission kaise bana", "James Webb telescope ne kya dekha", "Agar suraj 8 minute ke liye gayab ho jaaye", "DNA – 2 meter ka dhaaga har cell me",
+    "Bijli girne par kya hota hai", "Dinosaur kaise khatam hue", "Space me insaan ka sharir kaise badalta hai", "Gaganyaan – Bharat ka pehla insaani space mission",
+    "Neutron star ka ek chammach kitna bhaari", "Samudra ki sabse gehri jagah Mariana Trench", "Quantum computer kya hai", "Aditya L1 – suraj tak Bharat ka mission"],
+  history: ["Panipat ki pehli ladai 1526 – Babur ne Ibrahim Lodi ko kaise haraya", "Chittorgarh ka jauhar aur Rani Padmini", "Shivaji Maharaj aur Afzal Khan ki mulakat",
+    "1857 ki kranti kaise shuru hui", "Ashoka ne Kalinga yudh ke baad hathiyar kyon chhode", "Plassey 1757 – 3000 angrezon ne Bengal kaise jeeta", "Jallianwala Bagh 1919",
+    "Taj Mahal banane wale kaarigaron ki kahani", "Nalanda vishwavidyalaya ko kisne jalaya", "Haldighati ki ladai – Maharana Pratap", "Bharat ka bantwara 1947 – sabse bada palaayan",
+    "Harappa sabhyata achanak kaise khatam hui", "Subhas Chandra Bose aur Azad Hind Fauj", "Vijayanagara samrajya – Hampi ka sach", "Mughal khazana Kohinoor kahan gaya"],
+  business: ["Nirma ne HUL ko kaise haraya", "Kingfisher Airlines kaise doobi", "Parle-G sabse zyada bikne wala biscuit kaise bana", "Amul ki kahani – Verghese Kurien",
+    "Zomato ka IPO aur ghata", "Byju's kaise gira", "Maggi ban hone ke baad kaise lauti", "Patanjali ne bade brand ko kaise takkar di", "Tata Nano fail kyon hui",
+    "Reliance Jio ne free data se market kaise jeeta", "Satyam scam – Bharat ka Enron", "Royal Enfield doobne se kaise bachi", "Ola vs Uber ki ladai", "Paytm notebandi me kaise bada", "Haldiram ki kahani"],
+};
+
+function apSeedTopic(catKey, usedIds) {
+  const pool = CATEGORY_SEED_TOPICS[catKey] || [];
+  const used = new Set((usedIds || []).map(String));
+  const fresh = pool.filter(t => !used.has("seed:" + t));
+  const list = fresh.length ? fresh : pool;
+  return list.length ? list[Math.floor(Math.random() * list.length)] : "";
+}
+
 async function scanCompetitorTrends(env, catKey = "facts", excludeIds = [], fmt = "SHORT", maxHandles = 12) {
+  if (catKey === "technology") catKey = "tech";    // v8.3: sprint ka naam -> trend category
   const ytKey = (env.YOUTUBE_KEY || "").trim();
   if (!ytKey) return { items: [], recycled: false };
   const isLongFmt = String(fmt || "SHORT").toUpperCase() === "LONG";
@@ -1690,6 +1792,26 @@ async function scanCompetitorTrends(env, catKey = "facts", excludeIds = [], fmt 
     console.log("liveOutliers merge skip:", e);
   }
 
+  // 4c) v8.3: SIRF ISI CATEGORY ke topic (Legends dabaya to Legends hi – science/history ka mix nahi)
+  {
+    const keep = all.filter(x => trendCatMatch(catKey, x.title));
+    if (TREND_CAT_RE[catKey]) {
+      console.log(`v8.3 category filter ${catKey}: ${keep.length}/${all.length}`);
+      all.length = 0;
+      for (const x of keep) all.push(x);
+      if (all.length < 3 && CATEGORY_SEED_TOPICS[catKey]) {    // kam mile -> isi category ke pakke topic (title se script)
+        const ex = new Set((excludeIds || []).map(String));
+        for (const t of CATEGORY_SEED_TOPICS[catKey]) {
+          if (all.length >= 5) break;
+          if (ex.has("seed:" + t)) continue;
+          all.push({ id: "seed:" + t, title: t, channel: "📌 Pakka topic (evergreen)", handle: "seed", catKey,
+                     fmt: isLongFmt ? "LONG" : "SHORT", views: 0, dur: 0, ageDays: 1, velScore: 0, url: "", seed: true,
+                     outlierMult: 1.3, viralRating: 6.0, score: 0.01 });
+        }
+      }
+    }
+  }
+
   // 5) STRICT 15-DAY FRESH + BREAKOUT MULTIPLIER TIERS (v4.19)
   // Tier 1: Last 15 days AND >= 2.0x breakout (Gold!)
   // Tier 2: Last 15 days AND >= 1.3x strong performer (only if Tier 1 < 5)
@@ -1756,7 +1878,8 @@ async function showTrendCategoryMenu(env, chatId, editMsgId = null, fmt = "SHORT
         { text: isLong ? "✅ LONG (5-6m 16:9)" : "🎬 Switch to LONG (5-6m)", callback_data: "tr:fmt:LONG" },
       ],
       [{ text: "👑 Legends (bade faisle)", callback_data: `tr:cat:legends:${modeTag}` }, { text: "🪖 Army & Defence", callback_data: `tr:cat:army:${modeTag}` }],
-      [{ text: "🧠 Facts & Science", callback_data: `tr:cat:facts:${modeTag}` }, { text: "💼 Business & History", callback_data: `tr:cat:business:${modeTag}` }],
+      [{ text: "🔬 Science & Space", callback_data: `tr:cat:science:${modeTag}` }, { text: "📜 History", callback_data: `tr:cat:history:${modeTag}` }],
+      [{ text: "💼 Business", callback_data: `tr:cat:business:${modeTag}` }, { text: "🧠 Mixed Facts", callback_data: `tr:cat:facts:${modeTag}` }],
       [{ text: "🔥 Influencer News", callback_data: `tr:cat:influencer:${modeTag}` }, { text: "📱 Tech & AI Updates", callback_data: `tr:cat:tech:${modeTag}` }],
       [{ text: "🎬 Movies & Reviews", callback_data: `tr:cat:movies:${modeTag}` }, { text: "🌐 X/IG/FB Viral News", callback_data: `tr:cat:socialnews:${modeTag}` }],
       [{ text: "🌍 Mix All (Top Viral)", callback_data: `tr:cat:mix:${modeTag}` }],
@@ -2129,7 +2252,7 @@ TITLE: <45-60 char high-CTR Hindi SEO title> | <2-3 bold Hindi thumbnail words O
     const gKey = keys[0];
     models = await discoverGeminiModels(gKey);
     const vidModel = models.find(m => !/lite/i.test(m)) || models[0];
-    if (vidModel) {
+    if (vidModel && video.url) {                   // v8.3: pakka (evergreen) topic ki koi video nahi
       try {
         const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${vidModel}:generateContent?key=${encodeURIComponent(gKey)}`;
         const r = await fetchWithTimeout(endpoint, {
@@ -2155,7 +2278,7 @@ TITLE: <45-60 char high-CTR Hindi SEO title> | <2-3 bold Hindi thumbnail words O
   }
 
   // Step 2: Fast YouTube Transcript/Captions + Topic fallback (v3.94: Flash-Lite priority + key rotation + time budget!)
-  const transcript = await fetchYouTubeTranscriptText(video.id);
+  const transcript = video.seed ? "" : await fetchYouTubeTranscriptText(video.id);
   const ctxBlock = transcript
     ? `Reference viral Short title: "${video.title}" (Channel: ${video.channel}).\nSpoken transcript (DO NOT copy wording — extract only facts & visuals):\n${transcript}`
     : `Reference viral Short title: "${video.title}" (Channel: ${video.channel}).`;
@@ -4342,9 +4465,9 @@ async function triggerSingleAutoPilotSlot(env, chatId, slotObj, isManual = false
   const usedIds = Array.isArray(ap.used_topic_ids) ? ap.used_topic_ids : [];
   let scanRes = await scanCompetitorTrends(env, targetCat, usedIds, slotMode, 4);
   let trends = Array.isArray(scanRes) ? scanRes : ((scanRes && scanRes.items) || []);
-  if (!trends.length && targetCat !== "business") {      // v7.11: category khaali -> business -> facts
-    scanRes = await scanCompetitorTrends(env, targetCat === "legends" ? "business" : "facts", usedIds, slotMode, 3);
-    trends = Array.isArray(scanRes) ? scanRes : ((scanRes && scanRes.items) || []);
+  if (!trends.length) {                                    // v8.3: dusri category me NAHI jaate – isi category ka pakka topic
+    const seed = apSeedTopic(targetCat, usedIds);
+    if (seed) trends = [{ id: "seed:" + seed, title: seed, seed: true }];
   }
   if (!trends.length) { LAST_AP_FAIL_REASON = "no_trends"; return false; }
   const _legendRe = /(tata|ambani|adani|modi|salman|shah\s*rukh|srk|dhoni|kohli|kalam|musk|decision|faisla|badla|comeback|downfall|barbad|mistake|galti|empire|billionaire|story|kahani|secret|sach)/i;
@@ -4352,7 +4475,7 @@ async function triggerSingleAutoPilotSlot(env, chatId, slotObj, isManual = false
   const breakout = legendHit || trends.find(v => Number(v.outlierMult || v.mult || v.ratio || 0) >= 3.0);
   const picked = Object.assign({}, breakout || trends[0], { fmt: slotMode, catKey: targetCat });
   if (apTag) picked.extraRule = await apxRecipeRule(env, slotMode);      // v8.2: visual-first + 85+ misaal
-  const scriptRes = await callGeminiTrendScript(env, picked, false);
+  const scriptRes = picked.seed ? "" : await callGeminiTrendScript(env, picked, false);
   const rawScript = (typeof scriptRes === "string") ? scriptRes : ((scriptRes && scriptRes.text) || "");
   let finalScript = "";
   if (!rawScript) {
@@ -5579,7 +5702,7 @@ async function sprintRecordPublished(env, payload) {
     // andaaza (business/history) nahi, warna 30 ki ginti kabhi poori nahi hoti
     const _apFact = String(payload.ap_job || "") && !/\|viral\|/.test(String(payload.ap_job || "") + "|");
     const cat = String((_apFact && data.active_cat) || payload.category || data.active_cat || "science").toLowerCase();
-    const isViralCat = Boolean(VIRAL_CLIP_CATEGORIES && VIRAL_CLIP_CATEGORIES[cat]) && String(payload.mode || "SHORT").toUpperCase() !== "LONG";
+    const isViralCat = false;                    // v8.3: viral clip band – science/history/crime SHORT ab fact sprint me gine
     const bucket = isViralCat ? "viral_videos" : "videos";
     if (data[bucket].some(x => x && x.vid === vid)) return;
     data[bucket].push({

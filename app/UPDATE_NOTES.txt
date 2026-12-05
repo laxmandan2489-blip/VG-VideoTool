@@ -33,6 +33,22 @@ v8.3: V-EDITOR + DRAFT (kuch phenka nahi) + PRO EDITING + BINA-AI SAMAJH (Claude
   Auto-Pilot: limit khatam par 1:35 tak ruko -> ab 40 min faasla, rukta nahi (Draft me aati hain).
   style: local_brain, sirf_local (test: saari API chhodo), local_brain_model = 3b|7b, local_brain_minutes = 15,
   local_awaaz = rohan|pratham. Model ki apni copy: GITHUB_PE_HAATH_SE_BADLO/local_models_mirror.yml (ek baar).
+- TELEGRAM: menu button "✏️ /veditor" jaise emoji wale button ab seedha command (pehle likhna padta tha);
+  "/" wali list apne-aap taaza (veditor, test, prompt, longprompt); keyboard me dohre button hataye
+  (2 baar 'Aaj shuru karo' + 2 baar sprint). Prompt ab EK message me (pehle 2 aate the) aur 4000 akshar ke andar.
+- PROMPT v8.3 (Short + Long): CATEGORY chuno (legends/army/science/history/business/...) + TOPIC ya APNI SCRIPT
+  -> ChatGPT/Gemini tool ke format me likhega: har line ke saare subject " ; " se, har subject ke saath
+  " / doosra raasta" (pehla na mile to wahi matlab wala doosra), abstract line -> AI:.
+- HINT "subject / doosra raasta" (make_video.py + director.py): tool pehle pehla subject, phir aapka doosra raasta,
+  phir chhota roop dhoondhta hai – har subject apne shot me, usi shabd par.
+
+- /trends CATEGORY PAKKI (cloudflare_worker.js): pehle Legends/Army/Science dabane par bhi mix (science+history+
+  legends) aata tha – competitor channels har tarah ki video daalte hain. Ab har category ke pakke shabd (English
+  + Hindi + Hinglish) se chhaanta jaata hai; jo us category ka nahi wo nahi aata (Tata Nexon review = Legends nahi).
+  Nayi alag category: 🔬 Science & Space, 📜 History (+ Mystery/Crime/Sports filter). Kam mile to usi category ke
+  'pakke topic' (15-15 evergreen, jaise Ratan Tata–Ford, Kargil, Chandrayaan, Panipat). Auto-Pilot bhi dusri
+  category me nahi jaata (pehle Legends khaali -> Business). Science/History SHORT ab viral bucket me nahi gini jaati.
+
 - VIRAL CLIP videos BAND: Auto-Pilot roz 8 FACT video (2 LONG + 6 SHORT), /viralclips /xclip band.
 - LEGENDS: /trends menu me 👑 Legends + 🪖 Army. Sprint ab 30 video: pehle LEGENDS ki 30 (Ratan Tata–Ford jaisi);
   achhi chali -> aur 30; na chali -> EK MAUKA aur 30; phir bhi nahi -> dusri category. Auto-Pilot ki video sprint
