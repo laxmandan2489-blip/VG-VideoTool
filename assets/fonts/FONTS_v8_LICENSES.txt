@@ -1,0 +1,11 @@
+v8.0 Editor Brain — naye fonts (sab muft, YouTube/commercial use allowed), google/fonts GitHub repo se:
+
+SIL Open Font License 1.1 (OFL):
+  ArchivoBlack-Regular.ttf, RozhaOne-Regular.ttf, YatraOne-Regular.ttf, Kalam-Bold.ttf, Hind-Bold.ttf,
+  Khand-Bold.ttf, CaveatBrush-Regular.ttf, BlackOpsOne-Regular.ttf, Poppins-Black.ttf, Sarpanch-Black.ttf,
+  Rajdhani-Bold.ttf, Amita-Bold.ttf, TiroDevanagariHindi-Regular.ttf, Kanit-Black.ttf, AbrilFatface-Regular.ttf,
+  Bangers-Regular.ttf, RussoOne-Regular.ttf, AlfaSlabOne-Regular.ttf
+  (poora OFL text: FONTS_LICENSE_OFL.txt)
+
+Apache License 2.0:
+  PermanentMarker-Regular.ttf, SpecialElite-Regular.ttf

@@ -1661,6 +1661,7 @@ def main():
         except Exception as _sce:
             log(f"   (Scene Composer skip: {str(_sce)[:120]})")
     PREV_TR = {}; SHOT_DONE = {}                       # v3.6: dobara round me sirf badle shots dobara banenge
+    EBS = {}                                           # v8.0: Editor Brain session (poori video me ek)
     for qc_round in range(qc_rounds + 1):
         QL["t_round"] = time.time()
         plan = []; line_start = {}; credits = []; KW_BEHIND = set(); NAME_SHOWN = set(); HERO_N = [-1]
@@ -2282,6 +2283,22 @@ def main():
             cycle = ["flash"] + cycle
         effects = []   # (time, effect, sound-flag/transition)
         jobs = []      # v2.18: shots baad me ek saath banenge
+        EB = None                                     # v8.0 EDITOR BRAIN: line ka matlab + photo ke andar subject -> editing
+        if yes(style.get("edit_brain", "haan")):
+            try:
+                if EBS.get("s") is None:
+                    from cine import editbrain as _ebm
+                    EBS["s"] = _ebm.Session(sents, eng, style, keys, work, W, H, render.FPS,
+                                            topic=" ".join(topic_kw) if isinstance(topic_kw, list) else str(topic_kw),
+                                            title=_clean_title(title, ""), category=style.get("category") or "",
+                                            log=log)
+                EB = EBS["s"]
+                EB.prepare(plan, line_start)
+                if not EB.on:
+                    EB = None
+            except Exception as _ebe:
+                log(f"   ⚠️ Editor Brain band (purani editing chalegi): {str(_ebe)[:120]}", show=True)
+                EB = None
         last_tr = -99.0; inner = 0
         INK = []; last_ink = -99.0                   # v2.15: laal ink-splash transition ke time
         try:                                          # v2.17: pro motion recipes (3D photo, card flip, whip...)
@@ -2460,6 +2477,16 @@ def main():
                         it = dict(it, look=_lk)
                 except Exception:
                     pass
+            if EB is not None:                          # v8.0: Editor Brain is shot ko edit karega?
+                try:
+                    _eb_it = EB.assign(n, it, _cur_line(n), float(a), float(b - a), bool(new_line), effects)
+                    if isinstance(_eb_it, dict) and _eb_it.get("eb"):
+                        it = _eb_it
+                        if trans:                           # ek cut pe ek hi transition (Editor Brain ka apna entry)
+                            effects = [e_ for e_ in effects if e_[2] is not trans]; trans = None
+                        rc = None
+                except Exception as _ebe:
+                    log(f"   (editbrain shot {n+1} skip: {str(_ebe)[:80]})", show=True)
             fa = int(round(a * render.FPS)); fb = int(round(b * render.FPS))
             d = max(2, fb - fa) / render.FPS
             out = work / "shots" / f"shot_{n:03d}.mp4"
@@ -2471,7 +2498,8 @@ def main():
             n_, it_, d_, out_, eff_, trans_, rc_, li_ = job
             import hashlib as _hl
             keep = {k_: str(v_) for k_, v_ in (it_ or {}).items() if k_ in (
-                "kind", "path", "ss", "crop_v", "motion", "kw_behind", "look", "show_name", "seed", "whole", "face", "kb", "pro_comp", "ov")}
+                "kind", "path", "ss", "crop_v", "motion", "kw_behind", "look", "show_name", "seed", "whole", "face", "kb", "pro_comp", "ov",
+                "eb")}
             raw = json.dumps([n_, keep, round(d_, 3), eff_, (trans_ or {}).get("file") and str(trans_.get("file")),
                               (trans_ or {}).get("ss"), (rc_ or {}).get("name"), li_], sort_keys=True, default=str)
             return _hl.md5(raw.encode()).hexdigest()[:16]
@@ -2510,7 +2538,11 @@ def main():
             if not r_ and yes(style.get("resume_checkpoint", "haan")) and Path(out_).exists() and Path(out_).stat().st_size > 8000:
                 log(f"   ♻️ shot {n_+1} checkpoint se liya ✓", show=False)
                 r_ = out_
+            if not r_ and EB is not None and isinstance(it_, dict) and it_.get("eb"):
+                r_ = EB.render(it_, d_, out_, style, n_, render.enc_args(style), render.grade_vf(style))   # v8.0
             if not r_:
+                if isinstance(it_, dict) and it_.get("eb"):
+                    it_ = {k_: v_ for k_, v_ in it_.items() if k_ != "eb"}
                 r_ = render.render_shot(it_, d_, out_, style, n_, eff_, trans_)
             if r_ and rc_ and li_ is not None:
                 newp = recipe.apply(rc_, it_, out_, d_, W, H, style, work,
@@ -2542,6 +2574,22 @@ def main():
         else:
             for j_ in jobs: do_shot(j_)
         if REUSED[0]: log(f"   ⚡ {REUSED[0]}/{len(jobs)} shots pichhle round se wahi rakhe (dobara nahi banaye)")
+        if EB is not None:                              # v8.0: Editor critic — kharab edit shot purane tareeke se
+            try:
+                for _bn in EB.critic(jobs):
+                    _bj = next((j_ for j_ in jobs if j_[0] == _bn), None)
+                    if not _bj:
+                        continue
+                    _n2, _it2, _d2, _o2, _e2, _t2, _r2, _l2 = _bj
+                    _it2 = {k_: v_ for k_, v_ in (_it2 or {}).items() if k_ != "eb"}
+                    if render.render_shot(_it2, _d2, _o2, style, _n2, _e2, None):
+                        try:
+                            import shotfix
+                            shotfix.ensure(_o2, max(2, int(round(_d2 * render.FPS))), W, H, render.enc_args(style), log)
+                        except Exception:
+                            pass
+            except Exception as _ce:
+                log(f"   (editor critic skip: {str(_ce)[:80]})", show=True)
         if used_fx: log("   🎬 motion effects: " + ", ".join(used_fx))
         try:                                           # v3.6: EDL – har cut ki list (review + DaVinci ke liye)
             import edl as _edl
@@ -2662,7 +2710,17 @@ def main():
                     effects.append((0.08, "sfx", ("boom" if LONG else "whoosh", 0.42)))
             except Exception as _he:
                 log(f"   (Viral hook skip: {_he})", show=False)
-        cap_times = render.write_ass(sents, ass, style, total, events, hook, cards,
+        _cap_style = dict(style, **(EB.caption_overrides() if EB is not None else {}))   # v8.0: har video caption alag
+        if _cap_style.get("_eb_capfont"):
+            try:                                        # naye caption fonts libass ke liye work/fonts me
+                from common import ASSETS as _AS
+                for _ff in (_AS / "fonts").glob("*.ttf"):
+                    if not (work / "fonts" / _ff.name).exists():
+                        shutil.copy(_ff, work / "fonts" / _ff.name)
+            except Exception as _fe:
+                log(f"   (caption fonts copy skip: {_fe})", show=True)
+                _cap_style.pop("_eb_capfont", None)
+        cap_times = render.write_ass(sents, ass, _cap_style, total, events, hook, cards,
                                      endscreen=LONG and yes(style.get("end_screen", "haan")), extra=fx_ev)
         from common import copy_font
         copy_font(render.FONT, work / "fonts" / render.FONT.name)
@@ -3005,6 +3063,11 @@ def main():
         _m = _pv.save_usage()
         if _m.get("_brave_dollar_estimate"):
             log(f"   🌐 Brave is mahine ~${_m['_brave_dollar_estimate']} ka use (free credit ~$5/mahina)")
+    except Exception:
+        pass
+    try:                                               # v8.0: Editor Brain look/moves yaad (agli video alag)
+        if EBS.get("s") is not None:
+            EBS["s"].finish()
     except Exception:
         pass
     log(f"DONE {out}", show=False)

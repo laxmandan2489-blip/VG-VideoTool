@@ -24,6 +24,7 @@ from common import log
 _DEFAULT_CF_ACCOUNT_ID = "79108b20de09ead3bfff43e738f1b8b9"
 _WARNED_ONCE = False
 _DEAD = set()
+_FAILS = {}        # v8.1: har service lagatar kitni baar fail
 ERRS = {}          # v5.3: har engine ki aakhri galti alag (pehle sirf aakhri wali dikhti thi – FLUX ki wajah chhup jaati thi)
 
 
@@ -42,6 +43,24 @@ def _why(code, text=""):
     if code == 400:
         return "request galat (400)"
     return f"HTTP {code}"
+
+
+def _svc_fail(name, err):
+    """v8.1 circuit breaker: band/limit wali service is video me dobara nahi (pehle har beat pe 4 service x timeout
+    = 10-20 min atak jaata tha)."""
+    e = str(err or "")
+    perm = any(c in e for c in ("HTTP 401", "HTTP 402", "HTTP 403", "HTTP 404", "HTTP 410", "4006", "daily free",
+                                 "deprecated", "no longer supported", "NameResolution", "Failed to resolve",
+                                 "Max retries exceeded", "Connection refused", "ConnectTimeout", "credits"))
+    _FAILS[name] = _FAILS.get(name, 0) + 1
+    if perm or _FAILS[name] >= 3:
+        if name not in _DEAD:
+            _DEAD.add(name)
+            log(f"   ⛔ AI photo service '{name}' is video me band (wajah: {e[:70]})", show=True)
+
+
+def _svc_ok(name):
+    _FAILS[name] = 0
 
 
 def last_error_summary():
@@ -307,26 +326,24 @@ def _try_pollinations(prompt, out_path, W=1080, H=1920, api_key="", timeout=45):
 
 
 def _try_huggingface(prompt, out_path, hf_token, W=1080, H=1920, timeout=60):
-    import requests
-    urls = [
-        "https://router.huggingface.co/hf-inference/models/black-forest-labs/FLUX.1-schnell",
-        "https://api-inference.huggingface.co/models/black-forest-labs/FLUX.1-schnell",
-    ]
-    last_code = 0
-    for url in urls:
-        try:
-            r = requests.post(
-                url,
-                headers={"Authorization": f"Bearer {hf_token}", "Content-Type": "application/json"},
-                json={"inputs": prompt},
-                timeout=timeout,
-            )
-            if r.status_code == 200 and len(r.content) > 8000:
-                return _save_resized(r.content, out_path, W, H)
-            last_code = r.status_code
-        except Exception:
-            continue
-    raise RuntimeError(f"HF HTTP {last_code}")
+    """v8.1: hf-inference ne FLUX.1-schnell July 2026 me hata diya (HTTP 410). Ab HF 'Inference Providers'
+    (provider=auto) — HF account ke muft monthly credits se. Credits khatam (402) -> is video me band."""
+    try:
+        from huggingface_hub import InferenceClient
+    except Exception:
+        raise RuntimeError("HF HTTP 410 (huggingface_hub nahi — purana rasta band)")
+    try:
+        cli = InferenceClient(provider="auto", api_key=hf_token, timeout=timeout)
+        img = cli.text_to_image(prompt[:1500], model="black-forest-labs/FLUX.1-schnell",
+                                width=1024 if W >= H else 768, height=768 if W >= H else 1024)
+        import io
+        buf = io.BytesIO()
+        img.convert("RGB").save(buf, format="JPEG", quality=92)
+        return _save_resized(buf.getvalue(), out_path, W, H)
+    except Exception as e:
+        m = str(e)
+        code = "402" if ("402" in m or "credit" in m.lower()) else ("410" if "410" in m else "")
+        raise RuntimeError(f"HF HTTP {code or 'err'}: {m[:80]}")
 
 
 def _try_nvidia_nim(prompt, out_path, nv_key, W=1080, H=1920, timeout=60):
@@ -431,6 +448,8 @@ def _generate_scene_image(scene_desc, out_dir, topic="", W=1080, H=1920, keys=No
         return str(out_path)
 
     errors = []
+    if _FAILS.get("_all_dead_logged"):
+        return None
 
     def _key_pool(primary, *extra_envs):
         out = []
@@ -454,36 +473,50 @@ def _generate_scene_image(scene_desc, out_dir, topic="", W=1080, H=1920, keys=No
     ) or [_DEFAULT_CF_ACCOUNT_ID]
     for _ci, cf_tok in enumerate(cf_toks):
         cf_acc = cf_accs[_ci] if _ci < len(cf_accs) else cf_accs[0]
+        _nm = f"cf#{_ci+1}"
+        if _nm in _DEAD:
+            continue
         try:
             res = _try_cloudflare_direct(prompt, out_path, cf_tok, cf_acc, W=W, H=H,
                                          seed=(int(hashlib.md5(prompt.encode("utf-8")).hexdigest()[:6], 16) + int(variation or 0) * 7919))
             if res:
+                _svc_ok(_nm)
                 log(f"   🎨 Cloudflare FLUX 35mm visual ready ✓ ({out_path.name})", show=False)
                 return res
         except Exception as e:
             errors.append(f"CF-Direct#{_ci+1}: {str(e)[:80]}")
+            if all(m in _DEAD for m in ("@cf/black-forest-labs/flux-2-klein-4b", "@cf/black-forest-labs/flux-2-dev",
+                                        "@cf/black-forest-labs/flux-1-schnell")):
+                _DEAD.add(_nm)
+            else:
+                _svc_fail(_nm, e)
 
     # 1b. Cloudflare Worker /ai-image Proxy (if VG_WORKER_URL + TG_TOKEN available)
     w_url = (keys.get("VG_WORKER_URL") or os.environ.get("VG_WORKER_URL") or "").strip()
     tg_tok = (keys.get("TG_TOKEN") or os.environ.get("TG_TOKEN") or "").strip()
-    if w_url and tg_tok:
+    if w_url and tg_tok and "cf-worker" not in _DEAD:
         try:
             res = _try_cloudflare_worker_proxy(prompt, out_path, w_url, tg_tok, W=W, H=H)
             if res:
+                _svc_ok("cf-worker")
                 log(f"   🎨 Cloudflare Worker AI FLUX ready ✓ ({out_path.name})", show=False)
                 return res
         except Exception as e:
             errors.append(f"CF-Worker: {str(e)[:90]}")
+            _svc_fail("cf-worker", e)
 
     # 2. Optional ComfyUI
     comfy_url = (keys.get("COMFYUI_URL") or os.environ.get("COMFYUI_URL") or "").strip()
-    if comfy_url:
+    if comfy_url and "comfyui" not in _DEAD:
         try:
             res = _try_comfyui(prompt, out_path, comfy_url)
             if res:
                 return res
+            _svc_fail("comfyui", "empty")
         except Exception as e:
             errors.append(f"ComfyUI: {str(e)[:70]}")
+            _DEAD.add("comfyui")                       # v8.1: purana trycloudflare link band -> turant chhodo
+            log("   ⛔ ComfyUI link band hai (trycloudflare purana) — is video me skip", show=True)
 
     # 3. Pollinations (gen.pollinations.ai if free key present + legacy fallback)
     pol_key = (keys.get("POLLINATIONS_API_KEY") or os.environ.get("POLLINATIONS_API_KEY") or "").strip()
@@ -500,34 +533,57 @@ def _generate_scene_image(scene_desc, out_dir, topic="", W=1080, H=1920, keys=No
 
     # 4. Optional Hugging Face Free Inference (v7.8 multi-key rotation)
     for _hi, hf_tok in enumerate(_key_pool(keys.get("HF_TOKEN") or os.environ.get("HF_TOKEN"), "HF_TOKEN_2", "HF_TOKEN_3")):
+        _nm = f"hf#{_hi+1}"
+        if _nm in _DEAD:
+            continue
         try:
             res = _try_huggingface(prompt, out_path, hf_tok, W=W, H=H)
             if res:
+                _svc_ok(_nm)
                 log(f"   🎨 HuggingFace FLUX visual ready ✓ ({out_path.name})", show=False)
                 return res
         except Exception as e:
             errors.append(f"HF#{_hi+1}: {str(e)[:65]}")
+            _svc_fail(_nm, e)
 
     # 5. Optional NVIDIA NIM Free API (v6.24 + v7.8 multi-key rotation)
     for _ni, nv_key in enumerate(_key_pool(keys.get("NVIDIA_API_KEY") or os.environ.get("NVIDIA_API_KEY"), "NVIDIA_API_KEY_2", "NVIDIA_API_KEY_3")):
+        _nm = f"nvidia#{_ni+1}"
+        if _nm in _DEAD:
+            continue
         try:
             res = _try_nvidia_nim(prompt, out_path, nv_key, W=W, H=H)
             if res:
+                _svc_ok(_nm)
                 log(f"   🎨 NVIDIA NIM visual ready ✓ ({out_path.name})", show=False)
                 return res
         except Exception as e:
             errors.append(f"NVIDIA#{_ni+1}: {str(e)[:65]}")
+            _svc_fail(_nm, e)
 
     # 6. Optional Fal.ai FLUX (v6.24 + v7.8 multi-key rotation)
     for _fi, fal_key in enumerate(_key_pool(keys.get("FAL_KEY") or os.environ.get("FAL_KEY"), "FAL_KEY_2", "FAL_KEY_3")):
+        _nm = f"fal#{_fi+1}"
+        if _nm in _DEAD:
+            continue
         try:
             res = _try_fal(prompt, out_path, fal_key, W=W, H=H)
             if res:
+                _svc_ok(_nm)
                 log(f"   🎨 Fal.ai FLUX visual ready ✓ ({out_path.name})", show=False)
                 return res
         except Exception as e:
             errors.append(f"Fal#{_fi+1}: {str(e)[:65]}")
+            _svc_fail(_nm, e)
 
+    # v8.1: sab service band ho gayi -> is video me aage AI photo ki koshish hi nahi (atakna band)
+    _live = [n for n in list(_FAILS) if not n.startswith("_") and n not in _DEAD]
+    if errors and not _live and len(_DEAD) >= 1 and all(
+            any(e.startswith(px) for px in ("CF-", "ComfyUI", "HF#", "NVIDIA#", "Fal#", "Pollinations")) for e in errors):
+        _cnt = sum(1 for n in _FAILS if not n.startswith("_"))
+        if _cnt and all(n in _DEAD for n in _FAILS if not n.startswith("_")):
+            _FAILS["_all_dead_logged"] = 1
+            log("   ⛔ Saari AI photo services band/limit khatam — is video me baaki beats pe AI photo nahi (samjhane wala card)", show=True)
     # Loud diagnostic log ONCE so user immediately knows why AI fell back to Stock
     if not ERRS and errors:
         ERRS["AI photo"] = errors[0][:80]

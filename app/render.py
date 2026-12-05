@@ -665,6 +665,8 @@ def write_ass(sents, path, style, total, events=(), hook=None, cards=(), endscre
         size = int(size * (0.95 if hindi else 0.86))
     else:
         capfont = "VT Baloo"
+    if style.get("_eb_capfont") and cf in ("reference", "viral"):   # v8.0 Editor Brain: har video ka apna caption font
+        capfont = str(style["_eb_capfont"])
     VIRAL = cf == "viral"
     head = f"""[Script Info]
 ScriptType: v4.00+

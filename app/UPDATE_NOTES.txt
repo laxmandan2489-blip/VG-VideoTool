@@ -1,3 +1,43 @@
+v8.1: ATAKNA BAND + LONG CHHODO + LIMIT KHATAM TO RUKO (Claude) — v8.0 Editor Brain bhi isi me shaamil
+- app/cloud_visuals.py: AI photo services ka 'circuit breaker' — jo service band/limit khatam (401/402/403/404/410,
+  4006, link band) wo is video me dobara nahi; 3 baar lagatar fail -> band. Saari band -> baaki beats turant
+  samjhane wala card (pehle har beat pe 4 service x timeout = 10-20 min atakta tha).
+  HuggingFace: purana rasta (hf-inference, July 2026 se 410) hata kar HF Inference Providers (provider=auto).
+  ComfyUI ka purana trycloudflare link band -> turant skip.
+- cloudflare_worker.js: Auto-Pilot — LONG video 2 baar fail/reject -> wo slot chhod kar Shorts (LONG ~1 ghanta
+  leti thi aur poori line rok deti thi). Gemini + judge/AI photo ki limit khatam -> dopahar 1:35 (Gemini reset)
+  tak ruko + Telegram message; /autopilot on se turant phir chalu. /autopilot status me 'ruka hua' dikhata hai.
+- cloud_run.py: har run ki log se quota flags (gemini / judge / ai_img) worker ko.
+
+v8.0: EDITOR BRAIN — visuals ke baad tool EDITOR ki tarah sochta hai (koi fixed template nahi) (Claude)
+- app/cine/editbrain/ (NAYA folder):
+  * looks.py: har video ka apna LOOK = duniya (dark/paper/desk/chalk/news/blueprint/studio) + rang + label style
+    (tape/torn/pill/box/stamp) + nishaan (circle/brackets/underline/ring) + grade + entry + caption font/rang.
+    Pichhli 15 videos yaad (clip_library/edit_memory.json); pichhli 10 ka poora look aur 3 ki duniya dobara nahi.
+  * planner.py: har line ka MATLAB (ek AI call: GitHub Models muft -> Gemini -> bina-AI niyam):
+    person_intro / compare / time_jump / number / place / cause_effect / list / proof / impact / explain
+    + naam ka label, saal, ank, jhatka (dhuaan/dhamaka/aag), shabd jahan subject bola gaya.
+  * locate.py: photo ke ANDAR subject dhoondhna — chehra (YuNet/Haar) -> CLIP tukde -> saliency.
+  * shot.py: 9 moves — focus_push (bolte shabd pe subject pe zoom), spotlight (baaki andhera/B&W),
+    mark (haath se gola/brackets/highlighter), cutout_pop (insaan alag + parchhai), print (photo chhapa kagaz
+    duniya pe + tape), collage (ek line ke saare subject EK canvas pe jud-te jaate), compare (aamne-saamne + VS),
+    year (saal slam + underline), counter (₹0 -> ₹90 ginti). Entry: drop/slide/tear/flash/whip.
+    Har number (zoom, kona, tirchhapan, jagah) seed + subject se — har video alag.
+  * gsfx.py: Pixabay se GREEN SCREEN (dhuaan/dhamaka/aag/dhool/chingari/kagaz) khud dhoondh kar, jaanch kar,
+    hara hata kar jhatke wale shabd pe + camera shake. Cache: clip_library/gsfx/.
+  * cards.py: AI photo bhi na bane -> line ka matlab samjhane wala card (pichhli photo lambi nahi chalti).
+  * trends.py: hafte me 1 baar viral Shorts ki preview tasveerein dekh kar (GitHub Models muft) jo editing
+    chal rahi uska zor badhao (clip_library/edit_trends.json).
+  * critic: bani edit shots ki tasveer — kaali/khaali/kharab shot purane render se dobara (AI critic muft).
+- make_video.py: Editor Brain hook (style.txt: edit_brain = haan / nahi), har video caption font + rang alag.
+- render.py: caption font override (_eb_capfont).
+- director.py: AI photo fail -> ek baar seedhe prompt se dobara -> phir bhi nahi to samjhane wala card.
+- cloudflare_worker.js: Auto-Pilot reject ke baad 30-min atakna fix (agla render cron se, 12-min stale);
+  script prompt: '|| AI:' ab action/misaal wali lines (teer laga, van ke chaaron pahiye puncture) pe bhi, 20-25%.
+- assets/fonts: 20 naye muft fonts (Hindi + English) — FONTS_v8_LICENSES.txt.
+- style.txt switches (sab default haan): edit_brain, edit_brain_ratio (0.75), edit_brain_greenscreen,
+  edit_brain_cutout, edit_brain_critic, edit_brain_captions, edit_brain_trends, explain_card.
+
 v7.11: AUTO-PILOT PIPELINE — HAR SLOT SE PEHLE 85+ VIDEO + EXACT TIME PUBLISH + FACEBOOK KIT (Claude)
 - cloudflare_worker.js:
   * Naya Auto-Pilot pipeline (apxTick / apxStartJob / apxOnResult): video lagaatar banti hai (ek ke baad ek),

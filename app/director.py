@@ -1323,8 +1323,21 @@ def judge_and_fill(found, sents, eng, keys, work, W, H, topic="", skip_lines=(),
         if b.get("real") and _vb is not None and (_vb.PLAN.get(i) or {}).get("person"):
             return (i, j, None, prompt)              # asli insaan ki nakli AI photo kabhi nahi
         p = _ai_image(prompt, work, W, H, keys, topic, seed=i * 31 + j * 7 + 1)
+        if p is None:                                # v8.0: ek baar seedhe-saade prompt se dobara
+            p = _ai_image(f"{b.get('show') or prompt}, clear simple photo, subject large in frame", work, W, H, keys,
+                          topic, seed=i * 31 + j * 7 + 4441)
         if p is None:
             STATE["ai_fail"] += 1
+            if _on("explain_card"):                  # v8.0: AI bhi nahi -> matlab samjhane wala card (pichhli photo nahi)
+                try:
+                    from cine.editbrain import cards as _ebc
+                    _cp = Path(work) / "ai_visuals" / f"explain_card_{i}_{j}.jpg"
+                    _cp.parent.mkdir(parents=True, exist_ok=True)
+                    _ebc.explain_card(b.get("show") or prompt, W, H, _cp, seed=i * 131 + j)
+                    log(f"   🃏 line {i+1} beat {j+1}: AI photo nahi bani -> samjhane wala card", show=True)
+                    return (i, j, _cp, "EXPLAIN_CARD")
+                except Exception as _ece:
+                    log(f"   (explain card fail: {str(_ece)[:80]})", show=True)
         return (i, j, p, prompt)
     gen_res = []
     if need_ai:
@@ -1345,6 +1358,9 @@ def judge_and_fill(found, sents, eng, keys, work, W, H, topic="", skip_lines=(),
     for i, j, p, prompt in gen_res:
         if p is None:
             continue
+        if prompt == "EXPLAIN_CARD":                 # v8.0: card ko AI judge nahi karta (wo photo nahi, samjhaane wala card)
+            ai_map[f"card:{i}:{j}"] = (i, j, p, prompt)
+            continue
         im = _frame({"kind": "image", "path": p})
         if im is None:
             continue
@@ -1353,7 +1369,7 @@ def judge_and_fill(found, sents, eng, keys, work, W, H, topic="", skip_lines=(),
         ai_rows.append((cid, _line_text(sents[i]), _s(eng[i] if i < len(eng) else "", 220),
                         [STATE["beats"][i][j]["show"]], im))
     AJ = judge(ai_rows, keys) if ai_rows else {}
-    redo = [(cid, v) for cid, v in ai_map.items() if (AJ.get(cid) or (0,))[0] < AI_OK]
+    redo = [(cid, v) for cid, v in ai_map.items() if (AJ.get(cid) or (0,))[0] < AI_OK and not cid.startswith("card:")]
     if redo and time.time() - t0 < time_budget_s:
         def _regen(x):
             cid, (i, j, p, prompt) = x

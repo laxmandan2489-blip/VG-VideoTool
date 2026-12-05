@@ -83,7 +83,7 @@ Write 5 complete, high-retention Hindi Shorts scripts separated by a line with o
    - v7.5 HOW THE TOOL USES YOUR HINT (write hints for THIS): the tool splits the hint at " ; " and treats EACH part as one SUBJECT, in the order spoken. For every subject it searches a REAL VIDEO first, then a REAL PHOTO; if neither exists it makes an AI photo of EXACTLY that subject. So every subject must be a concrete, photographable THING that exists on camera: a named person ("sardar vallabhbhai patel"), a named place/building ("statue of unity aerial view", "narmada river"), a real object/product ("indian rupee notes", "tata nano car"), or a visible action ("rocket launch sriharikota"). Never an event name or abstract idea alone ("inauguration", "jayanti", "success", "history"). Use " ; " ONLY between subjects — never commas, never "and" inside a hint.
      GOOD: इसे बनाने में करीब ₹2,989 करोड़ खर्च हुए। || statue of unity construction ; indian rupee notes
      BAD:  इसे बनाने में करीब ₹2,989 करोड़ खर्च हुए। || cost, money and budget
-   - SMART REAL vs AI RULE (MAX 10-15% lines ONLY — 1-2 lines per Short): Use "|| AI: <8-14 vivid photorealistic documentary words>" ONLY where NO real camera existed (secret closed-door meetings, pre-1850 ancient history, inside space/black hole/microscopic science, or rare unfilmed wildlife action).
+   - SMART REAL vs AI RULE (MAX 20-25% lines — 2-3 lines per Short): Use "|| AI: <8-14 vivid photorealistic documentary words>" ONLY where NO real camera existed (secret closed-door meetings, pre-1850 ancient history, inside space/black hole/microscopic science, or rare unfilmed wildlife action). ALSO use "|| AI:" (v8.0) for SPECIFIC ACTION / METAPHOR / HYPOTHETICAL moments that no stock or news footage can show (e.g. an arrow hitting a target, a van with all four tyres punctured, money vanishing from a wallet, a man frozen at a crossroads deciding) — describe the scene concretely with NO real person's face.
      * NEVER use "|| AI:" for real people (living or photographed historical), famous buildings/forts/cities, real products/weapons/documents, or news events!
    - STRICTLY BANNED in "||" hints: "reconstruction", "reenactment", "examination", "prehistoric", "cinematic", "footage", "growth", "economy", "crisis", "secret", "interview", "podcast", "chart", "slide", "tv screen", "phone in hand", "[YT]", "[X]", emojis, hashtags, bold (**), or numbering.
 
@@ -129,7 +129,7 @@ VISUAL HINT RULES (EVERY SINGLE LINE INCLUDING LAST CTA MUST HAVE "||"):
 - v7.5 HOW THE TOOL USES YOUR HINT (write hints for THIS): the tool splits the hint at " ; " and treats EACH part as one SUBJECT, in the order spoken. For every subject it searches a REAL VIDEO first, then a REAL PHOTO; if neither exists it makes an AI photo of EXACTLY that subject. So every subject must be a concrete, photographable THING that exists on camera: a named person ("sardar vallabhbhai patel"), a named place/building ("statue of unity aerial view", "narmada river"), a real object/product ("indian rupee notes", "tata nano car"), or a visible action ("rocket launch sriharikota"). Never an event name or abstract idea alone ("inauguration", "jayanti", "success", "history"). Use " ; " ONLY between subjects — never commas, never "and" inside a hint.
   GOOD: इसे बनाने में करीब ₹2,989 करोड़ खर्च हुए। || statue of unity construction ; indian rupee notes
   BAD:  इसे बनाने में करीब ₹2,989 करोड़ खर्च हुए। || cost, money and budget
-- SMART REAL vs AI RULE (MAX 10-15% of lines ONLY): Use "|| AI: <8-14 vivid photorealistic documentary words>" ONLY where NO real camera existed (secret closed-door meetings, pre-1850 ancient history, inside space/black hole/microscopic science, or rare unfilmed wildlife action).
+- SMART REAL vs AI RULE (MAX 20-25% of lines): Use "|| AI: <8-14 vivid photorealistic documentary words>" ONLY where NO real camera existed (secret closed-door meetings, pre-1850 ancient history, inside space/black hole/microscopic science, or rare unfilmed wildlife action). ALSO use "|| AI:" (v8.0) for SPECIFIC ACTION / METAPHOR / HYPOTHETICAL moments that no stock or news footage can show (e.g. an arrow hitting a target, a van with all four tyres punctured, money vanishing from a wallet, a man frozen at a crossroads deciding) — describe the scene concretely with NO real person's face.
   * NEVER use "|| AI:" for real people (living or photographed historical), famous buildings/forts/cities, real products/weapons/documents, or news events!
 - Last CTA line MUST end with "|| <cinematic hero closing visual of main topic>" (NEVER "tv screen" or "phone in hand"!).
 - NO emojis, NO hashtags, NO bold (**), NO numbering, NO extra notes.
@@ -2054,7 +2054,7 @@ TASK:
 3) UNIVERSAL VISUAL HINT & DIGIT RULES (CRITICAL — FOLLOW FOR EVERY LINE):
    - STRICT LANGUAGE & FACT LOCK: Write ONLY in Hindi (Devanagari) + common English words — NEVER output Chinese/Bengali/Arabic/foreign script characters! NEVER invent fake people, fake spy names, or fake operations; use ONLY verified real facts from the reference video.\n   - CURRENT YEAR IS ${curYear}. NEVER refer to ${curYear - 2} as "this year" or outdated timelines. ALWAYS write ALL numbers & years in ENGLISH digits (e.g., 1999, ${curYear}, 10 Billion — NEVER Hindi digits like १९९९! NEVER use markdown ** bold asterisks!).
    - MULTI-SUBJECT ACCURATE HINTS (v6.39 — ZERO-FILLER 1-TO-1 SUBJECT LOCK): NEVER put random tourist/filler landmarks (like "india gate" or "parliament") unless that exact place is spoken in the line! Match EVERY concrete person/object/action spoken in the Hindi line in exact order separated by " ; " (e.g., if line says "15 din ka videshi paisa", write "reserve bank of india mumbai ; us dollar currency notes", NOT parliament!).  Every single "||" hint MUST list EVERY concrete subject/person/place/object in that line separated by " ; " (1 to 3 clean subjects max, 2-4 lowercase English words each — e.g., "narendra modi ; indian parliament ; constitution of india", "asim munir ; pakistan army headquarters"; NEVER bare "protest crowd", "flag waving", "military statue", "tv screen", "phone in hand", "new year 2025", "rock concert", "question mark", "subscribe animation").
-   - SMART REAL vs AI RULE (v6.38 — MAX 10-15% of lines ONLY): Use "|| AI: <8-14 vivid photorealistic documentary words>" ONLY where NO real camera existed (secret closed-door meetings, pre-1850 ancient history, inside space/black hole/microscopic science, or rare unfilmed wildlife action). NEVER use "|| AI:" for real people (living or photographed historical), famous buildings/forts/cities, real products/weapons/documents, or news events!
+   - SMART REAL vs AI RULE (v8.0 — MAX 20-25% of lines): Use "|| AI: <8-14 vivid photorealistic documentary words>" ONLY where NO real camera existed (secret closed-door meetings, pre-1850 ancient history, inside space/black hole/microscopic science, or rare unfilmed wildlife action). ALSO use "|| AI:" (v8.0) for SPECIFIC ACTION / METAPHOR / HYPOTHETICAL moments that no stock or news footage can show (e.g. an arrow hitting a target, a van with all four tyres punctured, money vanishing from a wallet, a man frozen at a crossroads deciding) — describe the scene concretely with NO real person's face. NEVER use "|| AI:" for real people (living or photographed historical), famous buildings/forts/cities, real products/weapons/documents, or news events!
    - SMART AUTO 30FPS AI EXPLAINER (v4.18): Whenever a line explains HOW something works, a mechanism, process, anatomy, science/tech/finance/law/geopolitics breakdown, or comparison, add [explain: <clear visual mechanism/diagram to animate in 30fps>] BEFORE "||" (2-4 per Long script — NEVER on real living celebrities!).
    - MAP & CTA LIMITS: Use [map: Place, Country] AT MOST 2 times in the entire Long script (never repeat the same country!), [route: PlaceA -> PlaceB | Stat] for paths/flights/money flows, [news: Short Headline | Source] max 2-3 times. Last CTA line MUST end with "|| <cinematic hero closing visual of main topic>" (NEVER "tv screen" or "phone in hand"!).
 ${catRule}
@@ -2087,7 +2087,7 @@ TASK:
 3) UNIVERSAL VISUAL HINT & DIGIT RULES (CRITICAL — FOLLOW FOR EVERY LINE):
    - STRICT LANGUAGE & FACT LOCK: Write ONLY in Hindi (Devanagari) + common English words — NEVER output Chinese/Bengali/foreign characters! NEVER invent fake names or fake facts.\n   - CURRENT YEAR IS ${curYear}. NEVER use outdated years like ${curYear - 2} as current! ALWAYS write ALL numbers & years in ENGLISH digits (e.g., 1999, ${curYear}, 15 Lakh, 230°C — NEVER Hindi digits like १९९९! NEVER use markdown ** bold!).
    - MULTI-SUBJECT ACCURATE HINTS (v6.39 — ZERO-FILLER 1-TO-1 SUBJECT LOCK): NEVER put random tourist/filler landmarks (like "india gate" or "parliament") unless that exact place is spoken in the line! Match EVERY concrete person/object/action spoken in the Hindi line in exact order separated by " ; " (e.g., if line says "15 din ka videshi paisa", write "reserve bank of india mumbai ; us dollar currency notes", NOT parliament!).  Every single "||" hint MUST list EVERY concrete subject/person/place/object in that line separated by " ; " (1 to 3 clean subjects max, 2-4 lowercase English words each — e.g., "narendra modi ; indian parliament ; constitution of india", "iphone 17 pro closeup"; NEVER bare "flag waving", "tv screen", "phone in hand", "statue", "rock concert", "new year balloons", "shocked face", "question mark", "subscribe animation").
-   - SMART REAL vs AI RULE (v6.38 — MAX 10-15% of lines ONLY): Use "|| AI: <8-14 vivid photorealistic documentary words>" ONLY where NO real camera existed (secret closed-door meetings, pre-1850 ancient history, inside space/black hole/microscopic science, or rare unfilmed wildlife action). NEVER use "|| AI:" for real people (living or photographed historical), famous buildings/forts/cities, real products/weapons/documents, or news events!
+   - SMART REAL vs AI RULE (v8.0 — MAX 20-25% of lines): Use "|| AI: <8-14 vivid photorealistic documentary words>" ONLY where NO real camera existed (secret closed-door meetings, pre-1850 ancient history, inside space/black hole/microscopic science, or rare unfilmed wildlife action). ALSO use "|| AI:" (v8.0) for SPECIFIC ACTION / METAPHOR / HYPOTHETICAL moments that no stock or news footage can show (e.g. an arrow hitting a target, a van with all four tyres punctured, money vanishing from a wallet, a man frozen at a crossroads deciding) — describe the scene concretely with NO real person's face. NEVER use "|| AI:" for real people (living or photographed historical), famous buildings/forts/cities, real products/weapons/documents, or news events!
    - SMART AUTO 30FPS AI EXPLAINER (v4.18): On 1-2 lines that explain HOW something works, a mechanism, comparison, or step-by-step concept, add [explain: <short mechanism/diagram to animate in 30fps>] BEFORE "||" (NEVER on real living celebrities!).
    - MAP & CTA LIMITS: Max 1 [map:] tag per Short (never repeat!), max 1-2 [news:]/[impact]/[ink] tags. Last Subscribe CTA line MUST end with "|| <hero closing visual of main topic>" (NEVER "tv screen" or "phone in hand"!).
 ${catRule}
@@ -4705,7 +4705,10 @@ async function handleAutopilotCommand(env, chatId, text) {
     await tgReply(env.TG_TOKEN, chatId, ap.enabled
       ? `✅ Auto-Pilot CHALU (8 video/din): ${sl}\nVideo lagaatar banti rahegi — sirf ${APX_MIN_SCORE}+ wali slot me lagegi aur EXACT time par YouTube + Instagram par jayegi. Slot se 1 ghanta pehle Badlo/Roko ka option aayega. Facebook ke liye video + caption alag aayega.`
       : "⏸ Auto-Pilot BAND.", true);
-    if (ap.enabled) { try { await apxStartJob(env, chatId); } catch (e) {} }
+    if (ap.enabled) {
+      try { await apxMutate(env, (a) => { a.next_try_ms = 0; }, "autopilot on: pause hatao"); } catch (e) {}
+      try { await apxStartJob(env, chatId); } catch (e) {}
+    }
     return;
   }
   if (arg === "mix" || arg === "viral") {
@@ -6126,9 +6129,10 @@ async function apxStartJob(env, chatId) {
     if (!ap.enabled) return false;
     if (ap.job) {
       const age = nowMs - Number(ap.job.started_ms || 0);
-      const dead = age > APX_JOB_STALE_MS || (!ap.job.dispatched && age > 20 * 60e3);
+      const dead = age > APX_JOB_STALE_MS || (!ap.job.dispatched && age > 12 * 60e3);
       if (!dead) return false;
       ap.stats.failed = Number(ap.stats.failed || 0) + 1;
+      apxSlotFail(ap, ap.job);
       ap.job = null;
     }
     if (Number(ap.next_try_ms || 0) > nowMs) return false;
@@ -6184,9 +6188,16 @@ async function apxOnResult(env, chatId, payload, item) {
   const hasVideo = Boolean(item && (item.video_url || item.tg_file_id));
   const pass = !payload.rejected_silent && hasVideo && qcOk && (vscore !== null ? vscore >= APX_MIN_SCORE : kind === "viral");
   let assigns = [];
+  let longSkipped = "";
   const r = await apxMutate(env, (ap) => {
-    if (ap.job && ap.job.id === jobId) ap.job = null;
-    if (!pass) { ap.stats.rejected = Number(ap.stats.rejected || 0) + 1; return "rej"; }
+    longSkipped = "";
+    const myJob = (ap.job && ap.job.id === jobId) ? ap.job : null;
+    if (myJob) ap.job = null;
+    if (!pass) {
+      ap.stats.rejected = Number(ap.stats.rejected || 0) + 1;
+      longSkipped = apxSlotFail(ap, myJob);
+      return "rej";
+    }
     ap.stats.made = Number(ap.stats.made || 0) + 1;
     ap.fails_in_row = 0;
     if (kind === "viral") ap.viral_fails = 0;
@@ -6195,6 +6206,9 @@ async function apxOnResult(env, chatId, payload, item) {
     assigns = apxAssign(ap, Date.now());
     return "ok";
   }, pass ? "autopilot 85+ ready" : "autopilot reject");
+  if (longSkipped) {
+    await tgReply(env.TG_TOKEN, chatId, `⏭ ${longSkipped} wali LONG video 2 baar 85 tak nahi pahunchi (har baar ~1 ghanta) — use chhod kar ab Shorts bana raha hoon, taaki baaki slot khaali na jaayein.`, false);
+  }
   if (pass) {
     await apxEnqueue(env, assigns);
     const a = assigns.find(x => x.item.id === item.id);
@@ -6203,34 +6217,76 @@ async function apxOnResult(env, chatId, payload, item) {
       ? `✅ Auto-Pilot: ${sc} video tayyar!\n🎬 ${String(item.title || "").slice(0, 80)}\n⏰ ${a.slot.date === apxIstDate(Date.now()) ? "Aaj" : "Kal"} ${a.slot.label} par apne aap publish hogi (YouTube + Instagram).\nSlot se 1 ghanta pehle Badlo/Roko ka option aayega.`
       : `✅ Auto-Pilot: ${sc} video tayyar — backup stock me rakhi (koi slot khaali hote hi lag jayegi).\n🎬 ${String(item.title || "").slice(0, 80)}`, false);
   }
-  if (r && r.ap && r.ap.enabled) {
-    try { await apxStartJob(env, chatId); } catch (e) { console.log("apx next job err:", e); }
-  }
+  // v8.0: agla render yahin shuru NAHI (is request me GitHub/Telegram calls pehle hi zyada — 50-subrequest limit me
+  // job atak jaata tha ~30 min). Ab 15-min cron turant agla shuru karta hai (apxTick).
   return true;
 }
 
-// cloud_run.py fail (register-log) -> job khatam, quota check, agla shuru
+// cloud_run.py fail/reject (register-log) -> job khatam, LONG ginti, quota khatam ho to ruko
 async function apxOnRunLog(env, payload) {
   const tag = String(payload.ap_job || "").trim();
   const status = String(payload.status || "");
-  if (!tag || !/^fail/i.test(status)) return;
+  const isFail = /^fail/i.test(status), isRej = /^reject/i.test(status);
+  if (!tag || !(isFail || isRej)) return;
   const chatId = String(payload.chat_id || env.ALLOWED_CHAT_ID || env.TG_CHAT_ID || "").trim();
   const jobId = tag.split("|")[0];
+  const q = (payload.quota && typeof payload.quota === "object") ? payload.quota : {};
+  const quotaDead = Boolean(q.gemini && (q.judge || q.ai_img));
+  let longSkipped = "", pauseNote = false;
   const r = await apxMutate(env, (ap) => {
-    if (!ap.job || ap.job.id !== jobId) return false;
-    ap.job = null;
-    ap.stats.failed = Number(ap.stats.failed || 0) + 1;
-    return true;
-  }, "autopilot render fail");
+    longSkipped = ""; pauseNote = false;
+    let ch = false;
+    if (isFail && ap.job && ap.job.id === jobId) {
+      longSkipped = apxSlotFail(ap, ap.job);
+      ap.job = null;
+      ap.stats.failed = Number(ap.stats.failed || 0) + 1;
+      ch = true;
+    }
+    if (quotaDead) {                       // Gemini + judge/AI photo sab khatam -> 85 aa hi nahi sakta: Gemini reset tak ruko
+      const until = apxNextIstMs(13, 35);
+      if (Number(ap.next_try_ms || 0) < until) {
+        ap.next_try_ms = until;
+        if (ap.pause_note_day !== apxIstDate(Date.now())) { ap.pause_note_day = apxIstDate(Date.now()); pauseNote = true; }
+        ch = true;
+      }
+    }
+    return ch ? true : false;
+  }, "autopilot run log");
+  if (longSkipped) {
+    await tgReply(env.TG_TOKEN, chatId, `⏭ ${longSkipped} wali LONG video 2 baar fail — chhod kar ab Shorts bana raha hoon.`, false);
+  }
+  if (pauseNote) {
+    const parts = [q.gemini ? "Gemini" : "", q.judge ? "Cloudflare judge (85 wala score)" : "", q.ai_img ? "AI photo services" : ""].filter(Boolean).join(" + ");
+    await tgReply(env.TG_TOKEN, chatId, `⏸ Auto-Pilot ruk gaya: ${parts} ki aaj ki limit khatam. Is haal me 85+ video ban hi nahi sakti, isliye bekaar me ghanton render nahi karunga.\n⏰ Dopahar 1:35 baje (Gemini reset) apne aap phir shuru.\nJaldi chahiye to nayi keys daalo aur /autopilot on bhejo.`, false);
+  }
   const txt = `${status} ${payload.tail || ""}`;
-  if (/429|quota|RESOURCE_EXHAUSTED|rate.?limit|limit khatam|exceeded/i.test(txt)) {
+  if (!quotaDead && isFail && /429|quota|RESOURCE_EXHAUSTED|rate.?limit|limit khatam|exceeded/i.test(txt)) {
     const which = /gemini|generativelanguage/i.test(txt) ? "Gemini" : /nvidia/i.test(txt) ? "NVIDIA" : /groq/i.test(txt) ? "Groq"
       : /cloudflare|flux/i.test(txt) ? "Cloudflare AI" : /hugging/i.test(txt) ? "HuggingFace" : "kisi API";
     await apxAlert(env, chatId, `⚠️ Auto-Pilot ALERT: video banate waqt ${which} ka quota/limit khatam ho gaya.\nNayi key jodo (secret me comma laga ke: key1,key2). Tab tak tool koshish karta rahega.${r && r.ap ? apxNextEmptyText(r.ap) : ""}`);
   }
-  if (r && r.changed && r.ap.enabled) {
-    try { await apxStartJob(env, chatId); } catch (e) {}
+  // agla render cron (apxTick) shuru karega — yahan nahi (subrequest limit)
+}
+
+// v8.1: kisi slot ka render fail/reject -> gino; LONG 2 baar -> chhodo (warna 1-1 ghante ke LONG poori line rok dete)
+function apxSlotFail(ap, job) {
+  if (!job || !job.key) return "";
+  if (!ap.slot_fails || typeof ap.slot_fails !== "object") ap.slot_fails = {};
+  const n = (ap.slot_fails[job.key] = Number(ap.slot_fails[job.key] || 0) + 1);
+  for (const k of Object.keys(ap.slot_fails)) { if (k.slice(0, 8) < apxIstDate(Date.now() - 2 * 86400e3).replace(/-/g, "")) delete ap.slot_fails[k]; }
+  if (String(job.mode).toUpperCase() === "LONG" && n >= 2 && !ap.plan[job.key]) {
+    ap.plan[job.key] = { status: "skipped", ms: Date.now(), label: job.label, kind: job.kind, mode: "LONG", reason: "long_fail" };
+    return job.label || job.key;
   }
+  return "";
+}
+
+function apxNextIstMs(h, m) {
+  const now = Date.now();
+  const d = apxIstDate(now);
+  let t = Date.parse(`${d}T${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:00+05:30`);
+  if (t <= now) t += 86400e3;
+  return t;
 }
 
 function apxPreviewKb(key) {
@@ -6336,11 +6392,12 @@ async function apxStatusText(env) {
   const today = apxIstDate(nowMs);
   for (const s of apxUpcoming(ap, nowMs)) {
     const p = ap.plan[s.key];
-    const st = !p ? "⏳ video ban rahi / baaki" : ({ queued: `✅ tayyar (${p.vscore != null ? p.vscore + "/100" : "QC ok"})`, published: "🚀 publish ho gayi", skipped: "⏭ roki" }[p.status] || p.status);
+    const st = !p ? "⏳ video ban rahi / baaki" : ({ queued: `✅ tayyar (${p.vscore != null ? p.vscore + "/100" : "QC ok"})`, published: "🚀 publish ho gayi", skipped: (p.reason === "long_fail" ? "⏭ chhodi (LONG 2 baar fail)" : "⏭ roki") }[p.status] || p.status);
     lines.push(`${s.date === today ? "Aaj" : "Kal"} ${s.label} (${s.kind === "viral" ? "viral" : "fact"} ${s.mode}): ${st}`);
   }
   lines.push("", `📦 Backup stock: ${ap.stock.length} video`);
   if (ap.job) lines.push(`🎞 Abhi ban rahi: ${ap.job.kind} ${ap.job.mode} (${ap.job.label}) — ${Math.round((nowMs - ap.job.started_ms) / 60000)} min se`);
+  if (Number(ap.next_try_ms || 0) > nowMs + 20 * 60e3) lines.push(`⏸ Ruka hua (API limit) — ${new Date(Number(ap.next_try_ms) + IST_OFFSET_MS).toISOString().slice(11, 16)} IST tak`);
   lines.push(`📊 Aaj: ${ap.stats.made || 0} pass • ${ap.stats.rejected || 0} hatai (85 se kam) • ${ap.stats.failed || 0} fail`);
   lines.push("", "/autopilot on | off");
   return lines.join("\n");

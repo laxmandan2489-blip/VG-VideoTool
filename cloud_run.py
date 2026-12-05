@@ -119,8 +119,18 @@ def register_run_log(tg_token, tg_chat, title, mode, status_str, elapsed_str, vr
         lf = ROOT / "log.txt"
         log_url = ""
         tail = ""
+        quota = {}
         if lf.exists():
             raw = lf.read_text(encoding="utf-8", errors="ignore")
+            try:                                                    # v8.1: kaunsi API ki limit khatam (worker pause ke liye)
+                quota = {
+                    "gemini": raw.count("Gemini busy") >= 4 or "RESOURCE_EXHAUSTED" in raw
+                              or "Gemini vision judge ne jawab nahi diya" in raw,
+                    "judge": "vision judge: roz ki free limit" in raw,
+                    "ai_img": "Saari AI photo services band" in raw or "AI Visual Engine skip" in raw,
+                }
+            except Exception:
+                quota = {}
             tail = "\n".join(raw.splitlines()[-25:])
             lp = JOBS / "last_video_log.txt"
             lp.write_text(raw[-350000:], encoding="utf-8")
@@ -141,6 +151,7 @@ def register_run_log(tg_token, tg_chat, title, mode, status_str, elapsed_str, vr
                 "vrep_file_id": str(vrep_fid or ""),
                 "tail": tail[-1800:],
                 "ap_job": AP_JOB,
+                "quota": quota,
             },
             timeout=20,
         )
