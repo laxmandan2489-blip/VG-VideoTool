@@ -1,0 +1,516 @@
+{
+ "v": 1,
+ "ts": 1796542009,
+ "mode": "SHORT",
+ "title": "300 रुपये से रिलायंस साम्राज्य की शुरुआत",
+ "category": "general",
+ "voice_fid": "BQACAgUAAxkDAAIR1GsVDiYd5x4gm98BX1P50_ik5giEAALXJgACstmpVN78Ik9P7lKNPQQ",
+ "duration": 47.1,
+ "look": {
+  "world": "studio",
+  "tint": "#d9a21b",
+  "palette": "orange_dark",
+  "tag_style": "clean",
+  "tag_font": "Anton-Regular.ttf",
+  "big_font": "BebasNeue-Regular.ttf",
+  "mark": "marker",
+  "grade": "warm_doc",
+  "entry": "glitch_in",
+  "grain": 8,
+  "vignette": 0.55,
+  "tilt": 1.4205780670089476,
+  "cap_font": "Mukta ExtraBold",
+  "cap_color": "hara",
+  "seed": 71635856,
+  "sig": "studio|orange_dark|clean|marker|warm_doc|glitch_in"
+ },
+ "caption": {
+  "font": "Mukta ExtraBold",
+  "color": "hara",
+  "anim": ""
+ },
+ "sprite_fid": "BQACAgUAAxkDAAIR7msVDjhi9XqL12uGBgexkDbb-LA4AALyJgACstmpVFPXhTi-CnD_PQQ",
+ "sprite": {
+  "cols": 10,
+  "tw": 144,
+  "th": 256,
+  "n": 25
+ },
+ "score": 63,
+ "weak_lines": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  12,
+  13,
+  14
+ ],
+ "lines": [
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "9 दिसंबर 1932, चोरवाड गुजरात।",
+   "start": 0,
+   "end": 3.48,
+   "items": [
+    {
+     "type": "video",
+     "src": "youtube (youtube search)",
+     "credit": "YouTube: \"Dhirubhai Ambani House Tour | Mukesh Ambani Village House | Ambani Fam\" – Jenil's Unique Vlog (https://www.youtube.com/watch?v=xf-lk0HhyEQ&t=123)",
+     "tg_file_id": "BQACAgUAAxkDAAIR2GsVDiuw7XqRndySIrb44y16E7U_AALbJgACstmpVIPzyNWVI-yfPQQ",
+     "url": "https://www.youtube.com/watch?v=xf-lk0HhyEQ&t=123",
+     "tile": 0
+    },
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIR1WsVDipIykWQPQXOBdUmr6lkoV91AALYJgACstmpVJqvB0ri6QipPQQ",
+     "tile": 1
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "एक साधारण स्कूल शिक्षक के घर जन्म हुआ था।",
+   "start": 3.48,
+   "end": 6.12,
+   "items": [
+    {
+     "type": "video",
+     "src": "pinterest (yt-dlp)",
+     "credit": "Pinterest: Schoolgirl Style Classroom Decor (https://www.pinterest.com/pin/565553665726481880/)",
+     "tg_file_id": "BQACAgUAAxkDAAIR12sVDioFRU3v5HI5qFlyN_JFUcK3AALaJgACstmpVJohAZsQ3O7qPQQ",
+     "url": "https://www.pinterest.com/pin/565553665726481880/",
+     "tile": 2
+    },
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIR1msVDipDLa89lTawSAAB6Q7MNUqBtwAC2SYAArLZqVTs_nhbh5KkXz0E",
+     "tile": 3
+    }
+   ],
+   "move": "",
+   "auto_move": "speed_ramp",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "POVERTY",
+   "auto_year": "",
+   "text": "घर की आर्थिक स्थिति बेहद कमजोर थी।",
+   "start": 6.12,
+   "end": 9.16,
+   "items": [
+    {
+     "type": "video",
+     "src": "youtube (youtube search)",
+     "credit": "YouTube: \"How to Identify Best Clay cookware, clay cooking pot benefits, How to \" – Zishta (https://www.youtube.com/watch?v=dp3VAD_HqSU&t=318)",
+     "tg_file_id": "BQACAgUAAxkDAAIR2WsVDizQoUEFYjkheORo1xebT3etAALcJgACstmpVJgRy1NVBmqiPQQ",
+     "url": "https://www.youtube.com/watch?v=dp3VAD_HqSU&t=318",
+     "tile": 4
+    },
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIR2msVDizBtWYfbV8sfL3sMSgoENw8AALdJgACstmpVBZrR_yLoNOrPQQ",
+     "tile": 5
+    }
+   ],
+   "move": "",
+   "auto_move": "freeze_frame",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "YEMEN",
+   "auto_year": "",
+   "text": "1948 में वे सिर्फ 300 रुपये लेकर यमन गए।",
+   "start": 9.16,
+   "end": 12.65,
+   "items": [
+    {
+     "type": "video",
+     "src": "youtube (youtube search)",
+     "credit": "YouTube: \"Ship Engine Room - Triple Expansion Steam Engines - 'SS Shieldhall'\" – Watercress Wanderer (https://www.youtube.com/watch?v=x5cvRE4l0c0&t=94)",
+     "tg_file_id": "BQACAgUAAxkDAAIR22sVDizm-emj28LYmLe8teexpn2LAALeJgACstmpVFZSURGWh5sqPQQ",
+     "url": "https://www.youtube.com/watch?v=x5cvRE4l0c0&t=94",
+     "tile": 6
+    },
+    {
+     "type": "image",
+     "src": "wikimedia ✓",
+     "credit": "Wikimedia Commons – ILN staff – Public domain (https://commons.wikimedia.org/wiki/File:Deck_of_the_%27Bessemer_Saloon%27_steam-Ship_-_ILN_1875.jpg)",
+     "tg_file_id": "BQACAgUAAxkDAAIR3GsVDi0gTUaZOH_hjNsOXMmV7YAwAALfJgACstmpVGsgpwy3KEzQPQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Deck_of_the_%27Bessemer_Saloon%27_steam-Ship_-_ILN_1875.jpg/1920px-Deck_of_the_%27Bessemer_Saloon%27_steam-Ship_-_ILN_1875.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 7
+    }
+   ],
+   "move": "",
+   "auto_move": "focus_push",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "PETROL PUMP",
+   "auto_year": "",
+   "text": "वहाँ उन्होंने गैस स्टेशन पर पेट्रोल पंप अटेंडेंट का काम किया।",
+   "start": 12.65,
+   "end": 16.11,
+   "items": [
+    {
+     "type": "video",
+     "src": "youtube (youtube search)",
+     "credit": "YouTube: \"Heartache & Duty: The 77-Year-Old Petrol Pump Attendant | Don't Make U\" – CNA Insider (https://www.youtube.com/watch?v=sQont2o3mKs&t=50)",
+     "tg_file_id": "BQACAgUAAxkDAAIR3msVDi4Yh13kKnYfw5_ffgAB8y45ZQAC4SYAArLZqVTLP0NhF38w9j0E",
+     "url": "https://www.youtube.com/watch?v=sQont2o3mKs&t=50",
+     "tile": 8
+    }
+   ],
+   "move": "",
+   "auto_move": "speed_ramp",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "वे सिर्फ 300 रुपये की सैलरी पाते थे।",
+   "start": 16.11,
+   "end": 18,
+   "items": [
+    {
+     "type": "video",
+     "src": "youtube (youtube search)",
+     "credit": "YouTube: \"Saudi Arabian Halalah & Riyal Coins collection | Saudi Arabia\" – Science Sir (https://www.youtube.com/watch?v=AKVLZpCvRLE&t=105)",
+     "tg_file_id": "BQACAgUAAxkDAAIR3WsVDi7ea7emmfdemBnWZ5JLmP2IAALgJgACstmpVPBWVe7AUPsIPQQ",
+     "url": "https://www.youtube.com/watch?v=AKVLZpCvRLE&t=105",
+     "tile": 9
+    }
+   ],
+   "move": "",
+   "auto_move": "counter",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "लेकिन उनका दिमाग हमेशा बड़े व्यापार पर रहता था।",
+   "start": 18,
+   "end": 21.32,
+   "items": [
+    {
+     "type": "image",
+     "src": "photo: Dhirubhai Ambani",
+     "credit": "Wikimedia Commons – DesiBoy101 – CC BY 4.0 (https://commons.wikimedia.org/wiki/File:Dhirubhai_Ambani_Square,_Mumbai.jpg)",
+     "tg_file_id": "BQACAgUAAxkDAAIR32sVDi8OiyA6-miKmRK0v8HwVuWpAALiJgACstmpVAKDxvnXQRfYPQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Dhirubhai_Ambani_Square%2C_Mumbai.jpg/1920px-Dhirubhai_Ambani_Square%2C_Mumbai.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 10
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "1954",
+   "text": "1954 में वे सिर्फ 500 रुपये लेकर वापस मुंबई लौटे।",
+   "start": 21.32,
+   "end": 24.48,
+   "items": [
+    {
+     "type": "image",
+     "src": "real photo (wiki/pinterest)",
+     "credit": "Wikimedia Commons – Mumbai 03-2016 29 Kamla Nehru Park.jpg",
+     "tg_file_id": "BQACAgUAAxkDAAIR4GsVDi_0ZeG31tTPAAHIiqUbOhljSwAC5CYAArLZqVRGnieEZM3d4z0E",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Mumbai_03-2016_29_Kamla_Nehru_Park.jpg/1280px-Mumbai_03-2016_29_Kamla_Nehru_Park.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 11
+    },
+    {
+     "type": "video",
+     "src": "youtube (youtube search)",
+     "credit": "YouTube: \"Gateway of India Mumbai - Drone View in 4K\" – BrainWing (https://www.youtube.com/watch?v=jhIK24fVT0o&t=99)",
+     "tg_file_id": "BQACAgUAAxkDAAIR4WsVDjDy8qNkMURPR3CEPRdsxrK0AALlJgACstmpVD2OTfmRurK2PQQ",
+     "url": "https://www.youtube.com/watch?v=jhIK24fVT0o&t=99",
+     "tile": 12
+    }
+   ],
+   "move": "",
+   "auto_move": "print",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "उन्होंने मर्चेंट ट्रेड और मसालों का छोटा कारोबार शुरू किया।",
+   "start": 24.48,
+   "end": 28.51,
+   "items": [
+    {
+     "type": "video",
+     "src": "youtube (youtube search)",
+     "credit": "YouTube: \"Mumbai's Largest Dry Chili and Spice Market 2026.\" – Sid Inception (https://www.youtube.com/watch?v=hqdIycFPt74&t=156)",
+     "tg_file_id": "BQACAgUAAxkDAAIR4msVDjGtRH1WKpXX01PDrGfIgpUGAALmJgACstmpVFv65JwbQEB7PQQ",
+     "url": "https://www.youtube.com/watch?v=hqdIycFPt74&t=156",
+     "tile": 13
+    },
+    {
+     "type": "video",
+     "src": "youtube (youtube search)",
+     "credit": "YouTube: \"मुंबई का सस्ता होलसेल मसाला मार्केट 🌶️ |Vashi Apmc Masala Market | Who\" – Sachin Mumbai Vlogs (https://www.youtube.com/watch?v=47xzYO6vpsU&t=257)",
+     "tg_file_id": "BQACAgUAAxkDAAIR5GsVDjIAAY0jI57kG_WkV_aajH1aRgAC6CYAArLZqVS-t1ATRBgvAj0E",
+     "url": "https://www.youtube.com/watch?v=47xzYO6vpsU&t=257",
+     "tile": 14
+    },
+    {
+     "type": "video",
+     "src": "youtube (youtube search)",
+     "credit": "YouTube: \"Jute Bags Wholesale Market in Mumbai | Crawford Market Bags Shop | Thi\" – Dablu daily vlogs (https://www.youtube.com/watch?v=CalNfHzWkLY&t=250)",
+     "tg_file_id": "BQACAgUAAxkDAAIR42sVDjK5s5jipsh-SFLEM-7efoimAALnJgACstmpVGHCKLOM54VaPQQ",
+     "url": "https://www.youtube.com/watch?v=CalNfHzWkLY&t=250",
+     "tile": 15
+    }
+   ],
+   "move": "",
+   "auto_move": "mark",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "उनके पास न तो बड़ी डिग्री थी और न ही बड़ा पैसा।",
+   "start": 28.51,
+   "end": 31.22,
+   "items": [
+    {
+     "type": "video",
+     "src": "youtube (youtube search)",
+     "credit": "YouTube: \"How to make a paper wallet - Origami wallet (DIY 👛)  Easy origami\" – White Origami (https://www.youtube.com/watch?v=57-cio_4K08&t=98)",
+     "tg_file_id": "BQACAgUAAxkDAAIR5WsVDjPUGOiCCS5mICOezcUs54O4AALpJgACstmpVGwjBx1ITjsDPQQ",
+     "url": "https://www.youtube.com/watch?v=57-cio_4K08&t=98",
+     "tile": 16
+    },
+    {
+     "type": "video",
+     "src": "pixabay video (beat)",
+     "credit": "Pixabay – Hassas_Arts (https://pixabay.com/videos/id-50622/)",
+     "tg_file_id": "BQACAgUAAxkDAAIR5msVDjNxw9gFi-1vS91UhmjR5_eSAALqJgACstmpVPh68JZbOKbpPQQ",
+     "url": "https://cdn.pixabay.com/video/2020/09/23/50622-460909288_large.mp4",
+     "tile": 17
+    }
+   ],
+   "move": "",
+   "auto_move": "mark",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "लेकिन उनकी दूरदृष्टि ने भारत का सबसे बड़ा व्यापारिक साम्राज्य खड़ा कर दिया।",
+   "start": 31.22,
+   "end": 36.22,
+   "items": [
+    {
+     "type": "video",
+     "src": "name card: Dhirubhai Ambani",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIR52sVDjNf0B63F1_t3ntRUPbJZGwXAALrJgACstmpVKY3UWkBc74OPQQ",
+     "tile": 18
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "धीरूभाई ने साबित किया कि बड़ा सोचने के लिए पैसों की नहीं, हौसले की ज़रूरत होती है।",
+   "start": 36.22,
+   "end": 41.36,
+   "items": [
+    {
+     "type": "video",
+     "src": "youtube (youtube search)",
+     "credit": "YouTube: \"House of Ambani | Chapter 01: The Origin | Dhirubhai Ambani\" – WillStar Films (https://www.youtube.com/watch?v=WA6kbpe9c-o&t=409)",
+     "tg_file_id": "BQACAgUAAxkDAAIR6GsVDjVLrGa-F27z52RNiojfLEAMAALsJgACstmpVDCmzx77qDAHPQQ",
+     "url": "https://www.youtube.com/watch?v=WA6kbpe9c-o&t=409",
+     "tile": 19
+    },
+    {
+     "type": "image",
+     "src": "youtube screenshot (copyright-safe)",
+     "credit": "YouTube: \"Mukesh Ambani Reveals What Dhirubhai Taught Him About Failure, Vision \" – CNBC-TV18 (https://www.youtube.com/watch?v=LIH-yAVoFP8&t=111)",
+     "tg_file_id": "BQACAgUAAxkDAAIR6WsVDjUY2Y_B33NrIIwNdHJrUX_JAALtJgACstmpVBF3c7yvw_DePQQ",
+     "url": "https://www.youtube.com/watch?v=LIH-yAVoFP8&t=111",
+     "tile": 20
+    }
+   ],
+   "move": "",
+   "auto_move": "freeze_frame",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "यही जिद आज रिलायंस इंडस्ट्रीज की नींव बनी।",
+   "start": 41.36,
+   "end": 44.46,
+   "items": [
+    {
+     "type": "image",
+     "src": "entity (brand)",
+     "credit": "Reliance Market,Vesu.jpg – Rahul Bhadane (CC BY-SA 4.0), via Wikimedia Commons",
+     "tg_file_id": "BQACAgUAAxkDAAIR6msVDjUQhvTTZhd2-KOx7DE5-s6vAALuJgACstmpVCcGg33GHG_9PQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Reliance_Market%2CVesu.jpg/1920px-Reliance_Market%2CVesu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 21
+    },
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIR62sVDjXGM2iKE3yujAABr1VUAxghaAAC7yYAArLZqVSRlUfC9D6mTj0E",
+     "tile": 22
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "ऐसे ही और प्रेरणादायक सफर के लिए अभी सब्सक्राइब करें।",
+   "start": 44.46,
+   "end": 47.1,
+   "items": [
+    {
+     "type": "video",
+     "src": "pixabay video ✓",
+     "credit": "Pixabay – GreenScreenFX (https://pixabay.com/videos/id-92680/)",
+     "tg_file_id": "BQACAgUAAxkDAAIR7GsVDjYEAnmjr9enKZm2JysfwZsQAALwJgACstmpVOCfmL7ulBElPQQ",
+     "url": "https://cdn.pixabay.com/video/2021/10/20/92680-637275034_large.mp4",
+     "tile": 23
+    },
+    {
+     "type": "video",
+     "src": "pixabay video (beat)",
+     "credit": "Pixabay – PIRO4D (https://pixabay.com/videos/id-13232/)",
+     "tg_file_id": "BQACAgUAAxkDAAIR7WsVDjaxHhgRF10U63F5sqFItOFyAALxJgACstmpVFB8Ed84pYSrPQQ",
+     "url": "https://cdn.pixabay.com/video/2017/12/05/13232-246463976_large.mp4",
+     "tile": 24
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  }
+ ],
+ "sfx_auto": [
+  {
+   "t": 2.35,
+   "cat": "riser",
+   "gain": 0.378
+  },
+  {
+   "t": 2.37,
+   "cat": "boom",
+   "gain": 0.405
+  },
+  {
+   "t": 3.36,
+   "cat": "whoosh",
+   "gain": 0.323
+  },
+  {
+   "t": 9.05,
+   "cat": "whoosh",
+   "gain": 0.891
+  },
+  {
+   "t": 14.02,
+   "cat": "pop",
+   "gain": 0.272
+  },
+  {
+   "t": 21.19,
+   "cat": "whoosh",
+   "gain": 0.891
+  },
+  {
+   "t": 24.8,
+   "cat": "click",
+   "gain": 0.255
+  },
+  {
+   "t": 29.54,
+   "cat": "click",
+   "gain": 0.255
+  },
+  {
+   "t": 36.22,
+   "cat": "click",
+   "gain": 0.306
+  },
+  {
+   "t": 44.46,
+   "cat": "whoosh",
+   "gain": 0.35
+  },
+  {
+   "t": 45.26,
+   "cat": "click",
+   "gain": 0.5
+  },
+  {
+   "t": 9.2,
+   "cat": "ding",
+   "gain": 0.36
+  },
+  {
+   "t": 0.04,
+   "cat": "ding",
+   "gain": 0.34
+  },
+  {
+   "t": 9.2,
+   "cat": "ding",
+   "gain": 0.34
+  },
+  {
+   "t": 21.36,
+   "cat": "ding",
+   "gain": 0.34
+  }
+ ],
+ "sfx_edit": null,
+ "audio_add": [],
+ "music_volume": "22",
+ "voice_replace_fid": "",
+ "pid": "ve2612060726qtf8"
+}
