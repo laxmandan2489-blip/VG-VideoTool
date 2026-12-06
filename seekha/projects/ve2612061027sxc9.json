@@ -1,0 +1,332 @@
+{
+ "v": 1,
+ "ts": 1796552831,
+ "mode": "SHORT",
+ "title": "UPI ने दुनिया को हिला दिया! 2016 से आज तक का असली सच",
+ "category": "general",
+ "voice_fid": "BQACAgUAAxkDAAISSmsVOHKfuR0K3n5GF9cbRFxPD8nuAAKAJwACstmpVMszHt8Sb-z4PQQ",
+ "duration": 46.56,
+ "look": {
+  "world": "dark",
+  "tint": "#1b1714",
+  "palette": "red_white",
+  "tag_style": "clean",
+  "tag_font": "Poppins-Black.ttf",
+  "big_font": "ArchivoBlack-Regular.ttf",
+  "mark": "marker",
+  "grade": "warm_doc",
+  "entry": "zoom_punch",
+  "grain": 4,
+  "vignette": 0.55,
+  "tilt": 3.5938269298065606,
+  "cap_font": "Hind",
+  "cap_color": "peela",
+  "seed": 28277862,
+  "sig": "dark|red_white|clean|marker|warm_doc|zoom_punch"
+ },
+ "caption": {
+  "font": "Hind",
+  "color": "peela",
+  "anim": ""
+ },
+ "sprite_fid": "BQACAgUAAxkDAAISWmsVOH7Fc9MdLmcrsCnYgqtzdEDQAAKQJwACstmpVHCQ2XFHrpquPQQ",
+ "sprite": {
+  "cols": 10,
+  "tw": 144,
+  "th": 256,
+  "n": 15
+ },
+ "score": 88,
+ "weak_lines": [],
+ "lines": [
+  {
+   "shot": {},
+   "auto_label": "UPI LAUNCH",
+   "auto_year": "",
+   "text": "2016 में जब भारत ने यूपीआई लॉन्च किया, तो दुनिया की बड़ी टेक कंपनियाँ इसे हल्के में ले रही थीं।",
+   "start": 0,
+   "end": 6.04,
+   "items": [
+    {
+     "type": "image",
+     "src": "pixabay photo ✓",
+     "credit": "Pixabay – BKjaev (https://pixabay.com/photos/sunset-phone-capture-view-scenery-8544672/)",
+     "tg_file_id": "BQACAgUAAxkDAAISS2sVOHVByn2EYvyLESMayhJ5bq_OAAKBJwACstmpVKqG2Op3aXliPQQ",
+     "url": "https://pixabay.com/get/g3a471fcb46a2e3b36066e781d612f5080aef2a2fe08584de5ddda482dfd35c39e9b76045cb62509b50e2154745b3a0669d28a7ba8b2a9d8ee5bed01c5d9323ae_1280.jpg",
+     "tile": 0
+    }
+   ],
+   "move": "",
+   "auto_move": "print",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "BENGALURU",
+   "auto_year": "",
+   "text": "कर्नाटक के बेंगलुरु से शुरू हुई इस डिजिटल क्रांति ने देखते ही देखते देश के हर गाँव तक ऑनलाइन पेमेंट पहुँचा दिया।",
+   "start": 6.04,
+   "end": 12.6,
+   "items": [
+    {
+     "type": "video",
+     "src": "map",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAISTmsVOHfFP3ASFiMlkqrRtz6RCHyQAAKEJwACstmpVGftJO2id7q2PQQ",
+     "tile": 1
+    },
+    {
+     "type": "image",
+     "src": "wikimedia ✓",
+     "credit": "Wikimedia Commons – Nagarjun – CC BY 2.0 (https://commons.wikimedia.org/wiki/File:Vendor_of_greens.jpg)",
+     "tg_file_id": "BQACAgUAAxkDAAISTWsVOHbxB5O9f8syESHQU90BNmh-AAKDJwACstmpVHEa1oz9sJmyPQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Vendor_of_greens.jpg/1920px-Vendor_of_greens.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 2
+    }
+   ],
+   "move": "",
+   "auto_move": "focus_push",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "PM MODI",
+   "auto_year": "",
+   "text": "प्रधानमंत्री नरेंद्र मोदी की डिजिटल इंडिया पहल ने छोटे दुकानदार से लेकर बड़े कारोबार तक सब बदल दिया।",
+   "start": 12.6,
+   "end": 18.63,
+   "items": [
+    {
+     "type": "image",
+     "src": "real photo (wiki/pinterest)",
+     "credit": "Wikimedia Commons – 2025-08-05 – Philippines, India forge Strategic Partnership through la",
+     "tg_file_id": "BQACAgUAAxkDAAISTGsVOHXpLGiUJhKFpF9hkDrY3BorAAKCJwACstmpVKbwWDARSgi6PQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/2025-08-05_%E2%80%93_Philippines%2C_India_forge_Strategic_Partnership_through_landmark_agreements_%2802%29.jpg/1280px-2025-08-05_%E2%80%93_Philippines%2C_India_forge_Strategic_Partnership_through_landmark_agreements_%2802%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 3
+    }
+   ],
+   "move": "",
+   "auto_move": "focus_push",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "आज भारत, सिंगापुर, फ्रांस और यूएई समेत कई देश भारत के यूपीआई सिस्टम को अपना रहे हैं।",
+   "start": 18.63,
+   "end": 24.73,
+   "items": [
+    {
+     "type": "video",
+     "src": "map",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAISUGsVOHccduBsjYqcUBjaqsFNUTy2AAKGJwACstmpVNRC29Ez6pMyPQQ",
+     "tile": 4
+    },
+    {
+     "type": "video",
+     "src": "pixabay video ✓",
+     "credit": "Pixabay – Gam-Ol (https://pixabay.com/videos/id-71696/)",
+     "tg_file_id": "BQACAgUAAxkDAAISUWsVOHhNo6ZZfX9neqqSUCyRbvT6AAKHJwACstmpVG65R1bDgDQYPQQ",
+     "url": "https://cdn.pixabay.com/video/2021/04/20/71696-540442444_large.mp4",
+     "tile": 5
+    },
+    {
+     "type": "image",
+     "src": "pixabay photo ✓",
+     "credit": "Pixabay – TheDigitalArtist (https://pixabay.com/photos/phone-internet-mobile-technology-2816223/)",
+     "tg_file_id": "BQACAgUAAxkDAAIST2sVOHe-ZFftJ830n_Q4z092NhAKAAKFJwACstmpVFTW8c-JbTfwPQQ",
+     "url": "https://pixabay.com/get/g62fcdcdc1f46e40611722e57998666fbc8922ccc9ddf6ea5a9155c6f6dafdb8aa4e5f2fc1792f29c0e7be3012460820ecd29cc80889afde73f6e53642bbe6070_1280.jpg",
+     "tile": 6
+    }
+   ],
+   "move": "",
+   "auto_move": "mark",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "दूसरी तरफ़ डॉ. एपीजे अब्दुल कलाम के सपने को आगे बढ़ाते हुए इसरो ने अंतरिक्ष में नया इतिहास रचा।",
+   "start": 24.73,
+   "end": 31.12,
+   "items": [
+    {
+     "type": "video",
+     "src": "pinterest (yt-dlp)",
+     "credit": "Pinterest: quotetab.com (https://www.pinterest.com/pin/66709638225506477/)",
+     "tg_file_id": "BQACAgUAAxkDAAISUmsVOHlZX-lGxstxo6U0gti0NPu5AAKIJwACstmpVKxpK_k6YSWkPQQ",
+     "url": "https://www.pinterest.com/pin/66709638225506477/",
+     "tile": 7
+    },
+    {
+     "type": "image",
+     "src": "real photo (wiki/pinterest)",
+     "credit": "Wikimedia Commons – The President, Dr. A.P.J. Abdul Kalam visited the famous Buddhist land",
+     "tg_file_id": "BQACAgUAAxkDAAISU2sVOHn9N7vHPI6vGoSu4RBbAyJcAAKJJwACstmpVOhIlII-en4rPQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/The_President%2C_Dr._A.P.J._Abdul_Kalam_visited_the_famous_Buddhist_landmark_of_Yangon_Shwe_Dagon_Pagoda%2C_Myanmar_on_March_9%2C_2006.jpg/1280px-The_President%2C_Dr._A.P.J._Abdul_Kalam_visited_the_famous_Buddhist_landmark_of_Yangon_Shwe_Dagon_Pagoda%2C_Myanmar_on_March_9%2C_2006.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 8
+    }
+   ],
+   "move": "",
+   "auto_move": "freeze_frame",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "आज भारत का डेटा बाज़ार और डिजिटल सुपरपावर मॉडल पूरी दुनिया में केस स्टडी की तरह पढ़ाया जाता है।",
+   "start": 31.12,
+   "end": 36.95,
+   "items": [
+    {
+     "type": "image",
+     "src": "wikimedia ✓",
+     "credit": "Wikimedia Commons – Derrick Coetzee from Berkeley, CA, USA – CC0 (https://commons.wikimedia.org/wiki/File:Rear_of_rack_at_NERSC_data_center_-_closeup.jpg)",
+     "tg_file_id": "BQACAgUAAxkDAAISVGsVOHmtEWLVygM1I4_PTH3NZwQLAAKKJwACstmpVGb2RgRWaNdbPQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Rear_of_rack_at_NERSC_data_center_-_closeup.jpg/1920px-Rear_of_rack_at_NERSC_data_center_-_closeup.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 9
+    },
+    {
+     "type": "image",
+     "src": "wikimedia ✓",
+     "credit": "Wikimedia Commons – Carl Lender from Sunrise, USA – CC BY 2.0 (https://commons.wikimedia.org/wiki/File:Datacenter_Server_Racks_(22370909788).jpg)",
+     "tg_file_id": "BQACAgUAAxkDAAISVWsVOHoHXRHUFrNsrBtae-AQ9AutAAKLJwACstmpVE21Oq5Lndl3PQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Datacenter_Server_Racks_%2822370909788%29.jpg/1920px-Datacenter_Server_Racks_%2822370909788%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 10
+    },
+    {
+     "type": "image",
+     "src": "pixabay photo (beat)",
+     "credit": "Pixabay – Tomasz_Mikolajczyk (https://pixabay.com/photos/server-computer-it-computers-514641/)",
+     "tg_file_id": "BQACAgUAAxkDAAISVmsVOHriFUvRJNMNxFzYldMO9yMaAAKMJwACstmpVI8OQITRvwQ4PQQ",
+     "url": "https://pixabay.com/get/g6195e2c1117ec3c479a75cd0ae75df267db00820df935afd0eaa0fee240a1d721ddcc2f82e4ff6f73086ad7cb08fc632fccd853d6059885533b440e451f149ed_1280.jpg",
+     "tile": 11
+    }
+   ],
+   "move": "",
+   "auto_move": "spotlight",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "एक समय जो देश तकनीक के लिए दूसरों पर निर्भर था, आज वही दुनिया को रास्ता दिखा रहा है।",
+   "start": 36.95,
+   "end": 42.56,
+   "items": [
+    {
+     "type": "video",
+     "src": "pixabay video ✓",
+     "credit": "Pixabay – engrahmad2653 (https://pixabay.com/videos/id-296958/)",
+     "tg_file_id": "BQACAgUAAxkDAAISWWsVOHtRm8IxH3AVNCkBXz6NNZdHAAKPJwACstmpVCfvdZP62RuVPQQ",
+     "url": "https://cdn.pixabay.com/video/2025/08/12/296958_large.mp4",
+     "tile": 12
+    }
+   ],
+   "move": "",
+   "auto_move": "mark",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "भारत की इस डिजिटल उड़ान पर आपको कितना गर्व है, कमेंट में ज़रूर लिखिए।",
+   "start": 42.56,
+   "end": 46.56,
+   "items": [
+    {
+     "type": "image",
+     "src": "pixabay photo (beat)",
+     "credit": "Pixabay – GraphicGearsCom (https://pixabay.com/photos/independence-day-india-indian-man-7395657/)",
+     "tg_file_id": "BQACAgUAAxkDAAISV2sVOHsj6ZLJgHrwRz4-DUaHqSaDAAKNJwACstmpVMp3TcNi4wtoPQQ",
+     "url": "https://pixabay.com/get/g169c5ba2d3201c3113ec77056fd51f53eb3047b2e0bdbc46e2236fd897069713d8d4e597d32821e2ce20e26deaa59d31308d8fe4c25d44d79ccda3014445fbf1_1280.jpg",
+     "tile": 13
+    },
+    {
+     "type": "image",
+     "src": "pixabay photo (beat)",
+     "credit": "Pixabay – GraphicGearsCom (https://pixabay.com/photos/independence-day-india-indian-man-7395660/)",
+     "tg_file_id": "BQACAgUAAxkDAAISWGsVOHvUTbeGtpdFEHfSeW0oD8cKAAKOJwACstmpVFOMLJT3pHWZPQQ",
+     "url": "https://pixabay.com/get/gcc4670a5f66189e0d9f5e0b0af91396676a3e183191d9eed90f891dd48dc81b91a09e1abeeb57884a03ddddc9ee45098b4ac2966fcbf04c0e0cc86ec296d6122_1280.jpg",
+     "tile": 14
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  }
+ ],
+ "sfx_auto": [
+  {
+   "t": 2.35,
+   "cat": "riser",
+   "gain": 0.378
+  },
+  {
+   "t": 2.37,
+   "cat": "boom",
+   "gain": 0.405
+  },
+  {
+   "t": 3.3,
+   "cat": "pop",
+   "gain": 0.272
+  },
+  {
+   "t": 10.1,
+   "cat": "pop",
+   "gain": 0.272
+  },
+  {
+   "t": 12.62,
+   "cat": "whoosh",
+   "gain": 0.891
+  },
+  {
+   "t": 20.86,
+   "cat": "click",
+   "gain": 0.255
+  },
+  {
+   "t": 26.31,
+   "cat": "click",
+   "gain": 0.306
+  },
+  {
+   "t": 38.1,
+   "cat": "click",
+   "gain": 0.255
+  },
+  {
+   "t": 0.08,
+   "cat": "whoosh",
+   "gain": 0.357
+  },
+  {
+   "t": 24.78,
+   "cat": "paper",
+   "gain": 0.4
+  },
+  {
+   "t": 31.17,
+   "cat": "paper",
+   "gain": 0.4
+  },
+  {
+   "t": 0.04,
+   "cat": "ding",
+   "gain": 0.34
+  }
+ ],
+ "sfx_edit": null,
+ "audio_add": [],
+ "music_volume": "22",
+ "voice_replace_fid": "",
+ "pid": "ve2612061027sxc9"
+}
