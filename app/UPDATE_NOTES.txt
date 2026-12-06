@@ -1,3 +1,9 @@
+v8.9.4: [map: Kerala] TAG FIX + ZERO BLANK ORANGE SCREENS + NO SKETCH/GROUP/FOOTBALL ASTRONAUT + MULTI-ROUTE SPACING (6 Dec)
+- [map: ...] Tag Fix (app/make_video.py): fx.parse_tags() pehle [map: Kerala] ko script string se hata deta tha, jisse line 1480 use non-geography samajh kar skip kar deta tha! Ab explicit [map: ...] tag 100% hamesha chalega.
+- Zero Blank Orange Screens (app/make_video.py): render.text_card("") fallback band — ab topic keyword / clean visual fallback lagega, 6 sec ki khali orange screen kabhi nahi aayegi.
+- Visual Accuracy Guard (app/local_vision.py): Pencil/crayon drawings, space lines par football astronaut, aur solo portrait par group photos (SQUIBB) turant reject.
+- Multi-Route Map Polish (app/cine/multi_route.py): "यूरोप" added aur desh ke naam wale boxes ke beech extra spacing taaki Russia/Japan kabhi na saten.
+
 v8.9.3: NO 3.16x OVER-ZOOM / SMART FRAME FIT + NO BUDDHA STATUE / ALIPAY & TABLOID BLOCK + INSHOT V-EDITOR LIVE FIT-ZOOM-KEYFRAME-BLANK FIX (6 Dec)
 - Wide 16:9 Clip Over-Zoom & Low-Quality Fix (app/render.py + app/local_vision.py):
   * 16:9 YouTube clips par zabardasti 3.16x center crop band (smart_frame_fit wapas primary) -> Data Center / Bengaluru / Modi ab sides se nahi katenge aur blurred nahi dikhenge.

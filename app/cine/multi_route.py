@@ -25,11 +25,11 @@ _EXTRA = {"भारत": "India", "हिंदुस्तान": "India", "�
           "सिंगापुर": "Singapore", "लंदन": "United Kingdom", "दुबई": "United Arab Emirates",
           "स्विस": "Switzerland", "स्विट्जरलैंड": "Switzerland", "स्विटजरलैंड": "Switzerland",
           "ऑस्ट्रेलिया": "Australia", "आस्ट्रेलिया": "Australia", "दक्षिण अफ्रीका": "South Africa",
-          "ताइवान": "Taiwan", "इंडोनेशिया": "Indonesia", "ग्रीस": "Greece", "कनाडा": "Canada", "ब्राजील": "Brazil"}
+          "ताइवान": "Taiwan", "यूरोप": "France", "europe": "France", "इंडोनेशिया": "Indonesia", "ग्रीस": "Greece", "कनाडा": "Canada", "ब्राजील": "Brazil"}
 _HI_NAME = {"India": "भारत", "Pakistan": "पाकिस्तान", "Iran": "ईरान", "Afghanistan": "अफ़ग़ानिस्तान",
             "China": "चीन", "United Kingdom": "ब्रिटेन", "United States of America": "अमेरिका", "Russia": "रूस",
             "Singapore": "सिंगापुर", "United Arab Emirates": "दुबई / UAE", "Switzerland": "स्विट्ज़रलैंड",
-            "Australia": "ऑस्ट्रेलिया", "South Africa": "दक्षिण अफ्रीका", "Taiwan": "ताइवान", "Japan": "जापान",
+            "Australia": "ऑस्ट्रेलिया", "South Africa": "दक्षिण अफ्रीका", "Taiwan": "ताइवान", "Japan": "जापान", "France": "फ़्रांस",
             "Indonesia": "इंडोनेशिया", "Sri Lanka": "श्रीलंका", "Greece": "ग्रीस", "Egypt": "मिस्र",
             "France": "फ्रांस", "Germany": "जर्मनी", "Bahrain": "बहरीन", "Maldives": "मालदीव", "Qatar": "कतर"}   # v8.9
 
@@ -224,7 +224,7 @@ class MultiRoute:
             txt = _HI_NAME.get(nm, nm)
             tw = d2.textlength(txt, font=f)
             _up = (k % 2 == 0)
-            yy = (y - f.size * 1.6 - (1 - p) * 20) if _up else (y + f.size * 0.55 + (1 - p) * 20)
+            yy = (y - f.size * (1.85 + (k % 3) * 0.35) - (1 - p) * 20) if _up else (y + f.size * (0.75 + (k % 3) * 0.35) + (1 - p) * 20)
             d2.rounded_rectangle([x - tw / 2 - 16, yy - 6, x + tw / 2 + 16, yy + f.size * 1.25], radius=12,
                                  fill=(0, 0, 0, int(170 * p)))
             d2.text((x - tw / 2, yy), txt, font=f, fill=(255, 255, 255, int(255 * p)))

@@ -1495,13 +1495,10 @@ def main():
                     log(f"   (route map fallback: {str(_re)[:70]})", show=False)
             if name == "map" and val and yes(style.get("map", "haan")):
                 _m_line_hi = str(lines[i] if i < len(lines) else "")
-                _is_geo_line = bool(re.search(r"(बॉर्डर|सीमा|देश|महाद्वीप|सफर|किलोमीटर|रूस|अमेरिका|यूरोप|एशिया|नक्शा|राज्य|नदी|पहाड़|समुद्र|बेरिंग|border|country|continent|route|km|russia|america|map|ocean|journey|walk)", _m_line_hi, re.I))
-                if not _is_geo_line and not re.search(r"\[map:", str(sents[i].get("script") or ""), re.I):
-                    log(f"   line {i+1}: non-geography line -> faltu map skip ({val.strip()[:30]})", show=False)
-                    continue
+                # v8.9.4 FIX: fx.parse_tags() already stripped [map: ...] into marks -> always honor explicit [map:] tag!
+                _explicit_map_tag = True
                 place, _, lab = val.partition("|")
                 _pk = place.split(",")[-1].strip().lower() or place.strip().lower()
-                _explicit_map_tag = bool(re.search(r"\[map:", str(sents[i].get("script") or ""), re.I))
                 with _fx_map_lock:
                     _skip_fxm = (not _explicit_map_tag) and (_fx_map_state["count"] >= _fx_map_max or _pk in _fx_map_state["places"] or (i - _fx_map_state["last_i"]) < 6)
                 if _skip_fxm:
@@ -2379,12 +2376,12 @@ def main():
                         log(f"   (kinetic card fail: {_ke})", show=False)
                     if it is None:
                         card = work / "shots" / f"card_{i:02d}_{j}.jpg"
-                        render.text_card("", card, W, H, i)
+                        render.text_card((sources.KEYW.get(i) or _clean_title(title, "THE VIRAL GYAAN"))[:26], card, W, H, i)
                         it = {"kind": "image", "path": card, "credit": ""}
                 if not isinstance(it, dict):
                     _fb_card = work / "shots" / f"card_safe_{i:02d}_{j}.jpg"
                     if not _fb_card.exists():
-                        render.text_card("", _fb_card, W, H, i)
+                        render.text_card((sources.KEYW.get(i) or _clean_title(title, "THE VIRAL GYAAN"))[:26], _fb_card, W, H, i)
                     it = {"kind": "image", "path": _fb_card, "credit": "", "src": "safe fallback"}
                 _hook_on = yes(style.get("hf_hook", "haan")) or yes(style.get("hook_text", "haan"))
                 if it.get("hero"):
@@ -2756,7 +2753,7 @@ def main():
                     os.replace(newp, out_); used_fx.append(f"line {li_+1}: {rc_['name']}")
             if not r_:
                 card = work / "shots" / f"card_fix_{n_}.jpg"
-                render.text_card("", card, W, H, n_)
+                render.text_card((sources.KEYW.get(li_) if li_ is not None else "") or _clean_title(title, "THE VIRAL GYAAN")[:26], card, W, H, n_)
                 render.render_shot({"kind": "image", "path": card}, d_, out_, style, n_)
                 log(f"   ⚠️ shot {n_+1} nahi bana – fallback card laga (QC me likha jayega)")
                 SHOT_FAIL.append(n_)

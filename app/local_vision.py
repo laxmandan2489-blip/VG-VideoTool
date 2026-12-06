@@ -177,6 +177,13 @@ def metadata_mismatch(meta_text, line_text):
     # v8.9.3: Block Buddha/temple statue photos on Kalam/Modi/scientist lines unless temple/buddha is mentioned
     if any(x in m for x in ("buddha", "buddhist", "temple", "statue")) and not any(x in l for x in ("buddha", "बुद्ध", "temple", "मंदिर", "statue", "मूर्ति")):
         return "wrong_subject(temple_statue)"
+    # v8.9.4: Reject hand-drawn sketches/crayon drawings, football on space lines, and large group photos when solo portrait is wanted
+    if any(x in m for x in ("drawing", "sketch", "crayon", "painting_by_kids", "cartoon")) and "sketch" not in l:
+        return "wrong_style(drawing_sketch)"
+    if any(x in m for x in ("football", "soccer", "soccer_ball")) and not any(x in l for x in ("football", "फुटबॉल", "soccer", "fifa", "messi", "ronaldo")):
+        return "wrong_subject(football)"
+    if any(x in m for x in ("group_photo", "staff_photo", "squibb", "conference_group")) and any(x in l for x in ("portrait", "साराभाई", "sarabhai", "kalam", "modi", "tata")):
+        return "wrong_portrait(group_photo)"
     try:                                          # v8.9: Dubai/Burj Khalifa/New York/Eiffel/London + India Gate spam
         import v89_guard as _v89
         return _v89.meta_reject(meta_text, line_text)
