@@ -5515,7 +5515,7 @@ function drawTimeline(){
   var d=Math.max(0.8,(l.end-l.start)||2),w=Math.max(58,Math.round(d*PX_SEC));
   if(i>0){var tb=document.createElement("div");tb.className="tbox";tb.textContent="|";tb.onclick=function(ev){ev.stopPropagation();pick(i);openMotionSheet()};st.appendChild(tb)}
   var e=document.createElement("div");e.className="fr"+(i===CUR?" sel":"")+(weak.has(i+1)?" weak":"")+(l.changed?" chg":"");e.style.width=w+"px";
-  e.innerHTML='<div class="th" style="'+tileCss(l.items[0])+'"></div><span class="n">'+(i+1)+" · "+d.toFixed(1)+"s</span>";
+  e.innerHTML=(l.items.length?'<div class="th" style="'+tileCss(l.items[0])+'"></div>':'<div class="th" style="display:flex;align-items:center;justify-content:center;color:#ff8080;font-size:10px;font-weight:800">＋ BLANK</div>')+'<span class="n">'+(i+1)+" · "+d.toFixed(1)+"s</span>";
   e.onclick=function(){pick(i)};st.appendChild(e);
   var tagT=(l.shot&&l.shot.label!==undefined)?l.shot.label:(l.auto_label||"");
   if(tagT){var tp=document.createElement("div");tp.className="tpill";tp.style.left=xPos+"px";tp.style.width=Math.max(52,w-4)+"px";tp.textContent=tagT;tp.onclick=function(){pick(i);openTextSheet()};txR.appendChild(tp)}
@@ -5539,11 +5539,29 @@ function drawBeats(){
  });
  if(l.items.length<3){var add=document.createElement("button");add.className="bpill";add.textContent="＋";add.onclick=function(){openReplace(l.items.length)};b.appendChild(add)}
 }
+function applyLiveTransform(){
+ var el=$("pvmedia").querySelector("img,video");if(!el||!P||!P.lines[CUR])return;
+ var so=P.lines[CUR].shot||{};
+ var z=so.no_zoom?1:(so.zoom_from||1);
+ var px=(so.pan_x!=null?so.pan_x:0.5)-0.5,py=(so.pan_y!=null?so.pan_y:0.5)-0.5;
+ el.style.objectFit=(so.fit_mode==="fit")?"contain":"cover";
+ el.style.transition="transform 0.25s ease";
+ el.style.transform="scale("+z+") translate("+(-px*30)+"%,"+(-py*30)+"%)";
+}
 function preview(it){
- var m=$("pvmedia");m.innerHTML="";if(!it)return;
- if(it.type==="video"&&(it.tg_file_id||it.url)){var v=document.createElement("video");v.src=it.tg_file_id?media(it.tg_file_id,"mp4"):it.url;v.muted=true;v.autoplay=true;v.loop=true;v.playsInline=true;v.setAttribute("playsinline","");m.appendChild(v);return}
+ var m=$("pvmedia");m.innerHTML="";
+ if(!it){
+  m.innerHTML='<button class="btn r" id="fillBlank" style="width:auto;padding:12px 18px;font-size:13px">＋ Blank Frame<br><span style="font-size:11px;font-weight:600">Tap karke Photo / Video / Map lagao</span></button>';
+  $("fillBlank").onclick=function(ev){ev.stopPropagation();openReplace(0)};
+  return;
+ }
+ if(it.type==="video"&&(it.tg_file_id||it.url)){var v=document.createElement("video");v.src=it.tg_file_id?media(it.tg_file_id,"mp4"):it.url;v.muted=true;v.autoplay=true;v.loop=true;v.playsInline=true;v.setAttribute("playsinline","");m.appendChild(v);applyLiveTransform();return}
+ if(["map_3d","map_fly","card_news","card_stat","card_tweet","card_year"].indexOf(it.type)>=0){
+  m.innerHTML='<div style="padding:16px;text-align:center;color:#f5e6c4;font-weight:700">🗺 '+esc(it.type.toUpperCase())+'<br><span class="hint">'+esc(it.place||it.headline||it.value||it.year||"")+'</span></div>';return;
+ }
  var src=it._data||(it.tg_file_id?media(it.tg_file_id,"jpg"):(it.url||""));
- if(src){var im=document.createElement("img");im.src=src;m.appendChild(im)}else m.innerHTML='<div class="hint" style="padding:14px;text-align:center">'+(it.type==="ai_prompt"?"✨ AI Scene":"🖼 Visual")+"</div>";
+ if(src){var im=document.createElement("img");im.src=src;m.appendChild(im);applyLiveTransform()}
+ else{m.innerHTML='<div class="hint" style="padding:14px;text-align:center">'+(it.type==="ai_prompt"?"✨ AI Scene":"🖼 Visual")+"</div>"}
 }
 function syncPvTag(){
  var el=$("pvtag"),l=P.lines[CUR];if(!el||!l)return;var so=l.shot||{};
@@ -5633,16 +5651,25 @@ function openSfxSheet(){
  $("sheetBody").querySelectorAll("[data-sd]").forEach(function(e){e.onclick=function(){P.sfx_edit.splice(+e.dataset.sd,1);P._audChg=true;drawTimeline();openSfxSheet()}});
 }
 function openMotionSheet(){var l=P.lines[CUR];l.shot=l.shot||{};var so=l.shot;
- openSheet("🎥 Motion, Keyframe & Speed",
-  '<div class="hint">Effect Move</div><div class="chips" id="mvC"></div>'+
-  '<div class="hint">Camera Keyframe</div><div class="chips" id="kfC"></div>'+
-  '<div class="row"><label class="mini">Zoom Shuru<input type="range" id="zf" min="1" max="2" step="0.05" value="'+(so.zoom_from||1)+'"></label><label class="mini">Zoom Ant<input type="range" id="zt" min="1" max="2" step="0.05" value="'+(so.zoom_to||1.15)+'"></label></div>'+
+ openSheet("🎥 Fit, Zoom & Keyframe (Live Preview)",
+  '<div class="row"><button class="chip'+(so.fit_mode!=="fit"?" on":"")+'" id="mFill">⬛ Full Fill</button><button class="chip'+(so.fit_mode==="fit"?" on":"")+'" id="mFit">📐 Fit Frame</button><button class="chip on" id="mKfPlay">◆ Test Keyframe</button></div>'+
+  '<div class="row"><label class="mini">◆ Start Zoom: <b id="zfV">'+(so.zoom_from||1)+'x</b><input type="range" id="zf" min="0.8" max="2.2" step="0.05" value="'+(so.zoom_from||1)+'"></label><label class="mini">◆ End Zoom: <b id="ztV">'+(so.zoom_to||1.15)+'x</b><input type="range" id="zt" min="0.8" max="2.2" step="0.05" value="'+(so.zoom_to||1.15)+'"></label></div>'+
+  '<div class="row"><label class="mini">⬅➡ Pan X<input type="range" id="pxS" min="0" max="1" step="0.05" value="'+(so.pan_x!=null?so.pan_x:0.5)+'"></label><label class="mini">⬆⬇ Pan Y<input type="range" id="pyS" min="0" max="1" step="0.05" value="'+(so.pan_y!=null?so.pan_y:0.5)+'"></label></div>'+
+  '<div class="hint">Quick Keyframe Presets</div><div class="chips" id="kfC"></div>'+
   '<div class="row"><select id="kfE">'+EASES.map(function(x){return'<option value="'+x[0]+'"'+((so.ease||"")===x[0]?" selected":"")+'>Chaal: '+x[1]+'</option>'}).join("")+'</select></div>'+
-  '<div class="hint">Speed (Video Clip)</div><div class="chips" id="spC"></div>');
+  '<div class="hint">Effect Move & Speed</div><div class="chips" id="mvC"></div><div class="chips" id="spC"></div>');
+ $("mFill").onclick=function(){so.fit_mode="fill";l.changed=true;applyLiveTransform();openMotionSheet()};
+ $("mFit").onclick=function(){so.fit_mode="fit";l.changed=true;applyLiveTransform();openMotionSheet()};
+ $("mKfPlay").onclick=function(){var el=$("pvmedia").querySelector("img,video");if(!el)return;
+  var z0=so.zoom_from||1,z1=so.zoom_to||1.2;el.style.transition="none";el.style.transform="scale("+z0+")";
+  setTimeout(function(){el.style.transition="transform 1.4s ease-in-out";el.style.transform="scale("+z1+")"},50);toast("◆ Keyframe live preview!")};
  MOVES.forEach(function(m){var b=document.createElement("button");b.className="chip"+((l.move||"")===m[0]?" on":"");b.textContent=m[1];b.onclick=function(){l.move=m[0];l.changed=true;drawTimeline();openMotionSheet()};$("mvC").appendChild(b)});
- KFP.forEach(function(x){var b=document.createElement("button");b.className="chip"+((so._kp||"")===x[0]?" on":"");b.textContent=x[1];b.onclick=function(){["zoom_from","zoom_to","pan_x","pan_y","no_zoom","_kp"].forEach(function(k){delete so[k]});if(x[0]==="in"){so.zoom_from=1;so.zoom_to=1.25}else if(x[0]==="out"){so.zoom_from=1.25;so.zoom_to=1}else if(x[0]==="left"){so.zoom_from=1.18;so.zoom_to=1.18;so.pan_x=0.8}else if(x[0]==="right"){so.zoom_from=1.18;so.zoom_to=1.18;so.pan_x=0.2}else if(x[0]==="still"){so.no_zoom=true}so._kp=x[0];l.changed=true;drawTimeline();openMotionSheet()};$("kfC").appendChild(b)});
+ KFP.forEach(function(x){var b=document.createElement("button");b.className="chip"+((so._kp||"")===x[0]?" on":"");b.textContent=x[1];b.onclick=function(){["zoom_from","zoom_to","pan_x","pan_y","no_zoom","_kp"].forEach(function(k){delete so[k]});if(x[0]==="in"){so.zoom_from=1;so.zoom_to=1.25}else if(x[0]==="out"){so.zoom_from=1.25;so.zoom_to=1}else if(x[0]==="left"){so.zoom_from=1.18;so.zoom_to=1.18;so.pan_x=0.8}else if(x[0]==="right"){so.zoom_from=1.18;so.zoom_to=1.18;so.pan_x=0.2}else if(x[0]==="still"){so.no_zoom=true}so._kp=x[0];l.changed=true;applyLiveTransform();drawTimeline();openMotionSheet()};$("kfC").appendChild(b)});
  SPEEDS.forEach(function(x){var b=document.createElement("button");b.className="chip"+(String(so.speed||"")===x[0]?" on":"");b.textContent=x[1];b.onclick=function(){if(x[0])so.speed=+x[0];else delete so.speed;l.changed=true;openMotionSheet()};$("spC").appendChild(b)});
- $("zf").oninput=function(){so.zoom_from=+this.value;l.changed=true};$("zt").oninput=function(){so.zoom_to=+this.value;l.changed=true};
+ $("zf").oninput=function(){so.zoom_from=+this.value;delete so.no_zoom;$("zfV").textContent=this.value+"x";l.changed=true;applyLiveTransform()};
+ $("zt").oninput=function(){so.zoom_to=+this.value;delete so.no_zoom;$("ztV").textContent=this.value+"x";l.changed=true;var el=$("pvmedia").querySelector("img,video");if(el){el.style.transform="scale("+this.value+")"}};
+ $("pxS").oninput=function(){so.pan_x=+this.value;l.changed=true;applyLiveTransform()};
+ $("pyS").oninput=function(){so.pan_y=+this.value;l.changed=true;applyLiveTransform()};
  $("kfE").onchange=function(){if(this.value)so.ease=this.value;else delete so.ease;l.changed=true};
 }
 function openFxSheet(){var l=P.lines[CUR];l.shot=l.shot||{};var so=l.shot;
@@ -5673,7 +5700,11 @@ function loadVoiceAudio(){var a=$("vAud");if(!a||!P)return;var fid=P.voice_repla
 $("vAud").ontimeupdate=function(){var a=$("vAud");if(!P||!P.lines.length)return;var ct=a.currentTime;
  if(STOP_AT!=null&&ct>=STOP_AT){a.pause();STOP_AT=null;PLAYING=false;$("bPlay").textContent="▶";return}
  $("tc").textContent=ct.toFixed(1)+"s / "+(P.duration||0).toFixed(1)+"s";
- for(var i=0;i<P.lines.length;i++){if(ct>=P.lines[i].start&&ct<P.lines[i].end){if(i!==CUR)pick(i,true);break}}};
+ for(var i=0;i<P.lines.length;i++){if(ct>=P.lines[i].start&&ct<P.lines[i].end){
+  if(i!==CUR)pick(i,true);
+  var its=P.lines[i].items||[];
+  if(its.length>1){var bi=Math.min(its.length-1,Math.floor(((ct-P.lines[i].start)/Math.max(0.2,P.lines[i].end-P.lines[i].start))*its.length));if(bi!==BEAT){BEAT=bi;preview(its[bi]);drawBeats()}}
+  break}}};
 $("vAud").onended=function(){PLAYING=false;$("bPlay").textContent="▶";STOP_AT=null};
 $("bPlay").onclick=function(){var a=$("vAud");loadVoiceAudio();STOP_AT=null;
  if(PLAYING){PLAYING=false;$("bPlay").textContent="▶";try{a.pause()}catch(e){}clearInterval(PLAY_T);return}

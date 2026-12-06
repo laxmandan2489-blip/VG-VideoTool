@@ -247,7 +247,7 @@ class Shot:
         loc = L.locate(self.src, sp.get("subject", ""), sp.get("who", ""), key=(sp["path"], sp.get("subject", "")))
         self.box = loc["box"]
         self.loc_kind = loc["kind"]
-        self.s_cov = max(W / sw, H / sh)
+        self.s_cov = min(W / sw, H / sh) if str(sp.get("fit_mode") or "") == "fit" else max(W / sw, H / sh)  # v8.9.2: V-Editor Fit/Fill
         self._setup_move(move)
         self.ov = None
         imp = sp.get("impact")

@@ -1,3 +1,19 @@
+v8.9.3: NO 3.16x OVER-ZOOM / SMART FRAME FIT + NO BUDDHA STATUE / ALIPAY & TABLOID BLOCK + INSHOT V-EDITOR LIVE FIT-ZOOM-KEYFRAME-BLANK FIX (6 Dec)
+- Wide 16:9 Clip Over-Zoom & Low-Quality Fix (app/render.py + app/local_vision.py):
+  * 16:9 YouTube clips par zabardasti 3.16x center crop band (smart_frame_fit wapas primary) -> Data Center / Bengaluru / Modi ab sides se nahi katenge aur blurred nahi dikhenge.
+  * News Card / Map par watermark_crop band -> iPhone par Newspaper edges kabhi nahi katenge.
+  * Tiny (<360px) blurry clips, Chinese Alipay/WeChat QR codes, foreign tabloids (Münchner, Daily Mail, The Sun), aur person lines par Buddha/temple statue photos turant reject.
+- InShot V-Editor Upgrades (cloudflare_worker.js + shot.py + veditor_runner.py):
+  * Blank Frame tap-to-fill button ("＋ BLANK" + preview me seedha "+ Blank Frame" button, kabhi next frame par nahi koodega).
+  * Live "⬛ Full Fill / 📐 Fit Frame", Start/End Zoom & Pan X/Y live preview, aur "◆ Test Keyframe" animation button.
+  * Multi-Beat playback sync: live voice ke saath line ke andar sabhi beats dikhenge.
+
+v8.9.2: V-EDITOR BLANK FRAME FIX + LIVE ZOOM/PAN/FIT + KEYFRAME PREVIEW + ALIPAY/FOREIGN TABLOID BLOCK (6 Dec)
+- V-Editor Blank Frame Fix (cloudflare_worker.js): Jis frame me 0 visuals (blank) hon, ab us par tap karte hi preview me seedha "＋ Blank Frame (Tap karke Photo/Video/Map lagao)" button aata hai — kabhi next frame par nahi koodega.
+- V-Editor Live Fit/Fill + Zoom/Pan + Keyframe Preview: Ab Motion sheet me Full Fill vs Fit Frame, Start/End Zoom sliders, Pan X/Y sliders, aur "◆ Test Keyframe" dabate hi live video preview me real-time zoom/pan dikhta hai!
+- V-Editor Multi-Beat Playback Sync: Live voice bajte samay ek line ke andar saare beats (Beat 1 -> Beat 2 -> Beat 3) wahi dikhte hain jo final video me aate hain.
+- Chinese Alipay QR & Foreign Tabloid Block (app/local_vision.py): Indian UPI lines par Chinese Alipay/WeChat QR codes aur German/UK tabloids (Münchner, Daily Mail, The Sun) turant reject.
+
 v8.9.1: ZERO-API GUARD — API QUOTA KHATAM HO TAB BHI WAHI SAHI VIDEO + 9 ASLI GALTIYAN FIX (Claude, 6 Dec)
 Naya dimaag app/v89_guard.py (sirf CPU + OpenCV + regex, koi API key / internet nahi). Test: python app/v89_selftest.py
 - Hook title SIRF Line 1/2 ke subject se ("ISRO SPACE HISTORY" jaisa aage ka shabd nahi), shabd par kata (aadha vaakya

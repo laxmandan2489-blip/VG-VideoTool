@@ -22,7 +22,7 @@ from common import TOOL, log
 
 VP = {"on": False, "pid": "", "proj": {}, "locks": {}, "moves": {}, "fmt": "short", "sfx": None, "audio": []}
 SHOT_KEYS = ("label", "year", "tag_color", "tag_font", "tag_style", "zoom_from", "zoom_to", "ease", "pan_x", "pan_y",
-             "speed", "no_zoom", "fx", "text_x", "text_y")
+             "speed", "no_zoom", "fx", "text_x", "text_y", "fit_mode")
 UA = {"User-Agent": "VG-VideoTool/8.3 (veditor)"}
 MOVES = ("focus_push", "spotlight", "mark", "cutout_pop", "print", "collage", "compare", "year", "counter",
          "text_behind", "freeze_frame", "speed_ramp", "plain")

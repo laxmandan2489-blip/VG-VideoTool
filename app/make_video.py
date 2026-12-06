@@ -1605,7 +1605,7 @@ def main():
                     _pal = (BIBLE.get("palette") if isinstance(BIBLE, dict) else None) or {}
                     # v4.35: Show Bold Headline + ACTUAL spoken Hindi news detail paragraph highlighted in yellow!
                     _art_para = _safe_trim(lines[i], 145) if (i < len(lines) and len(str(lines[i] or "").strip()) >= 18) else head.strip()
-                    if _dc_n.render_news_highlight(_safe_trim(srcn.strip() or "NEWS REPORT", 28), _safe_trim(head.strip(), 72), _art_para, dur, out, W, H, style, _pal):
+                    if _dc_n.render_news_highlight(_safe_trim(srcn.strip() or "NEWS REPORT", 28), _safe_trim(head.strip(), 72), _art_para, dur, out, W, H, style, _pal):  # v8.9.3 whole card
                         return ([{"kind": "video", "path": out, "credit": "", "src": "news card", "whole": True, "ss": 0.0}], [])
                 except Exception as _dce:
                     log(f"   (realistic news card fallback: {str(_dce)[:80]})", show=False)

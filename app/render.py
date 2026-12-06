@@ -221,11 +221,11 @@ def video_frame_vf(src, W, H, style):
                 f"[vg_fg]scale={pw}:{H}:force_original_aspect_ratio=decrease:flags=lanczos[vg_f];"
                 f"[vg_b][vg_f]overlay=(W-w)/2:(H-h)/2:shortest=1"
             )
-    if yes(style.get("clean_shorts_frame", "haan")) and W < H and fit != "poora":
-        # v6.12: Reference Shorts jaisa clean full-bleed 9:16 crop-fill (bina ugly blurred top/bottom bars)
-        fit = "bhar"
-    elif yes(style.get("smart_frame_fit", "haan")) and W < H and ar >= 1.15 and fit != "bhar":
+    if yes(style.get("smart_frame_fit", "haan")) and W < H and (w and h) and ar >= 1.25 and fit != "bhar":
+        # v8.9.3: Wide 16:9 clips (Bengaluru, Data Center, Modi) use blurred-cinema fit so edges & text are NEVER chopped 3.16x!
         fit = "auto"
+    elif yes(style.get("clean_shorts_frame", "haan")) and W < H and fit != "poora":
+        fit = "bhar"
     elif yes(style.get("shorts_full_frame", "haan")) and W < H and fit != "poora":
         fit = "bhar"
     elif fit != "poora":
@@ -546,7 +546,7 @@ def _render_shot_core(item, dur, out, style, idx, effect=None, trans=None):
         vf = video_frame_vf(src, W, H, style)
         # v8.3.2: news channel / YouTube clip ke kone ke logo (WION, HT, ANI, The Print) -> halka andar crop
         _src_l = str(item.get("src") or "").lower() + " " + str(item.get("url") or "").lower()
-        if yes(style.get("watermark_crop", "haan")) and re.search(
+        if (not item.get("whole")) and yes(style.get("watermark_crop", "haan")) and re.search(
                 r"(youtube|youtu\.be|\byt\b|news|wion|ndtv|aaj ?tak|ani\b|theprint|hindustan|zee|abp|india ?today|"
                 r"times ?now|republic|bbc|reuters|dd ?news|lallantop|asli clip)", _src_l):
             vf = "crop=iw*0.84:ih*0.78:iw*0.08:ih*0.10," + vf  # v8.8: top logo + bottom news banner dono saaf

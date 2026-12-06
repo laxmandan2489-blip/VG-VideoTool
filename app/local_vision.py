@@ -66,6 +66,9 @@ def _quality_metrics(pil_im):
         arr = np.asarray(pil_im.convert("RGB"), dtype=np.uint8)
         if arr.size < 400:
             return False, False, False, 3.5
+        if min(arr.shape[0], arr.shape[1]) < 360:
+            return False, False, False, 3.2  # v8.9.3: reject tiny low-res thumbnails/videos
+            return False, False, False, 3.5
         gray = cv2.cvtColor(arr, cv2.COLOR_RGB2GRAY)
         mean_b = float(gray.mean())
         std_b = float(gray.std())
@@ -161,6 +164,19 @@ def metadata_mismatch(meta_text, line_text):
         return "wrong_car(nano_for_jlr)"
     if ("rafale" in l or "राफेल" in l) and any(x in m for x in ("gripen", "saab", "f-16", "f16", "su-30")) and "rafale" not in m:
         return "wrong_jet(not_rafale)"
+    # v8.9.2: Block Chinese Alipay/WeChat QR on Indian UPI lines & foreign tabloids (Münchner, Daily Mail, The Sun)
+    if any(x in m for x in ("alipay", "wechat", "weixin", "zhifubao")) and "china" not in l and "चीन" not in l:
+        return "wrong_app(chinese_qr)"
+    if any(x in m for x in ("münchner", "munchner", "daily mail", "daily_mail", "the_sun", "daily_mirror")) and "uk" not in l and "britain" not in l:
+        return "wrong_newspaper(foreign)"
+    # v8.9.3: Block Chinese Alipay/WeChat QR on Indian UPI lines & foreign tabloids (Münchner, Daily Mail, The Sun)
+    if any(x in m for x in ("alipay", "wechat", "weixin", "zhifubao")) and "china" not in l and "चीन" not in l:
+        return "wrong_app(chinese_qr)"
+    if any(x in m for x in ("münchner", "munchner", "daily mail", "daily_mail", "the_sun", "daily_mirror")) and "uk" not in l and "britain" not in l:
+        return "wrong_newspaper(foreign)"
+    # v8.9.3: Block Buddha/temple statue photos on Kalam/Modi/scientist lines unless temple/buddha is mentioned
+    if any(x in m for x in ("buddha", "buddhist", "temple", "statue")) and not any(x in l for x in ("buddha", "बुद्ध", "temple", "मंदिर", "statue", "मूर्ति")):
+        return "wrong_subject(temple_statue)"
     try:                                          # v8.9: Dubai/Burj Khalifa/New York/Eiffel/London + India Gate spam
         import v89_guard as _v89
         return _v89.meta_reject(meta_text, line_text)
