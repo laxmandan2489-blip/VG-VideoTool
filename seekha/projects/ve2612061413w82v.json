@@ -1,0 +1,404 @@
+{
+ "v": 1,
+ "ts": 1796566431,
+ "mode": "SHORT",
+ "title": "2016 का यूपीआई आज दुनिया को हैरान! मोदी का दमदार कदम",
+ "category": "general",
+ "voice_fid": "BQACAgUAAxkDAAISa2sVbZHRRNGB1eCNZVH9CMI9v8W_AAI4KAACstmpVDhoaZ4J6T2pPQQ",
+ "duration": 39.2,
+ "look": {
+  "world": "blueprint",
+  "tint": "#173a63",
+  "palette": "cream_maroon",
+  "tag_style": "clean",
+  "tag_font": "ArchivoBlack-Regular.ttf",
+  "big_font": "BlackOpsOne-Regular.ttf",
+  "mark": "marker",
+  "grade": "punchy",
+  "entry": "glitch_in",
+  "grain": 10,
+  "vignette": 0.45,
+  "tilt": 1.9492841078140715,
+  "cap_font": "Yatra One",
+  "cap_color": "neela",
+  "seed": 27114013,
+  "sig": "blueprint|cream_maroon|clean|marker|punchy|glitch_in"
+ },
+ "caption": {
+  "font": "Yatra One",
+  "color": "neela",
+  "anim": ""
+ },
+ "sprite_fid": "BQACAgUAAxkDAAISgGsVbZ5JYn1agC7Cw5gx8Qcff2nkAAJNKAACstmpVPT-YINfUFLUPQQ",
+ "sprite": {
+  "cols": 10,
+  "tw": 144,
+  "th": 256,
+  "n": 20
+ },
+ "score": 88,
+ "weak_lines": [],
+ "lines": [
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "2016",
+   "text": "साल 2016 में भारत ने यूपीआई लॉन्च किया और आज पूरी दुनिया हैरान है।",
+   "start": 0,
+   "end": 5.66,
+   "items": [
+    {
+     "type": "image",
+     "src": "youtube screenshot (copyright-safe)",
+     "credit": "YouTube: \"India’s digital payment revolution | India Now! | ABC News\" – ABC News (Australia) (https://www.youtube.com/watch?v=zkAtVnpBZag&t=149)",
+     "tg_file_id": "BQACAgUAAxkDAAISbGsVbZQpWqy-RC14gEpZzko3IbD_AAI5KAACstmpVBQZfJTdxkGrPQQ",
+     "url": "https://www.youtube.com/watch?v=zkAtVnpBZag&t=149",
+     "tile": 0
+    },
+    {
+     "type": "image",
+     "src": "pixabay photo (beat)",
+     "credit": "Pixabay – viarami (https://pixabay.com/photos/alipay-qrcode-alibaba-5417265/)",
+     "tg_file_id": "BQACAgUAAxkDAAISbmsVbZUsz3rJswcxa6mTSnmURlY9AAI7KAACstmpVOWh6qtPax81PQQ",
+     "url": "https://pixabay.com/get/ge6261addda53ad3c059164b4ec5c200e5a54158608d43d65f9e24db7627e8a248d750485c262b42da9e23619ff6dbcbef07b1410c583f2bf74038e0214b9578b_1280.jpg",
+     "tile": 1
+    }
+   ],
+   "move": "",
+   "auto_move": "print",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "PM MODI",
+   "auto_year": "",
+   "text": "PM मोदी ने कहा था कि छोटे दुकानदार भी डिजिटल पेमेंट लेंगे।",
+   "start": 5.66,
+   "end": 9.5,
+   "items": [
+    {
+     "type": "video",
+     "src": "youtube clip",
+     "credit": "YouTube: \"A sweet surprise for PM Modi from India’s para champions!\" – Narendra Modi (https://www.youtube.com/watch?v=CVhh4WUQts0&t=19)",
+     "tg_file_id": "BQACAgUAAxkDAAISb2sVbZVv-TR6GTGRAAFt5NPEp0w_EgACPCgAArLZqVSpBD-WAYUD6D0E",
+     "url": "https://www.youtube.com/watch?v=CVhh4WUQts0&t=19",
+     "tile": 2
+    },
+    {
+     "type": "video",
+     "src": "youtube clip",
+     "credit": "YouTube: \"What PM Modi told India’s Asian Para Games Champions | English Subtitl\" – Narendra Modi (https://www.youtube.com/watch?v=4D5IWq_fogg&t=614)",
+     "tg_file_id": "BQACAgUAAxkDAAISbWsVbZRnSfetWGSIc4URXeuVeV8HAAI6KAACstmpVA0LriQWGJwSPQQ",
+     "url": "https://www.youtube.com/watch?v=4D5IWq_fogg&t=614",
+     "tile": 3
+    }
+   ],
+   "move": "",
+   "auto_move": "freeze_frame",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "गुजरात के गांव-गांव तक 4जी इंटरनेट पहुंच गया।",
+   "start": 9.5,
+   "end": 12.44,
+   "items": [
+    {
+     "type": "video",
+     "src": "youtube (youtube search)",
+     "credit": "YouTube: \"Real Traditional village Life Gujarat\" – 4K Rural Life (https://www.youtube.com/watch?v=fb5JJR7gkHs&t=229)",
+     "tg_file_id": "BQACAgUAAxkDAAIScGsVbZWoZMjGAvU1U0cAAQKTgvEgewACPSgAArLZqVRdsTIJHoGtij0E",
+     "url": "https://www.youtube.com/watch?v=fb5JJR7gkHs&t=229",
+     "tile": 4
+    },
+    {
+     "type": "image",
+     "src": "entity (place)",
+     "credit": "A lone, leafless tree stands by the calm waters.jpg – Mbigul (CC BY-SA 4.0), via Wikimedia Commons",
+     "tg_file_id": "BQACAgUAAxkDAAIScWsVbZYBu1YV_E6An02VxxFGtMvcAAI-KAACstmpVE1BXPm7hwFpPQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/A_lone%2C_leafless_tree_stands_by_the_calm_waters.jpg/1920px-A_lone%2C_leafless_tree_stands_by_the_calm_waters.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 5
+    }
+   ],
+   "move": "",
+   "auto_move": "mark",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "BENGALURU",
+   "auto_year": "",
+   "text": "बेंगलुरु की टीम ने बड़ी टेक कंपनियों को टक्कर दी।",
+   "start": 12.44,
+   "end": 15.32,
+   "items": [
+    {
+     "type": "video",
+     "src": "youtube (youtube search)",
+     "credit": "YouTube: \"Inside ITPL Bengaluru | International Tech Park Whitefield Full Drive \" – RT Dashcam  (https://www.youtube.com/watch?v=iqLiEz4ZbN8&t=147)",
+     "tg_file_id": "BQACAgUAAxkDAAIScmsVbZabeCR4jkP5kfV4_FEC3P6GAAI_KAACstmpVCe08njebk5rPQQ",
+     "url": "https://www.youtube.com/watch?v=iqLiEz4ZbN8&t=147",
+     "tile": 6
+    },
+    {
+     "type": "video",
+     "src": "youtube (youtube cc)",
+     "credit": "YouTube: \"Bagmane Tech Park Inside Tour | CV Raman Nagar |  Tech Parks of Bangal\" – SAS Miles N Memories (https://www.youtube.com/watch?v=25EsFax9_Ys&t=256)",
+     "tg_file_id": "BQACAgUAAxkDAAISc2sVbZZ0xPfvKAxSxNMJvbn12A2-AAJAKAACstmpVEGSnrmfnB2lPQQ",
+     "url": "https://www.youtube.com/watch?v=25EsFax9_Ys&t=256",
+     "tile": 7
+    }
+   ],
+   "move": "",
+   "auto_move": "focus_push",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "आज भारत, सिंगापुर, फ्रांस और यूएई में यूपीआई चलता है।",
+   "start": 15.32,
+   "end": 19.01,
+   "items": [
+    {
+     "type": "video",
+     "src": "map multi",
+     "credit": "Map: Natural Earth",
+     "tg_file_id": "BQACAgUAAxkDAAISdGsVbZcSTcqK0uEGxuw1V0vVSF8XAAJBKAACstmpVOvGmk9uIiDvPQQ",
+     "tile": 8
+    },
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAISd2sVbZnYiPlGVUukJ6hho53c1LyMAAJEKAACstmpVJlL04c78EHTPQQ",
+     "tile": 9
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "डॉ एपीजे अब्दुल कलाम का सपना था कि इसरो के रॉकेट दुनिया को रास्ता दिखाएं।",
+   "start": 19.01,
+   "end": 23.67,
+   "items": [
+    {
+     "type": "image",
+     "src": "entity (person)",
+     "credit": "ABDUL KALAM - OIL PORTRAIT BY RAJASEKHARAN.jpg – Rajasekharan Parameswaran (CC BY-SA 4.0), via Wikimedia Commons",
+     "tg_file_id": "BQACAgUAAxkDAAISdWsVbZgjeb1GARkD5TS5PEF6F0QvAAJCKAACstmpVCNKjOf8O1mhPQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/ABDUL_KALAM_-_OIL_PORTRAIT_BY_RAJASEKHARAN.jpg/1920px-ABDUL_KALAM_-_OIL_PORTRAIT_BY_RAJASEKHARAN.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 10
+    },
+    {
+     "type": "image",
+     "src": "entity (person)",
+     "credit": "APJ ABDUL KALAM -OIL PAINTING BY RAJASEKHARAN.jpg – Rajasekharan Parameswaran (CC BY-SA 4.0), via Wikimedia Commons",
+     "tg_file_id": "BQACAgUAAxkDAAISdmsVbZhIUrjA35tsumH1oqTgKmt-AAJDKAACstmpVLjiJj8XPsQAAT0E",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/APJ_ABDUL_KALAM_-OIL_PAINTING_BY_RAJASEKHARAN.jpg/1920px-APJ_ABDUL_KALAM_-OIL_PAINTING_BY_RAJASEKHARAN.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 11
+    },
+    {
+     "type": "image",
+     "src": "library (real photo (wiki/pin)",
+     "credit": "Wikimedia Commons – The President, Dr. A.P.J. Abdul Kalam visited the famous Buddhist land",
+     "tg_file_id": "BQACAgUAAxkDAAISeGsVbZm5OD4a5qzto5OBqxPcq-BkAAJFKAACstmpVA83ZnNMc8YMPQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/The_President%2C_Dr._A.P.J._Abdul_Kalam_visited_the_famous_Buddhist_landmark_of_Yangon_Shwe_Dagon_Pagoda%2C_Myanmar_on_March_9%2C_2006.jpg/1280px-The_President%2C_Dr._A.P.J._Abdul_Kalam_visited_the_famous_Buddhist_landmark_of_Yangon_Shwe_Dagon_Pagoda%2C_Myanmar_on_March_9%2C_2006.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 12
+    }
+   ],
+   "move": "",
+   "auto_move": "focus_push",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "भारत का डेटा सेंटर अब फ्यूचरिस्टिक बन रहा है।",
+   "start": 23.67,
+   "end": 26.14,
+   "items": [
+    {
+     "type": "video",
+     "src": "youtube (youtube search)",
+     "credit": "YouTube: \"Why Gujarat wants to become India's data centre hub\" – The Hindu (https://www.youtube.com/watch?v=5ZNplWqM738&t=169)",
+     "tg_file_id": "BQACAgUAAxkDAAISeWsVbZniItZ0OMTTiya6-2_H1gT-AAJGKAACstmpVCeVtEnufCCKPQQ",
+     "url": "https://www.youtube.com/watch?v=5ZNplWqM738&t=169",
+     "tile": 13
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "HEADLINE",
+   "auto_year": "",
+   "text": "उस दिन अखबार की हेडलाइन थी कि भारत ने इतिहास रच दिया।",
+   "start": 26.14,
+   "end": 30.53,
+   "items": [
+    {
+     "type": "video",
+     "src": "news card",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAISemsVbZlgtsRwSzs3twie7baDahL9AAJHKAACstmpVFA55ajuuH_iPQQ",
+     "tile": 14
+    },
+    {
+     "type": "image",
+     "src": "pixabay photo ✓",
+     "credit": "Pixabay – Felix-Mittermeier (https://pixabay.com/photos/newspaper-old-1925-daily-newspaper-2608394/)",
+     "tg_file_id": "BQACAgUAAxkDAAISe2sVbZrKijgeW0cObbqWPQ_35oxiAAJIKAACstmpVIPmAYxeC7czPQQ",
+     "url": "https://pixabay.com/get/g84b9e2163b78f2307f7ebfc417d99e53d91865ce66f606982b83633620d24f8071de36d23f7f8cc46c9d7a0b36932409d6cb1b336c32f12e9110ff21d67a934e_1280.jpg",
+     "tile": 15
+    },
+    {
+     "type": "image",
+     "src": "pixabay photo ✓",
+     "credit": "Pixabay – NaomiBooth (https://pixabay.com/photos/british-newspapers-the-times-881358/)",
+     "tg_file_id": "BQACAgUAAxkDAAISfWsVbZqA5i8mmYiAAhU-dhOVF_A3AAJKKAACstmpVIXSIN1PcbyUPQQ",
+     "url": "https://pixabay.com/get/gb9af1cfe82e36f15efe75b849b6cecf986c2fe80e651253f3218457b064b65187f22de91d7833d835c5a0a17d6d380308c3bd359cecf23b9346cd5822ec0340f_1280.jpg",
+     "tile": 16
+    }
+   ],
+   "move": "",
+   "auto_move": "print",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "नरेंद्र मोदी ने इसे डिजिटल इंडिया का सबसे बड़ा कदम बताया।",
+   "start": 30.53,
+   "end": 34.48,
+   "items": [
+    {
+     "type": "video",
+     "src": "youtube clip",
+     "credit": "YouTube: \"India’s growth story is bigger than you think!\" – Narendra Modi (https://www.youtube.com/watch?v=G5-WqQhoQRw&t=204)",
+     "tg_file_id": "BQACAgUAAxkDAAISfGsVbZrbLStrjLVZeaFcqbvV76lGAAJJKAACstmpVDKkf9Xxl0NqPQQ",
+     "url": "https://www.youtube.com/watch?v=G5-WqQhoQRw&t=204",
+     "tile": 17
+    },
+    {
+     "type": "video",
+     "src": "youtube clip",
+     "credit": "YouTube: \"FICCI@100: The story of India's industrial transformation\" – Narendra Modi (https://www.youtube.com/watch?v=QyyNZcKD4BA&t=191)",
+     "tg_file_id": "BQACAgUAAxkDAAISfmsVbZomzrRv0UuOkd0pp873R1THAAJLKAACstmpVAWUmT2ztOgKPQQ",
+     "url": "https://www.youtube.com/watch?v=QyyNZcKD4BA&t=191",
+     "tile": 18
+    }
+   ],
+   "move": "",
+   "auto_move": "speed_ramp",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "भारत अब दुनिया को रास्ता दिखा रहा है।",
+   "start": 34.48,
+   "end": 36.64,
+   "items": [],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "ऐसी ही सच्ची कहानियों के लिए सब्सक्राइब करें।",
+   "start": 36.64,
+   "end": 39.2,
+   "items": [
+    {
+     "type": "image",
+     "src": "pixabay photo (beat)",
+     "credit": "Pixabay – viarami (https://pixabay.com/photos/alipay-mobile-payment-alibaba-5417257/)",
+     "tg_file_id": "BQACAgUAAxkDAAISf2sVbZ2whOFA-fBtvidHxNcSetShAAJMKAACstmpVJG5667GncbxPQQ",
+     "url": "https://pixabay.com/get/g75116e8229cafac0b8b2d3a6e47a8c5dc60ca15bd821bd72cc39e809f19c2d06107ce02af1084c8d756f844c212f7cf6b8468ef67a89c6876b6224a95e30623e_1280.jpg",
+     "tile": 19
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  }
+ ],
+ "sfx_auto": [
+  {
+   "t": 2.35,
+   "cat": "riser",
+   "gain": 0.378
+  },
+  {
+   "t": 2.37,
+   "cat": "boom",
+   "gain": 0.405
+  },
+  {
+   "t": 9.56,
+   "cat": "heartbeat",
+   "gain": 0.55
+  },
+  {
+   "t": 7.97,
+   "cat": "click",
+   "gain": 0.306
+  },
+  {
+   "t": 14.2,
+   "cat": "click",
+   "gain": 0.255
+  },
+  {
+   "t": 26.15,
+   "cat": "whoosh",
+   "gain": 0.891
+  },
+  {
+   "t": 0.08,
+   "cat": "whoosh",
+   "gain": 0.357
+  },
+  {
+   "t": 36.64,
+   "cat": "whoosh",
+   "gain": 0.35
+  },
+  {
+   "t": 37.44,
+   "cat": "click",
+   "gain": 0.5
+  },
+  {
+   "t": 23.72,
+   "cat": "paper",
+   "gain": 0.4
+  },
+  {
+   "t": 0.04,
+   "cat": "ding",
+   "gain": 0.34
+  }
+ ],
+ "sfx_edit": null,
+ "audio_add": [],
+ "music_volume": "22",
+ "voice_replace_fid": "",
+ "pid": "ve2612061413w82v"
+}
