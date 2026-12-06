@@ -1,0 +1,381 @@
+{
+ "v": 1,
+ "ts": 1796547518,
+ "mode": "SHORT",
+ "title": "बिल फोर्ड ने रतन टाटा की बेइज्ज़ती, फिर जगुआर खरीदी",
+ "category": "general",
+ "voice_fid": "BQACAgUAAxkDAAIR-WsVI67iisWpPxT6BCwzfTvlCjaHAAIhJwACstmpVFn7ai3nT_YZPQQ",
+ "duration": 43.59,
+ "look": {
+  "world": "paper",
+  "tint": "#d9ccb0",
+  "palette": "red_white",
+  "tag_style": "clean",
+  "tag_font": "AlfaSlabOne-Regular.ttf",
+  "big_font": "Poppins-Black.ttf",
+  "mark": "marker",
+  "grade": "warm_doc",
+  "entry": "blur_in",
+  "grain": 4,
+  "vignette": 0.55,
+  "tilt": 2.8497686824499167,
+  "cap_font": "Hind",
+  "cap_color": "orange",
+  "seed": 35804811,
+  "sig": "paper|red_white|clean|marker|warm_doc|blur_in"
+ },
+ "caption": {
+  "font": "Hind",
+  "color": "orange",
+  "anim": ""
+ },
+ "sprite_fid": "BQACAgUAAxkDAAISD2sVI70dvX6HZqu4JnhlgSGyfwT4AAI3JwACstmpVIicj4QCdCr5PQQ",
+ "sprite": {
+  "cols": 10,
+  "tw": 144,
+  "th": 256,
+  "n": 21
+ },
+ "score": 70,
+ "weak_lines": [],
+ "lines": [
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "1998 में जब रतन टाटा फोर्ड के दफ़्तर गए, तो बिल फोर्ड ने सबके सामने उनकी बेइज्ज़ती कर दी।",
+   "start": 0,
+   "end": 5.82,
+   "items": [
+    {
+     "type": "image",
+     "src": "wikimedia ✓",
+     "credit": "Wikimedia Commons – David G. De Vries – Public domain (https://commons.wikimedia.org/wiki/File:Stairway_in_ford_plant_in_LA_from_HABS.jpg)",
+     "tg_file_id": "BQACAgUAAxkDAAIR_GsVI7Lrkj9vZSaGGuIgujNtlh2JAAIkJwACstmpVHlQTh1WimxMPQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Stairway_in_ford_plant_in_LA_from_HABS.jpg/1920px-Stairway_in_ford_plant_in_LA_from_HABS.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 0
+    },
+    {
+     "type": "image",
+     "src": "pixabay photo ✓",
+     "credit": "Pixabay – 12019 (https://pixabay.com/photos/lobby-hotel-interior-hallway-398845/)",
+     "tg_file_id": "BQACAgUAAxkDAAIR-2sVI7GNXJEg16fbInHQBZLqa-UoAAIjJwACstmpVKFhjfGAwlFWPQQ",
+     "url": "https://pixabay.com/get/g2e8a2879bb3bef06ce811f4ebcc2069f15fb26848846e37a06ddff2746a0e729631958ed6e4b0e6d1559a9a3a2604775b2149031f0c3f9ad3fd524b751b231ee_1280.jpg",
+     "tile": 1
+    },
+    {
+     "type": "image",
+     "src": "pixabay photo (beat)",
+     "credit": "Pixabay – viarami (https://pixabay.com/photos/thailand-architecture-7300384/)",
+     "tg_file_id": "BQACAgUAAxkDAAIR-msVI7GLC3qdNmynYe8Hj47tqpeoAAIiJwACstmpVB69vjazqqaQPQQ",
+     "url": "https://pixabay.com/get/gfe048d1f09eb1c63ddcf782e8d481c495f09ddff8c0c4fa445d1296c3f244e3fef0bf3815c43c44d3e02ad5b31480bb681123b3a84f595da368e6dbd029df714_1280.jpg",
+     "tile": 2
+    }
+   ],
+   "move": "",
+   "auto_move": "text_behind",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "GLOBAL SHIFT",
+   "auto_year": "",
+   "text": "लेकिन इस एक फ़ैसले ने भारत, ब्रिटेन, अमेरिका और रूस तक ऑटोमोबाइल इतिहास बदल दिया।",
+   "start": 5.82,
+   "end": 12.04,
+   "items": [
+    {
+     "type": "video",
+     "src": "map multi",
+     "credit": "Map: Natural Earth",
+     "tg_file_id": "BQACAgUAAxkDAAIR_WsVI7LJxtYiBX_0MsNKBnn-TbfVAAIlJwACstmpVNMiIV4JCh27PQQ",
+     "tile": 3
+    },
+    {
+     "type": "video",
+     "src": "youtube (youtube search)",
+     "credit": "YouTube: \"Henry Ford's assembly line turns 100\" – CBS Mornings (https://www.youtube.com/watch?v=qFbsDArAWj8&t=64)",
+     "tg_file_id": "BQACAgUAAxkDAAIR_msVI7NAP14ckzprR3VJRQMvJBY-AAImJwACstmpVEx0Mpbf4UYCPQQ",
+     "url": "https://www.youtube.com/watch?v=qFbsDArAWj8&t=64",
+     "tile": 4
+    },
+    {
+     "type": "image",
+     "src": "wikimedia ✓",
+     "credit": "Wikimedia Commons – Volvo Cars – Public domain (https://commons.wikimedia.org/wiki/File:The_first_Volvo_144_1966_001.jpg)",
+     "tg_file_id": "BQACAgUAAxkDAAIR_2sVI7Oy3666eXyk40FEb6l4m7vWAAInJwACstmpVJzGg6P8uQABnD0E",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/The_first_Volvo_144_1966_001.jpg/1920px-The_first_Volvo_144_1966_001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 5
+    }
+   ],
+   "move": "",
+   "auto_move": "speed_ramp",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "JLR DEAL",
+   "auto_year": "",
+   "text": "सिर्फ़ नौ साल बाद टाटा ने 2000 करोड़ से ज़्यादा की डील में जगुआर लैंड रोवर को खरीद लिया।",
+   "start": 12.04,
+   "end": 17.94,
+   "items": [
+    {
+     "type": "image",
+     "src": "library (wikimedia ✓)",
+     "credit": "Wikimedia Commons – Biswarup Ganguly – CC BY 3.0 (https://commons.wikimedia.org/wiki/File:Tata_Motors_Nano_-_City_Car_-_Kolkata_2016-05-17_3781.JPG)",
+     "tg_file_id": "BQACAgUAAxkDAAISAAFrFSOzNsX4MT9VHKto9ZK2vIHrrAACKCcAArLZqVT5z8ytaRvq0T0E",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Tata_Motors_Nano_-_City_Car_-_Kolkata_2016-05-17_3781.JPG/1920px-Tata_Motors_Nano_-_City_Car_-_Kolkata_2016-05-17_3781.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 6
+    },
+    {
+     "type": "image",
+     "src": "real photo (wiki/pinterest)",
+     "credit": "Wikimedia Commons – Ratan Naval Tata in 2011.jpg",
+     "tg_file_id": "BQACAgUAAxkDAAISAWsVI7NSzBgdl1_qcSmaLZwDHIDDAAIpJwACstmpVGwwObvyaTSXPQQ",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Ratan_Naval_Tata_in_2011.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "tile": 7
+    }
+   ],
+   "move": "",
+   "auto_move": "print",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "आज भारत की ताकत सिर्फ़ बिज़नेस तक नहीं, बल्कि लद्दाख की बर्फीली चोटियों पर तैनात राफेल फाइटर जेट तक दिखती है।",
+   "start": 17.94,
+   "end": 24.44,
+   "items": [
+    {
+     "type": "image",
+     "src": "real photo (wiki/pinterest)",
+     "credit": "Wikimedia Commons – IAF MiG-27UPG, Su-30MKI and French Air Force Rafale at Garuda V exerci",
+     "tg_file_id": "BQACAgUAAxkDAAISAmsVI7S--aAhtW_qhHkOcvggnOvEAAIqJwACstmpVMMnW4Lgz60wPQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/IAF_MiG-27UPG%2C_Su-30MKI_and_French_Air_Force_Rafale_at_Garuda_V_exercise.jpg/1280px-IAF_MiG-27UPG%2C_Su-30MKI_and_French_Air_Force_Rafale_at_Garuda_V_exercise.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 8
+    },
+    {
+     "type": "image",
+     "src": "pixabay photo ✓",
+     "credit": "Pixabay – Kanenori (https://pixabay.com/photos/snow-mountains-peak-summit-6071475/)",
+     "tg_file_id": "BQACAgUAAxkDAAISA2sVI7ULPtonJBiDUvYfXiZc8WL2AAIrJwACstmpVLWmjRfR6Nj_PQQ",
+     "url": "https://pixabay.com/get/g9d07843e2700d5fd823a5be4c26fbaaa12b8ce0dc3beeae1ca885e817f1359951e47ed188f37c6c7c6f03c26fdd49a36de9c2f526241fec375bbc97136bb2001_1280.jpg",
+     "tile": 9
+    },
+    {
+     "type": "image",
+     "src": "pixabay photo ✓",
+     "credit": "Pixabay – onkelglocke (https://pixabay.com/photos/saab-jas-39-gripen-fighter-jet-7485931/)",
+     "tg_file_id": "BQACAgUAAxkDAAISBGsVI7XlmCTsymUltEGTBgaPU-RZAAIsJwACstmpVPTvQKx5MRKhPQQ",
+     "url": "https://pixabay.com/get/g043d29d982ea9da5ef44c5d07d39131ecce7b24ed7e53b82484dea153f1cc5c6de9723e0b8637bc4a24aaf516cdf951a0dcbd56e7ec2d1ea5cfb67c597a3d12b_1280.jpg",
+     "tile": 10
+    }
+   ],
+   "move": "",
+   "auto_move": "mark",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "इसरो के चंद्रयान-3 ने चाँद के दक्षिणी ध्रुव पर उतरकर पूरी दुनिया को चौंका दिया।",
+   "start": 24.44,
+   "end": 29.48,
+   "items": [
+    {
+     "type": "video",
+     "src": "youtube (youtube search)",
+     "credit": "YouTube: \"India releases new images of its Chandrayaan-3 rover exploring surface\" – South China Morning Post (https://www.youtube.com/watch?v=Exq3bfdxpPs&t=91)",
+     "tg_file_id": "BQACAgUAAxkDAAISBWsVI7VegzUHbJIFBHxomWiAlP5iAAItJwACstmpVNnsW0Bl648NPQQ",
+     "url": "https://www.youtube.com/watch?v=Exq3bfdxpPs&t=91",
+     "tile": 11
+    },
+    {
+     "type": "image",
+     "src": "real photo (wiki/pinterest)",
+     "credit": "Wikimedia Commons – Moon South Pole.jpg",
+     "tg_file_id": "BQACAgUAAxkDAAISBmsVI7aJUX0WVyZZjsbAddTbPU7hAAIuJwACstmpVGn0mc19q293PQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Moon_South_Pole.jpg/1280px-Moon_South_Pole.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 12
+    }
+   ],
+   "move": "",
+   "auto_move": "spotlight",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "उधर अंतरिक्ष के ब्लैक होल से लेकर स्टारलिंक सैटेलाइट तक विज्ञान नई सीमाएँ तोड़ रहा है।",
+   "start": 29.48,
+   "end": 35.39,
+   "items": [
+    {
+     "type": "image",
+     "src": "wikimedia ✓",
+     "credit": "Wikimedia Commons – Victoria Girgis/Lowell Observatory – CC BY 4.0 (https://commons.wikimedia.org/wiki/File:Trails_made_by_Starlink_satellites_(iau-ann19035a).j",
+     "tg_file_id": "BQACAgUAAxkDAAISB2sVI7YvqTtx6iqpB2QpIht8zDzJAAIvJwACstmpVNZ2l3rJ9l1lPQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Trails_made_by_Starlink_satellites_%28iau-ann19035a%29.jpg/1920px-Trails_made_by_Starlink_satellites_%28iau-ann19035a%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 13
+    },
+    {
+     "type": "video",
+     "src": "pixabay video ✓",
+     "credit": "Pixabay – tommyvideo (https://pixabay.com/videos/id-5377/)",
+     "tg_file_id": "BQACAgUAAxkDAAISCGsVI7b-O3TS3OrtH43YXnvMPSROAAIwJwACstmpVJMra5TAH3vnPQQ",
+     "url": "https://cdn.pixabay.com/video/2016/09/21/5377-183650978_medium.mp4",
+     "tile": 14
+    },
+    {
+     "type": "video",
+     "src": "pixabay video (beat)",
+     "credit": "Pixabay – SquirrelMonkey (https://pixabay.com/videos/id-86063/)",
+     "tg_file_id": "BQACAgUAAxkDAAISCWsVI7fkVdrxq54GFmcUFWxI1a-4AAIxJwACstmpVIcxp9SoXtO5PQQ",
+     "url": "https://cdn.pixabay.com/video/2021/08/23/86063-593058981_large.mp4",
+     "tile": 15
+    }
+   ],
+   "move": "",
+   "auto_move": "collage",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "नई दिल्ली से लेकर पूरी दुनिया आज भारत के इन बड़े फ़ैसलों की मिसाल देती है।",
+   "start": 35.39,
+   "end": 39.2,
+   "items": [
+    {
+     "type": "video",
+     "src": "youtube (youtube search)",
+     "credit": "YouTube: \"India Gate | Delhi | Drone Shots\" – BrainWing (https://www.youtube.com/watch?v=MTJZ-h5Inq0&t=19)",
+     "tg_file_id": "BQACAgUAAxkDAAISCmsVI7h1MFGK_bHrSV60jWB5Y33aAAIyJwACstmpVDJtaPpwDrdAPQQ",
+     "url": "https://www.youtube.com/watch?v=MTJZ-h5Inq0&t=19",
+     "tile": 16
+    },
+    {
+     "type": "video",
+     "src": "youtube (youtube search)",
+     "credit": "YouTube: \"Delhi India Gate\" – Jeromet Ryan (https://www.youtube.com/watch?v=1N0QZUfiTFk&t=57)",
+     "tg_file_id": "BQACAgUAAxkDAAISC2sVI7k4zZAiF0OrMvAXgFLcQAesAAIzJwACstmpVBYNRfVr55FnPQQ",
+     "url": "https://www.youtube.com/watch?v=1N0QZUfiTFk&t=57",
+     "tile": 17
+    }
+   ],
+   "move": "",
+   "auto_move": "focus_push",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "आपको इनमें से सबसे दमदार फ़ैसला कौन सा लगा, कमेंट में ज़रूर बताइए।",
+   "start": 39.2,
+   "end": 43.59,
+   "items": [
+    {
+     "type": "video",
+     "src": "pixabay video ✓",
+     "credit": "Pixabay – GermanSu (https://pixabay.com/videos/id-86461/)",
+     "tg_file_id": "BQACAgUAAxkDAAISDGsVI7krg_8dGcu1ODIHqgABgVOAeQACNCcAArLZqVR8vxlJ4XU8dj0E",
+     "url": "https://cdn.pixabay.com/video/2021/08/26/86461-593059274_large.mp4",
+     "tile": 18
+    },
+    {
+     "type": "video",
+     "src": "library (pixabay video (beat))",
+     "credit": "Pixabay – GrantMuller (https://pixabay.com/videos/id-134471/)",
+     "tg_file_id": "BQACAgUAAxkDAAISDWsVI7vGD_QUSRy2O86yrZSqKmyaAAI1JwACstmpVNufHWvgmPhbPQQ",
+     "url": "https://cdn.pixabay.com/video/2022/10/12/134471-759723611_large.mp4",
+     "tile": 19
+    },
+    {
+     "type": "image",
+     "src": "pixabay photo (beat)",
+     "credit": "Pixabay – haeuptling (https://pixabay.com/photos/germany-flag-german-flags-banner-4954939/)",
+     "tg_file_id": "BQACAgUAAxkDAAISDmsVI7x_P3vpGWy_4RlanyOrqFLjAAI2JwACstmpVP39MzWAqAABVz0E",
+     "url": "https://pixabay.com/get/g650d4aefad410ee5cdf849060d2cf368835296f167a08ee62e186e465ff4a045ca6ce8dc09bee69122371d19b9bc4846a4d26009cda7413de74d9ee6974abf31_1280.jpg",
+     "tile": 20
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  }
+ ],
+ "sfx_auto": [
+  {
+   "t": 2.35,
+   "cat": "riser",
+   "gain": 0.378
+  },
+  {
+   "t": 2.37,
+   "cat": "boom",
+   "gain": 0.405
+  },
+  {
+   "t": 26.96,
+   "cat": "drone",
+   "gain": 0.22
+  },
+  {
+   "t": 7.55,
+   "cat": "pop",
+   "gain": 0.272
+  },
+  {
+   "t": 14.36,
+   "cat": "pop",
+   "gain": 0.272
+  },
+  {
+   "t": 20.58,
+   "cat": "click",
+   "gain": 0.255
+  },
+  {
+   "t": 33.81,
+   "cat": "click",
+   "gain": 0.255
+  },
+  {
+   "t": 35.29,
+   "cat": "whoosh",
+   "gain": 0.891
+  },
+  {
+   "t": 0.08,
+   "cat": "whoosh",
+   "gain": 0.357
+  },
+  {
+   "t": 5.87,
+   "cat": "paper",
+   "gain": 0.4
+  },
+  {
+   "t": 12.08,
+   "cat": "ding",
+   "gain": 0.36
+  },
+  {
+   "t": 0.04,
+   "cat": "ding",
+   "gain": 0.34
+  }
+ ],
+ "sfx_edit": null,
+ "audio_add": [],
+ "music_volume": "22",
+ "voice_replace_fid": "",
+ "pid": "ve2612060858yu5w"
+}
