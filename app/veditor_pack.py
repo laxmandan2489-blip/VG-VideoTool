@@ -111,6 +111,7 @@ def build_and_register(data, token, chat, mode, title, score=None, weak_lines=No
         return "", ""
     items_all = data.get("items") or {}
     lm = ((data.get("editbrain") or {}).get("line_moves") or {})
+    ls_ = ((data.get("editbrain") or {}).get("line_specs") or {})
     lines, jobs, tiles = [], [], []
     total = 0.0
     for i, s in enumerate(sents):
@@ -140,8 +141,10 @@ def build_and_register(data, token, chat, mode, title, score=None, weak_lines=No
                     d["tile"] = len(tiles)
                     tiles.append(tile)
             its.append(d)
+        _sp = ls_.get(str(i)) or {}
         lines.append({"text": str(s.get("script") or s.get("text") or "").strip(), "start": round(st, 2),
-                      "end": round(en, 2), "items": its, "move": "", "auto_move": str(lm.get(str(i)) or "")})
+                      "end": round(en, 2), "items": its, "move": "", "auto_move": str(lm.get(str(i)) or ""),
+                      "auto_label": str(_sp.get("label") or ""), "auto_year": str(_sp.get("year") or ""), "shot": {}})
     # 2) har visual ki asli file (re-render me bina khoj ke wahi) – 4 ek saath
     def up(job):
         i, k, pth = job
@@ -172,6 +175,8 @@ def build_and_register(data, token, chat, mode, title, score=None, weak_lines=No
         "sprite_fid": sprite_fid, "sprite": {"cols": 10, "tw": TILE_W, "th": int(TILE_W * (16 / 9 if portrait else 9 / 16)) // 2 * 2,
                                              "n": len(tiles)},
         "score": score, "weak_lines": list(weak_lines or [])[:20], "lines": lines,
+        "sfx_auto": [x for x in (data.get("sfx") or []) if isinstance(x, dict)][:150], "sfx_edit": None,
+        "audio_add": [], "music_volume": str(data.get("music_awaaz") or ""),
     }
     pid, url = "", ""
     try:

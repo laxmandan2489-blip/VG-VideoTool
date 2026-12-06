@@ -214,7 +214,8 @@ For EVERY beat give:
       [2] mood/close-up fallback (2-3 words, e.g. "trash can fire").
       Concrete nouns + action only. No abstract words, no text/infographic/sign words.
  "ai": a photorealistic scene for an AI photo generator (25-45 words): subject, action, setting, era, time of day,
-       framing (wide / medium / close-up), lighting. Indian topic -> Indian people/places. Historical line -> that era's
+       framing (wide / medium / close-up), lighting. Indian topic -> Indian places/objects; show PEOPLE ONLY when the line is
+       about people (a lander, rocket, planet, machine, building or object = NO people, NO astronauts). Historical line -> that era's
        clothes and places. NEVER ask for text, signs, logos, screens with writing, charts or numbers.
        NEVER mention cameras, lenses, "shot on", 35mm, photographers, film crews or tripods (the image generator then
        draws a camera!) unless the line itself is about a camera.
@@ -823,12 +824,49 @@ def _prior(it):
 
 
 # ------------------------------------------------------------------ 3) AI fill
+_PEOPLE_RE = re.compile(r"\b(man|men|woman|women|people|person|persons|crowd|soldiers?|scientists?|engineers?|workers?|"
+                        r"farmers?|child|children|boy|girl|king|queen|army|staff|team|audience|family|students?|doctor|"
+                        r"police|leader|businessman|officer|villagers?|traders?|astronauts?|pilot|player|fans|guard|"
+                        r"monk|priest|chef|artist|crew|mob|protesters?|portrait|face|he|she|they)\b", re.I)
+
+
+def _has_faces(path):
+    """v8.3.2: AI photo me chehre? (OpenCV Haar, CPU, ~50ms). Kuch gadbad -> False."""
+    try:
+        import cv2
+        im = cv2.imread(str(path))
+        if im is None:
+            return False
+        g = cv2.cvtColor(cv2.resize(im, (min(720, im.shape[1]), int(im.shape[0] * min(720, im.shape[1]) / im.shape[1]))),
+                         cv2.COLOR_BGR2GRAY)
+        casc = cv2.CascadeClassifier(cv2.data.haarcascades + "haarcascade_frontalface_default.xml")
+        if casc.empty():
+            return False
+        faces = casc.detectMultiScale(g, 1.12, 6, minSize=(max(18, g.shape[1] // 30),) * 2)
+        return len(faces) > 0
+    except Exception:
+        return False
+
+
 def _ai_image(prompt, work, W, H, keys, topic, seed):
+    """v8.3.2: line insaan ki nahi -> prompt me 'koi insaan nahi' + baad me chehra-jaanch (chaand par saadi wali
+    auratein / lander ke paas astronaut jaisi galti nahi)."""
     try:
         import cloud_visuals
-        p = cloud_visuals.generate_scene_image(prompt, Path(work) / "ai_visuals", topic=topic, W=W, H=H, keys=keys,
-                                               variation=seed, raw=True)
-        return Path(p) if p and Path(p).exists() else None
+        people_ok = bool(_PEOPLE_RE.search(str(prompt or "")))
+        pr = str(prompt or "")
+        if not people_ok:
+            pr += ", empty scene, no people, no humans, no astronauts, no crowd, no text, no letters, no writing"
+        for k in range(2):
+            p = cloud_visuals.generate_scene_image(pr, Path(work) / "ai_visuals", topic="" if not people_ok else topic,
+                                                   W=W, H=H, keys=keys, variation=seed + k * 977, raw=True)
+            if not (p and Path(p).exists()):
+                return None
+            if people_ok or not _has_faces(p):
+                return Path(p)
+            log(f"   🚫 AI photo me insaan aa gaye (line insaan ki nahi) – dobara: {pr[:50]}", show=True)
+            pr = "object only, nobody in frame, " + pr
+        return None
     except Exception as e:
         log(f"   ⚠️ director AI photo fail: {str(e)[:120]}")
         return None
@@ -1347,7 +1385,8 @@ def judge_and_fill(found, sents, eng, keys, work, W, H, topic="", skip_lines=(),
                     from cine.editbrain import cards as _ebc
                     _cp = Path(work) / "ai_visuals" / f"explain_card_{i}_{j}.jpg"
                     _cp.parent.mkdir(parents=True, exist_ok=True)
-                    _ebc.explain_card(b.get("show") or prompt, W, H, _cp, seed=i * 131 + j)
+                    _ebc.explain_card(b.get("show") or prompt, W, H, _cp, seed=i * 131 + j,
+                                      headline=_line_text(sents[i]) if i < len(sents) else None)
                     log(f"   🃏 line {i+1} beat {j+1}: AI photo nahi bani -> samjhane wala card", show=True)
                     return (i, j, _cp, "EXPLAIN_CARD")
                 except Exception as _ece:
@@ -1596,7 +1635,7 @@ def judge_and_fill(found, sents, eng, keys, work, W, H, topic="", skip_lines=(),
                             _cp = Path(work) / "ai_visuals" / f"fix_card_{i_}_{j_}.jpg"
                             _cp.parent.mkdir(parents=True, exist_ok=True)
                             _ebc.explain_card(STATE["beats"][i_][j_]["show"] if i_ in STATE["beats"] and j_ < len(STATE["beats"][i_]) else _line_text(sents[i_]),
-                                              W, H, _cp, seed=i_ * 131 + j_ + 7)
+                                              W, H, _cp, seed=i_ * 131 + j_ + 7, headline=_line_text(sents[i_]))
                             lst[lst.index(c)] = {"kind": "image", "path": _cp, "credit": "", "src": "explain card",
                                                  "fullbleed": True, "score": 0.3, "dir": True, "vscore": None,
                                                  "vwhy": f"sudhar: kamzor shot ({old:.1f}) ki jagah samjhane wala card", "beat": j_}

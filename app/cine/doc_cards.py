@@ -630,6 +630,21 @@ def _draw_hand_red_circle(draw, box, prog, color=(212, 26, 26, 240), width=7):
     if prog <= 0.02:
         return
     x0, y0, x1, y1 = box
+    # v8.3.2: aapki pasand – GOLA NAHI, asli marker underline (haath se, halka tirchha, do baar ki syahi)
+    if True:
+        r = color[:3]
+        L = x0 + (x1 - x0) * prog
+        yb = y1 - max(6, width)
+        for k, (dy, a_, w_) in enumerate(((0, color[3] if len(color) > 3 else 235, width), (width * 0.55, 150, max(2, width // 2)))):
+            pts = []
+            n = max(6, int(50 * prog))
+            for q in range(n + 1):
+                xx = x0 + (L - x0) * q / max(1, n)
+                yy = yb + dy - (xx - x0) / max(1.0, (x1 - x0)) * width * 0.9 + math.sin(q * 0.9 + k) * width * 0.18
+                pts.append((xx, yy))
+            if len(pts) >= 2:
+                draw.line(pts, fill=(*r, int(a_)), width=int(w_), joint="curve")
+        return
     cx, cy = (x0 + x1) * 0.5, (y0 + y1) * 0.5
     rx, ry = max(24.0, (x1 - x0) * 0.52), max(18.0, (y1 - y0) * 0.58)
     n_pts = max(8, int(68 * prog))
@@ -649,8 +664,9 @@ class RealisticNewsProofCard:
       - portal     : Modern Dark Digital News Portal (BBC/Reuters dark glass browser article)
       - broadcast  : 3D Paper-Cutout Headline Clipping + Breaking Broadcast Lower-Third Glass Bar
     """
-    def __init__(self, source, headline, highlight_phrase, W, H, pal, dur, date_str="", variant="broadsheet"):
+    def __init__(self, source, headline, highlight_phrase, W, H, pal, dur, date_str="", variant="broadsheet", brief=""):
         self.W, self.H, self.pal, self.dur = W, H, pal, max(1.0, dur)
+        self.brief = (brief or "").strip()[:260]           # v8.3.2: portal me neeche ka khaali hissa
         self.source = (source or "VERIFIED ARCHIVE").strip()[:36].upper()
         self.headline = (headline or "Verified Documentary Record").strip()[:120]
         self.highlight = (highlight_phrase or self.headline).strip()[:160]
@@ -874,6 +890,33 @@ class RealisticNewsProofCard:
                         d.rectangle([cx0 + 26, ly + int(self.f_hi.size * 1.14), cx0 + 26 + hw, ly + int(self.f_hi.size * 1.20)], fill=(250, 204, 21, 240))
                 _draw_mixed_text(d, (cx0 + 34, ly), ln, self.f_hi, self.f_sans, fill=(250, 246, 234, 255))
 
+            # v8.3.2: headline ke neeche khaali jagah nahi – chhota saar + 2-3 aur khabrein
+            yb_ = ly_end + 18
+            _brief = self.brief or self.highlight
+            if _brief and _brief != self.headline:
+                for wl in _wrap_mixed(_brief, self.f_hi, self.f_sm, cw - 80)[:3]:
+                    _draw_mixed_text(d, (cx0 + 36, yb_), wl, self.f_hi, self.f_sm, fill=(190, 202, 220, 215))
+                    yb_ += int(self.f_hi.size * 1.35)
+                yb_ += 10
+            _pool = ["Experts say more details will be released in the coming days.",
+                     "Officials confirmed the timeline in a written statement.",
+                     "Archive records and earlier reports support the same sequence of events.",
+                     "Analysts compare the numbers with figures from previous years.",
+                     "Follow-up coverage tracks what changes on the ground next."]
+            _rng = np.random.default_rng(len(self.headline) * 13)
+            _more = list(_rng.choice(_pool, size=3, replace=False))
+            d.line([(cx0 + 28, yb_), (cx0 + cw - 28, yb_)], fill=(95, 115, 145, 90), width=1)
+            yb_ += 14
+            d.text((cx0 + 36, yb_), "RELATED", fill=(140, 175, 215, 200), font=self.f_sm)
+            yb_ += int(self.f_sm.size * 1.7)
+            for mtxt in _more:
+                if yb_ + 40 > cy0 + ch - 220:
+                    break
+                d.ellipse([cx0 + 38, yb_ + 9, cx0 + 46, yb_ + 17], fill=(250, 204, 21, 200))
+                for wi, wl in enumerate(_wrap_text(mtxt, self.f_sm, cw - 110)[:2]):
+                    d.text((cx0 + 58, yb_ + wi * 26), wl, fill=(170, 184, 204, 185), font=self.f_sm)
+                yb_ += 26 * min(2, len(_wrap_text(mtxt, self.f_sm, cw - 110))) + 14
+            ly_end = max(ly_end, yb_)
             # Bottom 2 surrounding news cards (never an empty box!)
             by_grid = max(ly_end + 24, cy0 + ch - 210)
             if by_grid + 110 < cy0 + ch - 20:
@@ -1004,12 +1047,8 @@ def render_news_highlight(source, headline, highlight_phrase, dur, out, W, H, st
     import fx
     cat = str((style or {}).get("category") or "").strip().lower()
     seed = abs(hash((headline or "") + (source or "") + cat)) % 3
-    if cat in ("news", "business", "technology"):
-        variant = ("portal", "broadcast", "broadsheet")[seed]
-    elif cat in ("history", "general", "geography"):
-        variant = ("broadsheet", "broadcast", "portal")[seed]
-    else:
-        variant = ("broadcast", "broadsheet", "portal")[seed]
+    # v8.3.2: aapki pasand – sirf Broadsheet (asli akhbaar) aur Portal (dark news site)
+    variant = ("portal", "broadsheet")[seed % 2] if cat in ("news", "business", "technology") else ("broadsheet", "portal")[seed % 2]
     c = RealisticNewsProofCard(source, headline, highlight_phrase, W, H, pal, dur, date_str, variant=variant)
     n = max(2, int(round(dur * fps)))
     return fx._pipe_frames(lambda i: c.frame(i, fps), n, W, H, out, style, fps)

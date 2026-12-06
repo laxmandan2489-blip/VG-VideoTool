@@ -7,6 +7,7 @@ Kya dikhta hai (3-5 sec):
   4) Shehar ho to pin girta hai (bounce), pulse rings, naam ka card typewriter se aata hai
 Map data: official India boundary (Jammu & Kashmir + Ladakh poore), isliye galat naksha nahi aata.
 """
+import os
 import math, random
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
@@ -35,6 +36,10 @@ def _rings_xy(rings):
     for r in rings:
         a = np.array(r, dtype=np.float64)
         if len(a) < 3: continue
+        if a[:, 0].max() - a[:, 0].min() > 180:          # v8.3.2: 180° line paar (Russia/Fiji) – kaali/safed patti fix
+            a = a.copy(); a[a[:, 0] < 0, 0] += 360.0
+            if a[:, 0].max() - a[:, 0].min() > 300:      # Antarctica jaisa poori duniya ghera – chhodo
+                continue
         y = np.degrees(np.log(np.tan(np.pi / 4 + np.radians(np.clip(a[:, 1], -80, 80)) / 2)))
         out.append(np.stack([a[:, 0], y], axis=1))
     return out
@@ -86,6 +91,9 @@ class MapAnim:
             self.target = self.states.get(place.get("state") or "", [])
         lon, lat = place["lonlat"]
         self.pin = (lon, _merc(lat)) if self.kind in ("city", "district") else None
+        _nm = str(place.get("name") or "").strip().lower(); _st = str(place.get("state") or "").strip().lower()
+        # v8.3.2: shehar = sirf PIN (poora rajya nahi uthta); rajya halka sa rang
+        self.city_only = bool(self.pin) and _nm != _st and os.environ.get("VG_MAP_CITY_PIN", "1") != "0"
         # camera: start (wide) -> end (target)
         if self.world_mode:
             tb = _bbox(self.target, 0.6) if self.target else (lon - 20, _merc(lat) - 15, lon + 20, _merc(lat) + 15)
@@ -99,8 +107,9 @@ class MapAnim:
             else:
                 tb = (lon - 3, _merc(lat) - 3, lon + 3, _merc(lat) + 3)
             if self.pin:          # shehar: rajya + thoda zoom, pin beech ke paas
-                cx = (tb[0] + tb[2]) / 2 * 0.55 + self.pin[0] * 0.45
-                cy = (tb[1] + tb[3]) / 2 * 0.55 + self.pin[1] * 0.45
+                _k = 0.85 if self.city_only else 0.45
+                cx = (tb[0] + tb[2]) / 2 * (1 - _k) + self.pin[0] * _k
+                cy = (tb[1] + tb[3]) / 2 * (1 - _k) + self.pin[1] * _k
                 w = tb[2] - tb[0]; h = tb[3] - tb[1]
                 tb = (cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2)
             self.v1 = self._fit(tb)
@@ -175,7 +184,15 @@ class MapAnim:
         gb = glow.filter(ImageFilter.GaussianBlur(self.W / 120))
         im.paste(gb, (0, 0), gb); im.paste(glow, (0, 0), glow)
         # target: 3D uthta hua (extrude)
-        if self.target and (self.kind != "country" or self.p["name"] != "India" or self.world_mode):
+        if self.target and getattr(self, "city_only", False):
+            up = _ease((t - 0.9) / 0.8)
+            if up > 0:                                       # rajya: sirf halka rang + kinara (uthta nahi)
+                ex = Image.new("RGBA", (self.W, self.H), (0, 0, 0, 0)); e = ImageDraw.Draw(ex)
+                for r in self.target:
+                    P = self._proj(r, cam, tilt, rot)
+                    e.polygon([tuple(p) for p in P], fill=acc + (int(55 * up),), outline=acc + (int(200 * up),))
+                im.paste(ex, (0, 0), ex)
+        elif self.target and (self.kind != "country" or self.p["name"] != "India" or self.world_mode):
             up = _ease((t - 0.9) / 0.8)
             if up > 0:
                 lift = int(self.H * 0.022 * up)
@@ -198,7 +215,7 @@ class MapAnim:
         lab_anchor = None
         if self.pin:
             P = self._proj(np.array([self.pin]), cam, tilt, rot)[0]
-            lift = int(self.H * 0.022 * _ease((t - 0.9) / 0.8))
+            lift = 0 if getattr(self, "city_only", False) else int(self.H * 0.022 * _ease((t - 0.9) / 0.8))
             px, py = float(P[0]), float(P[1]) - lift
             drop = _out_back((t - 1.55) / 0.45)
             if t > 1.55:
@@ -210,7 +227,7 @@ class MapAnim:
                         q.ellipse((px - rr, py - rr * 0.45, px + rr, py + rr * 0.45),
                                   outline=(255, 255, 255, int(200 * (1 - ph))), width=max(2, self.W // 360))
                 hy = py - self.H * 0.06 * (1 - drop) - self.W * 0.075
-                R = self.W * 0.034
+                R = self.W * (0.046 if getattr(self, "city_only", False) else 0.034)
                 q.ellipse((px - R * 0.5, py - R * 0.22, px + R * 0.5, py + R * 0.22), fill=(0, 0, 0, 120))
                 q.polygon([(px - R * 0.62, hy + R * 0.55), (px + R * 0.62, hy + R * 0.55), (px, py - (1 - drop) * self.H * 0.06)],
                           fill=acc2 + (255,))
@@ -484,6 +501,8 @@ def _pick_map_style(place, style):
     forced = str((style or {}).get("map_style") or "").strip().lower()
     if forced in ("classic", "vox", "tactical"):
         return forced
+    if str((style or {}).get("map_3d_only", "haan")).strip().lower() not in ("nahi", "no", "off", "0", "band"):
+        return "classic"                     # v8.3.2: aapki pasand – sirf Ladakh jaisa 3D (radar/vox band)
     cat = str((style or {}).get("category") or "").strip().lower()
     seed = abs(hash((place.get("name") or "") + cat)) % 3
     if cat in ("army", "science", "technology", "mystery"):
@@ -503,3 +522,27 @@ def render(place, dur, out, W, H, style, pal, fps=30, label=None, sub=None):
         m = _DistinctMapBase(place, W, H, dur, label, sub, mode=mode)
     n = max(2, int(round(dur * fps)))
     return fx._pipe_frames(lambda i: m.frame(i, fps), n, W, H, out, style, fps)
+
+
+def _default_pal():
+    try:
+        from . import bible
+        th = bible.THEMES
+        return dict(list(th.values())[0] if isinstance(th, dict) else th[0])
+    except Exception:
+        return {"accent": (255, 214, 0), "accent2": (255, 80, 60), "map_land": (40, 34, 30), "map_line": (255, 214, 0),
+                "bg0": (16, 12, 10), "bg1": (52, 26, 18)}
+
+
+def render_name(name, dur, out, W, H, style, pal=None, fps=30, label=None):
+    """v8.3.2: satellite fail ho to naam se offline 3D map (Ladakh jaisa). True/False."""
+    try:
+        pl = places.resolve(str(name or ""))
+        if not pl:
+            return False
+        need = ("accent", "accent2", "map_land", "map_line")
+        if not pal or not all(k in pal for k in need):
+            pal = _default_pal()
+        return bool(render(pl, dur, out, W, H, style, pal, fps=fps, label=label)) and os.path.exists(str(out))
+    except Exception:
+        return False

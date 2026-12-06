@@ -397,6 +397,53 @@ def highlight_bar(frame, x0, y0, x1, y1, p, color_bgr, alpha=0.42):
     return frame
 
 
+def marker_stroke(w, h, color_bgr, seed=0):
+    """v8.3.2: ASLI marker / highlighter ka stroke (BGRA): halka tirchha, kinare khurdure, ink ki dhaariyaan,
+    shuru-aakhir me zyada syahi. Ek baar banao, phir progressively (baayein -> daayein) dikhao."""
+    rng = np.random.default_rng(int(seed) + 77)
+    w, h = max(8, int(w)), max(6, int(h))
+    pad = h
+    Wc, Hc = w + pad * 2, h * 3
+    a = np.zeros((Hc, Wc), np.float32)
+    ys = Hc / 2 + np.cumsum(rng.normal(0, h * 0.02, Wc))            # haath ki halki lehar
+    ys -= np.linspace(0, h * 0.35, Wc) * rng.choice([-1, 1])        # halka tirchha
+    thick = h * (0.85 + 0.15 * np.sin(np.linspace(0, rng.uniform(2, 5), Wc)))
+    xx = np.arange(Wc)
+    for x in range(pad // 2, Wc - pad // 2):
+        t0 = int(ys[x] - thick[x] / 2); t1 = int(ys[x] + thick[x] / 2)
+        a[max(0, t0):min(Hc, t1), x] = 1.0
+    # kinare khurdure
+    edge = cv2.GaussianBlur((rng.random((Hc, Wc)) > 0.5).astype(np.float32), (0, 0), 1.2)
+    a = a * (0.88 + 0.12 * edge)
+    # ink ki dhaariyaan (lambi, halki)
+    streak = rng.normal(1.0, 0.09, (Hc, 1)).astype(np.float32)
+    streak = cv2.GaussianBlur(np.repeat(streak, Wc, 1), (0, 0), sigmaX=6, sigmaY=0.6)
+    a *= np.clip(streak, 0.72, 1.12)
+    # shuru / aakhir me syahi zyada (pen ruka)
+    end = np.ones(Wc, np.float32)
+    k = max(3, pad)
+    end[:k * 2] += np.linspace(0.18, 0, k * 2)
+    end[-k * 2:] += np.linspace(0, 0.18, k * 2)
+    a *= end[None, :]
+    # gol siraa
+    a[:, :pad // 2] = 0; a[:, Wc - pad // 2:] = 0
+    a = cv2.GaussianBlur(a, (0, 0), 0.9)
+    out = np.zeros((Hc, Wc, 4), np.uint8)
+    out[:, :, 0], out[:, :, 1], out[:, :, 2] = color_bgr[0], color_bgr[1], color_bgr[2]
+    out[:, :, 3] = np.clip(a * 235, 0, 255).astype(np.uint8)
+    return out
+
+
+def marker_reveal(layer, p):
+    """layer ka baayein se p hissa (baaki transparent) – stroke khinchta hua."""
+    if layer is None or p <= 0:
+        return None
+    out = layer.copy()
+    x = int(out.shape[1] * clamp(p))
+    out[:, x:, 3] = 0
+    return out
+
+
 def torn_mask(W, H, p, seed, direction="up"):
     """Kagaz phatne wala reveal mask (1 = naya dikhe). Kinara har seed par alag."""
     rng = np.random.default_rng(seed)

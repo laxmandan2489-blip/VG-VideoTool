@@ -93,6 +93,11 @@ class TransitionBank:
     def __init__(self):
         allf = files("mere_transitions")
         self.all = [p for p in allf if transition_ok(p)]      # v2.17: paper-cut jaisi files nahi
+        # v8.3.2: naarangi / laal dhabbe wale transitions (red_leak, film burn, melt, blaze) aapko gande lage -> band
+        import os as _os
+        if str(_os.environ.get("VG_WARM_LEAKS", "")) != "1":
+            _bad = ("red_leak", "film_burn", "melt", "blaze", "celluloid")
+            self.all = [p for p in self.all if not any(b_ in p.stem.lower() for b_ in _bad)] or self.all
         self.bag = []
 
     KIND = {"light_leak": ("light_leak", "leak", "glow"), "flash": ("flash",),

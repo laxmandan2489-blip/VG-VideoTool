@@ -162,6 +162,11 @@ def ai_voice(lines, style, work):
 
 def warm_voice(wav, style):
     """Make AI voice fuller/deeper: bass + presence + compression."""
+    try:                                                   # v8.3.2: AI awaaz pe halka studio master (preset)
+        import audio_master
+        audio_master.polish_tts(wav, style)
+    except Exception as _e:
+        log(f"  (TTS polish skip: {str(_e)[:60]})", show=False)
     g = num(style, "awaaz_bhaari", 0, 15)
     if g <= 0:
         return
@@ -819,6 +824,13 @@ def enhance_file(src, style, work):
     Kuch fail ho to original hi lauta deta hai."""
     if not yes(style.get("awaaz_sudhaaro", "haan")):
         return Path(src)
+    try:                                                   # v8.3.2: naya studio master (presets) – fail = purana chain
+        import audio_master
+        _m = audio_master.master_file(src, style, work, recorded=True)
+        if _m:
+            return _m
+    except Exception as _e:
+        log(f"  (audio master skip: {str(_e)[:80]})", show=False)
     out = work / "voice_enhanced.wav"
     noise = _noise_floor(src)
     for mode in ("rubberband", "simple"):

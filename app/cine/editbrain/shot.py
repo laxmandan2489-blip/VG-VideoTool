@@ -53,15 +53,19 @@ def _dur(path):
 class VideoSrc:
     """Video ko 'cover' size pe frame-by-frame padho (loop agar chhota)."""
 
-    def __init__(self, path, w, h, fps, dur, start=None):
+    def __init__(self, path, w, h, fps, dur, start=None, wm_crop=False, speed=1.0):
         total = _dur(path)
+        speed = max(0.25, min(4.0, float(speed or 1.0)))
         if start is None:
             start = 0.0 if total <= dur + 0.5 else random.uniform(0, max(0.0, total - dur - 0.3))
-        loop = ["-stream_loop", "-1"] if total and total < start + dur + 0.2 else []
+        need = dur * speed
+        loop = ["-stream_loop", "-1"] if total and total < start + need + 0.2 else []
+        pre = "crop=iw*0.84:ih*0.84:iw*0.08:ih*0.08," if wm_crop else ""      # v8.3.2: kone ke logo
+        spd = f",setpts=PTS/{speed:.3f}" if abs(speed - 1.0) > 0.01 else ""     # v8.3.2: V-Editor speed
         self.w, self.h = int(w) // 2 * 2, int(h) // 2 * 2
         self.p = subprocess.Popen(
-            ["ffmpeg", "-nostdin", "-v", "error"] + loop + ["-ss", f"{start:.2f}", "-i", str(path), "-t", f"{dur + 0.3:.3f}",
-             "-vf", f"scale={self.w}:{self.h}:force_original_aspect_ratio=increase,crop={self.w}:{self.h},fps={fps}",
+            ["ffmpeg", "-nostdin", "-v", "error"] + loop + ["-ss", f"{start:.2f}", "-i", str(path), "-t", f"{need + 0.3:.3f}",
+             "-vf", f"{pre}scale={self.w}:{self.h}:force_original_aspect_ratio=increase,crop={self.w}:{self.h}{spd},fps={fps}",
              "-an", "-f", "rawvideo", "-pix_fmt", "bgr24", "-"],
             stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
         self.n = self.w * self.h * 3
@@ -200,8 +204,15 @@ class Shot:
 
     def label_layer(self, text, size=None):
         size = size or int(self.W * (0.068 if self.portrait else 0.04))
-        return C.tag(text, self.look.get("tag_style", "box"), self.look.get("tag_font", "ArchivoBlack-Regular.ttf"),
-                     size, self.colors, seed=int(self.sp.get("seed", 1)) + 3)
+        cols = self.colors
+        tc = str(self.sp.get("tag_color") or "")
+        if tc.startswith("#") and len(tc) in (4, 7):          # v8.3.2: V-Editor se label ka rang (patti = bg)
+            bg_, fg_, acc_ = self.colors
+            dark = sum(int(tc[i:i + 2], 16) for i in (1, 3, 5)) < 380 if len(tc) == 7 else False
+            cols = (tc, "#ffffff" if dark else "#111111", tc)
+        return C.tag(text, self.sp.get("tag_style") or self.look.get("tag_style", "box"),
+                     self.sp.get("tag_font") or self.look.get("tag_font", "ArchivoBlack-Regular.ttf"),
+                     size, cols, seed=int(self.sp.get("seed", 1)) + 3)
 
     def big_text(self, text, size, fill="#ffffff"):
         text = C.safe_text(text)
@@ -224,7 +235,8 @@ class Shot:
                 _sd = self.focus * 2 + max(0.0, self.dur - self.focus) * 0.5 + 0.4
             elif _mv0 == "freeze_frame":
                 _sd = self.focus + 0.5
-            self.vsrc = VideoSrc(sp["path"], int(W * 1.18), int(H * 1.18), self.fps, _sd, sp.get("ss"))
+            self.vsrc = VideoSrc(sp["path"], int(W * 1.18), int(H * 1.18), self.fps, _sd, sp.get("ss"),
+                                 wm_crop=bool(sp.get("wm_crop")), speed=float(sp.get("speed") or 1.0))
             first = self.vsrc.next()
             if first is None:
                 raise RuntimeError("video frame nahi mila")
@@ -292,6 +304,23 @@ class Shot:
         self.move_len = r.uniform(0.55, 0.95)
         self.move_start = max(0.0, self.focus - r.uniform(0.05, 0.25))
         self.drift = r.uniform(0.02, 0.06) * r.choice([-1, 1])
+        # v8.3.2: easing graph (look se, ya V-Editor keyframe se) + V-Editor ke keyframe
+        from . import motion as _MO
+        sp_ = self.sp
+        self.ease_fn = _MO.get(sp_.get("kf_ease") or self.look.get("ease") or r.choice(["cubic", "quart", "expo", "ease"]))
+        if sp_.get("kf_no_zoom"):
+            self.cam_a = self.cam_b = ((bcx, bcy), s0)
+            self.drift = 0.0
+        if sp_.get("kf_zoom_from") not in (None, "") or sp_.get("kf_zoom_to") not in (None, ""):
+            try:
+                zf = float(sp_.get("kf_zoom_from") or 1.0); zt = float(sp_.get("kf_zoom_to") or zf)
+                px = float(sp_.get("kf_pan_x") if sp_.get("kf_pan_x") not in (None, "") else 0.5)
+                py = float(sp_.get("kf_pan_y") if sp_.get("kf_pan_y") not in (None, "") else 0.5)
+                c_ = (sw * max(0.0, min(1.0, px)), sh * max(0.0, min(1.0, py)))
+                self.cam_a, self.cam_b = (c_, self.s_cov * max(1.0, zf)), (c_, self.s_cov * max(1.0, zt))
+                self.move_start, self.move_len, self.drift = 0.0, max(0.4, self.dur * 0.95), 0.0
+            except Exception:
+                pass
         # print / collage / compare ka geometry
         self.tilt = r.uniform(-1, 1) * float(self.look.get("tilt", 3.0))
         self.entry = self.sp.get("entry") or self.look.get("entry", "drop")
@@ -469,7 +498,7 @@ class Shot:
     # ---------------- per-frame
     def camera(self, t):
         (ca, sa), (cb, sb) = self.cam_a, self.cam_b
-        p = C.ease_in_out(C.prog(t, self.move_start, self.move_len))
+        p = getattr(self, "ease_fn", C.ease_in_out)(C.prog(t, self.move_start, self.move_len))
         cx = ca[0] + (cb[0] - ca[0]) * p
         cy = ca[1] + (cb[1] - ca[1]) * p
         s = sa + (sb - sa) * p
@@ -506,6 +535,13 @@ class Shot:
             if self.look.get("grade") == "bw_accent":
                 accent_mask = ellipse_mask(W, H, sbox, 0.5)
         fr = grade(fr, self.look.get("grade", "warm_doc"), accent_mask)
+        if self.sp.get("fx"):                         # v8.3.2 FX library (label/tag se PEHLE – text saaf rahe)
+            from . import fxlib as _FXL
+            if not hasattr(self, "_fxc"):
+                self._fxc = {"W": W, "H": H, "seed": int(self.sp.get("seed") or 0) % 100000, "focus": self.focus,
+                             "box": sbox}
+            self._fxc["box"] = sbox
+            fr = _FXL.apply(self.sp["fx"], fr, t, self.dur, self._fxc)
         fr = self._accents(fr, t, sbox)
         fr = self._impact(fr, t, sbox)
         fr = self._entry(fr, t)
@@ -784,15 +820,22 @@ class Shot:
                     self._lab = self.label_layer(lab)
                 if self._lab is not None:
                     lw, lh = self._lab.shape[1], self._lab.shape[0]
-                    x0, y0, x1, y1 = sbox or (W * 0.2, H * 0.2, W * 0.8, H * 0.5)
-                    lx = min(max(W * 0.04, (x0 + x1) / 2 - lw / 2 + self.rng.uniform(-0.1, 0.1) * W), W * 0.96 - lw)
-                    ly = y1 + H * 0.015
-                    if ly + lh > self.safe_bottom:
-                        ly = max(H * 0.06, y0 - lh - H * 0.015)
-                    if ly + lh > self.safe_bottom:
-                        ly = self.safe_bottom - lh
-                    lx += (1 - p) * (-W * 0.15 if (x0 + x1) / 2 > W / 2 else W * 0.15)
-                    C.over(fr, self._lab, lx, ly, p)
+                    if not hasattr(self, "_lab_xy"):
+                        # v8.3.2 FIX: jagah EK BAAR tay (pehle har frame random -> label zigzag hilta tha)
+                        x0, y0, x1, y1 = sbox or (W * 0.2, H * 0.2, W * 0.8, H * 0.5)
+                        off = self.rng_fixed("lab_dx", -0.06, 0.06) * W
+                        lx = min(max(W * 0.04, (x0 + x1) / 2 - lw / 2 + off), W * 0.96 - lw)
+                        ly = y1 + H * 0.015
+                        if ly + lh > self.safe_bottom:
+                            ly = max(H * 0.06, y0 - lh - H * 0.015)
+                        if ly + lh > self.safe_bottom:
+                            ly = self.safe_bottom - lh
+                        top_busy = self.sp.get("year") or self.sp.get("number")
+                        if top_busy and ly < H * 0.30:          # saal / ginti upar hai -> label neeche
+                            ly = min(self.safe_bottom - lh, H * 0.62)
+                        self._lab_xy = (lx, ly, -W * 0.12 if (x0 + x1) / 2 > W / 2 else W * 0.12)
+                    lx, ly, dx = self._lab_xy
+                    C.over(fr, self._lab, lx + (1 - p) * dx, ly, p)
         yr = sp.get("year")
         if yr and mv in ("year",) or (yr and sp.get("show_year")):
             p = C.prog(t, self.focus, 0.35)
@@ -801,7 +844,7 @@ class Shot:
                     self._yr = self.big_text(str(yr), int(W * (0.22 if self.portrait else 0.13)), "#ffffff")
                 if self._yr is not None:
                     sc = 1.0 + 0.6 * (1 - C.ease_out(p))
-                    y = self.rng_fixed("yr_y", H * 0.10, H * 0.22)
+                    y = self.rng_fixed("yr_y", H * 0.17, H * 0.25)   # v8.3.2: hook title (upar) se takkar nahi
                     v = C.scale_rgba(self._yr, sc)
                     C.over(fr, v, W / 2 - v.shape[1] / 2, y + self._yr.shape[0] / 2 - v.shape[0] / 2, C.clamp(p * 3))
                     if p >= 1:
@@ -820,7 +863,7 @@ class Shot:
                 lay = C.text_layer(txt, self.look.get("big_font", "Anton-Regular.ttf"),
                                    int(W * (0.13 if self.portrait else 0.1)), fill="#ffffff", stroke=max(3, W // 200),
                                    stroke_fill="#000000")
-                y = self.rng_fixed("num_y", H * 0.12, H * 0.3)
+                y = self.rng_fixed("num_y", H * 0.18, H * 0.30)
                 bgp = 0.62 * C.clamp(p * 4)
                 x0 = int(W / 2 - lay.shape[1] / 2 - W * 0.03); x1 = int(W / 2 + lay.shape[1] / 2 + W * 0.03)
                 y0 = int(y - H * 0.01); y1 = int(y + lay.shape[0] + H * 0.01)
@@ -849,6 +892,18 @@ class Shot:
             rx, ry = max(rx, self.W * 0.08), max(ry, self.W * 0.08)
             self._mark_pts = C.rough_ellipse_pts(cx, cy, rx, ry, r)
             self._mark_box = (x0, y0, x1, y1)
+        if style in ("marker", "underline", "circle", "ring") and str(self.sp.get("mark_style") or "") not in ("circle_force",):
+            # v8.3.2: asli marker stroke subject ke neeche (ek hi baar, khinchta hua)
+            bw = max(self.W * 0.18, min(self.W * 0.8, (x1 - x0) * 0.92))
+            if not hasattr(self, "_mk_lay") or abs(self._mk_lay_w - bw) > self.W * 0.08:
+                self._mk_lay = C.marker_stroke(bw, max(12, self.H * 0.022), self.acc_bgr, self.sp.get("seed", 1))
+                self._mk_lay_w = bw
+            lay = C.marker_reveal(self._mk_lay, C.ease_out(p))
+            if lay is not None:
+                lx = (x0 + x1) / 2 - lay.shape[1] / 2
+                ly = min(y1 + self.H * 0.004, self.safe_bottom - lay.shape[0] * 0.7) - lay.shape[0] / 2
+                C.over(fr, lay, lx, ly, 0.92)
+            return
         if style == "circle":
             C.draw_partial(fr, self._mark_pts, C.ease_out(p), self.acc_bgr, th)
         elif style == "ring":
@@ -928,6 +983,62 @@ class Shot:
             p = C.prog(t, 0, 0.14)
             if p < 1:
                 fr = (fr.astype(np.float32) * (0.25 + 0.75 * p)).astype(np.uint8)
+        elif e in ("zoom_punch", "spin", "blur_in", "slide_up", "glitch_in", "iris", "luma_fade", "push_left"):
+            fr = self._entry_v2(fr, t, e)                 # v8.3.2: transitions library (code se, file nahi)
+        return fr
+
+    def _entry_v2(self, fr, t, e):
+        W, H = self.W, self.H
+        D = {"zoom_punch": 0.22, "spin": 0.32, "blur_in": 0.3, "slide_up": 0.28, "glitch_in": 0.25, "iris": 0.35,
+             "luma_fade": 0.3, "push_left": 0.26}[e]
+        p = C.prog(t, 0, D)
+        if p >= 1:
+            return fr
+        from . import motion as _MO
+        q = _MO.get("expo")(p)
+        try:
+            if e == "zoom_punch":
+                s = 1.35 - 0.35 * q
+                M = cv2.getRotationMatrix2D((W / 2, H / 2), 0, s)
+                fr = cv2.warpAffine(fr, M, (W, H), borderMode=cv2.BORDER_REFLECT)
+                k = int((1 - q) * 12) * 2 + 1
+                if k > 1:
+                    fr = cv2.GaussianBlur(fr, (k, k), 0)
+            elif e == "spin":
+                M = cv2.getRotationMatrix2D((W / 2, H / 2), (1 - _MO.get("back")(p)) * 18, 1.0 + (1 - q) * 0.25)
+                fr = cv2.warpAffine(fr, M, (W, H), borderMode=cv2.BORDER_REFLECT)
+            elif e == "blur_in":
+                s_ = (1 - q) * W / 50
+                if s_ > 0.3:
+                    fr = cv2.GaussianBlur(fr, (0, 0), s_)
+            elif e == "slide_up":
+                dy = int((1 - q) * H)
+                if dy > 0:
+                    out = np.zeros_like(fr); out[dy:] = fr[:H - dy]; fr = out
+            elif e == "push_left":
+                dx = int((1 - q) * W)
+                if dx > 0:
+                    out = np.zeros_like(fr); out[:, dx:] = fr[:, :W - dx]; fr = out
+            elif e == "glitch_in":
+                rng = np.random.default_rng(int(t * 1000) + 7)
+                out = fr.copy()
+                for _ in range(int((1 - p) * 10) + 1):
+                    y = int(rng.uniform(0, H)); h = int(rng.uniform(0.01, 0.06) * H)
+                    out[y:y + h] = np.roll(out[y:y + h], int(rng.uniform(-0.12, 0.12) * W), axis=1)
+                k = max(1, int((1 - p) * W * 0.02))
+                out[:, k:, 2] = fr[:, :-k, 2]
+                fr = out
+            elif e == "iris":
+                m = np.zeros((H, W), np.uint8)
+                cv2.circle(m, (W // 2, H // 2), int(q * math.hypot(W, H) / 2) + 1, 255, -1, cv2.LINE_AA)
+                m = cv2.GaussianBlur(m, (0, 0), 6).astype(np.float32)[..., None] / 255
+                fr = (fr * m).astype(np.uint8)
+            elif e == "luma_fade":
+                g = cv2.cvtColor(fr, cv2.COLOR_BGR2GRAY).astype(np.float32) / 255
+                m = np.clip((q * 1.4 - (1 - g)) / 0.4, 0, 1)[..., None]
+                fr = (fr * m).astype(np.uint8)
+        except Exception:
+            pass
         return fr
 
     def rng_fixed_choice(self, key, opts):

@@ -8,7 +8,7 @@
                                   ki photo se behtar)
 Sab frames PIL se, encoder fx._pipe_frames (same fps/timebase).
 """
-import math, random
+import math, os, random
 from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageChops
@@ -285,8 +285,10 @@ class PhotoHero:
         out = Image.composite(out, self._black, self.vig)
         out = _sweep(out, t, 0.1, 0.8, 55)
         self.parts.draw(out, t)
-        if self.name:
-            _lower_third(out, t, self.name, self.desc, self.accent, W, H)
+        # v8.3.2: lambi / kati hui naam-patti ("Indian Space Research Organi…") caption se takraati thi -> sirf chhota
+        # naam (<= 22 akshar), bina description; Editor Brain apna label khud lagata hai
+        if self.name and len(self.name) <= 22 and str(os.environ.get("VG_HERO_NAAM", "1")) != "0":
+            _lower_third(out, t, self.name, "", self.accent, W, H)
         return out
 
 

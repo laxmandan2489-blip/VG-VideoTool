@@ -5,6 +5,7 @@ Ek 'look' = duniya (background) + rang + font + label ka style + nishaan ka styl
 Pichhli 15 videos ke look yaad rehte hain (clip_library/edit_memory.json — GitHub cache me bachta hai),
 aur pichhli 10 me aaya poora look / pichhli 3 ki duniya dobara nahi aati.
 """
+import os
 import json
 import random
 import time
@@ -12,9 +13,10 @@ from pathlib import Path
 
 WORLDS = {
     # duniya: (kis tarah ke topic pe jachti hai, tint options)
-    "dark": (("crime", "history", "politics", "legends", "mystery", "army", "business", "news", "general"),
+    "dark": (("crime", "history", "politics", "legends", "mystery", "army", "business", "news", "general",
+              "science", "space", "technology", "tech"),
              ["#1b1714", "#14181d", "#1d1512", "#121212"]),
-    "paper": (("history", "legends", "business", "general", "science", "facts"),
+    "paper": (("history", "legends", "business", "general", "facts"),
               ["#d9ccb0", "#e3d8c0", "#cfc2a2", "#ddd3bd"]),
     "desk": (("business", "legends", "general", "facts", "politics"),
              ["#6b4428", "#5a3a24", "#7a5234", "#4e3322"]),
@@ -48,9 +50,11 @@ TAG_FONTS = ["ArchivoBlack-Regular.ttf", "Anton-Regular.ttf", "BebasNeue-Regular
 BIG_FONTS = ["Anton-Regular.ttf", "ArchivoBlack-Regular.ttf", "BebasNeue-Regular.ttf", "RussoOne-Regular.ttf",
              "AbrilFatface-Regular.ttf", "BlackOpsOne-Regular.ttf", "Poppins-Black.ttf", "AlfaSlabOne-Regular.ttf"]
 TAG_STYLES = ["tape", "torn", "pill", "box", "stamp"]
-MARK_STYLES = ["circle", "brackets", "underline", "ring"]
+MARK_STYLES = ["marker"]          # v8.3.2: aapki pasand – gola nahi, asli marker (circle/ring/brackets band)
 GRADES = ["warm_doc", "bw_accent", "teal_orange", "faded_film", "punchy", "cold_doc"]
 ENTRIES = ["drop", "slide", "tear", "flash", "whip", "none"]
+if os.environ.get("VG_ENTRY_V2", "1") != "0":          # v8.3.2: transitions library (code se)
+    ENTRIES = ENTRIES + ["zoom_punch", "spin", "blur_in", "slide_up", "glitch_in", "iris", "luma_fade", "push_left"]
 
 # caption (libass) fonts — file assets/fonts me hain; Hinglish (Latin) aur Hindi (Devanagari) alag
 CAP_LATIN = ["Poppins ExtraBold", "Poppins Black", "Archivo Black", "Kanit Black", "Russo One", "Anton"]
@@ -115,7 +119,9 @@ def pick(category, seed, memory, trend_weights=None, hindi_caps=False):
         return rng.choices(options, weights=ws, k=1)[0]
 
     for _ in range(40):
-        world = wpick(list(WORLDS), lambda w: (2.2 if cat in WORLDS[w][0] else 0.6)
+        _SPACEY = cat in ("science", "space", "technology", "tech")     # v8.3.2: science/space par kagaz/mez nahi
+        world = wpick(list(WORLDS), lambda w: (0.0 if (_SPACEY and w in ("paper", "desk", "news", "studio")) else
+                                               (2.2 if cat in WORLDS[w][0] else 0.6))
                       * (0.08 if w in recent_worlds else 1.0) * float(tw.get(w, 1.0)))
         look = {
             "world": world,

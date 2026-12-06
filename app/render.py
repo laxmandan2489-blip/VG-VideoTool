@@ -288,6 +288,11 @@ LOOKS["cinema_pro"] = ("eq=contrast=1.10:saturation=1.08:gamma=0.97:brightness=-
 def grade_vf(style):
     lk = style.get("color_look", "film")
     base = ("," + LOOKS[lk]) if lk in LOOKS else ""
+    try:                                  # v8.3.2: category LUT (.cube) – sab shots ek film jaise (grain se pehle)
+        import color_lut
+        base += color_lut.vf(style)
+    except Exception:
+        pass
     if base and yes(style.get("pro_code_edit", "haan")) and "noise=" not in base:
         base += ",noise=alls=4:allf=t"   # v6.35: subtle 35mm film grain blends real clips & photos into ONE film
     return base
@@ -539,6 +544,12 @@ def _render_shot_core(item, dur, out, style, idx, effect=None, trans=None):
                 start = start % max(0.5, total)
         SHOT_SS[str(out)] = round(float(start), 3)       # v3.6: EDL ke liye – source ka kaunsa hissa
         vf = video_frame_vf(src, W, H, style)
+        # v8.3.2: news channel / YouTube clip ke kone ke logo (WION, HT, ANI, The Print) -> halka andar crop
+        _src_l = str(item.get("src") or "").lower() + " " + str(item.get("url") or "").lower()
+        if yes(style.get("watermark_crop", "haan")) and re.search(
+                r"(youtube|youtu\.be|\byt\b|news|wion|ndtv|aaj ?tak|ani\b|theprint|hindustan|zee|abp|india ?today|"
+                r"times ?now|republic|bbc|reuters|dd ?news|lallantop|asli clip)", _src_l):
+            vf = "crop=iw*0.84:ih*0.84:iw*0.08:ih*0.08," + vf
         if yes(style.get("stabilize", "nahi")):                         # hilti footage sthir
             vf = "deshake," + vf
         if idx == 0 and yes(style.get("punch_shuru", "haan")):          # v3.20: smooth ease-out punch zoom
@@ -723,15 +734,36 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         # v3.6 FIX (user: "ek line khatam, doosri aati hai to kharab lagta hai"): pehle har line ka caption apne end
         # ke +0.15s tak rehta tha aur agli line usse pehle shuru -> DO caption ek saath / beech me jhapak.
         # Ab poori video ki EK timeline: har tukda agle tukde ke shuru hote hi khatam, kabhi overlap nahi.
+        _anim = str(style.get("caption_anim") or "pop").strip().lower()     # v8.3.2: pop | karaoke | box | bounce
+        _kf = capfont if hindi else "Poppins ExtraBold"                   # v8.3.2 FIX: Hindi key-shabd Poppins me tofu bante the
+        _bord = max(4, size // 20)
         for ev_ in cap_timeline(sents, n, total):
             s, g, wi, st, en, first = ev_
             parts = []
-            for k, ww in enumerate(g[:wi + 1]):
+            _show = g if _anim == "karaoke" else g[:wi + 1]
+            for k, ww in enumerate(_show):
                 t = ww.get("show", ww["w"]).replace("{", "").replace("}", "")
                 pop = "\\alpha&H60&\\t(0,90,\\alpha&H00&)" if k == wi else ""
+                if _anim == "karaoke":
+                    pop = ""
+                    if k > wi:                                            # abhi bola nahi – halka safed
+                        parts.append("{\\alpha&H70&}" + t + "{\\alpha&H00&}"); continue
+                    if k == wi:
+                        parts.append("{\\c" + hc + "\\fscx108\\fscy108}" + t + "{\\c&H00FFFFFF&\\fscx100\\fscy100}"); continue
+                if _anim == "box" and k == wi:                            # bolta shabd rangeen dabbe me (Hormozi jaisa)
+                    parts.append("{\\c&H00000000&\\3c" + hc + "\\bord" + str(int(_bord * 3.2)) + "\\shad0}\\h" + t + "\\h" +
+                                 "{\\c&H00FFFFFF&\\3c&H00000000&\\bord" + str(_bord) + "\\shad3}"); continue
+                if _anim == "bounce" and k == wi:
+                    pop = "\\fscx135\\fscy135\\frz-4\\t(0,140,\\fscx100\\fscy100\\frz0)"
+                    if is_key(ww, s):
+                        col = rcol if DANGER.search(ww["w"]) else ycol
+                        parts.append("{\\fn" + _kf + "\\c" + col + pop + "}" + t + "{\\fn" + capfont + "\\c&H00FFFFFF&\\fscx100\\fscy100}")
+                    else:
+                        parts.append("{" + pop + "}" + t + "{\\fscx100\\fscy100}")
+                    continue
                 if is_key(ww, s):
                     col = rcol if DANGER.search(ww["w"]) else ycol
-                    parts.append("{\\fnPoppins ExtraBold\\c" + col + pop + "}" + t + "{\\fn" + capfont + "\\c&H00FFFFFF&}")
+                    parts.append("{\\fn" + _kf + "\\c" + col + pop + "}" + t + "{\\fn" + capfont + "\\c&H00FFFFFF&}")
                 else:
                     parts.append(("{" + pop + "}" if pop else "") + t + ("{\\alpha&H00&}" if pop else ""))
             lines_ = " ".join(parts)
@@ -1170,6 +1202,12 @@ def pick_sfx(cat):
         good = [g_ for g_ in (_load_sfx(p, cat, hi) for p in files) if g_ is not None]
         if good: break
     if not good:
+        try:                                         # v8.3.2: heartbeat / ghadi / drone / glitch – offline bana lo
+            import sfx_extra
+            if cat in sfx_extra.SYNTH:
+                return sfx_extra.make(cat, SR, random.randint(0, 999))
+        except Exception:
+            pass
         return None
     good.sort(key=lambda t: t[2])
     x, peak, _ = random.choice(good[: max(1, len(good) // 2 + 1)])
@@ -1310,6 +1348,9 @@ def loudness_to(x, target=-14.0):
         return x
 
 
+PLACED_SFX = []          # v8.3.2: jo SFX sach me lagi (V-Editor ki awaaz-patti ke liye)
+
+
 def mix_audio(voice_wav, sents, effects, cap_times, style, out_wav, total, extra=(), sections_t=()):
     v = load_wav(voice_wav)
     n = int((total + 0.5) * SR)
@@ -1359,8 +1400,14 @@ def mix_audio(voice_wav, sents, effects, cap_times, style, out_wav, total, extra
                 bank[cat] = pick_sfx(cat)
             return bank[cat]
 
-        def put(cat, t_peak, gain, _force=False):
-            if MOOD_SFX and not _force:            # v6.6: sad line pe pop/cash/glitch NAHI – mood ke hisaab se
+        _VE_ONLY = bool(style.get("_ve_sfx_only"))      # v8.3.2: V-Editor ki SFX list hi bajegi (auto band)
+
+        def put(cat, t_peak, gain, _force=False, _ve=False):
+            if _VE_ONLY and not _ve:
+                return
+            if not _ve:
+                PLACED_SFX.append({"t": round(float(t_peak), 2), "cat": str(cat), "gain": round(float(gain), 3)})
+            if MOOD_SFX and not _force and not _ve:            # v6.6: sad line pe pop/cash/glitch NAHI – mood ke hisaab se
                 _mg = _mood.sfx_gain(_mood.mood_at(t_peak, sents, MOODS_L), cat)
                 if _mg <= 0.0:
                     SFX_BLOCKED["n"] += 1
@@ -1377,6 +1424,9 @@ def mix_audio(voice_wav, sents, effects, cap_times, style, out_wav, total, extra
 
         def put_tr(t_peak, db, cat="whoosh"):
             """v3.5: transition whoosh – aapki Pixabay file, loudness se level, alag bus (sirf halka duck)."""
+            if _VE_ONLY:
+                return False
+            PLACED_SFX.append({"t": round(float(t_peak), 2), "cat": str(cat), "gain": round(float(10 ** (db / 20)), 3)})
             if MOOD_SFX and _mood.mood_at(t_peak, sents, MOODS_L) == "sad":
                 db = db - 6.0                      # v6.6: sad line pe transition bhi halki
             snd = get(cat)
@@ -1388,7 +1438,9 @@ def mix_audio(voice_wav, sents, effects, cap_times, style, out_wav, total, extra
             j = min(n, i + len(x))
             if j > i: tr_bus[i:j] += x[: j - i]
             return True
-        def put_raw(x, t, gain):
+        def put_raw(x, t, gain, _ve=False):
+            if _VE_ONLY and not _ve:
+                return
             x = x * gain * g; i = int(t * SR)
             if i < 0: x = x[-i:]; i = 0
             j = min(n, i + len(x))
@@ -1433,9 +1485,42 @@ def mix_audio(voice_wav, sents, effects, cap_times, style, out_wav, total, extra
             _sfx_last = t_at; _cat_last[cat_nm] = t_at; _cat_cnt[cat_nm] = _cat_cnt.get(cat_nm, 0) + 1
             return True
 
+        if not _VE_ONLY and yes(style.get("suspense_sfx", "haan")) and sents:   # v8.3.2: drone / dhadkan (1-1 baar)
+            try:
+                import re as _re2
+                _dr = _hb = False
+                for _si, _s in enumerate(sents[1:], 1):
+                    _tx = str(_s.get("script") or _s.get("text") or "").lower()
+                    _st, _en = float(_s.get("start", 0)), float(_s.get("end", 0))
+                    if not _hb and _re2.search(r"(maut|khoon|murder|qatl|dhadkan|dar |darr|saans|aakhri|last second|"
+                                               r"heart|mar gay|bach nahi|chupke|andhera|raat ke|मौत|खून|ख़ून|हत्या|क़त्ल|"
+                                               r"कत्ल|धड़कन|धडकन|डर|साँस|सांस|आखिरी|आख़िरी|अंधेर|रात के|मर गए|बच नहीं|चुपके)", _tx):
+                        put("heartbeat", _st + 0.06, 0.55, _force=True); _hb = True
+                    elif (not _dr and MOOD_SFX and _mood.mood_at((_st + _en) / 2, sents, MOODS_L) == "curious"
+                          and _en - _st > 2.5):
+                        put("drone", (_st + _en) / 2, 0.22, _force=True); _dr = True
+                    if _dr and _hb:
+                        break
+            except Exception as _se:
+                log(f"   (suspense sfx skip: {_se})", show=False)
         for ev in effects:
             t, eff = ev[0], ev[1]
             tr = ev[2] if len(ev) > 2 else None
+            if eff == "vsfx" and tr:                                  # v8.3.2: V-Editor me aapki rakhi SFX
+                put(str(tr[0]), t, float(tr[1]), _force=True, _ve=True)
+                continue
+            if eff == "vaudio" and tr:                                # v8.3.2: aapki apni awaaz / music (file)
+                try:
+                    xa = load_wav(tr[0])
+                    if tr[2] and tr[2] > 0:
+                        xa = xa[: int(float(tr[2]) * SR)]
+                    xa = _fade_in(xa, 12)
+                    put_raw(xa, t, float(tr[1]) / max(1e-6, g), _ve=True)
+                except Exception as _vae:
+                    log(f"   (aapki audio skip: {_vae})", show=False)
+                continue
+            if _VE_ONLY:
+                continue
             if eff == "mark":                                        # explicit script tag [boom]
                 if _sfx_ok(str(tr), t, force=True):
                     put(tr, t, 0.95, _force=True)              # aapka likha tag – mood filter nahi rokta
@@ -1683,7 +1768,8 @@ def mix_audio(voice_wav, sents, effects, cap_times, style, out_wav, total, extra
     # v3.5 FIX: pehle tanh soft-clip (0.8 se upar har peak bigadti thi = jhar-jhar). Ab:
     #   1) poore mix ko loudness target pe (-14 LUFS andaza, ffmpeg ebur128 se naapa)  2) asli limiter -1 dBFS
     mix = np.nan_to_num(mix.astype(np.float32))
-    mix = loudness_to(mix, float(style.get("video_loudness", "-14") or -14))
+    # v8.3.2 FIX: mono ko -14 pe laake stereo (L=R) banane se file -11 LUFS ho jaati thi -> mono target 3 dB kam
+    mix = loudness_to(mix, float(style.get("video_loudness", "-14") or -14) - 3.0)
     mix = limit(mix, 0.89)
     qa = audio_qa(mix)
     MIX_QA.clear(); MIX_QA.update(qa, transitions=TRQ["n"])

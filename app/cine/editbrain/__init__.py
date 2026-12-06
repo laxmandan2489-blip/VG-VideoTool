@@ -53,6 +53,8 @@ class Session:
         self.work = Path(work)
         self.W, self.H, self.fps = W, H, fps
         self.topic, self.title = topic, title
+        self.category = str(category or "").lower()
+        self.fx_last = -99.0                    # v8.3.2: FX library – ~har 3-4 EB shot me ek, bheed nahi
         self.tool_root = Path(tool_root) if tool_root else Path(__file__).resolve().parents[3]
         seed_src = f"{title}|{len(sents)}|{time.strftime('%Y%m%d%H')}"
         self.seed = abs(hash(seed_src)) % (10 ** 8)
@@ -82,6 +84,15 @@ class Session:
                         self.look[_k] = _v
         self.moves_lock = {}
         self.line_moves = {}
+        self.line_specs = {}                                        # v8.3.2: V-Editor ko dikhane ke liye
+        self.shot_over = {}
+        _so = self._json_style("_eb_shot_over")
+        if isinstance(_so, dict):
+            for _k, _v in _so.items():
+                try:
+                    self.shot_over[int(_k)] = dict(_v)
+                except Exception:
+                    pass
         _mv = self._json_style("_eb_moves")
         if isinstance(_mv, dict):
             for _k, _v in _mv.items():
@@ -227,7 +238,11 @@ class Session:
 
         pro = _yes(self.style.get("edit_brain_pro", "haan"))       # v8.3: AE/CapCut wale naye moves
 
+        _hook_line = (li == 0)                                      # v8.3.2: pehli line par upar hook-title hai
+
         def ok(mv):
+            if _hook_line and mv in ("year", "counter"):
+                return False
             if not img and mv in ("cutout_pop", "collage", "compare", "text_behind"):
                 return False
             if img and mv in ("freeze_frame", "speed_ramp"):
@@ -315,7 +330,8 @@ class Session:
             return it
         src = str(it.get("src", ""))
         if (it.get("hero") or it.get("pro_comp") or it.get("ov") or it.get("green") or it.get("face")
-                or it.get("blender") or src.startswith(("kinetic", "text card", "card")) or dur < 1.0):
+                or it.get("blender") or src.startswith(("kinetic", "text card", "card", "explain card"))
+                or re.search(r"(explain_card|fix_card|news_|doc_card)", str(path)) or dur < 1.0):   # v8.3.2: akhbaar card par dobara nishaan nahi
             self.plain_run += 1; self.eb_run = 0
             return it
         if 0 <= li < len(self.sents) and li == len(self.sents) - 1 and _CTA.search(
@@ -328,7 +344,7 @@ class Session:
             return it
         if _user_mv and not locked:
             locked = _user_mv
-        if not locked and (self.eb_run >= 4 or (self.plain_run == 0 and self.rng.random() > self.ratio)):
+        if not locked and not self.shot_over.get(li) and (self.eb_run >= 4 or (self.plain_run == 0 and self.rng.random() > self.ratio)):
             self.plain_run += 1; self.eb_run = 0
             return it
         lp = self.lplan[li] if 0 <= li < len(self.lplan) else {"type": "explain"}
@@ -368,6 +384,13 @@ class Session:
             "focus_t": ft, "seed": self.seed + n * 7919, "line_seed": self.seed + li * 104729,
             "type": lp.get("type"),
         }
+        try:                                           # v8.3.2: FX (glow/VHS/god rays/focus pull ...) – switch edit_fx
+            if _yes(self.style.get("edit_fx", "haan")) and t0 - self.fx_last > 7.0 and self.rng.random() < 0.42:
+                from . import fxlib as _FXL
+                spec["fx"] = _FXL.auto_pick(self.category or self.look.get("world"), self.rng, mv)
+                self.fx_last = t0
+        except Exception:
+            pass
         if mv == "text_behind":                       # v8.3: bada shabd insaan ke peechhe (label dobara nahi)
             spec["big_word"] = str(lp.get("label") or lp.get("year") or "").strip()[:16]
             self.label_done.add(li)
@@ -421,9 +444,36 @@ class Session:
             spec["shake"] = True
         # SFX — bheed nahi: aas-paas pehle se awaaz ho to nahi
         self._sfx(effects, t0, ft, spec, new_line)
+        if re.search(r"(youtube|youtu\.be|\byt\b|news|wion|ndtv|aaj ?tak|\bani\b|theprint|hindustan|zee|abp|india ?today|"
+                     r"times ?now|republic|bbc|reuters|lallantop)", (src + " " + str(it.get("url") or "")).lower()):
+            spec["wm_crop"] = True                                  # v8.3.2: news logo wale kone kaato
+        _ov = self.shot_over.get(li) or {}                          # v8.3.2: V-Editor (keyframe / speed / text)
+        if _ov:
+            for _k in ("zoom_from", "zoom_to", "ease", "pan_x", "pan_y", "speed", "no_zoom"):
+                if _ov.get(_k) not in (None, ""):
+                    spec["kf_" + _k if _k not in ("speed",) else "speed"] = _ov[_k]
+            if "label" in _ov:
+                if str(_ov.get("label") or "").strip():
+                    spec["label"] = str(_ov["label"]).strip()[:28]
+                else:
+                    spec.pop("label", None)
+            if _ov.get("year") is not None:
+                if str(_ov["year"]).strip():
+                    spec["year"] = str(_ov["year"]).strip()[:12]; spec["show_year"] = True
+                else:
+                    spec.pop("year", None); spec.pop("show_year", None)
+            for _k in ("tag_color", "tag_font", "tag_style"):
+                if _ov.get(_k):
+                    spec[_k] = _ov[_k]
+            if "fx" in _ov:                                       # V-Editor: "" = koi FX nahi
+                if _ov.get("fx"):
+                    spec["fx"] = str(_ov["fx"])
+                else:
+                    spec.pop("fx", None)
         it = dict(it, eb=spec)
         try:
             self.line_moves.setdefault(int(li), mv)       # v8.3: V-Editor me dikhane ke liye
+            self.line_specs.setdefault(int(li), {k_: spec.get(k_) for k_ in ("label", "year", "move") if spec.get(k_)})
         except Exception:
             pass
         self.moves_used.append(mv)

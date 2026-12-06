@@ -5131,8 +5131,38 @@ function veCleanItem(p) {
   return (o.tg_file_id || o.url) ? o : null;
 }
 
+const VE_SFX = ["whoosh", "boom", "impact", "pop", "click", "ding", "cash", "typing", "paper", "riser", "flash", "glitch",
+  "rewind", "gears", "loading", "wrong", "censor", "heartbeat", "tick", "drone", "swell"];
+const VE_EASES = ["", "linear", "ease", "cubic", "expo", "back", "bounce", "elastic", "hold"];
+const VE_TAGSTYLES = ["", "box", "pill", "tape", "torn", "stamp"];
+const VE_FX = ["vhs", "crt", "halftone", "glow", "halation", "god_rays", "dust", "tilt_shift", "focus_pull", "magnifier",
+  "neon_edge", "light_sweep", "shake_hand", "shake_impact", "rgb_split", "lens_flare", "letterbox", "bloom_pulse"];
+
+function veNum(v, lo, hi) {
+  const n = Number(v);
+  return Number.isFinite(n) ? Math.min(hi, Math.max(lo, n)) : null;
+}
+
+function veCleanShot(o) {
+  if (!o || typeof o !== "object") return {};
+  const r = {};
+  if (typeof o.label === "string") r.label = o.label.slice(0, 28);
+  if (typeof o.year === "string") r.year = o.year.slice(0, 12);
+  if (/^#[0-9a-fA-F]{6}$/.test(String(o.tag_color || ""))) r.tag_color = String(o.tag_color);
+  if (/^[A-Za-z0-9 _\-]{3,40}\.(ttf|otf)$/.test(String(o.tag_font || ""))) r.tag_font = String(o.tag_font);
+  if (VE_TAGSTYLES.includes(String(o.tag_style || "")) && o.tag_style) r.tag_style = String(o.tag_style);
+  for (const k of ["zoom_from", "zoom_to"]) { const n = veNum(o[k], 1, 3); if (n !== null && o[k] !== "" && o[k] !== undefined) r[k] = n; }
+  for (const k of ["pan_x", "pan_y"]) { const n = veNum(o[k], 0, 1); if (n !== null && o[k] !== "" && o[k] !== undefined) r[k] = n; }
+  if (VE_EASES.includes(String(o.ease || "")) && o.ease) r.ease = String(o.ease);
+  { const n = veNum(o.speed, 0.25, 4); if (n !== null && o.speed !== "" && o.speed !== undefined && n !== 1) r.speed = n; }
+  if (o.no_zoom) r.no_zoom = true;
+  if (typeof o.fx === "string" && (o.fx === "" || VE_FX.includes(o.fx))) r.fx = o.fx;
+  return r;
+}
+
 function veCleanProject(p) {
   const lines = (p.lines || []).slice(0, 120).map(l => ({
+    shot: veCleanShot(l.shot), auto_label: String(l.auto_label || "").slice(0, 28), auto_year: String(l.auto_year || "").slice(0, 12),
     text: String(l.text || "").slice(0, 600),
     start: Number(l.start) || 0, end: Number(l.end) || 0,
     items: (l.items || []).map(veCleanItem).filter(Boolean).slice(0, 3),
@@ -5147,12 +5177,21 @@ function veCleanProject(p) {
     voice_fid: /^[A-Za-z0-9_\-]{10,200}$/.test(String(p.voice_fid || "")) ? String(p.voice_fid) : "",
     duration: Number(p.duration) || 0,
     look: (p.look && typeof p.look === "object") ? Object.fromEntries(Object.entries(p.look).filter(([k, v]) => /^[a-z_]{2,20}$/.test(k) && ["string", "number"].includes(typeof v)).slice(0, 30)) : {},
-    caption: { font: String(cap.font || "").slice(0, 40), color: VE_COLORS.includes(String(cap.color || "")) ? String(cap.color) : "" },
+    caption: { font: String(cap.font || "").slice(0, 40), color: VE_COLORS.includes(String(cap.color || "")) ? String(cap.color) : "",
+               anim: ["pop", "karaoke", "box", "bounce"].includes(String(cap.anim || "")) ? String(cap.anim) : "" },
     sprite_fid: /^[A-Za-z0-9_\-]{10,200}$/.test(String(p.sprite_fid || "")) ? String(p.sprite_fid) : "",
     sprite: p.sprite && typeof p.sprite === "object" ? { cols: Number(p.sprite.cols) || 10, tw: Number(p.sprite.tw) || 144, th: Number(p.sprite.th) || 256, n: Number(p.sprite.n) || 0 } : null,
     score: (p.score === null || p.score === undefined) ? null : Number(p.score),
     weak_lines: (p.weak_lines || []).map(Number).filter(n => n > 0).slice(0, 30),
     lines,
+    sfx_auto: (p.sfx_auto || []).filter(x => x && VE_SFX.concat(["whoosh", "riser", "boom", "pop", "click", "ding", "paper", "flash"]).includes(String(x.cat)))
+      .map(x => ({ t: veNum(x.t, 0, 3600) || 0, cat: String(x.cat), gain: veNum(x.gain, 0, 2) || 0.4 })).slice(0, 150),
+    sfx_edit: Array.isArray(p.sfx_edit) ? p.sfx_edit.filter(x => x && VE_SFX.includes(String(x.cat)))
+      .map(x => ({ t: veNum(x.t, 0, 3600) || 0, cat: String(x.cat), gain: veNum(x.gain, 0, 2) ?? 0.5 })).slice(0, 120) : null,
+    audio_add: (p.audio_add || []).filter(x => x && /^[A-Za-z0-9_\-]{10,200}$/.test(String(x.tg_file_id || "")))
+      .map(x => ({ tg_file_id: String(x.tg_file_id), t: veNum(x.t, 0, 3600) || 0, gain: veNum(x.gain, 0, 3) ?? 1,
+                   dur: veNum(x.dur, 0, 600) || 0, name: String(x.name || "audio").slice(0, 40) })).slice(0, 8),
+    music_volume: (p.music_volume === "" || p.music_volume === null || p.music_volume === undefined) ? "" : String(veNum(p.music_volume, 0, 60)),
   };
 }
 
@@ -5197,7 +5236,7 @@ async function veSave(env, pid, body, chatId) {
   if (body.prefs && (body.prefs.caption || body.prefs.look)) {        // "aage ki videos me bhi yahi"
     const pp = await readGhJson(env, "/contents/seekha/user_prefs.json", {});
     const pr = (pp.data && typeof pp.data === "object") ? pp.data : {};
-    if (body.prefs.caption) pr.caption = { font: inc.caption.font, color: inc.caption.color };
+    if (body.prefs.caption) pr.caption = { font: inc.caption.font, color: inc.caption.color, anim: inc.caption.anim || "" };
     if (body.prefs.look) {
       const lk = {};
       for (const k of ["world", "grade", "palette"]) if (inc.look[k]) lk[k] = inc.look[k];
@@ -5230,9 +5269,12 @@ async function veUpload(env, request, chatId) {
   const f = fd.get("file");
   if (!f || typeof f === "string") return { ok: false, error: "file nahi mili" };
   if (f.size > 19 * 1024 * 1024) return { ok: false, error: "19 MB se badi file nahi (Telegram limit). Video chhota karke bhejo." };
-  const isVid = /^video\//.test(f.type || "") || /\.(mp4|mov|webm|m4v)$/i.test(f.name || "");
-  const fid = await veTgStore(env, chatId, f, isVid ? "veditor_upload.mp4" : "veditor_upload.jpg");
+  const isAud = /^audio\//.test(f.type || "") || /\.(mp3|m4a|wav|ogg|aac|opus)$/i.test(f.name || "");
+  const isVid = !isAud && (/^video\//.test(f.type || "") || /\.(mp4|mov|webm|m4v)$/i.test(f.name || ""));
+  const ext = isAud ? ((String(f.name || "").match(/\.(mp3|m4a|wav|ogg|aac|opus)$/i) || [".mp3"])[0]) : (isVid ? ".mp4" : ".jpg");
+  const fid = await veTgStore(env, chatId, f, "veditor_upload" + ext);
   if (!fid) return { ok: false, error: "Telegram me upload fail" };
+  if (isAud) return { ok: true, audio: { tg_file_id: fid, name: String(f.name || "audio").slice(0, 40) } };
   return { ok: true, item: { type: isVid ? "video" : "image", tg_file_id: fid, src: "aapka phone", credit: "" } };
 }
 
@@ -5325,6 +5367,9 @@ label.ck{display:flex;gap:8px;align-items:center;font-size:14px;margin-top:8px}
 label.ck input{width:20px;height:20px}
 .bar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(15,17,21,.97);border-top:1px solid #222;z-index:6}
 button{font:inherit}
+label.mini{display:block;flex:1;font-size:13px;color:var(--m)}label.mini b{color:var(--t);font-weight:600}label.mini input[type=range]{width:100%}
+input[type=number]{background:var(--p2);color:var(--t);border:1px solid #2c3140;border-radius:8px;padding:8px;font:inherit}
+.row.sfx select{flex:1}.row.sfx input[type=range]{flex:1}
 .btn{flex:1;padding:13px;border-radius:12px;border:0;font-weight:700;font-size:15px}
 .btn.s{background:var(--p2);color:var(--t)}.btn.r{background:var(--a);color:#111}
 .sheet{position:fixed;left:0;right:0;bottom:0;max-height:86vh;overflow:auto;background:#151820;border-radius:18px 18px 0 0;z-index:9;transform:translateY(105%);transition:transform .22s;padding:6px 14px calc(16px + env(safe-area-inset-bottom))}
@@ -5345,7 +5390,15 @@ button{font:inherit}
 <div class="sec"><h2>🎨 Caption</h2>
  <div class="row"><select id="capFont"></select></div>
  <div class="chips" id="capCol" style="margin-top:10px"></div>
+ <div class="chips" id="capAn" style="margin-top:10px"></div>
  <label class="ck"><input type="checkbox" id="prefCap"> Aage ki <b>sab videos</b> me bhi yahi caption</label>
+</div>
+<div class="sec"><h2>🔊 Awaaz (SFX + music)</h2>
+ <label class="mini">🎵 BGM volume <b id="bgV"></b><input type="range" id="bgm" min="0" max="60" step="1"></label>
+ <div class="hint">Khaali = tool ka auto. Awaaz (voice) kabhi nahi badlegi.</div>
+ <h2 style="margin-top:12px">SFX patti</h2><div class="row"><button class="chip" id="sfxEd">✏️ SFX khud chuno</button><button class="chip" id="sfxAuto">🤖 Auto wapas</button></div>
+ <div id="sfxL"></div><div id="sfxAdd"></div>
+ <h2 style="margin-top:12px">🎤 Apni awaaz / music jodo</h2><button class="btn s" id="audUp" style="width:100%">📁 Audio file chuno (mp3/m4a/wav)</button><div id="audL"></div>
 </div>
 <div class="sec"><h2>🎞 Look (poori video)</h2>
  <div class="row"><select id="lkWorld"></select><select id="lkGrade"></select></div>
@@ -5356,13 +5409,21 @@ button{font:inherit}
 <div class="bar"><button class="btn s" id="bSave">💾 Save</button><button class="btn r" id="bRender">🚀 Render</button></div>
 <div class="dim" id="dim"></div>
 <div class="sheet" id="sheet"><div class="grab"></div><div id="sheetBody"></div></div>
-<input type="file" id="file" accept="image/*,video/*" style="display:none">
+<input type="file" id="file" accept="image/*,video/*" style="display:none"><input type="file" id="afile" accept="audio/*,.mp3,.m4a,.wav,.ogg,.aac" style="display:none">
 <div class="toast" id="toast"></div>
 <script>
 var Q=new URLSearchParams(location.search);var AUTH={c:Q.get("c"),p:Q.get("p"),e:Q.get("e"),s:Q.get("s")};
 var P=null,CUR=0,PREF={caption:false,look:false},REPL=null;
 var MOVES=[["","🤖 Auto"],["focus_push","🔍 Zoom"],["spotlight","🔦 Spotlight"],["mark","⭕ Gola"],["cutout_pop","🧍 Cutout"],["text_behind","🅰 Text peechhe"],["print","🖼 Photo print"],["collage","🧩 Collage"],["compare","⚔ VS"],["year","📅 Saal"],["counter","🔢 Ginti"],["freeze_frame","⏸ Freeze"],["speed_ramp","⏩ Speed ramp"],["plain","▫ Saaf (koi effect nahi)"]];
-var FONTS=["Poppins ExtraBold","Poppins Black","Archivo Black","Kanit Black","Russo One","Anton","Mukta ExtraBold","Sarpanch Black","Khand","Hind","Rozha One","Yatra One"];
+var FONTS=["Poppins ExtraBold","Poppins Black","Archivo Black","Kanit Black","Russo One","Anton","Bebas Neue","Bangers","Permanent Marker","Mukta ExtraBold","Sarpanch Black","Khand","Hind","Kalam","Amita","Rajdhani","Rozha One","Yatra One","Tiro Devanagari Hindi","VT Baloo"];
+var TFONTS=[["","🤖 Auto"],["ArchivoBlack-Regular.ttf","Archivo Black"],["Anton-Regular.ttf","Anton"],["BebasNeue-Regular.ttf","Bebas Neue"],["Bangers-Regular.ttf","Bangers"],["RussoOne-Regular.ttf","Russo One"],["BlackOpsOne-Regular.ttf","Black Ops"],["PermanentMarker-Regular.ttf","Marker (haath)"],["AbrilFatface-Regular.ttf","Abril (akhbaar)"],["SpecialElite-Regular.ttf","Typewriter"],["Poppins-Black.ttf","Poppins Black"],["Mukta-ExtraBold.ttf","Mukta (हिंदी)"],["Khand-Bold.ttf","Khand (हिंदी)"],["Kalam-Bold.ttf","Kalam (हिंदी हाथ)"],["Amita-Bold.ttf","Amita (हिंदी)"],["RozhaOne-Regular.ttf","Rozha (हिंदी)"],["YatraOne-Regular.ttf","Yatra (हिंदी)"],["Sarpanch-Black.ttf","Sarpanch (हिंदी)"]];
+var TSTYLES=[["","🤖 Auto"],["box","▭ Box"],["pill","💊 Pill"],["tape","🩹 Tape"],["torn","📄 Phata kagaz"],["stamp","🔴 Stamp"]];
+var TCOLS=["#ffdd00","#ff3c3c","#3ce65a","#3caaff","#ffffff","#111111","#ff8c2a","#ff50b4","#00dcff"];
+var EASES=[["","🤖 Auto"],["linear","Seedha"],["ease","Smooth"],["cubic","Cubic"],["expo","Tez-shuru"],["back","Overshoot"],["bounce","Bounce"],["elastic","Spring"],["hold","Ruk-ke"]];
+var FXS=[["auto","🤖 Auto"],["","🚫 Koi nahi"],["glow","✨ Glow"],["halation","🔴 Halation"],["god_rays","☀ God rays"],["lens_flare","💡 Flare"],["light_sweep","⚡ Light sweep"],["dust","🌫 Dust"],["focus_pull","🎯 Focus pull"],["tilt_shift","🔭 Tilt-shift"],["magnifier","🔍 Magnifier"],["vhs","📼 VHS"],["crt","📺 CRT"],["halftone","🗞 Halftone"],["neon_edge","💠 Neon"],["rgb_split","🌈 RGB split"],["shake_hand","🤳 Hand shake"],["shake_impact","💥 Impact shake"],["bloom_pulse","💓 Bloom pulse"],["letterbox","🎬 Letterbox"]];
+var SPEEDS=[["","1x"],["0.5","0.5x slow"],["0.75","0.75x"],["1.5","1.5x"],["2","2x fast"]];
+var KFP=[["","🤖 Auto"],["in","🔍 Zoom in"],["out","🔎 Zoom out"],["left","⬅ Pan"],["right","➡ Pan"],["still","⏹ No zoom"]];
+var SFXN=["whoosh","boom","impact","pop","click","ding","cash","typing","paper","riser","flash","glitch","rewind","gears","loading","wrong","censor","heartbeat","tick","drone","swell"];
 var COLS=[["peela","#ffdd00"],["hara","#3ce65a"],["laal","#ff3c3c"],["neela","#3caaff"],["safed","#ffffff"],["orange","#ff8c2a"],["gulabi","#ff50b4"],["baingani","#aa5aff"],["aasmani","#00dcff"]];
 var WORLDS=[["","🤖 Auto"],["dark","Andhera"],["paper","Kagaz"],["desk","Lakdi mez"],["chalk","Chalkboard"],["news","Akhbaar"],["blueprint","Blueprint"],["studio","Studio rang"]];
 var GRADES=[["","🤖 Auto"],["warm_doc","Garam doc"],["teal_orange","Teal-Orange (film)"],["bw_accent","B&W + rang"],["faded_film","Purani film"],["punchy","Tez rang"],["cold_doc","Thanda"]];
@@ -5388,7 +5449,7 @@ function drawStrip(){var st=$("strip");st.innerHTML="";var weak=new Set((P.weak_
   var e=document.createElement("div");e.className="fr"+(i===CUR?" sel":"")+(weak.has(i+1)?" weak":"")+(l.changed?" chg":"");e.style.width=w+"px";e.style.height=h+"px";
   e.innerHTML='<div class="th" style="'+tileCss(l.items[0])+'"></div><span class="n">'+(i+1)+" · "+d.toFixed(1)+"s</span>";e.onclick=function(){pick(i)};st.appendChild(e)});
  $("ruler").textContent="Kul "+(P.duration||0).toFixed(1)+" sec • laal kinara = kamzor frame • tap karke badlo"}
-function pick(i){CUR=i;drawStrip();var fr=$("strip").children[i];if(fr)fr.scrollIntoView({behavior:"smooth",inline:"center",block:"nearest"});drawLine();preview(P.lines[i].items[0]);$("pvcap").textContent=P.lines[i].text;$("pvcap").style.color=(COLS.find(function(c){return c[0]===P.caption.color})||["","#ffdd00"])[1]}
+function pick(i){CUR=i;if(P&&$("sfxAdd"))try{drawAudio()}catch(e){};drawStrip();var fr=$("strip").children[i];if(fr)fr.scrollIntoView({behavior:"smooth",inline:"center",block:"nearest"});drawLine();preview(P.lines[i].items[0]);$("pvcap").textContent=P.lines[i].text;$("pvcap").style.color=(COLS.find(function(c){return c[0]===P.caption.color})||["","#ffdd00"])[1]}
 function preview(it){var m=$("pvmedia");m.innerHTML="";if(!it)return;
  if(it.type==="video"&&(it.tg_file_id||it.url)){var v=document.createElement("video");v.src=it.tg_file_id?media(it.tg_file_id,"mp4"):it.url;v.muted=true;v.autoplay=true;v.loop=true;v.playsInline=true;v.setAttribute("playsinline","");if(it.ss)v.addEventListener("loadedmetadata",function(){try{v.currentTime=it.ss}catch(e){}});m.appendChild(v);return}
  var src=it._data||(it.tg_file_id?media(it.tg_file_id,"jpg"):(it.url||""));if(src){var im=document.createElement("img");im.src=src;m.appendChild(im)}else{m.innerHTML='<div style="color:#9aa3b2;padding:20px;text-align:center">'+esc(label(it))+"</div>"}}
@@ -5399,7 +5460,32 @@ function drawLine(){var l=P.lines[CUR];var s=$("lineSec");
  if(l.items.length<3)h+='<div class="shot add" data-add="1"><div class="th">＋</div><div class="src">jodo</div></div>';
  h+='</div><div class="hint">Tap = badlo • × = hatao. Effect neeche chuno.</div><h2 style="margin-top:14px">Effect</h2><div class="chips" id="mv"></div>';
  if(l.auto_move)h+='<div class="hint">Tool ne lagaya tha: '+esc((MOVES.find(function(m){return m[0]===l.auto_move})||["",l.auto_move])[1])+"</div>";
+ l.shot=l.shot||{};var so=l.shot;
+ h+='<h2 style="margin-top:14px">✍️ Screen text (tag)</h2><div class="row"><input type="text" id="tgL" maxlength="28" placeholder="'+esc(l.auto_label?("auto: "+l.auto_label):"jaise ISRO, VIKRAM")+'" value="'+esc(so.label||"")+'"><button class="chip" id="tgX" style="flex:0 0 auto">'+(so.label===""?"↩ wapas":"🗑 hatao")+'</button></div>';
+ h+='<div class="row" style="margin-top:8px"><select id="tgF">'+TFONTS.map(function(x){return'<option value="'+x[0]+'"'+((so.tag_font||"")===x[0]?" selected":"")+">"+x[1]+"</option>"}).join("")+'</select><select id="tgS">'+TSTYLES.map(function(x){return'<option value="'+x[0]+'"'+((so.tag_style||"")===x[0]?" selected":"")+">"+x[1]+"</option>"}).join("")+'</select></div><div class="chips" id="tgC" style="margin-top:8px"></div>';
+ h+='<div class="row" style="margin-top:8px"><input type="text" id="yrT" maxlength="12" placeholder="'+esc(l.auto_year?("saal auto: "+l.auto_year):"📅 saal / bada number (khaali = auto)")+'" value="'+esc(so.year||"")+'"></div>';
+ h+='<div class="hint">Spelling galat ho (ISR0 → ISRO) to yahan likho. "hatao" = is frame me koi tag nahi.</div>';
+ h+='<h2 style="margin-top:14px">🎥 Keyframe (camera)</h2><div class="chips" id="kfP"></div><div class="row" style="margin-top:8px"><label class="mini">Zoom shuru <b id="zfV">'+(so.zoom_from||"auto")+'</b><input type="range" id="zf" min="1" max="2" step="0.05" value="'+(so.zoom_from||1)+'"></label><label class="mini">Zoom ant <b id="ztV">'+(so.zoom_to||"auto")+'</b><input type="range" id="zt" min="1" max="2" step="0.05" value="'+(so.zoom_to||1.15)+'"></label></div><div class="row"><label class="mini">⬅➡ <b id="pxV">'+(so.pan_x!=null?so.pan_x:"beech")+'</b><input type="range" id="px" min="0" max="1" step="0.05" value="'+(so.pan_x!=null?so.pan_x:0.5)+'"></label><label class="mini">⬆⬇ <b id="pyV">'+(so.pan_y!=null?so.pan_y:"beech")+'</b><input type="range" id="py" min="0" max="1" step="0.05" value="'+(so.pan_y!=null?so.pan_y:0.5)+'"></label></div><div class="row"><select id="kfE">'+EASES.map(function(x){return'<option value="'+x[0]+'"'+((so.ease||"")===x[0]?" selected":"")+">Chaal: "+x[1]+"</option>"}).join("")+'</select></div>';
+ h+='<h2 style="margin-top:14px">🪄 FX</h2><div class="chips" id="fxc"></div>';
+ h+='<h2 style="margin-top:14px">⏩ Speed (sirf video clip)</h2><div class="chips" id="spd"></div>';
  s.innerHTML=h;
+ function shotChg(){l.changed=true;drawStrip()}
+ $("tgL").oninput=function(){so.label=this.value;if(!this.value)delete so.label;shotChg()};
+ $("tgX").onclick=function(){if(so.label===""){delete so.label}else{so.label=""}shotChg();drawLine()};
+ $("tgF").onchange=function(){if(this.value)so.tag_font=this.value;else delete so.tag_font;shotChg()};
+ $("tgS").onchange=function(){if(this.value)so.tag_style=this.value;else delete so.tag_style;shotChg()};
+ var tc=$("tgC");var b0=document.createElement("button");b0.className="chip"+(so.tag_color?"":" on");b0.textContent="🤖";b0.onclick=function(){delete so.tag_color;shotChg();drawLine()};tc.appendChild(b0);
+ TCOLS.forEach(function(x){var b=document.createElement("button");b.className="sw"+(so.tag_color===x?" on":"");b.style.background=x;b.onclick=function(){so.tag_color=x;shotChg();drawLine()};tc.appendChild(b)});
+ $("yrT").oninput=function(){if(this.value)so.year=this.value;else delete so.year;shotChg()};
+ var kp=$("kfP");KFP.forEach(function(x){var c=document.createElement("button");var cur=so.no_zoom?"still":(so._kp||"");c.className="chip"+(cur===x[0]?" on":"");c.textContent=x[1];c.onclick=function(){
+   ["zoom_from","zoom_to","pan_x","pan_y","no_zoom","_kp"].forEach(function(k){delete so[k]});
+   if(x[0]==="in"){so.zoom_from=1;so.zoom_to=1.25}else if(x[0]==="out"){so.zoom_from=1.25;so.zoom_to=1}else if(x[0]==="left"){so.zoom_from=1.18;so.zoom_to=1.18;so.pan_x=0.8;so._kp="left"}else if(x[0]==="right"){so.zoom_from=1.18;so.zoom_to=1.18;so.pan_x=0.2;so._kp="right"}else if(x[0]==="still"){so.no_zoom=true}
+   if(x[0]&&!so._kp&&x[0]!=="still")so._kp=x[0];shotChg();drawLine()};kp.appendChild(c)});
+ function rng(id,key,vid){$(id).oninput=function(){so[key]=+this.value;delete so.no_zoom;$(vid).textContent=this.value;shotChg()}}
+ rng("zf","zoom_from","zfV");rng("zt","zoom_to","ztV");rng("px","pan_x","pxV");rng("py","pan_y","pyV");
+ $("kfE").onchange=function(){if(this.value)so.ease=this.value;else delete so.ease;shotChg()};
+ var fxc=$("fxc");FXS.forEach(function(x){var c=document.createElement("button");var cur=("fx" in so)?so.fx:"auto";c.className="chip"+(cur===x[0]?" on":"");c.textContent=x[1];c.onclick=function(){if(x[0]==="auto")delete so.fx;else so.fx=x[0];shotChg();drawLine()};fxc.appendChild(c)});
+ var sp=$("spd");SPEEDS.forEach(function(x){var c=document.createElement("button");c.className="chip"+(String(so.speed||"")===x[0]?" on":"");c.textContent=x[1];c.onclick=function(){if(x[0])so.speed=+x[0];else delete so.speed;shotChg();drawLine()};sp.appendChild(c)});
  $("lt").oninput=function(){l.text=this.value;l.changed=true;$("pvcap").textContent=l.text};
  s.querySelectorAll("[data-del]").forEach(function(b){b.onclick=function(ev){ev.stopPropagation();l.items.splice(+b.dataset.del,1);l.changed=true;drawLine();drawStrip()}});
  s.querySelectorAll(".shot[data-k]").forEach(function(b){b.onclick=function(){preview(l.items[+b.dataset.k]);openReplace(+b.dataset.k)}});
@@ -5408,11 +5494,38 @@ function drawLine(){var l=P.lines[CUR];var s=$("lineSec");
 function drawGlobal(){var f=$("capFont");f.innerHTML='<option value="">🤖 Auto font</option>'+FONTS.map(function(x){return'<option'+(P.caption.font===x?" selected":"")+">"+x+"</option>"}).join("");
  f.onchange=function(){P.caption.font=this.value;P._capChanged=true};
  var c=$("capCol");c.innerHTML="";COLS.forEach(function(x){var b=document.createElement("button");b.className="sw"+(P.caption.color===x[0]?" on":"");b.style.background=x[1];b.title=x[0];b.onclick=function(){P.caption.color=x[0];P._capChanged=true;drawGlobal();$("pvcap").style.color=x[1]};c.appendChild(b)});
+ var an=$("capAn");an.innerHTML="";[["","🤖 Auto"],["pop","✨ Word pop"],["karaoke","🎤 Karaoke"],["box","🟨 Box (Hormozi)"],["bounce","🏀 Bounce"]].forEach(function(x){var b=document.createElement("button");b.className="chip"+((P.caption.anim||"")===x[0]?" on":"");b.textContent=x[1];b.onclick=function(){P.caption.anim=x[0];P._capChanged=true;drawGlobal()};an.appendChild(b)});
  var w=$("lkWorld");w.innerHTML=WORLDS.map(function(x){return'<option value="'+x[0]+'"'+((P.look.world||"")===x[0]&&P._lkW?" selected":"")+">"+x[1]+"</option>"}).join("");if(!P._lkW)w.value="";
  w.onchange=function(){P._lkW=true;if(this.value)P.look.world=this.value};
  var g=$("lkGrade");g.innerHTML=GRADES.map(function(x){return'<option value="'+x[0]+'"'+((P.look.grade||"")===x[0]&&P._lkG?" selected":"")+">"+x[1]+"</option>"}).join("");if(!P._lkG)g.value="";
  g.onchange=function(){P._lkG=true;if(this.value)P.look.grade=this.value};
- $("prefCap").onchange=function(){PREF.caption=this.checked};$("prefLook").onchange=function(){PREF.look=this.checked}}
+ $("prefCap").onchange=function(){PREF.caption=this.checked};$("prefLook").onchange=function(){PREF.look=this.checked};drawAudio()}
+function fmtT(t){return(+t).toFixed(1)+"s"}
+function drawAudio(){var bg=$("bgm");bg.value=P.music_volume!==""&&P.music_volume!=null?P.music_volume:12;$("bgV").textContent=P.music_volume!==""&&P.music_volume!=null?P.music_volume:"auto";
+ bg.oninput=function(){P.music_volume=String(this.value);$("bgV").textContent=this.value;P._audChg=true};
+ var L=$("sfxL"),ed=Array.isArray(P.sfx_edit);var list=ed?P.sfx_edit:(P.sfx_auto||[]);
+ var h='<div class="hint">'+(ed?"Aapki list – sirf yahi bajegi:":"Abhi tool ki auto SFX ("+list.length+"). Badalne ke liye ✏️ dabao.")+'</div>';
+ list.slice().sort(function(a,b){return a.t-b.t}).forEach(function(x){var i=list.indexOf(x);
+  h+='<div class="row sfx" style="margin-top:6px;align-items:center">'+(ed?'<select data-sc="'+i+'">'+SFXN.map(function(n){return"<option"+(n===x.cat?" selected":"")+">"+n+"</option>"}).join("")+'</select><input type="number" step="0.1" min="0" data-st="'+i+'" value="'+(+x.t).toFixed(1)+'" style="max-width:80px"><input type="range" min="0" max="1.5" step="0.05" data-sg="'+i+'" value="'+(x.gain!=null?x.gain:0.5)+'"><button class="chip" data-sd="'+i+'" style="flex:0 0 auto">×</button>':'<span>'+esc(x.cat)+' @ '+fmtT(x.t)+'</span>')+"</div>"});
+ L.innerHTML=h;
+ L.querySelectorAll("[data-sc]").forEach(function(e){e.onchange=function(){P.sfx_edit[+e.dataset.sc].cat=e.value;P._audChg=true}});
+ L.querySelectorAll("[data-st]").forEach(function(e){e.onchange=function(){P.sfx_edit[+e.dataset.st].t=Math.max(0,+e.value||0);P._audChg=true}});
+ L.querySelectorAll("[data-sg]").forEach(function(e){e.oninput=function(){P.sfx_edit[+e.dataset.sg].gain=+e.value;P._audChg=true}});
+ L.querySelectorAll("[data-sd]").forEach(function(e){e.onclick=function(){P.sfx_edit.splice(+e.dataset.sd,1);P._audChg=true;drawAudio()}});
+ $("sfxAdd").innerHTML=ed?'<button class="chip" id="sfxNew" style="margin-top:8px">＋ Is frame ('+(CUR+1)+') pe SFX</button>':"";
+ if(ed)$("sfxNew").onclick=function(){P.sfx_edit.push({t:+(P.lines[CUR].start+0.05).toFixed(2),cat:"whoosh",gain:0.5});P._audChg=true;drawAudio()};
+ $("sfxEd").onclick=function(){if(!Array.isArray(P.sfx_edit))P.sfx_edit=(P.sfx_auto||[]).filter(function(x){return SFXN.indexOf(x.cat)>=0}).map(function(x){return{t:x.t,cat:x.cat,gain:Math.min(1.5,x.gain||0.5)}});P._audChg=true;drawAudio()};
+ $("sfxAuto").onclick=function(){P.sfx_edit=null;P._audChg=true;drawAudio()};
+ P.audio_add=P.audio_add||[];var A=$("audL");A.innerHTML=P.audio_add.map(function(a,i){return'<div class="row" style="margin-top:6px;align-items:center"><span style="flex:1;overflow:hidden">🎤 '+esc(a.name)+'</span><input type="number" step="0.1" min="0" data-at="'+i+'" value="'+(+a.t).toFixed(1)+'" title="kab se (sec)" style="max-width:76px"><input type="range" min="0" max="2" step="0.05" data-ag="'+i+'" value="'+a.gain+'" title="volume"><button class="chip" data-ad="'+i+'" style="flex:0 0 auto">×</button></div>'}).join("")+(P.audio_add.length?'<div class="hint">Number = kitne second par shuru • slider = volume. Lambi music ke liye "dur" render par poori video tak.</div>':"");
+ A.querySelectorAll("[data-at]").forEach(function(e){e.onchange=function(){P.audio_add[+e.dataset.at].t=Math.max(0,+e.value||0);P._audChg=true}});
+ A.querySelectorAll("[data-ag]").forEach(function(e){e.oninput=function(){P.audio_add[+e.dataset.ag].gain=+e.value;P._audChg=true}});
+ A.querySelectorAll("[data-ad]").forEach(function(e){e.onclick=function(){P.audio_add.splice(+e.dataset.ad,1);P._audChg=true;drawAudio()}});
+ $("audUp").onclick=function(){$("afile").click()}}
+$("afile").onchange=function(){var f=this.files[0];this.value="";if(!f)return;if(f.size>19*1024*1024){toast("19 MB se badi file nahi chalegi",3500);return}
+ toast("audio upload ho raha hai…",8000);var fd=new FormData();fd.append("file",f);
+ var qs="?c="+encodeURIComponent(AUTH.c)+"&p="+encodeURIComponent(AUTH.p)+"&e="+AUTH.e+"&s="+AUTH.s;
+ fetch("/veditor/api/upload"+qs,{method:"POST",body:fd}).then(function(r){return r.json()}).then(function(r){if(!r.ok||!r.audio){toast("❌ "+(r.error||"upload fail"),4000);return}
+  P.audio_add=P.audio_add||[];P.audio_add.push({tg_file_id:r.audio.tg_file_id,name:r.audio.name,t:+(P.lines[CUR]?P.lines[CUR].start:0).toFixed(2),gain:1,dur:0});P._audChg=true;drawAudio();toast("✓ Audio juda – frame "+(CUR+1)+" se")}).catch(function(e){toast("❌ "+e)})};
 function openSheet(html){$("sheetBody").innerHTML=html;$("sheet").classList.add("open");$("dim").classList.add("open")}
 function closeSheet(){$("sheet").classList.remove("open");$("dim").classList.remove("open")}
 $("dim").onclick=closeSheet;
@@ -5439,9 +5552,9 @@ function aiGen(){var pr=$("ap").value.trim();if(!pr)return;$("ar").innerHTML='<d
  api("ai",{prompt:pr,fmt:P.mode}).then(function(r){if(!r.ok){$("ar").innerHTML='<div class="hint">❌ '+esc(r.error||"fail")+"</div>";return}
   var it=r.item;if(r.img)it._data=r.img;$("ar").innerHTML=(r.img?'<img src="'+r.img+'" style="width:100%;border-radius:10px">':'<div class="hint">Abhi AI busy hai – ye prompt render ke time GitHub par banega.</div>')+'<button class="btn r" id="ause" style="width:100%;margin-top:8px">✓ Ye lagao</button>';
   $("ause").onclick=function(){setItem(REPL,it)}})}
-function payload(){var p=JSON.parse(JSON.stringify(P));p.lines.forEach(function(l){l.items.forEach(function(it){delete it._data})});if(!P._lkW)delete p.look.__w;return{project:p,prefs:{caption:PREF.caption,look:PREF.look}}}
+function payload(){var p=JSON.parse(JSON.stringify(P));p.lines.forEach(function(l){l.items.forEach(function(it){delete it._data});if(l.shot)delete l.shot._kp});if(!P._lkW)delete p.look.__w;return{project:p,prefs:{caption:PREF.caption,look:PREF.look}}}
 $("bSave").onclick=function(){toast("save ho raha hai…");api("save",payload()).then(function(r){toast(r.ok?("✓ Save"+(r.prefs?" • "+r.prefs:"")):("❌ "+(r.error||"fail")),3000)})};
-$("bRender").onclick=function(){var n=P.lines.filter(function(l){return l.changed}).length;if(!confirm("Render karun? "+n+" frame badle hain. Wahi awaaz, aapke badlav ke saath nayi video Telegram par aayegi."))return;
+$("bRender").onclick=function(){var n=P.lines.filter(function(l){return l.changed}).length;if(!confirm("Render karun? "+n+" frame badle hain"+(P._audChg?" + awaaz-patti badli":"")+". Wahi awaaz, aapke badlav ke saath nayi video Telegram par aayegi."))return;
  toast("render bhej raha hoon…");api("render",payload()).then(function(r){toast(r.ok?"🚀 Render shuru – Telegram dekho":("❌ "+(r.error||"fail")),4000)})};
 load();
 </script></body></html>`;

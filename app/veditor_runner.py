@@ -20,7 +20,9 @@ from pathlib import Path
 
 from common import TOOL, log
 
-VP = {"on": False, "pid": "", "proj": {}, "locks": {}, "moves": {}, "fmt": "short"}
+VP = {"on": False, "pid": "", "proj": {}, "locks": {}, "moves": {}, "fmt": "short", "sfx": None, "audio": []}
+SHOT_KEYS = ("label", "year", "tag_color", "tag_font", "tag_style", "zoom_from", "zoom_to", "ease", "pan_x", "pan_y",
+             "speed", "no_zoom", "fx")
 UA = {"User-Agent": "VG-VideoTool/8.3 (veditor)"}
 MOVES = ("focus_push", "spotlight", "mark", "cutout_pop", "print", "collage", "compare", "year", "counter",
          "text_behind", "freeze_frame", "speed_ramp", "plain")
@@ -73,6 +75,8 @@ def apply_prefs(style):
         if cap.get("font"):
             style["_eb_capfont"] = str(cap["font"])
             style["_cap_lock_font"] = "1"
+        if cap.get("anim"):
+            style["caption_anim"] = str(cap["anim"])
         lk = pr.get("look") or {}
         if isinstance(lk, dict) and lk:
             style["_eb_look_pref"] = json.dumps(lk)
@@ -109,7 +113,7 @@ def prepare(script_path, style):
     if not lines:
         raise RuntimeError(f"V-Editor project '{pid}' nahi mila / khaali hai")
     fmt = "long" if str(proj.get("mode") or "").upper().startswith("L") else "short"
-    VP.update(on=True, pid=pid, proj=proj, fmt=fmt, locks={}, moves={})
+    VP.update(on=True, pid=pid, proj=proj, fmt=fmt, locks={}, moves={}, sfx=None, audio=[])
     out = ["LONG"] if fmt == "long" else []
     if proj.get("category"):
         out.append(f"MODE: {proj['category']}")
@@ -131,10 +135,34 @@ def prepare(script_path, style):
         style["caption_rang"] = str(cap["color"]); style["_cap_lock_color"] = "1"
     if cap.get("font"):
         style["_eb_capfont"] = str(cap["font"]); style["_cap_lock_font"] = "1"
+    if cap.get("anim"):
+        style["caption_anim"] = str(cap["anim"])
     if isinstance(proj.get("look"), dict) and proj["look"]:
         style["_eb_look_lock"] = json.dumps(proj["look"])
     if VP["moves"]:
         style["_eb_moves"] = json.dumps({str(k): v for k, v in VP["moves"].items()})
+    # v8.3.2: InShot jaisa – har frame ka text/label, keyframe (zoom/pan/ease), speed
+    so = {}
+    for i, ln in enumerate(lines):
+        ov = ln.get("shot") or {}
+        if isinstance(ov, dict):
+            d = {k: ov[k] for k in SHOT_KEYS if k in ov and ov[k] is not None}
+            if d:
+                so[str(i)] = d
+    if so:
+        style["_eb_shot_over"] = json.dumps(so)
+    # awaaz-patti: SFX list (None = auto), aapki audio, BGM volume
+    if isinstance(proj.get("sfx_edit"), list):
+        VP["sfx"] = [x for x in proj["sfx_edit"] if isinstance(x, dict) and x.get("cat") and x.get("t") is not None][:120]
+    VP["audio"] = [x for x in (proj.get("audio_add") or []) if isinstance(x, dict) and x.get("tg_file_id")][:8]
+    if proj.get("music_volume") not in (None, ""):
+        try:
+            style["music_awaaz"] = str(max(0, min(60, int(float(proj["music_volume"])))))
+        except Exception:
+            pass
+    if so or VP["sfx"] is not None or VP["audio"]:
+        log(f"   ✏️ V-Editor: {len(so)} frame me text/keyframe/speed badlav, "
+            f"SFX {'aapki list (' + str(len(VP['sfx'])) + ')' if VP['sfx'] is not None else 'auto'}, {len(VP['audio'])} aapki audio")
     log(f"   ✏️ V-Editor: project {pid} – {len(lines)} lines, {len(VP['locks'])} lines pe pakke visual, "
         f"{len(VP['moves'])} effect aapke, caption {cap.get('font') or 'auto'} / {cap.get('color') or 'auto'}")
     return np_
@@ -222,3 +250,21 @@ def materialize(i, line_text, span, W, H, style, keys, work, fps=30):
     if items:
         log(f"   ✏️ line {i + 1}: {len(items)} pakke visual (" + " → ".join(str(x['src']) for x in items) + ")")
     return items
+
+
+def audio_track(work):
+    """make_video mix se pehle: (sfx_list ya None, [{t, path, gain, dur}])."""
+    if not VP["on"]:
+        return None, []
+    out = []
+    d = Path(work) / "veditor"
+    d.mkdir(parents=True, exist_ok=True)
+    for k, a in enumerate(VP.get("audio") or []):
+        try:
+            p = _tg_file(a["tg_file_id"], d / f"audio_{k}.mp3")
+            if p:
+                out.append({"t": float(a.get("t") or 0), "path": str(p), "gain": float(a.get("gain") or 1.0),
+                            "dur": float(a.get("dur") or 0)})
+        except Exception as e:
+            log(f"   ⚠️ aapki audio {k + 1} nahi mili: {str(e)[:60]}")
+    return VP.get("sfx"), out

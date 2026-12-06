@@ -1,3 +1,52 @@
+v8.4: SAB EK SAATH – VIDEO REVIEW FIX + MAP + V-EDITOR (InShot jaisa) + STUDIO AWAAZ + FX/LUT/CHART (Claude, 6 Dec)
+VIDEO REVIEW FIX
+- Tag (ISRO/VIKRAM/CRASH) ab hilta/zigzag nahi: jagah ek baar tay (shot.py rng_fixed), saal/number upar ho to
+  tag neeche. Hook line (pehli) pe saal/ginti nahi -> title aur saal ki takkar khatam. Ek line me tag ek hi baar.
+- Gola (circle) hataya -> asli MARKER underline (tircha, kinare khurdure, syahi ki dhaariyan, baayein se
+  daayein khinchta) – sirf ek baar. canvas.marker_stroke / doc_cards bhi.
+- "Lined paper" explain card hataya -> akhbaar card (sirf #1 Broadsheet aur #2 Portal). Portal ke neeche khaali
+  nahi: brief (3 line) + "RELATED" 2-3 khabrein. Broadcast wala hata.
+- AI photo me nakli insaan/astronaut nahi: prompt me "no people", phir OpenCV se chehra jaanch, chehra mila to
+  dobara, phir bhi mila to photo nahi (director.py).
+- News/YouTube clip ke logo wale kone kaat-te hain (wm_crop + render watermark_crop).
+- Naarangi/laal dhabbe wale transitions (red_leak, film burn, melt, blaze) band (VG_WARM_LEAKS=1 se wapas).
+- Science/space/tech = andhera (dark) look, paper/desk nahi.
+- Captions: default HINDI (Devanagari) shabd, naam English; key-shabd ab Hindi me tofu nahi (font fix).
+  Naye style: caption_anim = pop | karaoke | box (Hormozi) | bounce.
+- Awaaz -14 LUFS sahi: pehle stereo file -11 LUFS ban rahi thi (mono -14 + L=R) -> fix.
+MAP
+- Pehle satellite (fx.map_clip). Fail ho to SIRF Ladakh jaisa 3D (rajya utha hua + pin + naam card).
+  Radar/Vox style band (map_3d_only = nahi se wapas). Shehar = sirf PIN, poora rajya nahi uthta (halka rang).
+- 180° line (Russia/Fiji) wali patti + Antarctica bug fix. [map:] tag pe bhi 3D fallback (map_3d_fallback).
+V-EDITOR (InShot jaisa) – har frame:
+- ✍️ Screen text: spelling badlo (ISR0 -> ISRO), hatao/wapas, font (Hindi fonts bhi), style (box/pill/tape/
+  phata kagaz/stamp), rang. 📅 saal / bada number likho.
+- 🎥 Keyframe: zoom in/out, pan left/right, No zoom, zoom shuru/ant slider, ⬅➡⬆⬇ jagah, chaal (ease:
+  smooth/cubic/expo/overshoot/bounce/spring/ruk-ke).
+- 🪄 FX (18): glow, halation, god rays, flare, light sweep, dust, focus pull, tilt-shift, magnifier, VHS, CRT,
+  halftone, neon, RGB split, hand shake, impact shake, bloom pulse, letterbox.  ⏩ Speed 0.5x-2x (clip).
+- 🔊 Awaaz-patti: tool ki SFX list dikhti hai -> "SFX khud chuno" = badlo/hatao/time khiskao/volume/naya jodo
+  (heartbeat, ghadi tick, drone, swell bhi). BGM volume slider. 🎤 apni awaaz/music file jodo (kab se + volume).
+- Caption: font list badi (Bebas, Bangers, Marker, Kalam, Amita, Rajdhani, Tiro, VT Baloo ...) + animation chips.
+STUDIO AWAAZ (app/audio_master.py)
+- Recording: denoise (afftdn + anlmdn), goonj kam, saans halki, de-plosive, de-esser, EQ, compressor, exciter
+  (air), limiter. Presets: voice_preset = documentary | podcast | studio | phone | cinematic.
+  AI (TTS) awaaz pe halka polish (voice_tts_polish). Fail -> purana chain.
+SOUND DESIGN
+- sfx_extra.py: heartbeat / tick / drone / swell offline bante hain. Video me ek baar dhadkan (maut/khoon/डर/
+  आखिरी... wali line) + ek baar drone (curious line). Switch: suspense_sfx.
+EDITING / COLOR / GRAPHICS
+- cine/editbrain/fxlib.py: 18 FX, har ~7 sec me ek EB shot pe category ke hisaab se (edit_fx).
+- 8 naye code-transitions: zoom_punch, spin, blur_in, slide_up, glitch_in, iris, luma_fade, push_left.
+- color_lut.py: har category ki .cube LUT (teal_orange, warm_doc, cold_science, noir, military, gold, neon),
+  sab shots pe ek film-grade. Apni LUT: mere_luts/<category>.cube. Switch: lut, lut_taakat, lut_naam.
+- cine/mograph.py: script tags [chart: India 85, China 120 | crore] [pie: ..] [trend: 2019 10, 2020 25]
+  [timeline: 1969 Apollo 11, 2023 Chandrayaan-3] [quote: ... | Naam] -> animated graphic. Switch: mograph.
+NAYE style.txt SWITCH (sab default haan, jab tak likha na ho):
+  caption_devanagari, caption_anim=pop, map_satellite, map_3d_only, map_3d_fallback, voice_master, voice_preset=documentary,
+  voice_denoise, voice_dereverb, voice_deesser, voice_deplosive, voice_breath, voice_silence_trim=nahi,
+  voice_tts_polish, suspense_sfx, edit_fx, lut, lut_taakat=55, mograph, mograph_title, watermark_crop.
+
 v8.3.1: HAR SCRIPT NITISH RAJPUT STYLE (Claude, 6 Dec)
 - cloudflare_worker.js: /trends + Auto-Pilot ki SHORT script ka prompt pehle "viral director" (tez hook, twist)
   tha -> ab NITISH RAJPUT: shaant investigator awaaz, pakki tareekh/jagah/ank se shuru, wajah -> nateeja ki

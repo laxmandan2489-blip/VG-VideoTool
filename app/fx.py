@@ -22,7 +22,10 @@ NAMES = {"map": "map", "naksha": "map", "nakshaa": "map", "route": "route", "fli
          "gola": "gola", "circle": "gola", "point": "gola",
          "bubble": "bubble", "sawaal": "bubble", "bolo": "bubble",
          "list": "list", "suchi": "list",
-         "ink": "ink", "splash": "ink", "fx": "fx", "effect": "fx"}
+         "ink": "ink", "splash": "ink", "fx": "fx", "effect": "fx",
+         # v8.3.2 motion graphics (cine/mograph.py)
+         "chart": "chart", "bar": "chart", "graph": "chart", "pie": "pie", "donut": "pie", "trend": "trend",
+         "timeline": "timeline", "quote": "quote", "kathan": "quote"}
 
 RED = (226, 30, 36)
 TAG_RE = re.compile(r"\[\s*([A-Za-z_]+)\s*(?::\s*([^\]]*))?\]")
@@ -580,6 +583,8 @@ def _polys(geo):
 def map_clip(place, label, dur, out, W, H, style, work, fps=30):
     """Satellite map: door se zoom-in, jagah laal (terrain dikhe), safed pin + naam."""
     work = Path(work)
+    if not yes((style or {}).get("map_satellite", "haan")):     # v8.3.2: nahi = seedha offline 3D map
+        return None
     g = geocode(place)
     if not g:
         log(f"   map: '{place}' nahi mila – normal footage lagegi"); return None

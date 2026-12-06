@@ -432,6 +432,8 @@ def main():
     # v8.3 V-EDITOR: "VEDIT_ID: <project>" -> bani video ke aapke badle hue visuals / effect / caption wali script
     try:
         import veditor_runner
+        if yes(style.get("caption_devanagari", "haan")):   # v8.3.2: Hindi shabd devanagari me (Laindar/Holivud jaisi galat spelling khatam)
+            style["caption_lipi"] = "hindi"
         veditor_runner.apply_prefs(style)              # aapki pakki pasand (caption rang/font) har video me
         _vp_sp = veditor_runner.prepare(sp, style)
         if _vp_sp:
@@ -1208,7 +1210,8 @@ def main():
                     dur_m = spans[i][1] - spans[i][0] + 0.3
                     _pn = str((SB[i]["place"] or {}).get("name") or "")      # v5.2: pehle asli satellite (Google Earth jaisa)
                     if not (_pn and fx.map_clip(_pn, _pn, dur_m, mout, W, H, style, work, fps=render.FPS)):
-                        mapanim.render(SB[i]["place"], dur_m, mout, W, H, style, BIBLE["palette"] if BIBLE else {}, fps=render.FPS)
+                        mapanim.render(SB[i]["place"], dur_m, mout, W, H, style,
+                                       BIBLE["palette"] if (BIBLE and BIBLE.get("palette")) else mapanim._default_pal(), fps=render.FPS)
                     with _fx_map_lock:
                         _fx_map_state["count"] += 1
                         if _pl_name: _fx_map_state["places"].add(_pl_name)
@@ -1428,12 +1431,40 @@ def main():
                     continue
                 out = work / "shots" / f"map_{i:02d}.mp4"
                 log(f"   line {i+1}: map bana raha hoon – {place.strip()}")
-                if fx.map_clip(place.strip(), lab.strip() or place.split(",")[0].strip(), dur, out, W, H, style, work):
+                _mok = fx.map_clip(place.strip(), lab.strip() or place.split(",")[0].strip(), dur, out, W, H, style, work)
+                if not _mok and yes(style.get("map_3d_fallback", "haan")):      # v8.3.2: internet/satellite fail -> 3D map
+                    try:
+                        from cine import mapanim as _ma3
+                        _mok = _ma3.render_name(place.split(",")[0].strip(), dur, out, W, H, style,
+                                                BIBLE["palette"] if BIBLE else None, label=(lab.strip() or None))
+                        if _mok:
+                            log(f"   line {i+1}: satellite nahi mila -> 3D map ({place.strip()})")
+                    except Exception:
+                        _mok = False
+                if _mok:
                     with _fx_map_lock:
                         _fx_map_state["count"] += 1
                         _fx_map_state["places"].add(_pk)
                         _fx_map_state["last_i"] = i
                     return ([{"kind": "video", "path": out, "credit": "", "src": "map", "whole": True, "ss": 0.0}], [])
+            if name in ("chart", "pie", "trend", "timeline", "quote") and val and yes(style.get("mograph", "haan")):
+                try:                                   # v8.3.2: animated chart / timeline / quote card
+                    from cine import mograph as _mg
+                    out = work / "shots" / f"mg_{name}_{i:02d}.mp4"
+                    _acc = None
+                    try:
+                        _acc = tuple(BIBLE["palette"]["accent"]) if BIBLE and BIBLE.get("palette") else None
+                    except Exception:
+                        _acc = None
+                    _ttl = ""
+                    if name in ("chart", "pie", "trend", "timeline"):
+                        _ttl = _safe_trim(str(lines[i] if i < len(lines) else ""), 34) if yes(style.get("mograph_title", "haan")) else ""
+                    if _mg.render(name, val, dur, out, W, H, style, fps=render.FPS, title=_ttl, acc=_acc):
+                        log(f"   📊 line {i+1}: {name} graphic bana")
+                        return ([{"kind": "video", "path": out, "credit": "", "src": "mograph", "whole": True, "ss": 0.0}], [])
+                    log(f"   (line {i+1}: [{name}:] samajh nahi aaya – asli footage)", show=False)
+                except Exception as _mge:
+                    log(f"   (mograph skip: {str(_mge)[:70]})", show=False)
             if name == "tweet" and val and yes(style.get("news_card", "haan")):
                 _tp = [x.strip() for x in val.split("|")]
                 _t_auth = _tp[0] if len(_tp) >= 1 and _tp[0] else "Official Post"
@@ -2771,6 +2802,21 @@ def main():
             if li < len(sents):
                 for nm in names:
                     effects.append((sents[li]["start"] + 0.05, "mark", nm))
+        try:                                           # v8.3.2: V-Editor ki awaaz-patti (SFX + aapki audio)
+            import veditor_runner as _ver
+            _vsfx, _vaud = _ver.audio_track(work)
+            if _vsfx is not None:
+                style["_ve_sfx_only"] = "1"
+                effects = [e_ for e_ in effects if e_[1] not in ("sfx", "mark")] + \
+                          [(float(x_["t"]), "vsfx", (x_["cat"], float(x_.get("gain", 0.5)))) for x_ in _vsfx]
+                log(f"   ✏️ V-Editor: {len(_vsfx)} SFX aapki list se (auto SFX band)")
+            for a_ in (_vaud or []):
+                effects.append((float(a_["t"]), "vaudio", (a_["path"], float(a_.get("gain", 1.0)), float(a_.get("dur") or 0))))
+            if _vaud:
+                log(f"   ✏️ V-Editor: {len(_vaud)} aapki audio file mix me")
+        except Exception as _vae:
+            log(f"   (V-Editor audio skip: {str(_vae)[:80]})", show=False)
+        render.PLACED_SFX.clear()
         render.mix_audio(wav, sents, effects, cap_times, style, audio, total, motion.sounds_for(events),
                          [t for t, _ in sec_t] if LONG else [])
         if render.BROKEN_SFX and "mere_sounds ke" not in GEM_NOTE:   # v3.5: kharab sound files (sirf click) – user ko saaf batao
@@ -3096,7 +3142,8 @@ def main():
         try:                                           # v8.3: V-Editor – look + har line ka effect
             if EBS.get("s") is not None:
                 _eb_proj = {"look": EBS["s"].look_for_project(),
-                            "line_moves": {str(k_): v_ for k_, v_ in (EBS["s"].line_moves or {}).items()}}
+                            "line_moves": {str(k_): v_ for k_, v_ in (EBS["s"].line_moves or {}).items()},
+                            "line_specs": {str(k_): v_ for k_, v_ in (getattr(EBS["s"], "line_specs", {}) or {}).items()}}
         except Exception:
             _eb_proj = {}
         over = {k: v for k, v in style.items() if k in ("voice",) or (FB and k in FB["style"])}
@@ -3118,6 +3165,8 @@ def main():
             "timing": (lambda tp: f"⏱ {tp[0]/60:.1f} min: " + ", ".join(f"{n_} {t_/60:.1f}" for n_, t_ in tp[1][:4] if t_ >= 5))(stage_report()),
             "voice_cache": {"wav": str(jd / "voice.wav"), "sents": str(jd / "sents.json")},
             "editbrain": _eb_proj, "veditor": bool(_vplan_on()),
+            "sfx": list(getattr(render, "PLACED_SFX", []) or [])[:200],
+            "music_awaaz": style.get("music_awaaz", ""),
             "note": "\n".join(x for x in ((FB["note"] if FB else ""), GEM_NOTE, _local_report(),
                                            (f"🧠 {LEARN_NOTE} laga" if LEARN else ""), STYLE_NOTE) if x),
             "env": {k: os.environ[k] for k in ("VG_FOOTAGE", "VG_NOTES", "VG_VOICE", "VG_FACE", "VG_STYLE_JSON")

@@ -21,7 +21,24 @@ def short_text(subject, max_words=4):
     return " ".join(words[:max_words]).upper()
 
 
-def explain_card(subject, W, H, out, seed=0, world=None):
+def explain_card(subject, W, H, out, seed=0, world=None, headline=None, source=""):
+    """v8.3.2: visual na mile -> ASLI AKHBAAR jaisa card (Broadsheet / Portal), headline = us line ki baat (Hindi),
+    neeche saar + aur khabrein, highlight + marker. Purana 'saade kagaz par English shabd' wala card band."""
+    try:
+        from cine import doc_cards as _dc
+        hl = re.sub(r"\s*\[[^\]]*\]", "", str(headline or "")).strip(" ।|") or short_text(subject, 6).title()
+        variant = ("broadsheet", "portal")[int(seed) % 2]
+        card = _dc.RealisticNewsProofCard(source or "THE VIRAL GYAAN", hl, hl, W, H, {}, 3.0, "",
+                                          variant=variant, brief=str(subject or "")[:140])
+        fr = card.frame(int(3.0 * 30) - 1, 30)
+        fr.convert("RGB").save(str(out), quality=93)
+        return out
+    except Exception:
+        pass
+    return _old_explain_card(subject, W, H, out, seed, world)
+
+
+def _old_explain_card(subject, W, H, out, seed=0, world=None):
     rng = random.Random(seed)
     world = world or rng.choice(["dark", "paper", "chalk", "blueprint", "news"])
     bg = C.texture(world, W, H, seed=seed)
