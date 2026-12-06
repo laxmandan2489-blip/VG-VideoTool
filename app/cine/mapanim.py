@@ -142,7 +142,8 @@ class MapAnim:
         t = i / fps; T = self.dur
         pal = self.pal
         acc = tuple(pal["accent"]); acc2 = tuple(pal["accent2"])
-        mv = _ease((t - 0.35) / 1.45)                       # camera move
+        _k = min(1.0, self.dur / 3.0)
+        mv = _ease((t - 0.20 * _k) / max(0.45, 1.15 * _k))  # v8.5 proportional camera move
         drift = (t / T) * 0.035
         cx = self.v0[0] + (self.v1[0] - self.v0[0]) * mv
         cy = self.v0[1] + (self.v1[1] - self.v0[1]) * mv
@@ -185,7 +186,7 @@ class MapAnim:
         im.paste(gb, (0, 0), gb); im.paste(glow, (0, 0), glow)
         # target: 3D uthta hua (extrude)
         if self.target and getattr(self, "city_only", False):
-            up = _ease((t - 0.9) / 0.8)
+            up = _ease((t - 0.55 * _k) / max(0.35, 0.65 * _k))
             if up > 0:                                       # rajya: sirf halka rang + kinara (uthta nahi)
                 ex = Image.new("RGBA", (self.W, self.H), (0, 0, 0, 0)); e = ImageDraw.Draw(ex)
                 for r in self.target:
@@ -193,7 +194,7 @@ class MapAnim:
                     e.polygon([tuple(p) for p in P], fill=acc + (int(55 * up),), outline=acc + (int(200 * up),))
                 im.paste(ex, (0, 0), ex)
         elif self.target and (self.kind != "country" or self.p["name"] != "India" or self.world_mode):
-            up = _ease((t - 0.9) / 0.8)
+            up = _ease((t - 0.55 * _k) / max(0.35, 0.65 * _k))
             if up > 0:
                 lift = int(self.H * 0.022 * up)
                 ex = Image.new("RGBA", (self.W, self.H), (0, 0, 0, 0)); e = ImageDraw.Draw(ex)
@@ -215,7 +216,7 @@ class MapAnim:
         lab_anchor = None
         if self.pin:
             P = self._proj(np.array([self.pin]), cam, tilt, rot)[0]
-            lift = 0 if getattr(self, "city_only", False) else int(self.H * 0.022 * _ease((t - 0.9) / 0.8))
+            lift = 0 if getattr(self, "city_only", False) else int(self.H * 0.022 * _ease((t - 0.55 * _k) / max(0.35, 0.65 * _k)))
             px, py = float(P[0]), float(P[1]) - lift
             drop = _out_back((t - 1.55) / 0.45)
             if t > 1.55:
@@ -237,7 +238,7 @@ class MapAnim:
                 im.paste(pl, (0, 0), pl)
                 lab_anchor = (px, hy - R * 1.6)
         # naam ka card
-        lt = t - (1.85 if self.pin else 1.45)
+        lt = t - ((1.10 if self.pin else 0.85) * _k)  # v8.5: naam card hamesha poora dikhe
         if lt > 0:
             self._label(im, lt, lab_anchor)
         return im

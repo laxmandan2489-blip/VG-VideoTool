@@ -302,7 +302,7 @@ def build(lines, eng, keys, mode="auto", main="", raw_plan=None, use_ai=True, wo
         _must = _s(x.get("must_show"), 90) or _s(x.get("subject")) or (person or org or place)
         p = {"line": i + 1, "text": l, "eng": e, "category": cat,
              "subject": _s(x.get("subject")) or _s(rp.get("subject")) or (person or org or place),
-             "person": person, "org": org, "event": _s(x.get("event")) or (_event(e) if not x else "") or ((_er.get("event") or [""])[0] if not x else ""),
+             "hi": l, "en": e, "person": person, "org": org, "event": _s(x.get("event")) or (_event(e) if not x else "") or ((_er.get("event") or [""])[0] if not x else ""),
              "place": place, "carried": _carried,
              "time": _s(x.get("time"), 40) or (yr.group(0) if yr else "") or _s(rp.get("time"), 40),
              "action": _s(x.get("action")) or _s(rp.get("action")),
@@ -351,6 +351,34 @@ def _template_queries(p):
     c = p["category"]; q = []
     subj = who or ev or pl
     if not subj:
+        # v8.5: offline concrete visual fallback for Science/Tech/Army/Crime lines (zero empty [] queries!)
+        _raw_t = (str(p.get("hi") or "") + " " + str(p.get("en") or "")).lower()
+        _CONCEPTS = [
+            (r"black\s*hole|ब्लैक\s*होल", ["black hole space simulation", "galaxy event horizon"]),
+            (r"human\s*brain|neuron|दिमाग|न्यूरॉन", ["human brain neurons 3d", "brain synapses glowing"]),
+            (r"human\s*heart|दिल.*धड़क", ["human heart anatomy 3d", "heartbeat medical"]),
+            (r"\bdna\b|डीएनए|cell|कोशिका", ["dna double helix 3d", "human cell microscope"]),
+            (r"sun.*earth|सूर्य.*पृथ्वी|solar\s*system", ["sun solar flare space", "earth from space"]),
+            (r"quantum\s*computer|क्वांटम", ["quantum computer processor", "supercomputer lab"]),
+            (r"undersea\s*cable|अंडरसी\s*केबल", ["undersea fiber optic cable ocean", "submarine cable"]),
+            (r"neutron\s*star|न्यूट्रॉन\s*स्टार", ["neutron star space", "supernova cosmos"]),
+            (r"asteroid|dinosaur|डायनासोर|एस्टेरॉयड", ["asteroid impact earth", "dinosaur extinction"]),
+            (r"butterfly|तितली", ["butterfly on flower macro", "monarch butterfly closeup"]),
+            (r"fungi|फंगस|trees\s*communicate", ["forest roots underground mycelium", "ancient forest trees"]),
+            (r"earth\s*stops\s*spinning|पृथ्वी\s*घूमना", ["earth rotating space", "ocean waves aerial"]),
+            (r"digital\s*arrest|डिजिटल\s*अरेस्ट", ["cyber crime police scam", "video call scam phone"]),
+            (r"sim\s*swap|सिम\s*स्वैप", ["smartphone sim card hacking", "cybersecurity hacker"]),
+            (r"deepfake|डीपफेक", ["deepfake ai face scan", "artificial intelligence face"]),
+            (r"\b6g\b|\b5g\b|5जी|6जी", ["5g telecom tower network", "futuristic wireless network"]),
+            (r"lithium|लिथियम|battery", ["lithium ion battery electric car", "ev battery factory"]),
+            (r"bitcoin|blockchain|बिटकॉइन|ब्लॉकचेन", ["bitcoin cryptocurrency network", "blockchain technology"]),
+            (r"drone|ड्रोन", ["military drone flying", "quadcopter drone aerial"]),
+            (r"para\s*sf|कमांडो", ["indian army para sf commando", "special forces soldiers"]),
+            (r"arjun\s*tank|अर्जुन\s*टैंक", ["indian army tank desert", "main battle tank"]),
+        ]
+        for _pat, _cqs in _CONCEPTS:
+            if re.search(_pat, _raw_t, re.I):
+                return _cqs[:3]
         return []                                  # bina naam/event ke "official" / "case" jaisi kachra query nahi
     if c == "influencer" and who:
         q = [f"{who} {act}".strip(), f"{who} interview", f"{who} early videos"]
@@ -371,7 +399,9 @@ def _template_queries(p):
         q = [f"{who} {act}".strip(), who]
     else:
         q = [f"{subj} {act}".strip()[:60], subj]
-    return [re.sub(r"\s+", " ", x).strip() for x in dict.fromkeys(q) if x and len(x.strip()) > 2][:3]
+    if pl and pl.lower() not in " ".join(q).lower():
+        q.append(pl)
+    return [re.sub(r"\s+", " ", x).strip() for x in dict.fromkeys(q) if x and len(x.strip()) > 2][:4]
 
 
 

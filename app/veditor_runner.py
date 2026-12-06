@@ -22,7 +22,7 @@ from common import TOOL, log
 
 VP = {"on": False, "pid": "", "proj": {}, "locks": {}, "moves": {}, "fmt": "short", "sfx": None, "audio": []}
 SHOT_KEYS = ("label", "year", "tag_color", "tag_font", "tag_style", "zoom_from", "zoom_to", "ease", "pan_x", "pan_y",
-             "speed", "no_zoom", "fx")
+             "speed", "no_zoom", "fx", "text_x", "text_y")
 UA = {"User-Agent": "VG-VideoTool/8.3 (veditor)"}
 MOVES = ("focus_push", "spotlight", "mark", "cutout_pop", "print", "collage", "compare", "year", "counter",
          "text_behind", "freeze_frame", "speed_ramp", "plain")
@@ -268,3 +268,28 @@ def audio_track(work):
         except Exception as e:
             log(f"   ⚠️ aapki audio {k + 1} nahi mili: {str(e)[:60]}")
     return VP.get("sfx"), out
+
+
+def voice_override(work):
+    """v8.5: V-Editor InShot Main Audio/Voice Replace -> returns WAV Path or None."""
+    if not VP["on"]:
+        return None
+    fid = str((VP.get("proj") or {}).get("voice_replace_fid") or "").strip()
+    if not fid:
+        return None
+    d = Path(work) / "veditor"
+    d.mkdir(parents=True, exist_ok=True)
+    raw = _tg_file(fid, d / "voice_replace.mp3")
+    if not raw or not Path(raw).exists():
+        log("   ⚠️ V-Editor nayi voice download nahi hui", show=True)
+        return None
+    wav_out = Path(work) / "voice_replaced.wav"
+    try:
+        import subprocess
+        r = subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(raw), "-ac", "1", "-ar", "24000", str(wav_out)],
+                           capture_output=True, text=True, timeout=120)
+        if r.returncode == 0 and wav_out.exists() and wav_out.stat().st_size > 2000:
+            return wav_out
+    except Exception as e:
+        log(f"   ⚠️ V-Editor voice wav convert fail: {str(e)[:80]}", show=True)
+    return None

@@ -638,6 +638,21 @@ def main():
                 wav = work / "voice.wav"; sents = _saved_s; res = (wav, sents); reuse = True
         except Exception:
             pass
+    # v8.5 V-EDITOR MAIN VOICE REPLACE (style.txt: veditor_inshot = haan)
+    if not res and yes(style.get("veditor_inshot", "haan")):
+        try:
+            import veditor_runner as _vpr_v
+            if _vpr_v.on():
+                _vr_wav = _vpr_v.voice_override(work)
+                if _vr_wav and Path(_vr_wav).exists():
+                    log("2) 🎤 V-Editor: aapki NAYI voiceover file lag rahi hai (Audio Replace)...")
+                    import align as _al_vr
+                    _ss_vr = [{"text": l, "script": l, "start": 0, "end": 0,
+                               "words": [{"w": w, "start": 0, "end": 0} for w in voice.split_words(l)]} for l in lines]
+                    if _al_vr.align(_ss_vr, _vr_wav, style.get("whisper_model_meri", "small")):
+                        res = (_vr_wav, _ss_vr); reuse = True
+        except Exception as _vre:
+            log(f"   ⚠️ V-Editor voice replace skip: {str(_vre)[:80]}", show=True)
     if reuse and not res:
         log("2) Pichhli awaaz hi use kar raha hoon (shabd nahi badle)...")
         shutil.copy(cache["wav"], work / "voice.wav"); wav = work / "voice.wav"
@@ -1200,7 +1215,7 @@ def main():
                 if len(_cn) >= 3:
                     _st_i, _en_i = spans[i][0], spans[i][1]
                     _out_mr = work / "shots" / f"mroute_{i:02d}.mp4"
-                    if _mr.render(_cn, _en_i - _st_i + 0.4, _out_mr, W, H, style, fps=render.FPS,
+                    if _mr.render(_cn, max(1.8, _en_i - _st_i), _out_mr, W, H, style, fps=render.FPS,
                                   times=_mr.word_times(sents[i], _cn, _st_i)):
                         log(f"   🗺 line {i+1}: duniya ka naksha + teer – {' → '.join(_cn)}")
                         return ([{"kind": "video", "path": _out_mr, "credit": "Map: Natural Earth", "src": "map multi",
@@ -1221,7 +1236,7 @@ def main():
                 try:                               # v3.1 + v4.23: shares global map cap with [map:] (max 1 Short / 2 Long!)
                     from cine import mapanim
                     mout = work / "shots" / f"cmap_{i:02d}.mp4"
-                    dur_m = spans[i][1] - spans[i][0] + 0.3
+                    dur_m = max(1.6, spans[i][1] - spans[i][0])  # v8.5 exact span (no end cut)
                     _pn = str((SB[i]["place"] or {}).get("name") or "")      # v5.2: pehle asli satellite (Google Earth jaisa)
                     if not (_pn and fx.map_clip(_pn, _pn, dur_m, mout, W, H, style, work, fps=render.FPS)):
                         mapanim.render(SB[i]["place"], dur_m, mout, W, H, style,
@@ -1423,7 +1438,7 @@ def main():
         if not PRO: return None
         _fxl = sorted(FX.get(i, []), key=lambda nv: 0 if nv[0] in ("chart", "pie", "trend", "timeline", "quote") else 1)
         for name, val in _fxl:                     # v8.4.1: aapke likhe chart/pie/trend tag AI explainer se pehle
-            dur = spans[i][1] - spans[i][0] + 0.4
+            dur = max(1.6, spans[i][1] - spans[i][0])
             if name == "explain" and val and yes(style.get("ai_explainer", "haan")):
                 try:
                     from cine import ai_explainer as _aiexp

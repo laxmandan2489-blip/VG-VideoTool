@@ -21,9 +21,16 @@ _EXTRA = {"भारत": "India", "हिंदुस्तान": "India", "�
           "बांग्लादेश": "Bangladesh", "श्रीलंका": "Sri Lanka", "अमेरिका": "United States of America",
           "रूस": "Russia", "ब्रिटेन": "United Kingdom", "इंग्लैंड": "United Kingdom", "जापान": "Japan",
           "फ्रांस": "France", "जर्मनी": "Germany", "इराक": "Iraq", "सऊदी": "Saudi Arabia", "तुर्की": "Turkey",
-          "मिस्र": "Egypt", "इजराइल": "Israel", "यूक्रेन": "Ukraine", "म्यांमार": "Myanmar", "भूटान": "Bhutan"}
+          "मिस्र": "Egypt", "इजराइल": "Israel", "यूक्रेन": "Ukraine", "म्यांमार": "Myanmar", "भूटान": "Bhutan",
+          "सिंगापुर": "Singapore", "लंदन": "United Kingdom", "दुबई": "United Arab Emirates",
+          "स्विस": "Switzerland", "स्विट्जरलैंड": "Switzerland", "स्विटजरलैंड": "Switzerland",
+          "ऑस्ट्रेलिया": "Australia", "आस्ट्रेलिया": "Australia", "दक्षिण अफ्रीका": "South Africa",
+          "ताइवान": "Taiwan", "इंडोनेशिया": "Indonesia", "ग्रीस": "Greece", "कनाडा": "Canada", "ब्राजील": "Brazil"}
 _HI_NAME = {"India": "भारत", "Pakistan": "पाकिस्तान", "Iran": "ईरान", "Afghanistan": "अफ़ग़ानिस्तान",
-            "China": "चीन", "United Kingdom": "ब्रिटेन", "United States of America": "अमेरिका", "Russia": "रूस"}
+            "China": "चीन", "United Kingdom": "ब्रिटेन", "United States of America": "अमेरिका", "Russia": "रूस",
+            "Singapore": "सिंगापुर", "United Arab Emirates": "दुबई / UAE", "Switzerland": "स्विट्ज़रलैंड",
+            "Australia": "ऑस्ट्रेलिया", "South Africa": "दक्षिण अफ्रीका", "Taiwan": "ताइवान", "Japan": "जापान",
+            "Indonesia": "इंडोनेशिया", "Sri Lanka": "श्रीलंका", "Greece": "ग्रीस", "Egypt": "मिस्र"}
 
 
 def _nk(s):
@@ -83,7 +90,7 @@ class MultiRoute:
     def __init__(self, names, W, H, dur, times=None, acc=(255, 196, 0)):
         self.W, self.H, self.dur = W, H, max(2.5, dur)
         w = places.world()
-        self.names = [n for n in names if n in w][:6]
+        self.names = [n for n in names if n in w][:10]
         self.acc = tuple(acc)
         self.rings = {}
         allpts = []
@@ -141,7 +148,7 @@ class MultiRoute:
                     d.polygon(pts, fill=(38, 50, 72, 255), outline=(70, 90, 120, 255))
         glow = Image.new("RGBA", im.size, (0, 0, 0, 0))
         g = ImageDraw.Draw(glow)
-        _PAL = [self.acc, (0, 200, 255), (255, 90, 90), (110, 230, 140), (190, 130, 255), (255, 150, 60)]
+        _PAL = [(212, 168, 83), (195, 92, 68), (180, 145, 95), (210, 120, 75), (150, 175, 195), (225, 185, 110)]
         for k, nm in enumerate(self.names):                   # chune desh – har desh ka alag rang
             p = _ease((t - self.t[k]) / 0.35)
             _ac = _PAL[k % len(_PAL)]

@@ -280,10 +280,33 @@ def torn_edge_poly(w, h, rng, jag=7):
 
 
 def tag(txt, style, font_name, size, colors, seed=0):
-    """Naam / label patti. style: tape | torn | pill | box | stamp. Rang look se. BGRA."""
+    """Naam / label patti. style: clean | tape | torn | pill | box | stamp. Rang look se. BGRA."""
     txt = safe_text(txt)
     if not txt:
         return None
+    if style == "clean":
+        # v8.5: Clean floating stylish typography + soft drop shadow + thin gold hairline (NO loud box/label!)
+        f = font(font_name, int(size * 1.12))
+        d0 = ImageDraw.Draw(Image.new("RGBA", (8, 8)))
+        try:
+            bb = d0.textbbox((0, 0), txt, font=f)
+        except Exception:
+            bb = (0, 0, len(txt) * size // 2, size)
+        pad = max(18, int(size * 0.45))
+        w = max(8, (bb[2] - bb[0]) + pad * 2)
+        h = max(8, (bb[3] - bb[1]) + pad * 2 + 10)
+        sh = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+        ImageDraw.Draw(sh).text((pad - bb[0], pad - bb[1] + 4), txt, font=f, fill=(0, 0, 0, 215))
+        sh = sh.filter(ImageFilter.GaussianBlur(max(6, size // 6)))
+        fg = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+        dr = ImageDraw.Draw(fg)
+        dr.text((pad - bb[0], pad - bb[1]), txt, font=f, fill=(250, 246, 238, 255))
+        lw = max(24, int((bb[2] - bb[0]) * 0.42))
+        cx = w // 2
+        ly = h - pad + 4
+        dr.line([(cx - lw // 2, ly), (cx + lw // 2, ly)], fill=(230, 190, 100, 230), width=max(2, size // 26))
+        out_im = Image.alpha_composite(sh, fg)
+        return pil_rgba_to_np(out_im)
     rng = random.Random(seed)
     bg, fg, acc = colors
     t = text_layer(txt, font_name, size, fill=fg if style not in ("stamp",) else acc)

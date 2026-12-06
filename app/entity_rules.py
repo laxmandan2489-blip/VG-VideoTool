@@ -46,6 +46,11 @@ ORGS = {
     "whatsapp", "telegram", "twitter", "x", "tiktok", "snapchat", "linkedin", "zoom", "huawei", "alibaba",
     "tencent", "foxconn", "tsmc", "qualcomm", "arm", "boeing", "airbus", "indigo", "air india", "kingfisher",
     "vistara", "railways", "indian railways", "irctc", "doordarshan", "aaj tak", "ndtv",
+    # v8.5: single-word brands, defence & tech subjects
+    "byju", "zepto", "mcdonald", "mcdonalds", "starlink", "neuralink", "rafale", "brahmos", "tejas",
+    "mirage", "ins vikrant", "ins arihant", "agni", "upi", "royal enfield", "lenskart", "boat", "haldiram",
+    "dmart", "deepseek", "gemini", "sahara", "theranos", "walmart", "boston dynamics", "panchayat", "mirzapur",
+    "baahubali", "dangal", "kalki", "pushpa", "kgf",
 }
 PLACES = {
     # desh
@@ -82,6 +87,10 @@ PLACES = {
     "aravalli", "western ghats", "moon", "the moon", "mars", "jupiter", "saturn", "venus", "mercury", "pluto",
     "milky way", "space", "bermuda triangle", "pacific", "atlantic", "indian ocean", "arabian sea",
     "bay of bengal", "dead sea", "red sea", "nile", "amazon river", "panama", "suez",
+    # v8.5: landmarks & regions
+    "area 51", "siachen glacier", "galwan valley", "longewala", "uri", "padmanabhaswamy", "lepaskhi",
+    "lepakshi", "antwerp", "jamtara", "stonehenge", "kailash", "mount kailash", "mariana trench",
+    "olympus mons", "hiroshima", "giza", "bangkok", "magnetic hill", "snake island", "north sentinel island",
 }
 EVENT_RE = re.compile(
     r"\b((?:First|Second|Third)\s+)?(Battle|Siege|War|Treaty|Revolution|Mutiny|Massacre)\s+of\s+[A-Z][a-z]+(?:\s+[A-Z][a-z]+)?"
@@ -93,7 +102,17 @@ EVENT_RE = re.compile(
 _YEARISH = re.compile(r"\b(1\d\d\d|20\d\d)\b")
 _NUM_UNIT_AFTER = re.compile(r"^\s*(?:billion|million|crore|lakh|thousand|hazaar|arab|dollars?|rupees?|km|kilomet|"
                              r"करोड़|लाख|हज़ार|हजार|अरब|डॉलर|रुपय|रुपये|किलो|%|प्रतिशत|percent|डिग्री|degrees?|"
-                             r"runs?|रन|लोग|people|soldiers|सैनिक)", re.I)
+                             r"runs?|रन|लोग|people|soldiers|troops|सैनिक|सैनिकों|जवान|पाकिस्तानी|भारतीय|विमान)", re.I)
+_NUM_UNIT_BEFORE = re.compile(r"(?:mirage|मिराज|point|चोटी|agni|अग्नि|mig|सुखोई|rs\.?|₹|\$)\s*$", re.I)
+KNOWN_SINGLE_PERSONS = {
+    "ashoka", "chanakya", "akbar", "babur", "aurangzeb", "shivaji", "natwarlal", "veerappan",
+    "carryminati", "mrbeast", "dhoni", "kohli", "sachin", "modi", "kalam", "hitler", "alexander",
+    "einstein", "newton", "tesla", "aristotle", "napoleon", "cleopatra", "yash", "abhinandan",
+}
+NON_PERSONS = {
+    "buddhism", "hinduism", "islam", "sikhism", "christianity", "jainism", "communism", "capitalism",
+    "democracy", "monarchy", "republic", "constitution", "parliament", "supreme court", "high court",
+}
 _CAP_SEQ = re.compile(r"\b[A-Z][A-Za-z'’.-]*(?:\s+(?:of\s+|and\s+)?[A-Z][A-Za-z'’.-]*){0,3}")
 
 
@@ -102,8 +121,10 @@ def _norm(s):
 
 
 def is_year_token(text, start, end):
-    """'2000 billion' / '1500 करोड़' saal nahi hai."""
-    return not _NUM_UNIT_AFTER.match(text[end:end + 14])
+    """'2000 billion' / '1500 करोड़' / 'Mirage 2000' / '2000 सैनिकों' saal nahi hai."""
+    if _NUM_UNIT_BEFORE.search(text[max(0, start - 16):start]):
+        return False
+    return not _NUM_UNIT_AFTER.match(text[end:end + 22])
 
 
 def year_in(text):
@@ -144,38 +165,47 @@ def entities(eng):
             low = low.replace(nm, " ")
     ev_txt = " ".join(out["event"]).lower()
     for m in _CAP_SEQ.finditer(e):
-        words = _strip_start(m.group(0).replace("’", "'").split())
-        words = [w.strip(".,!?;:'\"") for w in words]
-        words = [w for w in words if w]
-        if not words:
-            continue
-        # 'X versus Y' / 'X and Y' alag
-        name = " ".join(words)
-        if name.lower() in ev_txt or any(name.lower() in x.lower() for v in out.values() for x in v):
-            continue
-        key = name.lower()
-        if key.endswith("'s"):
-            key = key[:-2]; name = name[:-2]
-        first = name.split()[0]
-        if len(name.split()) == 1 and (first in COMMON_CAPS or first.lower() in STOP_START):
-            continue
-        if key in PLACES:
-            out["place"].append(name)
-        elif key in ORGS or (name.isupper() and 2 <= len(name) <= 6):
-            out["org"].append(name)
-        elif any(w.lower() in ("company", "group", "motors", "industries", "corporation", "ltd", "limited", "bank",
-                                "university", "institute") for w in name.split()[1:]):
-            out["org"].append(name)
-        elif len(name.split()) >= 2:
-            if all(w in COMMON_CAPS for w in name.split()):
+        raw_chunk = m.group(0).replace("’", "'")
+        # v8.5: split "Taj Mahal and Red Fort" / "Karnataka and Tamil Nadu" so places don't become a person!
+        sub_chunks = [c.strip() for c in re.split(r"\s+(?:and|or|versus|vs\.?)\s+", raw_chunk, flags=re.I) if c.strip()]
+        for sub_idx, sc in enumerate(sub_chunks):
+            words = _strip_start(sc.split())
+            words = [w.strip(".,!?;:'\"") for w in words]
+            words = [w for w in words if w]
+            if not words:
                 continue
-            out["person"].append(name)
-        else:
-            # ek shabd, anjaan: vaakya ke beech bada akshar = naam (Babur, Akbar, Ashoka)
-            pos = m.start()
-            if pos > 0 and not re.search(r"[.!?]\s*$", e[:pos]):
+            name = " ".join(words)
+            if name.lower() in ev_txt or any(name.lower() in x.lower() for v in out.values() for x in v):
+                continue
+            key = name.lower()
+            if key.endswith("'s"):
+                key = key[:-2]; name = name[:-2]
+            if key in NON_PERSONS:
+                continue
+            first = name.split()[0]
+            if len(name.split()) == 1 and (first in COMMON_CAPS or first.lower() in STOP_START):
+                continue
+            if key in PLACES:
+                out["place"].append(name)
+            elif key in ORGS or (name.isupper() and 2 <= len(name) <= 6):
+                out["org"].append(name)
+            elif key in KNOWN_SINGLE_PERSONS:
                 out["person"].append(name)
-            # vaakya ka pehla anjaan shabd ('Arrows rained...') naam NAHI maana jaata
+            elif any(w.lower() in ("company", "group", "motors", "industries", "corporation", "ltd", "limited", "bank",
+                                    "university", "institute") for w in name.split()[1:]):
+                out["org"].append(name)
+            elif len(name.split()) >= 2:
+                if all(w in COMMON_CAPS for w in name.split()):
+                    continue
+                if any(w.lower() in ("fort", "temple", "lake", "hill", "valley", "glacier", "island", "river",
+                                     "desert", "mountain", "trench", "palace", "mahal", "garden", "bagh") for w in name.split()):
+                    out["place"].append(name)
+                else:
+                    out["person"].append(name)
+            else:
+                pos = m.start()
+                if (pos > 0 and not re.search(r"[.!?]\s*$", e[:pos])) or sub_idx > 0:
+                    out["person"].append(name)
     for k in out:
         seen, keep = set(), []
         for x in out[k]:

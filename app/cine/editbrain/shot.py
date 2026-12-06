@@ -189,8 +189,8 @@ class Shot:
         self.bg_bgr = C.hex2bgr(bg)
         self.safe_bottom = H * (0.66 if self.portrait else 0.72)      # caption zone se upar hi likhna
         self.n = max(2, int(round(dur * fps)))
-        self.focus = float(spec.get("focus_t") if spec.get("focus_t") is not None else dur * 0.35)
-        self.focus = min(max(0.12, self.focus), max(0.15, dur - 0.45))
+        self.focus = float(spec.get("focus_t") if spec.get("focus_t") is not None else min(0.35, dur * 0.18))
+        self.focus = min(max(0.08, self.focus), max(0.12, dur * 0.32))
         self.grain = C.grain_frames(W, H, 3, look.get("grain", 6), seed=int(spec.get("seed", 1)))
         self.vig = C.vignette_mask(W, H, look.get("vignette", 0.4))
         self.world = None
@@ -835,6 +835,11 @@ class Shot:
                             ly = min(self.safe_bottom - lh, H * 0.62)
                         self._lab_xy = (lx, ly, -W * 0.12 if (x0 + x1) / 2 > W / 2 else W * 0.12)
                     lx, ly, dx = self._lab_xy
+                    # v8.5: V-Editor direct on-canvas drag position override (text_x, text_y in 0..1)
+                    if sp.get("text_x") is not None:
+                        lx = min(max(W * 0.02, float(sp["text_x"]) * W - lw / 2), W * 0.98 - lw)
+                    if sp.get("text_y") is not None:
+                        ly = min(max(H * 0.04, float(sp["text_y"]) * H - lh / 2), H * 0.85 - lh)
                     C.over(fr, self._lab, lx + (1 - p) * dx, ly, p)
         yr = sp.get("year")
         if yr and mv in ("year",) or (yr and sp.get("show_year")):
@@ -854,7 +859,7 @@ class Shot:
                         cv2.line(fr, (W // 2 - w2, uy), (W // 2 + w2, uy), self.acc_bgr, max(4, W // 140), cv2.LINE_AA)
         num = sp.get("number")
         if num and (mv == "counter" or sp.get("show_number")):
-            p = C.prog(t, self.focus, 0.9)
+            p = C.prog(t, self.focus, min(0.75, max(0.32, self.dur * 0.42)))
             if p > 0:
                 v0, v1 = float(num.get("from") or 0), float(num.get("to") or 0)
                 v = v0 + (v1 - v0) * C.ease_out(p)

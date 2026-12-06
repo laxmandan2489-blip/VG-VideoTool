@@ -49,7 +49,7 @@ TAG_FONTS = ["ArchivoBlack-Regular.ttf", "Anton-Regular.ttf", "BebasNeue-Regular
 # bade saal / ank ke liye
 BIG_FONTS = ["Anton-Regular.ttf", "ArchivoBlack-Regular.ttf", "BebasNeue-Regular.ttf", "RussoOne-Regular.ttf",
              "AbrilFatface-Regular.ttf", "BlackOpsOne-Regular.ttf", "Poppins-Black.ttf", "AlfaSlabOne-Regular.ttf"]
-TAG_STYLES = ["tape", "torn", "pill", "box", "stamp"]
+TAG_STYLES = ["clean"] if os.environ.get("VG_CLEAN_TEXT", "1") != "0" else ["tape", "torn", "pill", "box", "stamp"]
 MARK_STYLES = ["marker"]          # v8.3.2: aapki pasand – gola nahi, asli marker (circle/ring/brackets band)
 GRADES = ["warm_doc", "bw_accent", "teal_orange", "faded_film", "punchy", "cold_doc"]
 ENTRIES = ["drop", "slide", "tear", "flash", "whip", "none"]

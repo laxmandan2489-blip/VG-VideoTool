@@ -1,3 +1,11 @@
+v8.5: <85% DRAFT PUBLISH + LEGENDS/SCIENCE TRENDS + 200-SCRIPT VISUAL FIX + CLEAN TEXT + FLY-TO MAP + INSHOT V-EDITOR (6 Dec)
+- <85% Draft Publish Option: 85% se kam score wali Draft video par ab manual 1-tap Publish Card aayega (YouTube Public/Unlisted/IG/Schedule). Auto-Pilot khud auto-publish nahi karega, sirf aapko option milega. Switch: draft_publish_button = haan.
+- Legends & Science Trends Fix: Legends me 15+ bade decision/case-study channels + Nita/Mukesh/Anil Ambani, Salman, SRK, Dhoni, Kohli, Modi, Kalam, Elon Musk queries. "Naye 5" par purane 3 repeat band (90d unseen tier + strict no-repeat). Science me business/stock/politics/bollywood negative filter.
+- 200-Script Visual Understanding Fix (0 empty queries, 0 person miss, 0 false years): single-word sentence-start names/brands (Ashoka, Chanakya, Natwarlal, Veerappan, CarryMinati, MrBeast, Rafale, BrahMos, Byju, Zepto, Starlink, Neuralink) ab miss nahi honge; Taj Mahal/Red Fort/Karnataka/Buddhism ko person nahi manega; Mirage 2000 / 2000 sainik saal nahi banega; Science/Tech offline concept queries added; multi_route me Singapore/London/Dubai/Switzerland/Taiwan/Australia added.
+- Clean Stylish Text (No Box) & Timing Fix: loud yellow/box labels ki jagah clean floating stylish typography + soft shadow + thin gold hairline (switch: VG_CLEAN_TEXT=0 se purana); Shorts me max 3 mukhya jagahon par hi text (max_tags_short = 3). Map/counter/label animations ab shot duration ke hisaab se proportional chalenge (2s line par beech me nahi katenge).
+- Fly-To Map + Cutout Popup Engine (app/cine/map_fly.py): World (2-15 countries) aur India Multi-State/City (Jaipur -> Delhi -> MP) Fly-To camera + Dhruv/Nitish style cutout popup support. Switch: fly_to_map = haan.
+- InShot-Style V-Editor Upgrade: Direct video par tap/drag karke text hilaao/edit/delete karo, Live Play/Pause, Undo/Redo, aur Main Voice Replace (🎤 Replace Voice) + SFX track. Switch: veditor_inshot = haan.
+
 v8.4.1: SAHI JAGAH KI PHOTO + VISUAL TIME PE + SAAF EDITING + DUNIYA KA NAKSHA (Claude, 6 Dec)
 - Jagah ke naam par ab pehchaan wali photo: Punjab -> Golden Temple / Punjab map, Tower of London -> qila, Delhi ->
   Red Fort / India Gate (app/visual_sanity.py). Title me jagah ho par photo me jaanwar/khana/pencil-kachra ho aur line

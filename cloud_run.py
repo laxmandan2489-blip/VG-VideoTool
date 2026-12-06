@@ -945,6 +945,49 @@ def main():
                 except Exception as _de:
                     print("draft send fail:", _de)
                 tg_edit_text(tg_token, tg_chat, status_id, f"📝 [{video_mode}] {first_line}\nDraft bhej di ({_why_rj}).")
+                # v8.5: < 85% Draft video par bhi manual Publish Card (style.txt: draft_publish_button = haan)
+                if _yes_st("draft_publish_button", "haan") and tg_token:
+                    try:
+                        _d_tg_fid = str(globals().get("_LAST_TG_VIDEO_FILE_ID") or "").strip()
+                        _d_dl, _ = public_link(out_mp4)
+                        _d_cov_u, _d_cov_f = "", ""
+                        _d_th_k = "16x9" if video_mode == "LONG" else "short"
+                        _d_th_p = out_mp4.parent / f"{out_mp4.stem}_thumbnail_{_d_th_k}.jpg"
+                        if _d_th_p.exists():
+                            _d_cov_u, _ = public_link(_d_th_p)
+                        _d_title = (vid_meta.get("yt_title") or first_line).strip()
+                        _d_desc = (vid_meta.get("yt_description") or _d_title).strip()
+                        _d_htags = vid_meta.get("hashtags") or ["#shorts", "#TheViralGyaan"]
+                        _d_ig = (vid_meta.get("ig_caption") or f"{_d_desc}\n\n{' '.join(_d_htags)}").strip()
+                        if _d_dl or _d_tg_fid:
+                            _pub_u2 = os.environ.get("VG_WORKER_URL", "https://vg-bots.laxmandan2489.workers.dev").rstrip("/") + "/register-publish"
+                            requests.post(
+                                _pub_u2,
+                                json={
+                                    "_vg_register_publish": True,
+                                    "auth": tg_token[:16],
+                                    "chat_id": tg_chat,
+                                    "video_url": _d_dl or "",
+                                    "tg_file_id": _d_tg_fid,
+                                    "cover_url": _d_cov_u or "",
+                                    "cover_tg_file_id": _d_cov_f,
+                                    "title": _d_title,
+                                    "description": _d_desc + "\n\n" + " ".join(_d_htags),
+                                    "ig_caption": _d_ig,
+                                    "tags": ", ".join(str(t).lstrip("#") for t in _d_htags),
+                                    "mode": video_mode,
+                                    "category": vid_cat,
+                                    "vscore": _pre_vscore,
+                                    "qc_ok": _pre_qc_ok,
+                                    "qc_problems": _pre_qc_probs[:5],
+                                    "is_draft": True,
+                                    "draft_reason": _why_rj,
+                                    "ap_job": AP_JOB,
+                                },
+                                timeout=25,
+                            )
+                    except Exception as _dpe:
+                        print("v8.5 draft publish card skip:", _dpe)
             else:
                 print(f"🚫 v7.8 Pre-Telegram Gate REJECT ({_why_rj}) — discarding video without sending to user.")
                 try:

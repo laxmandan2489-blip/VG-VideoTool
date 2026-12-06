@@ -1238,8 +1238,8 @@ const TREND_CATEGORIES = {
     label: "👑 Legends' Big Decisions (Tata/Ambani/Modi/Stars)",
     modeHint: "business | history | influencer | general",
     visualRule: "CRITICAL FOR LEGENDS' TURNING-POINT DECISIONS (Ratan Tata, Mukesh/Anil/Nita Ambani, Narendra Modi, Salman Khan, Shah Rukh Khan, MS Dhoni, Virat Kohli, APJ Abdul Kalam, Elon Musk): Frame the ENTIRE script around ONE bold/shocking real-life decision or turning point they made that either brought massive success/comeback OR caused a huge setback/loss. Hook in the first 3 seconds with the exact decision & stakes! In every '||' hint, name the exact famous person, brand, event, or place (e.g., 'ratan tata portrait ; jaguar land rover car', 'anil ambani reliance', 'salman khan stage event', 'narendra modi speech').",
-    shortHandles: ["@A2Motivation", "@ThinkSchool", "@NitishRajput", "@AbhiandNiyu", "@dhruvrathee", "@RighttoShiksha", "@FactTechz", "@GauravThakur-GSF"],
-    longHandles: ["@NitishRajput", "@dhruvrathee", "@ThinkSchool", "@GauravThakur-GSF", "@MohakMangal", "@AbhiandNiyu", "@StudyIQEducationLtd"],
+    shortHandles: ["@A2Motivation", "@ThinkSchool", "@NitishRajput", "@AbhiandNiyu", "@RighttoShiksha", "@GauravThakur-GSF", "@DrVivekBindra", "@CasestudybyShubham", "@warikoo", "@PushkarRajThakurOfficial", "@HarshvardhanJain", "@SonuSharmaOfficial", "@Fact2Fact", "@ItsFacts", "@MohakMangal"],
+    longHandles: ["@NitishRajput", "@dhruvrathee", "@ThinkSchool", "@GauravThakur-GSF", "@MohakMangal", "@AbhiandNiyu", "@StudyIQEducationLtd", "@DrVivekBindra", "@CasestudybyShubham", "@warikoo"],
   },
   business: {
     label: "💼 Business, Billionaires & History",
@@ -1252,8 +1252,8 @@ const TREND_CATEGORIES = {
     label: "🔬 Science & Space",
     modeHint: "science",
     visualRule: "CRITICAL FOR SCIENCE & SPACE: name the exact planet, rocket, mission, telescope, scientist, lab experiment, body part, animal or natural phenomenon in every '||' hint (e.g., 'chandrayaan 3 lander moon', 'james webb telescope', 'human brain neurons 3d', 'black hole simulation'). Abstract science line -> '|| AI: <one concrete scene>'.",
-    shortHandles: ["@GetsetflySCIENCE", "@AntarikshTV", "@VigyanTvIndia", "@FactTechz", "@zemtv", "@ScienceJourney"],
-    longHandles: ["@GetsetflySCIENCE", "@AntarikshTV", "@VigyanTvIndia", "@FactTechz", "@zemtv", "@dhruvrathee"],
+    shortHandles: ["@GetsetflySCIENCE", "@AntarikshTV", "@VigyanTvIndia", "@ScienceJourney", "@TheKnowledgeHindi", "@UniverseAdventure", "@FactTechz"],
+    longHandles: ["@GetsetflySCIENCE", "@AntarikshTV", "@VigyanTvIndia", "@ScienceJourney", "@TheKnowledgeHindi", "@dhruvrathee"],
   },
   history: {
     label: "📜 History",
@@ -1449,8 +1449,12 @@ const OUTLIER_QUERIES = {
     "ai facts hindi", "future technology hindi shorts", "tech facts hindi",
   ],
   legends: [
-    "ratan tata story hindi", "dhirubhai ambani story hindi", "biggest decision story hindi",
-    "insult to success story hindi", "billionaire comeback story hindi", "legend motivational story hindi",
+    "ratan tata decision story hindi", "nita ambani decision story hindi", "mukesh ambani strategy hindi shorts",
+    "anil ambani ek galti hindi", "salman khan big decision story hindi", "shah rukh khan comeback story hindi",
+    "dhirubhai ambani story hindi", "ms dhoni masterstroke decision hindi", "virat kohli struggle story hindi",
+    "narendra modi strategy story hindi", "apj abdul kalam story hindi shorts", "elon musk biggest risk hindi",
+    "amitabh bachchan bankruptcy comeback hindi", "gautam adani story hindi", "vijay mallya downfall story hindi",
+    "steve jobs apple comeback hindi", "insult to success story hindi", "billionaire biggest mistake hindi",
   ],
   army: [
     "indian army story hindi", "param vir chakra story hindi", "kargil war story hindi",
@@ -1590,7 +1594,7 @@ async function discoverFreshOutliers(env, catKey, excludeIds, isLongFmt) {
 
 // v8.3: har category ke pakke shabd (English + Hindi + Hinglish). Title me ek bhi na ho -> us category ka nahi.
 const TREND_CAT_RE = {
-  legends: /(ratan\s*tata|tata|ambani|adani|birla|murthy|premji|modi|kalam|dhoni|kohli|sachin|tendulkar|salman|shah\s*rukh|srk|amitabh|akshay|elon|musk|jobs|bezos|gates|zuckerberg|billionaire|arabpati|legend|founder|ceo|decision|faisla|फैसला|फ़ैसला|insult|beizzat|बेइज्जत|बेइज़्ज़त|comeback|struggle|sangharsh|संघर्ष|success\s*story|safalta|सफलता|rags\s*to|garib|गरीब|journey|life\s*story|kahani\s*(?:of|ki)|biography|जीवनी|रतन|टाटा|अंबानी|अडानी|मोदी|धोनी|कोहली|कलाम|सलमान|शाहरुख|अमिताभ)/i,
+  legends: /(ratan\s*tata|tata|nita\s*ambani|mukesh\s*ambani|anil\s*ambani|dhirubhai|ambani|adani|birla|murthy|premji|modi|kalam|dhoni|kohli|sachin|tendulkar|salman|shah\s*rukh|srk|amitabh|akshay|aamir|elon|musk|jobs|bezos|gates|zuckerberg|mallya|subrata\s*roy|billionaire|arabpati|legend|founder|ceo|decision|faisla|फैसला|फ़ैसला|galti|गलती|insult|beizzat|बेइज्जत|बेइज़्ज़त|comeback|downfall|barbaad|बर्बाद|struggle|sangharsh|संघर्ष|success\s*story|safalta|सफलता|masterstroke|strategy|रणनीति|rags\s*to|garib|गरीब|journey|life\s*story|biography|जीवनी|नीता|रतन|टाटा|अंबानी|अडानी|मोदी|धोनी|कोहली|कलाम|सलमान|शाहरुख|अमिताभ)/i,
   army: /(army|sena|सेना|फौज|fauj|soldier|sainik|सैनिक|jawan|जवान|regiment|para\s*sf|commando|कमांडो|navy|नौसेना|air\s*force|वायुसेना|iaf|rafale|tejas|brahmos|missile|मिसाइल|tank|टैंक|submarine|पनडुब्बी|ins\s|vikrant|kargil|कारगिल|galwan|गलवान|siachen|सियाचिन|surgical\s*strike|\bborder\b|सीमा पर|\blac\b|\bloc\b|\bwar\b|युद्ध|jung|जंग|param\s*vir|परमवीर|drdo|defence|defense|रक्षा|bsf|crpf|nsg|agniveer|अग्निवीर|operation\s|ऑपरेशन|colonel|कर्नल|brigadier)/i,
   science: /(science|vigyan|विज्ञान|scientist|वैज्ञानिक|space|antariksh|अंतरिक्ष|isro|इसरो|nasa|नासा|chandrayaan|चंद्रयान|gaganyaan|mangalyaan|rocket|रॉकेट|satellite|उपग्रह|planet|ग्रह|\bmoon\b|चांद|चाँद|\bmars\b|मंगल ग्रह|\bsun\b|surya|सूर्य|\bstars?\b|तारे|galaxy|universe|ब्रह्मांड|brahmand|black\s*hole|ब्लैक\s*होल|telescope|atom|परमाणु|quantum|physics|chemistry|biology|\bdna\b|कोशिका|\bbrain\b|दिमाग|human\s*body|शरीर|virus|bacteria|evolution|dinosaur|डायनासोर|ocean|समुद्र|earthquake|भूकंप|volcano|ज्वालामुखी|climate|experiment|प्रयोग|asteroid|comet|gravity|गुरुत्वाकर्षण|ऊर्जा|nuclear|light\s*year|प्रकाश)/i,
   history: /(history|itihas|इतिहास|ancient|प्राचीन|empire|samrajya|साम्राज्य|king|raja|राजा|rani|रानी|maharaja|महाराजा|emperor|samrat|सम्राट|mughal|मुगल|मुग़ल|akbar|अकबर|aurangzeb|औरंगजेब|babur|shivaji|शिवाजी|maratha|मराठा|rajput|राजपूत|prithviraj|pratap|प्रताप|ashoka|अशोक|maurya|gupta|chola|british|अंग्रेज|angrez|1857|1947|azadi|आज़ादी|आजादी|freedom|partition|बंटवारा|battle|लड़ाई|yudh|fort|kila|किला|palace|mahal|महल|temple|मंदिर|civilization|सभ्यता|harappa|हड़प्पा|egypt|pyramid|roman|world\s*war|hitler|हिटलर|nazi|gandhi|गांधी|nehru|bhagat\s*singh|भगत|subhas|bose|purana|पुराना|sadi|सदी|century|year\s*\d{3,4}|\b1[0-9]{3}\b)/i,
@@ -1606,7 +1610,7 @@ const TREND_CAT_RE = {
 const TREND_CAT_NEG = {                          // ye shabd ho to us category ka nahi (jaise Tata Nexon review = legends nahi)
   legends: /(review|रिव्यू|unboxing|launch|price|specs|mileage|माइलेज|features|फीचर्स|trailer|ipl\s*20\d\d\s*auction)/i,
   history: /(movie|film|फिल्म|trailer|review)/i,
-  science: /(movie|film|फिल्म|trailer|review)/i,
+  science: /(movie|film|फिल्म|trailer|review|business|बिजनेस|company|startup|profit|stock|share\s*market|crorepati|billionaire|arabpati|ambani|adani|tata|modi|politics|election|bollywood|salman|srk|cricket|ipl|motivation|paise\s*kaise|earning|paisa\s*kamao)/i,
 };
 
 function trendCatMatch(catKey, title) {
@@ -1799,10 +1803,11 @@ async function scanCompetitorTrends(env, catKey = "facts", excludeIds = [], fmt 
       console.log(`v8.3 category filter ${catKey}: ${keep.length}/${all.length}`);
       all.length = 0;
       for (const x of keep) all.push(x);
-      if (all.length < 3 && CATEGORY_SEED_TOPICS[catKey]) {    // kam mile -> isi category ke pakke topic (title se script)
+      const _unseenNow = all.filter(x => !seenSet.has(x.id)).length;
+      if (_unseenNow < 5 && CATEGORY_SEED_TOPICS[catKey]) {    // v8.5: unseen < 5 -> pakke unseen topics se 5 poore karo
         const ex = new Set((excludeIds || []).map(String));
         for (const t of CATEGORY_SEED_TOPICS[catKey]) {
-          if (all.length >= 5) break;
+          if (all.filter(x => !seenSet.has(x.id)).length >= 5) break;
           if (ex.has("seed:" + t)) continue;
           all.push({ id: "seed:" + t, title: t, channel: "📌 Pakka topic (evergreen)", handle: "seed", catKey,
                      fmt: isLongFmt ? "LONG" : "SHORT", views: 0, dur: 0, ageDays: 1, velScore: 0, url: "", seed: true,
@@ -1819,6 +1824,7 @@ async function scanCompetitorTrends(env, catKey = "facts", excludeIds = [], fmt 
   // Tier 4: Last 30 days sorted by breakout multiplier (last resort, never old >30d unless empty)
   const fresh15 = all.filter(x => x.ageDays <= 15);
   const fresh30 = all.filter(x => x.ageDays <= 30);
+  const fresh90 = all.filter(x => x.ageDays <= 90);
 
   const pickTiered = (filterSeen) => {
     const ok = (x) => !filterSeen || !seenSet.has(x.id);
@@ -1827,19 +1833,15 @@ async function scanCompetitorTrends(env, catKey = "facts", excludeIds = [], fmt 
     const t2 = fresh15.filter(x => x.outlierMult >= 1.3 && x.outlierMult < 2.0 && ok(x)).sort(byScore);
     const t3 = fresh30.filter(x => x.ageDays > 15 && x.outlierMult >= 2.0 && ok(x)).sort(byScore);
     const t4 = fresh30.filter(x => x.outlierMult < 1.3 && ok(x)).sort((a, b) => (b.outlierMult - a.outlierMult) || (b.score - a.score));
-    const ordered = [...t1, ...t2, ...t3, ...t4];
-    if (ordered.length) return ordered;
-    return all.filter(ok).sort(byScore);
+    const t5 = fresh90.filter(x => x.ageDays > 30 && ok(x)).sort(byScore);
+    const t6 = all.filter(x => x.ageDays > 90 && ok(x)).sort(byScore);
+    return [...t1, ...t2, ...t3, ...t4, ...t5, ...t6];
   };
 
+  // v8.5: Strict No-Repeat! Only recycle when genuinely < 3 unseen items remain across the entire 90d+ pool
   let pool = pickTiered(true);
-  // If unseen high-quality breakout items (<15d, >=1.3x) ran out, recycle 15-day breakouts instead of showing 0.5x junk!
-  const unseenGood = pool.filter(x => x.ageDays <= 15 && x.outlierMult >= 1.3).length;
-  const totalGood = fresh15.filter(x => x.outlierMult >= 1.3).length;
-  const recycled = unseenGood < 3 && totalGood >= 3;
+  const recycled = pool.length < 3 && all.length > 0;
   if (recycled) {
-    pool = pickTiered(false);
-  } else if (pool.length < 3 && all.length > 0) {
     pool = pickTiered(false);
   }
 
@@ -2658,6 +2660,19 @@ async function registerPublishCard(env, payload) {
   };
   store[id].ig_caption = payload.ig_caption || payload.description || "";
   if (!payload.rejected_silent) await writeGhJson(env, PUB_PATH, store, cur.sha, `register publish ${id}`);
+
+  // v8.5: < 85% Draft manual publish option (Auto-Pilot auto-publish nahi karega, sirf user ko manual button milega!)
+  if (payload.is_draft) {
+    const isLongD = mode === "LONG";
+    const kbD = buildPublishKeyboard(id, isLongD);
+    const whyD = payload.draft_reason || (payload.vscore != null ? `Score ${payload.vscore}/100 (< 85)` : "Draft");
+    const dText =
+      `📝 DRAFT Publish Option (${isLongD ? "LONG 16:9" : "SHORT 9:16"}) — ${whyD}\n\n` +
+      `🎬 Title: ${store[id].title.slice(0, 95)}\n` +
+      `👇 Agar aapko ye video badhiya lag rahi hai to yahin se 1-tap me Publish kar sakte hain:`;
+    await tgApi(env, "sendMessage", { chat_id: chatId, text: dText.slice(0, 3900), reply_markup: kbD });
+    return;
+  }
 
   // v7.11: Auto-Pilot ki video -> pipeline (85+ stock / reject + turant naya render)
   if (payload.ap_job) {
@@ -5192,6 +5207,7 @@ function veCleanProject(p) {
       .map(x => ({ tg_file_id: String(x.tg_file_id), t: veNum(x.t, 0, 3600) || 0, gain: veNum(x.gain, 0, 3) ?? 1,
                    dur: veNum(x.dur, 0, 600) || 0, name: String(x.name || "audio").slice(0, 40) })).slice(0, 8),
     music_volume: (p.music_volume === "" || p.music_volume === null || p.music_volume === undefined) ? "" : String(veNum(p.music_volume, 0, 60)),
+    voice_replace_fid: /^[A-Za-z0-9_\-]{10,200}$/.test(String(p.voice_replace_fid || "")) ? String(p.voice_replace_fid) : "",
   };
 }
 
@@ -5384,7 +5400,8 @@ input[type=number]{background:var(--p2);color:var(--t);border:1px solid #2c3140;
 .pad{height:90px}
 </style></head><body>
 <header><h1 id="ttl">V-Editor</h1><div class="sub" id="sub"></div></header>
-<div id="preview"><div id="pvmedia" style="width:100%;height:100%"></div><div id="pvcap"></div></div>
+<div id="preview" style="position:relative;touch-action:none"><div id="pvmedia" style="width:100%;height:100%"></div><div id="pvtag" style="position:absolute;left:50%;top:28%;transform:translate(-50%,-50%);padding:6px 14px;font-weight:800;font-size:18px;color:#faf6ee;text-shadow:0 3px 12px rgba(0,0,0,.95);border-bottom:2px solid #e6be64;cursor:move;display:none;user-select:none;z-index:5"></div><div id="pvcap"></div></div>
+<div style="display:flex;gap:8px;justify-content:center;align-items:center;padding:8px 12px"><button class="chip" id="bPlay">▶ Play</button><button class="chip" id="bUndo">↶ Undo</button><button class="chip" id="bRedo">↷ Redo</button><button class="chip" id="bRepVoice">🎤 Replace Voice</button></div>
 <div class="strip" id="strip"></div><div class="ruler" id="ruler"></div>
 <div class="sec" id="lineSec"></div>
 <div class="sec"><h2>🎨 Caption</h2>
@@ -5409,7 +5426,7 @@ input[type=number]{background:var(--p2);color:var(--t);border:1px solid #2c3140;
 <div class="bar"><button class="btn s" id="bSave">💾 Save</button><button class="btn r" id="bRender">🚀 Render</button></div>
 <div class="dim" id="dim"></div>
 <div class="sheet" id="sheet"><div class="grab"></div><div id="sheetBody"></div></div>
-<input type="file" id="file" accept="image/*,video/*" style="display:none"><input type="file" id="afile" accept="audio/*,.mp3,.m4a,.wav,.ogg,.aac" style="display:none">
+<input type="file" id="file" accept="image/*,video/*" style="display:none"><input type="file" id="afile" accept="audio/*,.mp3,.m4a,.wav,.ogg,.aac" style="display:none"><input type="file" id="vrepfile" accept="audio/*,.mp3,.m4a,.wav,.ogg,.aac" style="display:none">
 <div class="toast" id="toast"></div>
 <script>
 var Q=new URLSearchParams(location.search);var AUTH={c:Q.get("c"),p:Q.get("p"),e:Q.get("e"),s:Q.get("s")};
@@ -5417,7 +5434,7 @@ var P=null,CUR=0,PREF={caption:false,look:false},REPL=null;
 var MOVES=[["","🤖 Auto"],["focus_push","🔍 Zoom"],["spotlight","🔦 Spotlight"],["mark","⭕ Gola"],["cutout_pop","🧍 Cutout"],["text_behind","🅰 Text peechhe"],["print","🖼 Photo print"],["collage","🧩 Collage"],["compare","⚔ VS"],["year","📅 Saal"],["counter","🔢 Ginti"],["freeze_frame","⏸ Freeze"],["speed_ramp","⏩ Speed ramp"],["plain","▫ Saaf (koi effect nahi)"]];
 var FONTS=["Poppins ExtraBold","Poppins Black","Archivo Black","Kanit Black","Russo One","Anton","Bebas Neue","Bangers","Permanent Marker","Mukta ExtraBold","Sarpanch Black","Khand","Hind","Kalam","Amita","Rajdhani","Rozha One","Yatra One","Tiro Devanagari Hindi","VT Baloo"];
 var TFONTS=[["","🤖 Auto"],["ArchivoBlack-Regular.ttf","Archivo Black"],["Anton-Regular.ttf","Anton"],["BebasNeue-Regular.ttf","Bebas Neue"],["Bangers-Regular.ttf","Bangers"],["RussoOne-Regular.ttf","Russo One"],["BlackOpsOne-Regular.ttf","Black Ops"],["PermanentMarker-Regular.ttf","Marker (haath)"],["AbrilFatface-Regular.ttf","Abril (akhbaar)"],["SpecialElite-Regular.ttf","Typewriter"],["Poppins-Black.ttf","Poppins Black"],["Mukta-ExtraBold.ttf","Mukta (हिंदी)"],["Khand-Bold.ttf","Khand (हिंदी)"],["Kalam-Bold.ttf","Kalam (हिंदी हाथ)"],["Amita-Bold.ttf","Amita (हिंदी)"],["RozhaOne-Regular.ttf","Rozha (हिंदी)"],["YatraOne-Regular.ttf","Yatra (हिंदी)"],["Sarpanch-Black.ttf","Sarpanch (हिंदी)"]];
-var TSTYLES=[["","🤖 Auto"],["box","▭ Box"],["pill","💊 Pill"],["tape","🩹 Tape"],["torn","📄 Phata kagaz"],["stamp","🔴 Stamp"]];
+var TSTYLES=[["clean","✨ Clean (No Box)"],["","🤖 Auto"],["box","▭ Box"],["pill","💊 Pill"],["tape","🩹 Tape"],["torn","📄 Phata kagaz"],["stamp","🔴 Stamp"]];
 var TCOLS=["#ffdd00","#ff3c3c","#3ce65a","#3caaff","#ffffff","#111111","#ff8c2a","#ff50b4","#00dcff"];
 var EASES=[["","🤖 Auto"],["linear","Seedha"],["ease","Smooth"],["cubic","Cubic"],["expo","Tez-shuru"],["back","Overshoot"],["bounce","Bounce"],["elastic","Spring"],["hold","Ruk-ke"]];
 var FXS=[["auto","🤖 Auto"],["","🚫 Koi nahi"],["glow","✨ Glow"],["halation","🔴 Halation"],["god_rays","☀ God rays"],["lens_flare","💡 Flare"],["light_sweep","⚡ Light sweep"],["dust","🌫 Dust"],["focus_pull","🎯 Focus pull"],["tilt_shift","🔭 Tilt-shift"],["magnifier","🔍 Magnifier"],["vhs","📼 VHS"],["crt","📺 CRT"],["halftone","🗞 Halftone"],["neon_edge","💠 Neon"],["rgb_split","🌈 RGB split"],["shake_hand","🤳 Hand shake"],["shake_impact","💥 Impact shake"],["bloom_pulse","💓 Bloom pulse"],["letterbox","🎬 Letterbox"]];
@@ -5556,6 +5573,37 @@ function payload(){var p=JSON.parse(JSON.stringify(P));p.lines.forEach(function(
 $("bSave").onclick=function(){toast("save ho raha hai…");api("save",payload()).then(function(r){toast(r.ok?("✓ Save"+(r.prefs?" • "+r.prefs:"")):("❌ "+(r.error||"fail")),3000)})};
 $("bRender").onclick=function(){var n=P.lines.filter(function(l){return l.changed}).length;if(!confirm("Render karun? "+n+" frame badle hain"+(P._audChg?" + awaaz-patti badli":"")+". Wahi awaaz, aapke badlav ke saath nayi video Telegram par aayegi."))return;
  toast("render bhej raha hoon…");api("render",payload()).then(function(r){toast(r.ok?"🚀 Render shuru – Telegram dekho":("❌ "+(r.error||"fail")),4000)})};
+
+// v8.5 InShot-Style Interactive Layer: Undo/Redo, Live Play, Direct On-Canvas Text Drag, Main Voice Replace
+var UNDO=[],REDO=[],PLAYING=false,PLAY_T=null;
+function snap(){if(!P)return;try{UNDO.push(JSON.stringify(P.lines));if(UNDO.length>25)UNDO.shift();REDO=[]}catch(e){}}
+$("bUndo").onclick=function(){if(!UNDO.length){toast("Kuch undo nahi");return}REDO.push(JSON.stringify(P.lines));P.lines=JSON.parse(UNDO.pop());drawStrip();pick(CUR);toast("↶ Undo")};
+$("bRedo").onclick=function(){if(!REDO.length){toast("Kuch redo nahi");return}UNDO.push(JSON.stringify(P.lines));P.lines=JSON.parse(REDO.pop());drawStrip();pick(CUR);toast("↷ Redo")};
+$("bPlay").onclick=function(){PLAYING=!PLAYING;$("bPlay").textContent=PLAYING?"⏸ Pause":"▶ Play";clearInterval(PLAY_T);
+ if(PLAYING){PLAY_T=setInterval(function(){if(!P||!P.lines.length)return;pick((CUR+1)%P.lines.length)},1800)}};
+function syncPvTag(){var el=$("pvtag");if(!el||!P||!P.lines[CUR])return;var l=P.lines[CUR],so=l.shot||{};
+ var t=(so.label!==undefined)?so.label:(l.auto_label||"");
+ if(!t){el.style.display="none";return}
+ el.style.display="block";el.innerHTML=esc(t)+' <span id="pvtagX" style="margin-left:8px;color:#ff5c5c;font-size:14px;cursor:pointer">×</span>';
+ el.style.left=((so.text_x!=null?so.text_x:0.5)*100)+"%";el.style.top=((so.text_y!=null?so.text_y:0.28)*100)+"%";
+ var xbtn=$("pvtagX");if(xbtn)xbtn.onclick=function(ev){ev.stopPropagation();snap();l.shot=l.shot||{};l.shot.label="";l.changed=true;syncPvTag();drawLine();drawStrip();toast("🗑 Text hata diya")}}
+(function(){var el=$("pvtag"),pv=$("preview"),drag=false;if(!el||!pv)return;
+ function mv(cx,cy){var r=pv.getBoundingClientRect();var nx=Math.max(0.08,Math.min(0.92,(cx-r.left)/r.width));var ny=Math.max(0.08,Math.min(0.78,(cy-r.top)/r.height));
+  el.style.left=(nx*100)+"%";el.style.top=(ny*100)+"%";var l=P.lines[CUR];l.shot=l.shot||{};l.shot.text_x=+nx.toFixed(3);l.shot.text_y=+ny.toFixed(3);l.changed=true}
+ el.addEventListener("pointerdown",function(e){if(e.target&&e.target.id==="pvtagX")return;snap();drag=true;el.setPointerCapture(e.pointerId)});
+ el.addEventListener("pointermove",function(e){if(drag)mv(e.clientX,e.clientY)});
+ el.addEventListener("pointerup",function(){if(drag){drag=false;drawStrip();toast("📍 Text position set!")}});
+ el.addEventListener("dblclick",function(){var l=P.lines[CUR];l.shot=l.shot||{};var cur=l.shot.label||l.auto_label||"";var nv=prompt("Screen text badlo:",cur);if(nv!==null){snap();l.shot.label=nv;l.changed=true;syncPvTag();drawLine();drawStrip()}})})();
+var _origPick=pick;pick=function(i){_origPick(i);syncPvTag()};
+$("bRepVoice").onclick=function(){$("vrepfile").click()};
+$("vrepfile").onchange=function(){var f=this.files[0];this.value="";if(!f)return;if(f.size>19*1024*1024){toast("19 MB se badi audio file nahi chalegi",3500);return}
+ toast("🎤 Nayi voice upload ho rahi hai…",8000);var fd=new FormData();fd.append("file",f);
+ var qs="?c="+encodeURIComponent(AUTH.c)+"&p="+encodeURIComponent(AUTH.p)+"&e="+encodeURIComponent(AUTH.e)+"&s="+encodeURIComponent(AUTH.s)+"&kind=audio";
+ fetch("/veditor/api/upload"+qs,{method:"POST",body:fd}).then(function(r){return r.json()}).then(function(r){
+  if(!r.ok||!r.audio){toast("❌ "+(r.error||"upload fail"),4000);return}
+  P.voice_replace_fid=r.audio.tg_file_id;P._audChg=true;$("bRepVoice").textContent="🎤 Voice Replaced ✓";
+  toast("✅ Nayi main voice set! Render dabane par yahi voice lagegi",4000)}).catch(function(e){toast("❌ "+e,4000)})};
+
 load();
 </script></body></html>`;
 

@@ -398,9 +398,10 @@ class Session:
             self.label_done.add(li)
         if mv == "freeze_frame" and effects is not None:
             effects.append((t0 + ft, "sfx", ("click", 0.36)))
-        # label: line me ek baar
+        # label: line me ek baar + v8.5 Shorts me max 3 mukhya jagahon par hi (har line pe nahi!)
+        _max_tags = int(float(self.style.get("max_tags_short") or (3 if self.H > self.W else 6)))
         lab = str(lp.get("label") or "").strip()
-        if lab and li not in self.label_done and mv not in ("year", "counter", "compare"):
+        if lab and li not in self.label_done and len(self.label_done) < _max_tags and mv not in ("year", "counter", "compare"):
             spec["label"] = lab
             self.label_done.add(li)
         _one_txt = _yes(self.style.get("ek_frame_ek_text", "haan"))      # v8.4.1: caption ke alawa ek frame me ek hi text
