@@ -331,7 +331,9 @@ class Session:
         src = str(it.get("src", ""))
         if (it.get("hero") or it.get("pro_comp") or it.get("ov") or it.get("green") or it.get("face")
                 or it.get("blender") or src.startswith(("kinetic", "text card", "card", "explain card"))
-                or re.search(r"(explain_card|fix_card|news_|doc_card)", str(path)) or dur < 1.0):   # v8.3.2: akhbaar card par dobara nishaan nahi
+                or (it.get("whole") and _yes(self.style.get("graphic_saaf", "haan")))      # v8.4.1: map/chart/explainer pe tag-counter nahi
+                or re.search(r"^(map|mograph|ai explainer|explainer|route|chart)", src.lower())
+                or re.search(r"(explain_card|fix_card|news_|doc_card|mg_|route_|explain_|fxmap_|map_)", str(path)) or dur < 1.0):   # v8.3.2: akhbaar card par dobara nishaan nahi
             self.plain_run += 1; self.eb_run = 0
             return it
         if 0 <= li < len(self.sents) and li == len(self.sents) - 1 and _CTA.search(
@@ -385,7 +387,7 @@ class Session:
             "type": lp.get("type"),
         }
         try:                                           # v8.3.2: FX (glow/VHS/god rays/focus pull ...) – switch edit_fx
-            if _yes(self.style.get("edit_fx", "haan")) and t0 - self.fx_last > 7.0 and self.rng.random() < 0.42:
+            if _yes(self.style.get("edit_fx", "haan")) and t0 - self.fx_last > 10.0 and self.rng.random() < 0.30:
                 from . import fxlib as _FXL
                 spec["fx"] = _FXL.auto_pick(self.category or self.look.get("world"), self.rng, mv)
                 self.fx_last = t0
@@ -401,9 +403,15 @@ class Session:
         if lab and li not in self.label_done and mv not in ("year", "counter", "compare"):
             spec["label"] = lab
             self.label_done.add(li)
+        _one_txt = _yes(self.style.get("ek_frame_ek_text", "haan"))      # v8.4.1: caption ke alawa ek frame me ek hi text
         if lp.get("year") and li not in self.year_done and (mv == "year" or lp.get("type") == "time_jump"):
-            spec["year"] = lp["year"]; spec["show_year"] = True
-            self.year_done.add(li)
+            if _one_txt and spec.get("label") and mv != "year":
+                self.year_done.add(li)                                  # saal caption me bola ja chuka – tag hi kaafi
+            else:
+                spec["year"] = lp["year"]; spec["show_year"] = True
+                self.year_done.add(li)
+                if _one_txt and mv == "year":
+                    spec.pop("label", None); self.label_done.discard(li)
         if lp.get("number") and li not in self.num_done and mv == "counter":
             spec["number"] = lp["number"]
             self.num_done.add(li)
@@ -429,6 +437,12 @@ class Session:
             spec["entry"] = self.rng.choice(LK.ENTRIES)
         # impact (green screen) — sirf sach me dramatic line, ~12s me ek baar
         imp = lp.get("impact") or "none"
+        _lt = (str(self.sents[li].get("script") or self.sents[li].get("text") or "") if 0 <= li < len(self.sents) else "") + \
+            " " + (self.eng[li] if 0 <= li < len(self.eng) else "")
+        if imp == "fire" and not re.search(r"(आग|जला|जली|जले|जलकर|जलती|लपट|fire|burn|blaze|flame)", _lt, re.I):
+            imp = "none"                                         # v8.4.1: "kaata gaya" pe nakli aag nahi
+        elif imp in ("explosion",) and not re.search(r"(धमाका|विस्फोट|बम|blast|explosion|bomb)", _lt, re.I):
+            imp = "smoke" if re.search(r"(युद्ध|जंग|हमला|war|attack)", _lt, re.I) else "none"
         if (imp != "none" and int(lp.get("intensity", 1)) >= 1 and k == 0 and t0 - self.last_gs_t > 12
                 and _yes(self.style.get("edit_brain_greenscreen", "haan"))):
             try:

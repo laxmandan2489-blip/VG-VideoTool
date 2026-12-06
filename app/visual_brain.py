@@ -274,8 +274,7 @@ def build(lines, eng, keys, mode="auto", main="", raw_plan=None, use_ai=True, wo
                 place = (_er.get("place") or [""])[0]
         elif not (person or org) and names and not data:
             person = names[0]                               # offline: English line me bada naam
-        if data and not place and _er.get("place"):         # v8.3: AI ne jagah chhod di -> rules wali jagah
-            place = _er["place"][0]
+        # v8.4.1: AI ne jagah nahi di to zabardasti jagah NAHI (Punjab -> chidiya jaisi photo isi se aati thi)
         yr = _YEAR_RE.search(f"{l} {e}")
         try:                                                # v8.3: '2000 billion' saal nahi
             import entity_rules as _ERY
@@ -490,11 +489,35 @@ def beat_cut_times(i, sent, st, en, k, beat_idx=None):
             cuts.append(round(est, 3))
         else:
             found_any = True
-            cuts.append(round(hit, 3))
+            # v8.4.1: shot shabd se 0.15s PEHLE aaye (pro J-cut) – visual "late" na lage
+            cuts.append(round(max(cuts[-1] + 0.6, hit - 0.15), 3))
     if not found_any:
         return None                                               # koi shabd nahi mila -> purana barabar baant
     cuts.append(float(en))
     return cuts
+
+
+def beat_word_time(i, sent, beat_idx):
+    """v8.4.1: beat ka shabd line me kab bola gaya (sec) – None = nahi mila. Visual bolne ke kram me lagane ke liye."""
+    try:
+        beats = beats_for(i)
+        if not (isinstance(beat_idx, int) and 0 <= beat_idx < len(beats)):
+            return None
+        b = beats[beat_idx]
+        ph = str(b.get("phrase") or b.get("subject") or "").strip().lower()
+        toks = [w for w in re.findall(r"[a-z0-9\u0900-\u097f]{2,}", ph)]
+        ltoks = [_lat_norm(t) for t in toks if len(_lat_norm(t)) >= 3]
+        for w in (sent or {}).get("words") or []:
+            wt = str(w.get("w") or w.get("word") or w.get("text") or "").strip().lower().strip(",.।!?")
+            if len(wt) < 2:
+                continue
+            wlat = _lat_norm(wt)
+            if (toks and any(t == wt or (len(t) >= 3 and len(wt) >= 3 and (t in wt or wt in t)) for t in toks)) or (
+                    ltoks and wlat and len(wlat) >= 3 and any(t == wlat or t in wlat or wlat in t for t in ltoks)):
+                return float(w.get("start") or 0.0)
+    except Exception:
+        return None
+    return None
 
 
 # ------------------------------------------------------------------ 3) pipeline me lagana

@@ -39,6 +39,13 @@ def _cands_for(b):
     except Exception:
         providers = None
     q = [x for x in (b.get("q") or []) if isinstance(x, str) and x.strip()][:3] or [str(b.get("show") or "")[:40]]
+    try:                                    # v8.4.1: akela jagah ka naam (Punjab) -> pehchaan wali khoj (Golden Temple)
+        import visual_sanity as _vs
+        _pq = _vs.place_queries(q[0]) or _vs.place_queries(str(b.get("show") or ""))
+        if _pq:
+            q = list(dict.fromkeys(_pq[:2] + q))[:3]
+    except Exception:
+        pass
     typ = str(b.get("type") or "footage")
     t = _txt(b)
     pkey = _KEYS.get("PIXABAY")
@@ -158,6 +165,13 @@ def search_all(beats_by_line, keys, have_urls=(), per_beat=3, max_dl=60, budget_
             return i, j, b, []
         try:
             cs = [c for c in _cands_for(b) if str(c.get("url")).split("?")[0] not in have]
+            try:                            # v8.4.1: 'Kingfisher in Ludhiana' jaisi photo (jaanwar/kachra) jab line me baat nahi
+                import visual_sanity as _vs
+                _ctx = _txt(b) + " " + str(b.get("line") or "")
+                cs = [c for c in cs if not _vs.mismatch(f"{c.get('title', '')} {c.get('tags', '')} {c.get('credit', '')} "
+                                                        f"{c.get('url', '')}", _ctx)]
+            except Exception:
+                pass
             return i, j, b, _rank(cs, b)
         except Exception:
             return i, j, b, []

@@ -102,7 +102,7 @@ def rules(lines, beats, who, eng=None):
             ty = "explain"
         imp = "none"
         if ty == "impact":
-            imp = "fire" if re.search(r"आग|fire|जल", txt) else ("explosion" if re.search(r"धमाका|विस्फोट|blast", txt) else "smoke")
+            imp = "fire" if re.search(r"(आग|जला|जली|जले|जलकर|लपट|fire|burn|flame)", txt) else ("explosion" if re.search(r"धमाका|विस्फोट|blast", txt) else "smoke")
         out.append({"type": ty, "label": (str(who.get(i)) if person else "")[:28].upper(), "year": yr,
                     "number": num, "impact": imp, "intensity": 2 if ty == "impact" else 1, "focus": []})
     return out

@@ -408,7 +408,7 @@ def plan(sents, eng, spans, keys, main="", long_mode=False, chunk=8):
                     # v8.3: script ka doosra raasta ("x / y") pehle, phir apne-aap chhota roop (aakhri 2 shabd)
                     _alts_l = (STATE.get("multi_alts") or {}).get(_mi) or []
                     _alt_q = [_clean_q(_s(a_, 60)) or _s(a_, 60) for a_ in (_alts_l[_bi] if _bi < len(_alts_l) else [])]
-                    _head = " ".join(_toks[-2:]) if len(_toks) >= 3 else ""
+                    _head = ""          # v8.4.1: 'aakhri 2 shabd' wali query hatayi ("Singh portrait" jaisa kachra)
                     _extra_q = [q_ for q_ in (_alt_q + _extra_q + ([_head] if _head else [])) if q_]
                     _ph_ = (_sw.get(_mi) or {}).get(_sq.strip().lower()) or _guess_word(sents[_mi], _sqc)
                     _aligned.append({
@@ -904,11 +904,28 @@ def _fetch_real_subject_photos(subject, keys, max_n=2, cache=None):
             log(f"   ⚠️ real subject entity skip ({subj[:30]}): {str(_ee)[:80]}", show=True)
         try:
             import web_sources as _ws
-            for m in _ws.real_subject_images(subj, n=5, keys=keys):
-                if m.get("url"):
-                    cands.append(dict(m, entity=subj, _real_subject=True, _rsrc="real photo (wiki/pinterest)"))
+            _wq = [subj]
+            try:                                         # v8.4.1: akela jagah ka naam -> pehchaan (Punjab -> Golden Temple)
+                import visual_sanity as _vs0
+                _wq = (_vs0.place_queries(subj)[:2] or []) + [subj]
+            except Exception:
+                pass
+            for _q1 in _wq[:3]:
+                for m in _ws.real_subject_images(_q1, n=4, keys=keys):
+                    if m.get("url"):
+                        cands.append(dict(m, entity=subj, _real_subject=True, _rsrc="real photo (wiki/pinterest)"))
+                if len(cands) >= 6:
+                    break
         except Exception as _we:
             log(f"   ⚠️ real subject web skip ({subj[:30]}): {str(_we)[:80]}", show=True)
+        try:                                             # v8.4.1: 'Ravens, Tower of London' / 'Kingfisher in Ludhiana' hatao
+            import visual_sanity as _vs1
+            _nb = len(cands)
+            cands = [c for c in cands if not _vs1.mismatch(f"{c.get('title', '')} {c.get('credit', '')} {c.get('url', '')}", subj)]
+            if len(cands) < _nb:
+                log(f"   🚫 {subj[:30]}: {_nb - len(cands)} photo hatayi (jaanwar/kachra, line se matlab nahi)", show=False)
+        except Exception:
+            pass
         for c in cands:
             u = str(c.get("url") or "").split("?")[0]
             if not u or u in seen:

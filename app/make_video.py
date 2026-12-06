@@ -1193,6 +1193,20 @@ def main():
         if i in prev_items and i not in redo:
             its = [dict(it, path=Path(it["path"])) for it in prev_items[i] if Path(it["path"]).exists()]
             if its: return (its, [])
+        if yes(style.get("multi_desh_map", "haan")) and i not in face_lines:   # v8.4.1: 3+ desh -> duniya ka naksha + teer
+            try:
+                from cine import multi_route as _mr
+                _cn = _mr.countries_in(str(sents[i].get("script") or sents[i]["text"] or ""), eng[i] if i < len(eng) else "")
+                if len(_cn) >= 3:
+                    _st_i, _en_i = spans[i][0], spans[i][1]
+                    _out_mr = work / "shots" / f"mroute_{i:02d}.mp4"
+                    if _mr.render(_cn, _en_i - _st_i + 0.4, _out_mr, W, H, style, fps=render.FPS,
+                                  times=_mr.word_times(sents[i], _cn, _st_i)):
+                        log(f"   🗺 line {i+1}: duniya ka naksha + teer – {' → '.join(_cn)}")
+                        return ([{"kind": "video", "path": _out_mr, "credit": "Map: Natural Earth", "src": "map multi",
+                                  "whole": True, "ss": 0.0}], [])
+            except Exception as _mre:
+                log(f"   (multi desh map skip: {str(_mre)[:70]})", show=False)
         _geo_ok = bool(re.search(r"(बॉर्डर|सीमा|देश|महाद्वीप|सफर|यात्रा|किलोमीटर|नक्शा|राज्य|शहर|नदी|पहाड़|समुद्र|रास्ता|"
                                  r"border|country|continent|route|journey|km|map|ocean|river|city|state)",
                                  str(sents[i].get("script") or sents[i]["text"] or ""), re.I))
@@ -1393,10 +1407,22 @@ def main():
         _fx_map_max = int(float(style.get("auto_map", 2 if LONG else 1) or (2 if LONG else 1)))
     except Exception:
         _fx_map_max = 2 if LONG else 1
+    def places_resolve_country(nm):
+        try:
+            from cine import places as _pl, multi_route as _mr3
+            c = _mr3.countries_in(nm, nm)
+            if c:
+                return c[0]
+            r = _pl.resolve(nm)
+            return (r or {}).get("country") or None
+        except Exception:
+            return None
+
     def fx_line(i):
         """v2.15 + v4.18: [explain:] / [route:] / [map:] (hard capped) / [news:] (realistic broadsheet)."""
         if not PRO: return None
-        for name, val in FX.get(i, []):
+        _fxl = sorted(FX.get(i, []), key=lambda nv: 0 if nv[0] in ("chart", "pie", "trend", "timeline", "quote") else 1)
+        for name, val in _fxl:                     # v8.4.1: aapke likhe chart/pie/trend tag AI explainer se pehle
             dur = spans[i][1] - spans[i][0] + 0.4
             if name == "explain" and val and yes(style.get("ai_explainer", "haan")):
                 try:
@@ -1408,6 +1434,22 @@ def main():
                 except Exception as _ae:
                     log(f"   (ai explainer fallback: {str(_ae)[:70]})", show=False)
             if (name == "route" or (name == "map" and ("->" in val or "→" in val))) and val and yes(style.get("map", "haan")):
+                try:                                   # v8.4.1: A -> B -> C (2+ teer) = duniya ka naksha, desh bolte hi teer
+                    _stops = [x_.strip() for x_ in re.split(r"->|→", val.split("|")[0]) if x_.strip()]
+                    if len(_stops) >= 3:
+                        from cine import multi_route as _mr2
+                        _cn2 = []
+                        for x_ in _stops:
+                            _r = places_resolve_country(x_)
+                            if _r and _r not in _cn2:
+                                _cn2.append(_r)
+                        if len(_cn2) >= 3:
+                            _o2 = work / "shots" / f"mroute_{i:02d}.mp4"
+                            if _mr2.render(_cn2, dur, _o2, W, H, style, fps=render.FPS,
+                                           times=_mr2.word_times(sents[i], _cn2, spans[i][0])):
+                                return ([{"kind": "video", "path": _o2, "credit": "", "src": "map multi", "whole": True, "ss": 0.0}], [])
+                except Exception as _mre2:
+                    log(f"   (multi route skip: {str(_mre2)[:60]})", show=False)
                 try:
                     from cine import route_map as _rmap
                     out = work / "shots" / f"route_{i:02d}.mp4"
@@ -1840,6 +1882,18 @@ def main():
                         log(f"   🎯 line {i+1}: {k} subject alag-alag shot me – {', '.join(_HS_SUBJ)}")
             except Exception as _hse:
                 log(f"   (hint subjects skip: {_hse})", show=False)
+            try:                                        # v8.4.1: visual BOLNE ke kram me (pehle Nadir Shah, phir Delhi)
+                if not _HS_SUBJ and k >= 2 and len(items) >= k and all(isinstance(it_.get("beat"), int) for it_ in items[:k]) \
+                        and yes(style.get("visual_bolne_kram", "haan")):
+                    import visual_brain as _vb_or
+                    _tm = [_vb_or.beat_word_time(i, s, it_.get("beat")) for it_ in items[:k]]
+                    if sum(1 for x_ in _tm if x_ is not None) >= 2:
+                        _ord = sorted(range(k), key=lambda q_: (_tm[q_] if _tm[q_] is not None else 1e9, q_))
+                        if _ord != list(range(k)):
+                            items = [items[q_] for q_ in _ord] + items[k:]
+                            log(f"   ⏱ line {i+1}: visual bolne ke kram me lagaye", show=False)
+            except Exception as _ore:
+                log(f"   (kram skip: {_ore})", show=False)
             seg = d / k
             pts = [st + q * seg for q in range(k + 1)]
             try:
@@ -2751,6 +2805,9 @@ def main():
         _first_src = str((plan[0][2].get("src") or "") if (plan and plan[0][2]) else "").lower()
         _first_path = str((plan[0][2].get("path") or "") if (plan and plan[0][2]) else "").lower()
         _first_has_own_title = any(k in _first_src or k in _first_path for k in ("explainer", "explain_", "news card", "news_", "tweet"))
+        if yes(style.get("graphic_saaf", "haan")) and (_first_src.startswith(("map", "mograph", "route"))
+                                                      or any(k in _first_path for k in ("route_", "fxmap_", "mg_", "map_"))):
+            _first_has_own_title = True             # v8.4.1: pehla shot map/graphic -> upar hook title nahi (map saaf dikhe)
         if yes(style.get("hf_hook", "haan")) and not _first_has_own_title:   # v4.34: Zero overlap with Line-1 Explainer/Newspaper!
             try:
                 import hf_hook
