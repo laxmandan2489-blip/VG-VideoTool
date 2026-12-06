@@ -1,0 +1,502 @@
+{
+ "v": 1,
+ "ts": 1796530218,
+ "mode": "SHORT",
+ "title": "कोहिनूर: 1739 का राज, क्या लौटेगा भारत?",
+ "category": "general",
+ "voice_fid": "BQACAgUAAxkDAAIRiGsU4BRqXLh17ak06WE_d5KNC95KAAIVJgACstmpVNhiX_DCSOonPQQ",
+ "duration": 53.64,
+ "look": {
+  "world": "dark",
+  "tint": "#121212",
+  "palette": "orange_dark",
+  "tag_style": "pill",
+  "tag_font": "Bangers-Regular.ttf",
+  "big_font": "AbrilFatface-Regular.ttf",
+  "mark": "marker",
+  "grade": "warm_doc",
+  "entry": "spin",
+  "grain": 4,
+  "vignette": 0.45,
+  "tilt": 2.576218412886364,
+  "cap_font": "Sarpanch Black",
+  "cap_color": "peela",
+  "seed": 70976452,
+  "sig": "dark|orange_dark|pill|marker|warm_doc|spin"
+ },
+ "caption": {
+  "font": "Sarpanch Black",
+  "color": "peela",
+  "anim": ""
+ },
+ "sprite_fid": "BQACAgUAAxkDAAIRpGsU4CnvMGjYdQ6mR31hb2QgcnXWAAIxJgACstmpVIOjBz_oF1BXPQQ",
+ "sprite": {
+  "cols": 10,
+  "tw": 144,
+  "th": 256,
+  "n": 27
+ },
+ "score": 87,
+ "weak_lines": [
+  8
+ ],
+ "lines": [
+  {
+   "shot": {},
+   "auto_label": "NADIR SHAH",
+   "auto_year": "",
+   "text": "1739 में ईरान का बादशाह नादिर शाह दिल्ली से एक हीरा लूटकर ले गया।",
+   "start": 0,
+   "end": 4.84,
+   "items": [
+    {
+     "type": "video",
+     "src": "map",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIRjGsU4Boqv4nIDTMKMqH3LFuUv9qDAAIZJgACstmpVKacQbncboHlPQQ",
+     "tile": 0
+    },
+    {
+     "type": "image",
+     "src": "wikipedia real photo ✓",
+     "credit": "Wikimedia Commons – Painting, portrait of Nader Shah seated on a carpet, oil on canvas, pr",
+     "tg_file_id": "BQACAgUAAxkDAAIRimsU4BhkWsXw-c05DwaKXsaWL7y7AAIXJgACstmpVCpVZeN8Stw-PQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Painting%2C_portrait_of_Nader_Shah_seated_on_a_carpet%2C_oil_on_canvas%2C_probably_Tehran%2C_1780s_or_1790s.jpg/1280px-Painting%2C_portrait_of_Nader_Shah_seated_on_a_carpet%2C_oil_on_canvas%2C_probably_Tehran%2C_1780s_or_1790s.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 1
+    },
+    {
+     "type": "image",
+     "src": "real photo (wiki/pinterest)",
+     "credit": "Wikimedia Commons – Nadir Shah ordering a general massacre.jpg",
+     "tg_file_id": "BQACAgUAAxkDAAIRiWsU4BgStOnXfoZwcMXsoD7aZuLgAAIWJgACstmpVFSfa_-ZHzgDPQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Nadir_Shah_ordering_a_general_massacre.jpg/1280px-Nadir_Shah_ordering_a_general_massacre.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 2
+    }
+   ],
+   "move": "",
+   "auto_move": "freeze_frame",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "KOHI NOOR",
+   "auto_year": "",
+   "text": "कहते हैं उसी ने इस हीरे को नाम दिया, कोहिनूर, यानी रोशनी का पहाड़।",
+   "start": 4.84,
+   "end": 9.92,
+   "items": [
+    {
+     "type": "video",
+     "src": "youtube (youtube cc)",
+     "credit": "YouTube: \"The Controversial History of the Koh-i-Noor Diamond @Agnar6\" – Mr Agnar (https://www.youtube.com/watch?v=8eRV7CoujQc&t=1)",
+     "tg_file_id": "BQACAgUAAxkDAAIRi2sU4BlkM81L-neI8NBx6iuaVUm8AAIYJgACstmpVBGNdgoNHZoPPQQ",
+     "url": "https://www.youtube.com/watch?v=8eRV7CoujQc&t=1",
+     "tile": 3
+    },
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIRjWsU4Bpehc013GjtHIR-tx4qu9C1AAIaJgACstmpVHFtIx3nky_hPQQ",
+     "tile": 4
+    },
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIRjmsU4BqfRo4DAwvGhm7qE8YoMgzZAAIbJgACstmpVO2f4ngspY7qPQQ",
+     "tile": 5
+    }
+   ],
+   "move": "",
+   "auto_move": "focus_push",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "GOLCONDA",
+   "auto_year": "",
+   "text": "ये हीरा गोलकुंडा की खदानों से निकला था।",
+   "start": 9.92,
+   "end": 12.52,
+   "items": [
+    {
+     "type": "image",
+     "src": "pixabay photo ✓",
+     "credit": "Pixabay – Hans (https://pixabay.com/photos/stollen-corridor-underground-s%C3%A4ntis-505977/)",
+     "tg_file_id": "BQACAgUAAxkDAAIRj2sU4BuvvK52wi2rgKr7oMJV0uZ2AAIcJgACstmpVJLDPVquTcFePQQ",
+     "url": "https://pixabay.com/get/g464ebd4d94af775a962f950884df5eaf6cf9608b8cf402e55b069052cb5e56a63786828fa8fa207993e8118456b5b57a738489cbb316979a1ca860b227810c53_1280.jpg",
+     "tile": 6
+    },
+    {
+     "type": "image",
+     "src": "pixabay photo (beat)",
+     "credit": "Pixabay – pixundfertig (https://pixabay.com/photos/dogs-digging-mine-fun-2910279/)",
+     "tg_file_id": "BQACAgUAAxkDAAIRoWsU4CdxiSQB6Zxtb_dkhoghXJgZAAIuJgACstmpVMY0EAABZODTCj0E",
+     "url": "https://pixabay.com/get/g6d5930756afeba9ac249cec51504c844e7e0596f04eb8af254177316d20e63a723af094ca1eda9a02c950033bd41c0ab68718f1b2d73120b877f7175474773fd_1280.jpg",
+     "tile": 7
+    }
+   ],
+   "move": "",
+   "auto_move": "mark",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "इसके बाद इस हीरे ने चार देशों का सफ़र किया।",
+   "start": 12.52,
+   "end": 15.37,
+   "items": [
+    {
+     "type": "video",
+     "src": "mograph",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIRkGsU4BwAATRY-SXWXU21XHWwFeyvewACHSYAArLZqVR0IFBVAerkQT0E",
+     "tile": 8
+    }
+   ],
+   "move": "",
+   "auto_move": "counter",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "1813 में महाराजा रणजीत सिंह ने इसे वापस पंजाब पहुँचाया।",
+   "start": 15.37,
+   "end": 19.61,
+   "items": [
+    {
+     "type": "image",
+     "src": "real photo (wiki/pinterest)",
+     "credit": "Wikipedia – Ranjit Singh (https://en.wikipedia.org/wiki/Ranjit_Singh)",
+     "tg_file_id": "BQACAgUAAxkDAAIRkmsU4ByF2va0C-Qpx8-Q_HWQEepdAAIfJgACstmpVHAHS-cH2R4EPQQ",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Maharaj_Ranjit_Singh.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+     "tile": 9
+    },
+    {
+     "type": "image",
+     "src": "real photo (wiki/pinterest)",
+     "credit": "Wikimedia Commons – Statue of Maharaja Ranjit Singh, Amritsar 01.jpg",
+     "tg_file_id": "BQACAgUAAxkDAAIRkWsU4BwBKvdUNZAlvrtZB5JOKsuyAAIeJgACstmpVAjDpEd_h_6OPQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Statue_of_Maharaja_Ranjit_Singh%2C_Amritsar_01.jpg/1280px-Statue_of_Maharaja_Ranjit_Singh%2C_Amritsar_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 10
+    },
+    {
+     "type": "image",
+     "src": "real photo (wiki/pinterest)",
+     "credit": "Wikimedia Commons – White-throated Kingfisher in Ludhiana district, Punjab 03.jpg",
+     "tg_file_id": "BQACAgUAAxkDAAIRk2sU4B5vtk7AYDNYknOcNzb8sfyWAAIgJgACstmpVBFCY4wmExBIPQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/White-throated_Kingfisher_in_Ludhiana_district%2C_Punjab_03.jpg/1280px-White-throated_Kingfisher_in_Ludhiana_district%2C_Punjab_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 11
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "DULEEP SINGH",
+   "auto_year": "",
+   "text": "1849 में अंग्रेज़ों ने सिर्फ़ दस साल के दलीप सिंह से ये हीरा ले लिया।",
+   "start": 19.61,
+   "end": 24.3,
+   "items": [
+    {
+     "type": "image",
+     "src": "wikipedia real photo ✓",
+     "credit": "Wikimedia Commons – Rani Chanda, Duleep Singh, Sardar Jawahar Singh & Raja Lal Singh.jpg",
+     "tg_file_id": "BQACAgUAAxkDAAIRlGsU4B6QuN4nghw0aZshXzldsIinAAIhJgACstmpVNPueeCJdEhiPQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Rani_Chanda%2C_Duleep_Singh%2C_Sardar_Jawahar_Singh_%26_Raja_Lal_Singh.jpg/1280px-Rani_Chanda%2C_Duleep_Singh%2C_Sardar_Jawahar_Singh_%26_Raja_Lal_Singh.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 12
+    },
+    {
+     "type": "image",
+     "src": "wikipedia real photo ✓",
+     "credit": "Wikipedia – Sophia Duleep Singh (https://en.wikipedia.org/wiki/Sophia_Duleep_Singh)",
+     "tg_file_id": "BQACAgUAAxkDAAIRlWsU4B5lFpPKt3-91iJ5hH40Eh6gAAIiJgACstmpVGTvU_qJ5eeXPQQ",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/3/3e/1910-Sophia-Suffragette-Duleep-Singh-fixed.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+     "tile": 13
+    }
+   ],
+   "move": "",
+   "auto_move": "cutout_pop",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "1852 में इसे दोबारा काटा गया, और इसका वज़न 186 से घटकर 105.6 कैरेट रह गया।",
+   "start": 24.3,
+   "end": 31.06,
+   "items": [
+    {
+     "type": "video",
+     "src": "ai explainer",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIRmGsU4CHucTUgF0HZYYpjCBAkWNeDAAIlJgACstmpVDwmcuYn9La8PQQ",
+     "tile": 14
+    }
+   ],
+   "move": "",
+   "auto_move": "counter",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "43% LOST",
+   "auto_year": "",
+   "text": "यानी लगभग 43 प्रतिशत हीरा हमेशा के लिए गायब हो गया।",
+   "start": 31.06,
+   "end": 35.01,
+   "items": [
+    {
+     "type": "image",
+     "src": "wikipedia real photo ✓",
+     "credit": "Wikipedia – Koh-i-Noor (https://en.wikipedia.org/wiki/Koh-i-Noor)",
+     "tg_file_id": "BQACAgUAAxkDAAIRl2sU4CAl111BqZk4NfoEpF7f7nJtAAIkJgACstmpVAc2sl4BCLe_PQQ",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Replica_of_the_Koh-i-Noor_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+     "tile": 15
+    },
+    {
+     "type": "image",
+     "src": "pixabay photo (beat)",
+     "credit": "Pixabay – husnil2409 (https://pixabay.com/photos/trash-shavings-colored-pencils-104739/)",
+     "tg_file_id": "BQACAgUAAxkDAAIRlmsU4CBMDVJbTfjgstkrlK5gb53zAAIjJgACstmpVJJpUh3sVRGrPQQ",
+     "url": "https://pixabay.com/get/g34fc321a832668c74ec8b04590a182fa6cd506a6bdab32dfbb3cb802cda6fbf439f977a58d988f3e9af912b3fa7f24546166f3fb3cdb32189dc94344f2a1c63a_1280.jpg",
+     "tile": 16
+    }
+   ],
+   "move": "",
+   "auto_move": "focus_push",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "आज ये हीरा लंदन के टावर ऑफ़ लंदन में रखा है।",
+   "start": 35.01,
+   "end": 38.04,
+   "items": [
+    {
+     "type": "image",
+     "src": "wikipedia real photo ✓",
+     "credit": "Wikipedia – Tower of London (https://en.wikipedia.org/wiki/Tower_of_London)",
+     "tg_file_id": "BQACAgUAAxkDAAIRmmsU4CL6DP18_gWJ_H8pldEH6dYTAAInJgACstmpVCcwQvXiljIGPQQ",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Tower_of_London_from_the_Shard_%288515883950%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+     "tile": 17
+    },
+    {
+     "type": "image",
+     "src": "real photo (wiki/pinterest)",
+     "credit": "Wikimedia Commons – Jubilee and Munin, Ravens, Tower of London 2016-04-30.jpg",
+     "tg_file_id": "BQACAgUAAxkDAAIRmWsU4CGkqh8XWKYY0LHJ4239pRzwAAImJgACstmpVPcGvyIcm-mqPQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Jubilee_and_Munin%2C_Ravens%2C_Tower_of_London_2016-04-30.jpg/1280px-Jubilee_and_Munin%2C_Ravens%2C_Tower_of_London_2016-04-30.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 18
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "4 CLAIMS",
+   "auto_year": "",
+   "text": "भारत, पाकिस्तान, ईरान और अफ़ग़ानिस्तान, चारों देश इस पर अपना दावा करते हैं।",
+   "start": 38.04,
+   "end": 43.01,
+   "items": [
+    {
+     "type": "video",
+     "src": "map (director)",
+     "credit": "Satellite imagery (map tiles)",
+     "tg_file_id": "BQACAgUAAxkDAAIRnGsU4CPGVrdjVHKdTKT03WjhXOpnAAIpJgACstmpVHgyG7qpmE1TPQQ",
+     "tile": 19
+    },
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIRm2sU4CMJ3bzrwcY8japQla-yHvq-AAIoJgACstmpVMMPhA2I87_lPQQ",
+     "tile": 20
+    }
+   ],
+   "move": "",
+   "auto_move": "print",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "BLOOD & BATTLE",
+   "auto_year": "",
+   "text": "इतिहास में इसके लिए जंगें हुईं, ख़ून बहा, और कई राजाओं की मौत तक हुई।",
+   "start": 43.01,
+   "end": 47.28,
+   "items": [
+    {
+     "type": "image",
+     "src": "wikimedia ✓",
+     "credit": "Wikimedia Commons – Horace Vernet – Public domain (https://commons.wikimedia.org/wiki/File:Vernet-Battle_of_Hanau.jpg)",
+     "tg_file_id": "BQACAgUAAxkDAAIRnmsU4CUCpj1ZR6vQYBnJLcS5Wfk1AAIrJgACstmpVGMfFnwmA6MyPQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Vernet-Battle_of_Hanau.jpg/1920px-Vernet-Battle_of_Hanau.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 21
+    },
+    {
+     "type": "image",
+     "src": "wikimedia ✓",
+     "credit": "Wikimedia Commons – Thure de Thulstrup / Adam Cuerden – Public domain (https://commons.wikimedia.org/wiki/File:Thure_de_Thulstrup_-_L._Prang_and_Co._-_Battle_of",
+     "tg_file_id": "BQACAgUAAxkDAAIRnWsU4CTpuHe3Sn0dC_KfnWU0ga6eAAIqJgACstmpVF4i5yy-MzFIPQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Thure_de_Thulstrup_-_L._Prang_and_Co._-_Battle_of_Gettysburg_-_Restoration_by_Adam_Cuerden.jpg/1920px-Thure_de_Thulstrup_-_L._Prang_and_Co._-_Battle_of_Gettysburg_-_Restoration_by_Adam_Cuerden.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 22
+    },
+    {
+     "type": "image",
+     "src": "wikimedia ✓",
+     "credit": "Wikimedia Commons – Jan Abrahamsz Beerstraaten – Public domain (https://commons.wikimedia.org/wiki/File:Battle_of_Scheveningen_(Slag_bij_Ter_Heijde)(Jan_Abraham",
+     "tg_file_id": "BQACAgUAAxkDAAIRn2sU4CVNG4G7QozdOn_nC3JGd8jsAAIsJgACstmpVNhVQz7DiTN-PQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Battle_of_Scheveningen_%28Slag_bij_Ter_Heijde%29%28Jan_Abrahamsz._Beerstraten%29.jpg/1920px-Battle_of_Scheveningen_%28Slag_bij_Ter_Heijde%29%28Jan_Abrahamsz._Beerstraten%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 23
+    }
+   ],
+   "move": "",
+   "auto_move": "spotlight",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "एक पुरानी क़िस्सा इस हीरे के बारे में यही कहती है।",
+   "start": 47.28,
+   "end": 50.33,
+   "items": [
+    {
+     "type": "video",
+     "src": "mograph",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIRoGsU4CZu0YIHlvJCBoekcCVvJQSEAAItJgACstmpVN8MxE2d77NtPQQ",
+     "tile": 24
+    }
+   ],
+   "move": "",
+   "auto_move": "speed_ramp",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "RETURN",
+   "auto_year": "",
+   "text": "तो सवाल यही है, क्या कोहिनूर कभी भारत लौटेगा?",
+   "start": 50.33,
+   "end": 53.64,
+   "items": [
+    {
+     "type": "video",
+     "src": "pixabay video (beat)",
+     "credit": "Pixabay – dianakuehn30010 (https://pixabay.com/videos/id-6152/)",
+     "tg_file_id": "BQACAgUAAxkDAAIRomsU4CdlWKIJTYhCVTmlkR4YCihUAAIvJgACstmpVKJdf5Iu8ypqPQQ",
+     "url": "https://cdn.pixabay.com/video/2016/10/28/6152-189363260_large.mp4",
+     "tile": 25
+    },
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIRo2sU4CfhZkJ0lgh0Mp_vK90S0t0HAAIwJgACstmpVBoAAZdHzIgmjD0E",
+     "tile": 26
+    }
+   ],
+   "move": "",
+   "auto_move": "focus_push",
+   "changed": false
+  }
+ ],
+ "sfx_auto": [
+  {
+   "t": 2.35,
+   "cat": "riser",
+   "gain": 0.378
+  },
+  {
+   "t": 2.37,
+   "cat": "boom",
+   "gain": 0.405
+  },
+  {
+   "t": 43.07,
+   "cat": "heartbeat",
+   "gain": 0.55
+  },
+  {
+   "t": 51.98,
+   "cat": "drone",
+   "gain": 0.22
+  },
+  {
+   "t": 0.12,
+   "cat": "click",
+   "gain": 0.306
+  },
+  {
+   "t": 4.72,
+   "cat": "flash",
+   "gain": 0.323
+  },
+  {
+   "t": 11.64,
+   "cat": "pop",
+   "gain": 0.272
+  },
+  {
+   "t": 15.25,
+   "cat": "whoosh",
+   "gain": 0.891
+  },
+  {
+   "t": 22.56,
+   "cat": "pop",
+   "gain": 0.272
+  },
+  {
+   "t": 33.45,
+   "cat": "pop",
+   "gain": 0.272
+  },
+  {
+   "t": 34.89,
+   "cat": "whoosh",
+   "gain": 0.891
+  },
+  {
+   "t": 0.08,
+   "cat": "whoosh",
+   "gain": 0.357
+  },
+  {
+   "t": 15.41,
+   "cat": "ding",
+   "gain": 0.36
+  },
+  {
+   "t": 24.34,
+   "cat": "ding",
+   "gain": 0.36
+  },
+  {
+   "t": 15.41,
+   "cat": "ding",
+   "gain": 0.34
+  }
+ ],
+ "sfx_edit": null,
+ "audio_add": [],
+ "music_volume": "22",
+ "pid": "ve2612060410puc1"
+}
