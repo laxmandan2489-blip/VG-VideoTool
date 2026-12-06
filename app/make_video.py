@@ -1423,6 +1423,7 @@ def main():
         log("   🔎 Visual Mode: Purana Stock Search (/vmode stock active)")
     _fx_map_lock = _th.Lock()
     _fx_map_state = {"count": 0, "places": set(), "last_i": -99}
+    _map_cutout_state = {"count": 0}
     try:
         _fx_map_max = int(float(style.get("auto_map", 2 if LONG else 1) or (2 if LONG else 1)))
     except Exception:
@@ -1509,15 +1510,48 @@ def main():
                 _mok = False
                 try:                                   # v8.9: line me subject (UPI / 4G / Data / Modi / ISRO) -> map ke upar icon popup
                     import v89_guard as _v89m
-                    _ms_lab, _ms_ic = _v89m.map_subject(_m_line_hi + " " + (eng[i] if i < len(eng) else ""))
-                    if _ms_lab and _v89m.sw("map_subject_popup", style) and yes(style.get("fly_to_map", "haan")):
+                    _p_parts = [x_.strip() for x_ in place.split(",") if x_.strip()]
+                    _real_cut_p = None
+                    _real_q, _real_lab = _v89m.map_real_subject(_m_line_hi + " " + (eng[i] if i < len(eng) else ""))
+                    if _real_q and yes(style.get("map_real_cutout", "haan")) and yes(style.get("fly_to_map", "haan")) and _map_cutout_state["count"] < int(num(style, "map_real_cutout_max", 2, 10)):
+                        try:
+                            import director as _dir_mc
+                            _mc_res = _dir_mc._fetch_real_subject_photos(_real_q, keys, max_n=1)
+                            if _mc_res and _mc_res[0].get("path") and Path(_mc_res[0]["path"]).exists():
+                                _real_cut_p = str(_mc_res[0]["path"])
+                        except Exception as _mce:
+                            log(f"   (map real cutout skip: {str(_mce)[:60]})", show=False)
+                    if len(_p_parts) >= 2 and all(places_resolve_country(x_) for x_ in _p_parts) and yes(style.get("fly_to_map", "haan")):
                         from cine import map_fly as _mfy2
-                        _p_nm2 = place.split(",")[0].strip()
-                        _ic_p = _v89m.make_icon(_ms_ic, work / "shots" / f"mapicon_{i:02d}.png")
+                        _stops_m = [{"name": x_, "label": x_.upper()} for x_ in _p_parts[:5]]
+                        if _real_cut_p:
+                            _stops_m[-1]["cutout"] = _real_cut_p
+                            _stops_m[-1]["sub"] = _real_lab
+                        _mok = bool(_mfy2.render_fly_to(_stops_m, dur, out, W, H, style, fps=render.FPS, india_mode=False))
+                        if _mok and _real_cut_p:
+                            with _fx_map_lock:
+                                _map_cutout_state["count"] += 1
+                    if not _mok and _real_cut_p and yes(style.get("fly_to_map", "haan")):
+                        from cine import map_fly as _mfy2
+                        _p_nm2 = _p_parts[0] if _p_parts else place.strip()
                         _ind2 = bool(places_resolve_country(_p_nm2) in (None, "India")) and _p_nm2.lower() not in ("india", "bharat")
-                        _mok = bool(_mfy2.render_fly_to([{"name": _p_nm2, "label": (lab.strip() or _p_nm2).upper(), "sub": _ms_lab,
-                                                          "cutout": str(_ic_p) if _ic_p else None}],
+                        _mok = bool(_mfy2.render_fly_to([{"name": _p_nm2, "label": (lab.strip() or _p_nm2).upper(),
+                                                          "sub": _real_lab, "cutout": _real_cut_p}],
                                                         dur, out, W, H, style, fps=render.FPS, india_mode=_ind2))
+                        if _mok:
+                            with _fx_map_lock:
+                                _map_cutout_state["count"] += 1
+                            log(f"   🗺 line {i+1}: map + REAL cutout – {_p_nm2} • {_real_lab}")
+                    if not _mok:
+                        _ms_lab, _ms_ic = _v89m.map_subject(_m_line_hi + " " + (eng[i] if i < len(eng) else ""))
+                        if _ms_lab and _v89m.sw("map_subject_popup", style) and yes(style.get("fly_to_map", "haan")):
+                            from cine import map_fly as _mfy2
+                            _p_nm2 = _p_parts[0] if _p_parts else place.strip()
+                            _ic_p = _v89m.make_icon(_ms_ic, work / "shots" / f"mapicon_{i:02d}.png")
+                            _ind2 = bool(places_resolve_country(_p_nm2) in (None, "India")) and _p_nm2.lower() not in ("india", "bharat")
+                            _mok = bool(_mfy2.render_fly_to([{"name": _p_nm2, "label": (lab.strip() or _p_nm2).upper(), "sub": _ms_lab,
+                                                              "cutout": str(_ic_p) if _ic_p else None}],
+                                                            dur, out, W, H, style, fps=render.FPS, india_mode=_ind2))
                         if _mok:
                             log(f"   🗺 line {i+1}: map + subject popup – {_p_nm2} • {_ms_lab}")
                 except Exception as _v89me:

@@ -557,6 +557,13 @@ def beat_affinity(it, beats, j):
     return 0.0
 
 
+_REENACT_RX = re.compile(
+    r"(वर्दी\s*पहनी|पेड़ों\s*के\s*नीचे\s*छुपा|गहरे\s*गड्ढ|परमाणु\s*बम\s*फिट|चकमा\s*देने|"
+    r"underground\s+shaft|nuclear\s+device\s+assembly|secretly\s+assembled|camouflag)",
+    re.I,
+)
+
+
 def is_concept_beat(b, line=""):
     if not isinstance(b, dict):
         return False
@@ -564,6 +571,8 @@ def is_concept_beat(b, line=""):
         return True
     if b.get("type") == "person":
         return False
+    if _REENACT_RX.search(str(line or "") + " " + _beat_txt(b)):
+        return True
     return any(s_["concept"] for s_ in line_subjects(_beat_txt(b))) or \
         (not b.get("who") and any(s_["concept"] for s_ in line_subjects(line)) and len(line_subjects(line)) == 1)
 
@@ -910,7 +919,7 @@ _MAP_SUB = [
     (r"यूपीआई|upi|डिजिटल\s*पेमेंट|digital\s+payment|क्यूआर|qr", "DIGITAL PAYMENT • UPI", "upi"),
     (r"4\s*जी|5\s*जी|4g|5g|इंटरनेट|internet|टावर|tower|नेटवर्क|network", "INTERNET • 4G/5G", "tower"),
     (r"डेटा|डाटा|data|सर्वर|server", "DATA HUB", "data"),
-    (r"इसरो|isro|रॉकेट|rocket|चंद्रयान|chandrayaan|सैटेलाइट|satellite", "ISRO • SPACE", "rocket"),
+    (r"इसरो|isro|चंद्रयान|chandrayaan|गगनयान|gaganyaan", "ISRO • SPACE", "rocket"),
     (r"मोदी|modi", "NARENDRA MODI", "person"),
     (r"राफेल|rafale|सेना|army|फौज", "DEFENCE", "shield"),
     (r"स्टार्टअप|startup|आईटी|\bit\b|टेक|tech", "TECH HUB", "chip"),
@@ -1012,3 +1021,27 @@ COUNTRY_ALIAS_EN = {r"\buae\b": "United Arab Emirates", r"\busa\b": "United Stat
 def small_ring(lat, lon, r=0.9, n=14):
     """Chhote desh ke liye chhota gol 'polygon' (lon, lat) – naksha usse pin jaisa dikhata hai."""
     return [[lon + r * math.cos(2 * math.pi * k / n), lat + r * 0.85 * math.sin(2 * math.pi * k / n)] for k in range(n)]
+
+
+_MAP_REAL_SUB = [
+    (r"मोदी|नरेन्द्र\s*मोदी|नरेंद्र\s*मोदी|narendra\s*modi|\bmodi\b", "Narendra Modi", "NARENDRA MODI"),
+    (r"पुतिन|व्लादिमीर\s*पुतिन|putin|vladimir\s*putin", "Vladimir Putin", "VLADIMIR PUTIN"),
+    (r"ट्रंप|डोनाल्ड\s*ट्रंप|trump|donald\s*trump", "Donald Trump", "DONALD TRUMP"),
+    (r"वाजपेयी|अटल\s*बिहारी|vajpayee|atal\s*bihari", "Atal Bihari Vajpayee", "ATAL BIHARI VAJPAYEE"),
+    (r"कलाम|अब्दुल\s*कलाम|kalam|abdul\s*kalam", "A. P. J. Abdul Kalam", "DR. APJ ABDUL KALAM"),
+    (r"रतन\s*टाटा|ratan\s*tata", "Ratan Tata", "RATAN TATA"),
+    (r"एलन\s*मस्क|elon\s*musk", "Elon Musk", "ELON MUSK"),
+    (r"जासूसी\s*सैटेलाइट|spy\s*satellite|सैटेलाइट|satellite", "Reconnaissance satellite", "SPY SATELLITE"),
+    (r"राफेल|rafale", "Dassault Rafale", "RAFALE JET"),
+    (r"अग्नि\s*मिसाइल|agni\s*missile|मिसाइल|missile", "Agni missile", "MISSILE"),
+    (r"इसरो|isro|चंद्रयान|chandrayaan", "ISRO PSLV rocket", "ISRO • SPACE"),
+]
+
+
+def map_real_subject(line):
+    """v8.9.6: Line -> (search_query, short_label) for REAL cutout photo on map (no cartoon diagram)."""
+    s = str(line or "")
+    for rx, q, lab in _MAP_REAL_SUB:
+        if re.search(rx, s, re.I):
+            return q, lab
+    return "", ""

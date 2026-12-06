@@ -147,7 +147,7 @@ def judge_rows(rows):
 
 _WRONG_COUNTRIES = (
     "germany", "german", "thailand", "thai", "vietnam", "brazil", "mexico", "turkey", "spain",
-    "italy", "sweden", "norway", "poland", "greece", "nigeria", "kenya", "indonesia", "philippines",
+    "italy", "sweden", "norway", "poland", "greece", "nigeria", "kenya", "indonesia", "philippines", "portugal", "sintra",
 )
 
 
@@ -184,6 +184,13 @@ def metadata_mismatch(meta_text, line_text):
         return "wrong_subject(football)"
     if any(x in m for x in ("group_photo", "staff_photo", "squibb", "conference_group")) and any(x in l for x in ("portrait", "साराभाई", "sarabhai", "kalam", "modi", "tata")):
         return "wrong_portrait(group_photo)"
+    # v8.9.6: Reject off-topic Delhi/India Gate, snow in desert lines, and random child flag photos
+    if any(x in m for x in ("delhi-gate", "delhi gate", "india-gate", "india gate")) and not any(x in l for x in ("india gate", "delhi gate", "इंडिया गेट", "दिल्ली गेट")):
+        return "wrong_landmark(gate_spam)"
+    if any(x in m for x in ("snow", "glacier", "blizzard", "winter")) and any(x in l for x in ("desert", "रेगिस्तान", "pokhran", "पोखरण", "rajasthan", "राजस्थान", "thar")):
+        return "wrong_weather(snow_in_desert)"
+    if any(x in m for x in ("indian-boy", "indian boy", "child", "kid")) and not any(x in l for x in ("child", "kid", "boy", "बच्चा", "बच्चे", "लड़का")):
+        return "wrong_subject(random_kid)"
     try:                                          # v8.9: Dubai/Burj Khalifa/New York/Eiffel/London + India Gate spam
         import v89_guard as _v89
         return _v89.meta_reject(meta_text, line_text)

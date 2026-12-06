@@ -28,7 +28,7 @@ FACTS
 - If a number is uncertain, say it simply ("लगभग", "कुछ रिपोर्ट्स के मुताबिक") instead of inventing.
 
 FOR EACH LINE also give "visual" (v8.3: har subject ke saath " / doosra raasta" bhi do, jaise "ratan tata / tata group logo"): ZERO-FILLER 1-TO-1 SUBJECT LOCK — NEVER use random tourist/filler landmarks (like "india gate" or "parliament") unless that exact place is spoken in the line! List EVERY concrete subject/person/place/object spoken in that line in exact order separated by " ; " (1 to 3 clean subjects max, 2-4 lowercase English words each — e.g. "narendra modi ; indian parliament ; constitution of india", or "isro rocket launch" if 1 subject).
-AI IMAGE RULE (MAX 10-15% lines ONLY): Prefix with "AI: <8-14 vivid documentary words>" ONLY for scenes where NO real camera existed (secret closed-door meetings, pre-1850 ancient history, inside space/black hole/microscopic science, or rare unfilmed action). NEVER use "AI:" for real people, famous buildings/forts/cities, real products/weapons/documents, or news events!
+AI IMAGE RULE (MAX 15-20% lines ONLY): If a line has NO accurate real footage possible (secret closed-door meetings, disguised/unfilmed actions, underground/inside mechanisms, pre-1850 history, or abstract/microscopic science), prefix "visual" with "AI: <12-18 vivid documentary words describing the FULL-LINE scene in English>" so the AI image explains the entire line accurately. NEVER use "AI:" for real people, famous buildings/forts/cities, real products/weapons/documents, or news events!
 
 OPTIONAL "fx" for a line (max 4 in the whole script, only where it really helps the viewer):
   "map: <English place, region>"   when the line is about a specific real place (city/state/country/sea)
@@ -198,7 +198,7 @@ STRICT RULES:
 - Natural spoken Hindi in Devanagari (conversational, zero robotic shuddh Hindi, zero "दोस्तों/आइए जानते हैं").
 - Line 1-4 = High-tension 25-second Hook (exact date/place/fact, curiosity gap, rapid cuts).
 - Every single number, date, and claim MUST be real and verified via Google Search — never invent statistics.
-- For each line provide "visual" (2-5 literal English stock/documentary words) and optional "fx" (map:/label:/news:/gola).
+- For each line provide "visual" ("subject1 / backup1 ; subject2 / backup2" in 2-4 lowercase English words, OR "AI: <12-18 vivid English words explaining the full-line scene>" ONLY when real camera footage cannot exist) and optional "fx" (map:/label:/news:/gola).
 Return ONLY valid JSON:
 {{"title_hindi": ["top line 1", "top line 2"],
   "framework": "{fw['id']}",

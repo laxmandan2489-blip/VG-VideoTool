@@ -30,7 +30,7 @@ CLIP_MAX = 5.5      # v5.3: CLIP (kamzor aankh) akela kisi visual ko PASS nahi k
 AI_CAP = {"short": 14, "long": 30}   # v7.4 user: jis subject ki asli footage/photo na mile wahan AI photo (beat chhoota nahi)
 EXPLAIN_CAP = {"short": 2, "long": 4}
 AI_OK = 6.0         # AI photo is se kam -> ek baar dobara
-VIDEO_BONUS = 1.1   # barabar ho to chalti video, photo se pehle
+VIDEO_BONUS = 1.8   # v8.9.6: hamesha video > image preference (barabar ya thoda kamzor ho tab bhi video pehle)
 STATE = {"on": False, "beats": {}, "lock": {}, "report": {}, "judge": "none", "planner": "rules", "ai_fail": 0}
 _LOCK = threading.Lock()
 
