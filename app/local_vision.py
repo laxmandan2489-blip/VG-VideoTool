@@ -1,0 +1,132 @@
+"""v8.6 ZERO-API LOCAL VISION SCORER — API limit khatam hone par bhi 85+ quality & real footage lock.
+
+Problem pehle: Gemini / Groq / Cloudflare Vision quota khatam -> director.py CLIP_MAX = 5.5 lagata tha,
+jisse 100% asli HD photo/clip ko bhi 5.5/10 (55/100) milta tha aur achhi footage reject ho jaati thi.
+
+Solution (100% CPU, ZERO API key, ZERO daily limit):
+  1) CLIP semantic match + negative margin (aankh.py): strong match (v >= 0.25, neg < v) -> calibrated 6.5..9.2/10.
+  2) OpenCV sharpness + exposure + non-blank quality check: blur/kaali/text-slide ko turant neeche karta hai.
+  3) OpenCV face check: jab line me insaan ho aur saaf chehra mile -> portrait boost (+0.6).
+  4) Strict negative guard: watermark / cartoon / blank / news banner abhi bhi <= 3.0 par reject hote hain.
+
+style.txt switch: zero_api_vision = haan (default haan; nahi = purana CLIP_MAX = 5.5)
+"""
+import re
+from pathlib import Path
+
+import cv2
+import numpy as np
+
+from common import log
+
+_CASCADE = None
+_PERSON_HINT = re.compile(
+    r"\b(portrait|face|interview|speech|modi|tata|ambani|salman|shah\s*rukh|dhoni|kohli|kalam|musk|"
+    r"gandhi|shivaji|pratap|ashoka|einstein|president|prime\s*minister|founder|ceo|actor|player|king|queen|"
+    r"soldier|captain|major|scientist)\b",
+    re.I,
+)
+
+
+def _yes(v, d="haan"):
+    return str(v if v not in (None, "") else d).strip().lower() in ("haan", "ha", "yes", "y", "1", "on", "true")
+
+
+def enabled(style=None):
+    if isinstance(style, dict) and "zero_api_vision" in style:
+        return _yes(style.get("zero_api_vision"), "haan")
+    try:
+        from common import read_style
+        st = read_style() or {}
+        return _yes(st.get("zero_api_vision"), "haan")
+    except Exception:
+        return True
+
+
+def _face_detector():
+    global _CASCADE
+    if _CASCADE is not None:
+        return _CASCADE
+    try:
+        p = Path(cv2.data.haarcascades) / "haarcascade_frontalface_default.xml"
+        if p.exists():
+            c = cv2.CascadeClassifier(str(p))
+            if not c.empty():
+                _CASCADE = c
+                return _CASCADE
+    except Exception:
+        pass
+    _CASCADE = False
+    return _CASCADE
+
+
+def _quality_metrics(pil_im):
+    """Returns (sharp_ok, bright_ok, has_face, penalty)."""
+    try:
+        arr = np.asarray(pil_im.convert("RGB"), dtype=np.uint8)
+        if arr.size < 400:
+            return False, False, False, 3.5
+        gray = cv2.cvtColor(arr, cv2.COLOR_RGB2GRAY)
+        mean_b = float(gray.mean())
+        std_b = float(gray.std())
+        lap = float(cv2.Laplacian(gray, cv2.CV_64F).var())
+
+        penalty = 0.0
+        bright_ok = 22.0 <= mean_b <= 238.0 and std_b >= 18.0
+        if not bright_ok:
+            penalty += 2.5
+        sharp_ok = lap >= 32.0
+        if lap < 18.0:
+            penalty += 2.0
+        elif lap < 32.0:
+            penalty += 0.8
+
+        has_face = False
+        det = _face_detector()
+        if det:
+            small = cv2.resize(gray, (240, int(240 * gray.shape[0] / max(1, gray.shape[1]))))
+            faces = det.detectMultiScale(small, scaleFactor=1.15, minNeighbors=4, minSize=(24, 24))
+            has_face = len(faces) > 0
+        return sharp_ok, bright_ok, has_face, penalty
+    except Exception:
+        return True, True, False, 0.0
+
+
+def judge_rows(rows):
+    """Multi-signal offline vision scorer returning {cid: (score_0_10, best_beat_idx, reason)}."""
+    out = {}
+    try:
+        import aankh
+        if not aankh.ready():
+            return out
+        for cid, lt, et, bts, im in rows:
+            texts = [t for t in ([et] + list(bts)) if t][:5] or [lt]
+            sim, neg = aankh.scores_batch([im], texts)
+            row = list(sim[0])
+            best = max(range(len(row)), key=lambda k: row[k])
+            v = float(row[best])
+            nv = float(neg[0])
+            margin = v - nv
+
+            # Calibrated semantic score: 0.18 -> 3.0, 0.24 -> 7.0, 0.29+ -> 9.0
+            s = max(0.0, min(9.2, 3.0 + (v - 0.18) * 56.0))
+            if margin > 0.035:
+                s = min(9.2, s + 0.5)
+            elif nv > v + 0.015:
+                # Strict watermark / blank / cartoon / banner rejection
+                s = min(s, 3.0)
+
+            sharp_ok, bright_ok, has_face, q_pen = _quality_metrics(im)
+            s = max(1.0, s - q_pen)
+
+            want_person = bool(_PERSON_HINT.search(" ".join(texts)))
+            if want_person and has_face and s >= 5.0:
+                s = min(9.2, s + 0.6)
+
+            why = "local-vision" + ("+face" if (want_person and has_face) else "")
+            if not sharp_ok or not bright_ok:
+                why += " (low-q)"
+            out[cid] = (round(s, 1), max(0, best - 1), why)
+    except Exception as e:
+        log(f"   ⚠️ local_vision skip: {str(e)[:90]}", show=True)
+    return out

@@ -705,7 +705,15 @@ def _judge_cf(keys, rows):
 
 
 def _clip_judge(rows):
-    """Gemini band -> CLIP se andaza (kam bharosemand, report me likha jaata hai)."""
+    """Gemini band -> v8.6 Zero-API Local Vision (style.txt: zero_api_vision = haan), warna purana CLIP_MAX=5.5."""
+    try:
+        import local_vision as _lv
+        if _lv.enabled():
+            _lout = _lv.judge_rows(rows)
+            if _lout:
+                return _lout
+    except Exception as _lve:
+        log(f"   ⚠️ local_vision fallback to clip: {str(_lve)[:80]}", show=True)
     out = {}
     try:
         import aankh
