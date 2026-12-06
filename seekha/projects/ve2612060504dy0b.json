@@ -1,0 +1,517 @@
+{
+ "v": 1,
+ "ts": 1796533459,
+ "mode": "SHORT",
+ "title": "3 बार फेल, फिर NASA का 1.6B Deal! SpaceX की असली कहानी",
+ "category": "general",
+ "voice_fid": "BQACAgUAAxkDAAIRtGsU7MJuLqaF10F1BSmSxh1VZ9WbAAJkJgACstmpVBoTU_ZlfhUNPQQ",
+ "duration": 58.01,
+ "look": {
+  "world": "blueprint",
+  "tint": "#1b3f57",
+  "palette": "yellow_red",
+  "tag_style": "pill",
+  "tag_font": "AlfaSlabOne-Regular.ttf",
+  "big_font": "AbrilFatface-Regular.ttf",
+  "mark": "marker",
+  "grade": "cold_doc",
+  "entry": "luma_fade",
+  "grain": 4,
+  "vignette": 0.45,
+  "tilt": 4.016246842690022,
+  "cap_font": "Khand",
+  "cap_color": "laal",
+  "seed": 69000256,
+  "sig": "blueprint|yellow_red|pill|marker|cold_doc|luma_fade"
+ },
+ "caption": {
+  "font": "Khand",
+  "color": "laal",
+  "anim": ""
+ },
+ "sprite_fid": "BQACAgUAAxkDAAIRy2sU7NK2wvoSU0zmtcU8y9dsB_t2AAJ8JgACstmpVGBqIKZfLhwEPQQ",
+ "sprite": {
+  "cols": 10,
+  "tw": 144,
+  "th": 256,
+  "n": 22
+ },
+ "score": 83,
+ "weak_lines": [],
+ "lines": [
+  {
+   "shot": {},
+   "auto_label": "2008",
+   "auto_year": "",
+   "text": "2008 का साल। स्पेसएक्स दिवालिया होने की कगार पर था।",
+   "start": 0,
+   "end": 3.88,
+   "items": [
+    {
+     "type": "video",
+     "src": "youtube (youtube search)",
+     "credit": "YouTube: \"Artemis-1 Launch Cinematic 4K (FULL VOLUME) No Music (NASA's SLS Rocke\" – Digital Astronaut (https://www.youtube.com/watch?v=zctTKdQcmVA&t=65)",
+     "tg_file_id": "BQACAgUAAxkDAAIRuGsU7MbKoNERn89VwwMwkn_LZBPYAAJoJgACstmpVGqzMoAHoQOSPQQ",
+     "url": "https://www.youtube.com/watch?v=zctTKdQcmVA&t=65",
+     "tile": 0
+    },
+    {
+     "type": "image",
+     "src": "wikimedia ✓",
+     "credit": "Wikimedia Commons – Bill Ingalls – Public domain (https://commons.wikimedia.org/wiki/File:GRACE-FO_Launch_(NHQ201805220019).jpg)",
+     "tg_file_id": "BQACAgUAAxkDAAIRtmsU7Mb4nxtLyDsNMioCTIUQNtrfAAJmJgACstmpVNIHy2nLFXTtPQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/GRACE-FO_Launch_%28NHQ201805220019%29.jpg/1920px-GRACE-FO_Launch_%28NHQ201805220019%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 1
+    }
+   ],
+   "move": "",
+   "auto_move": "print",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "एलन मस्क के पास अपनी कंपनी बचाने के लिए सिर्फ कुछ हफ्ते बचे थे।",
+   "start": 3.88,
+   "end": 7.38,
+   "items": [
+    {
+     "type": "image",
+     "src": "wikimedia photo (beat)",
+     "credit": "Wikimedia Commons – Steve Jurvetson – CC BY 2.0 (https://commons.wikimedia.org/wiki/File:Elon_Musk_2015.jpg)",
+     "tg_file_id": "BQACAgUAAxkDAAIRt2sU7MYxjUjd_Apgk-x0UpMUnB1uAAJnJgACstmpVPWkC9K8ZX-IPQQ",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/4/49/Elon_Musk_2015.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "tile": 2
+    },
+    {
+     "type": "image",
+     "src": "real photo (wiki/pinterest)",
+     "credit": "Wikimedia Commons – Elon Musk Colorado 2022 (cropped2).jpg",
+     "tg_file_id": "BQACAgUAAxkDAAIRtWsU7MZp-fwrAxE7V7WC4F3XQDSPAAJlJgACstmpVKDeyYX9uyEcPQQ",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/9/99/Elon_Musk_Colorado_2022_%28cropped2%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "tile": 3
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "3 FAILURES",
+   "auto_year": "",
+   "text": "उनकी पहली तीन रॉकेट लॉन्चिंग लगातार फेल हो चुकी थीं।",
+   "start": 7.38,
+   "end": 10.59,
+   "items": [
+    {
+     "type": "image",
+     "src": "youtube screenshot (copyright-safe)",
+     "credit": "YouTube: \"SpaceX explosion destroys satellite\" – CBS Evening News (https://www.youtube.com/watch?v=CCfLUCuZXrU&t=23)",
+     "tg_file_id": "BQACAgUAAxkDAAIRuWsU7MdfAV--Vqc4V5u8ehgFeMsjAAJpJgACstmpVO-lvNKU-uIYPQQ",
+     "url": "https://www.youtube.com/watch?v=CCfLUCuZXrU&t=23",
+     "tile": 4
+    },
+    {
+     "type": "video",
+     "src": "youtube (youtube search)",
+     "credit": "YouTube: \"SpaceX IFT-15 Starship Booster Landing and explosion.\" – Mark McMillen (https://www.youtube.com/watch?v=8wGs67bqMUE&t=69)",
+     "tg_file_id": "BQACAgUAAxkDAAIRumsU7MiMiIgd3CcJZi8T_pmK9tymAAJqJgACstmpVIQfg36bLSnbPQQ",
+     "url": "https://www.youtube.com/watch?v=8wGs67bqMUE&t=69",
+     "tile": 5
+    }
+   ],
+   "move": "",
+   "auto_move": "focus_push",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "CRAZY",
+   "auto_year": "",
+   "text": "मीडिया और निवेशकों ने उन्हें पागल घोषित कर दिया था।",
+   "start": 10.59,
+   "end": 13.6,
+   "items": [
+    {
+     "type": "image",
+     "src": "pixabay photo ✓",
+     "credit": "Pixabay – Felix-Mittermeier (https://pixabay.com/photos/newspaper-old-1925-daily-newspaper-2608394/)",
+     "tg_file_id": "BQACAgUAAxkDAAIRu2sU7MiWUQABcJxcLzSH4eSv5OmyEgACayYAArLZqVTf_Uip0zmsRT0E",
+     "url": "https://pixabay.com/get/gc33a1131c9cc86ef337683d04a9a1eb239f8b1d106769102bb4c7bcb6f43f1b59fd97ed5a688f33f1779c15b8fe4ca09e07e4a9c960c10043b45e7c20d34fae9_1280.jpg",
+     "tile": 6
+    }
+   ],
+   "move": "",
+   "auto_move": "speed_ramp",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "ALL-IN",
+   "auto_year": "",
+   "text": "लेकिन मस्क ने अपनी आखिरी संपत्ति भी कंपनी में झोंक दी।",
+   "start": 13.6,
+   "end": 16.69,
+   "items": [
+    {
+     "type": "image",
+     "src": "wikimedia ✓",
+     "credit": "Wikimedia Commons – Issued by the Vilna–Kovno branch of the Peasants’ Land Bank. Printed by L. M. Arkin, Vilna. Individual form designer and penmen not establis",
+     "tg_file_id": "BQACAgUAAxkDAAIRvWsU7Mn8m_ASw2fNtpBmzS5_vSKwAAJtJgACstmpVID5_0zlD_t6PQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/%D0%9F%D0%BE%D0%B2%D0%B5%D1%81%D1%82%D0%BA%D0%B0_%D0%92%D0%B8%D0%BB%D0%B5%D0%BD%D1%81%D0%BA%D0%BE-%D0%9A%D0%BE%D0%B2%D0%B5%D0%BD%D1%81%D0%BA%D0%BE%D0%B3%D0%BE_%D0%BE%D1%82%D0%B4%D0%B5%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F_%D0%9A%D1%80%D0%B5%D1%81%D1%82%D1%8C%D1%8F%D0%BD%D1%81%D0%BA%D0%BE%D0%B3%D0%BE_%D0%BF%D0%BE%D0%B7%D0%B5%D0%BC%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D0%B3%D0%BE_%D0%B1%D0%B0%D0%BD%D0%BA%D0%B0._%D0%9E%D0%B1%D0%BE%D1%80%D0%BE%D1%82%D0%BD%D0%B0%D1%8F_%D1%81%D1%82%D0%BE%D1%80%D0%BE%D0%BD%D0%B0--moneymuseum-by.jpg/1920px-thumbnail.jpg?utm_so",
+     "tile": 7
+    },
+    {
+     "type": "image",
+     "src": "pixabay photo (beat)",
+     "credit": "Pixabay – Shutterbug26 (https://pixabay.com/photos/american-bills-business-cheque-1239036/)",
+     "tg_file_id": "BQACAgUAAxkDAAIRvGsU7Mhvh7zMBsUkXGk5WLtI5hxCAAJsJgACstmpVKMl-wcLZUCrPQQ",
+     "url": "https://pixabay.com/get/g18e74c96ecfacc47b2d8962a6deef5edef5d1a91c9b29dbf3c380774a2521bdb0d866bd25dc69e7ce43471711ba254772ce7bc3bc033894b26d5c9c81b4d5b41_1280.jpg",
+     "tile": 8
+    }
+   ],
+   "move": "",
+   "auto_move": "mark",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "GAME OVER",
+   "auto_year": "",
+   "text": "चौथा लॉन्च भी फेल होता तो स्पेसएक्स हमेशा के लिए बंद हो जाता।",
+   "start": 16.69,
+   "end": 20.49,
+   "items": [
+    {
+     "type": "video",
+     "src": "youtube (youtube search)",
+     "credit": "YouTube: \"How it Happened - The 2008 Financial Crisis: Crash Course Economics #1\" – CrashCourse (https://www.youtube.com/watch?v=GPOv72Awo68&t=422)",
+     "tg_file_id": "BQACAgUAAxkDAAIRwGsU7MoKDWi8OicU6IiSVVDGOvZMAAJwJgACstmpVALYjTS7ONmgPQQ",
+     "url": "https://www.youtube.com/watch?v=GPOv72Awo68&t=422",
+     "tile": 9
+    }
+   ],
+   "move": "",
+   "auto_move": "speed_ramp",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "SUCCESS",
+   "auto_year": "",
+   "text": "28 सितंबर 2008 को स्पेसएक्स का चौथा रॉकेट अंतरिक्ष में सफलतापूर्वक पहुंच गया।",
+   "start": 20.49,
+   "end": 25.43,
+   "items": [
+    {
+     "type": "image",
+     "src": "wikimedia ✓",
+     "credit": "Wikimedia Commons – U.S. Space Force/Airman 1st Class Dakota Raub – Public domain (https://commons.wikimedia.org/wiki/File:Space_Launch_Delta_45_Supports_Succes",
+     "tg_file_id": "BQACAgUAAxkDAAIRvmsU7Mpt-BPwI4BNoPXV8VvrzIgtAAJuJgACstmpVC3Nwuq2BWifPQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Space_Launch_Delta_45_Supports_Successful_Transporter-2_Launch_%28210630-X-WN929-1039%29.jpg/1920px-Space_Launch_Delta_45_Supports_Successful_Transporter-2_Launch_%28210630-X-WN929-1039%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 10
+    },
+    {
+     "type": "video",
+     "src": "pixabay video (beat)",
+     "credit": "Pixabay – NASA-Imagery (https://pixabay.com/videos/id-2/)",
+     "tg_file_id": "BQACAgUAAxkDAAIRv2sU7MpwFe53NYDaeG9qNHtel2oOAAJvJgACstmpVNvF89IvdAABIz0E",
+     "url": "https://cdn.pixabay.com/video/2015/08/07/2-135653517_large.mp4",
+     "tile": 11
+    }
+   ],
+   "move": "",
+   "auto_move": "print",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "इसके तुरंत बाद नासा ने स्पेसएक्स को 1.6 अरब डॉलर का कॉन्ट्रैक्ट दे दिया।",
+   "start": 25.43,
+   "end": 30.19,
+   "items": [
+    {
+     "type": "video",
+     "src": "nasa ✓",
+     "credit": "NASA – Vice President Pence and Administrator Bridenstine Talk with Astronauts on Space Station",
+     "tg_file_id": "BQACAgUAAxkDAAIRwWsU7MtwNvHEX5RBfabJnz77ce4CAAJxJgACstmpVFdLiIGQCQkjPQQ",
+     "url": "https://images-assets.nasa.gov/video/NHQ_2019_0306_Vice President Pence and Administrator Bridenstine Talk with Astronauts on Space Station/NHQ_2019_0306_Vice President Pence and Administrator Bridenstine Talk with Astronauts on Space Station~medium.mp4",
+     "tile": 12
+    }
+   ],
+   "move": "",
+   "auto_move": "counter",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "GLOBAL POWER",
+   "auto_year": "",
+   "text": "इस एक फैसले ने दिवालिया कंपनी को दुनिया की सबसे बड़ी एयरोस्पेस पावर बना दिया।",
+   "start": 30.19,
+   "end": 34.98,
+   "items": [
+    {
+     "type": "video",
+     "src": "pixabay video ✓",
+     "credit": "Pixabay – SciFistock (https://pixabay.com/videos/id-175336/)",
+     "tg_file_id": "BQACAgUAAxkDAAIRw2sU7MzoSkpE4kCVFe65DVVNW8HsAAJzJgACstmpVCJWMtVfyLCgPQQ",
+     "url": "https://cdn.pixabay.com/video/2023/08/09/175336-853193751_large.mp4",
+     "tile": 13
+    }
+   ],
+   "move": "",
+   "auto_move": "speed_ramp",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "60% MARKET",
+   "auto_year": "",
+   "text": "आज स्पेसएक्स दुनिया के 60 प्रतिशत से ज्यादा सैटेलाइट लॉन्च करती है।",
+   "start": 34.98,
+   "end": 38.14,
+   "items": [
+    {
+     "type": "image",
+     "src": "nasa photo ✓",
+     "credit": "NASA – JEM Small Satellite Orbital Deployer #11 (J-SSOD #11) micro-satellite deployment mission",
+     "tg_file_id": "BQACAgUAAxkDAAIRwmsU7MxSX_oAAU7QfPQ_g43iKFz2GQACciYAArLZqVRSlfo2z6QWrj0E",
+     "url": "https://images-assets.nasa.gov/image/iss059e104298/iss059e104298~medium.jpg",
+     "tile": 14
+    },
+    {
+     "type": "image",
+     "src": "nasa photo (beat)",
+     "credit": "NASA – JEM Small Satellite Orbital Deployer #11 (J-SSOD #11) micro-satellite deployment mission",
+     "tg_file_id": "BQACAgUAAxkDAAIRxGsU7MyYR2YVybMXiSf6yl1oOLRyAAJ0JgACstmpVA-pZqRqYfwqPQQ",
+     "url": "https://images-assets.nasa.gov/image/iss059e104771/iss059e104771~medium.jpg",
+     "tile": 15
+    }
+   ],
+   "move": "",
+   "auto_move": "focus_push",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "कम लागत वाले रियूजबल रॉकेट डिजाइन करने का यह दांव पूरी इंडस्ट्री बदल गया।",
+   "start": 38.14,
+   "end": 43.14,
+   "items": [
+    {
+     "type": "video",
+     "src": "ai explainer",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIRyGsU7M8LHNLgSeX0e18s4aq7bQSfAAJ5JgACstmpVHngKPq0rDZ_PQQ",
+     "tile": 16
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "HISTORY SHIFT",
+   "auto_year": "",
+   "text": "मस्क के इस रिस्क-टेकिंग माइंडसेट ने एयरोस्पेस का पूरा इतिहास ही पलट दिया।",
+   "start": 43.14,
+   "end": 48.02,
+   "items": [
+    {
+     "type": "video",
+     "src": "youtube (youtube search)",
+     "credit": "YouTube: \"Elon Musk: The future we're building -- and boring | TED\" – TED (https://www.youtube.com/watch?v=zIwLWfaAg-8&t=16)",
+     "tg_file_id": "BQACAgUAAxkDAAIRxWsU7M0Q6qdWG_XV7iZi2-C6FFY3AAJ2JgACstmpVHkULs5yBPxDPQQ",
+     "url": "https://www.youtube.com/watch?v=zIwLWfaAg-8&t=16",
+     "tile": 17
+    },
+    {
+     "type": "image",
+     "src": "real photo (wiki/pinterest)",
+     "credit": "Wikimedia Commons – Elon Musk Royal Society (crop2).jpg",
+     "tg_file_id": "BQACAgUAAxkDAAIRxmsU7M4aTW9iZYcxpzOHcJhlhLn2AAJ3JgACstmpVCc13FyQuLq1PQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Elon_Musk_Royal_Society_%28crop2%29.jpg/1280px-Elon_Musk_Royal_Society_%28crop2%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 18
+    }
+   ],
+   "move": "",
+   "auto_move": "speed_ramp",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "सफलता अक्सर उन लोगों के हाथ लगती है जो आखिरी सांस तक लड़ना जानते हैं।",
+   "start": 48.02,
+   "end": 52.46,
+   "items": [
+    {
+     "type": "image",
+     "src": "library (wikimedia ✓)",
+     "credit": "Wikimedia Commons – NASA – Public domain (https://commons.wikimedia.org/wiki/File:KSC-08pd3405_PSLV-C11.jpg)",
+     "tg_file_id": "BQACAgUAAxkDAAIRx2sU7M6k91hyWIBfDHNcWhzpCnvhAAJ4JgACstmpVAlj7abF9Y0mPQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/KSC-08pd3405_PSLV-C11.jpg/1920px-KSC-08pd3405_PSLV-C11.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 19
+    },
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIRyWsU7M9AtLrgZ1OvFmfZfP5KwcynAAJ6JgACstmpVGfX1un2dqlLPQQ",
+     "tile": 20
+    }
+   ],
+   "move": "",
+   "auto_move": "print",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "COMMENT",
+   "auto_year": "",
+   "text": "इस मामले पर आपकी क्या राय है, कमेंट में जरूर बताएं।",
+   "start": 52.46,
+   "end": 54.82,
+   "items": [
+    {
+     "type": "video",
+     "src": "pixabay video ✓",
+     "credit": "Pixabay – Activedia (https://pixabay.com/videos/id-1360/)",
+     "tg_file_id": "BQACAgUAAxkDAAIRymsU7NAQp0Rtw1U_pgM0kBb6Dw2WAAJ7JgACstmpVHyhXd86jfMLPQQ",
+     "url": "https://cdn.pixabay.com/video/2015/11/25/1360-147055409_large.mp4",
+     "tile": 21
+    }
+   ],
+   "move": "",
+   "auto_move": "mark",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "ऐसे ही गहरे विश्लेषण के लिए चैनल को सब्सक्राइब करें।",
+   "start": 54.82,
+   "end": 58.01,
+   "items": [],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  }
+ ],
+ "sfx_auto": [
+  {
+   "t": 2.35,
+   "cat": "riser",
+   "gain": 0.378
+  },
+  {
+   "t": 2.37,
+   "cat": "boom",
+   "gain": 0.405
+  },
+  {
+   "t": 13.66,
+   "cat": "heartbeat",
+   "gain": 0.55
+  },
+  {
+   "t": 2.22,
+   "cat": "pop",
+   "gain": 0.272
+  },
+  {
+   "t": 9.26,
+   "cat": "pop",
+   "gain": 0.272
+  },
+  {
+   "t": 13.49,
+   "cat": "whoosh",
+   "gain": 0.891
+  },
+  {
+   "t": 22.04,
+   "cat": "pop",
+   "gain": 0.272
+  },
+  {
+   "t": 26.31,
+   "cat": "cash",
+   "gain": 0.289
+  },
+  {
+   "t": 31.24,
+   "cat": "pop",
+   "gain": 0.272
+  },
+  {
+   "t": 36.71,
+   "cat": "pop",
+   "gain": 0.272
+  },
+  {
+   "t": 43.26,
+   "cat": "pop",
+   "gain": 0.272
+  },
+  {
+   "t": 52.49,
+   "cat": "whoosh",
+   "gain": 0.891
+  },
+  {
+   "t": 0.08,
+   "cat": "whoosh",
+   "gain": 0.357
+  },
+  {
+   "t": 54.82,
+   "cat": "whoosh",
+   "gain": 0.35
+  },
+  {
+   "t": 55.62,
+   "cat": "click",
+   "gain": 0.5
+  },
+  {
+   "t": 7.42,
+   "cat": "ding",
+   "gain": 0.36
+  },
+  {
+   "t": 20.53,
+   "cat": "ding",
+   "gain": 0.36
+  },
+  {
+   "t": 43.19,
+   "cat": "paper",
+   "gain": 0.4
+  },
+  {
+   "t": 0.04,
+   "cat": "ding",
+   "gain": 0.34
+  },
+  {
+   "t": 20.53,
+   "cat": "ding",
+   "gain": 0.34
+  }
+ ],
+ "sfx_edit": null,
+ "audio_add": [],
+ "music_volume": "22",
+ "pid": "ve2612060504dy0b"
+}
