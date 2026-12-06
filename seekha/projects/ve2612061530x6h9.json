@@ -1,0 +1,302 @@
+{
+ "v": 1,
+ "ts": 1796571011,
+ "mode": "SHORT",
+ "title": "साइकिल पर रॉकेट? ISRO की ये कहानी हैरान कर देगी",
+ "category": "general",
+ "voice_fid": "BQACAgUAAxkDAAISs2sVf3lF5H-BjJ4miloQQe_1uJ8lAAKaKAACstmpVGs6AjRKXDWkPQQ",
+ "duration": 52.94,
+ "look": {
+  "world": "news",
+  "tint": "#cfcac0",
+  "palette": "black_yellow",
+  "tag_style": "clean",
+  "tag_font": "SpecialElite-Regular.ttf",
+  "big_font": "RussoOne-Regular.ttf",
+  "mark": "marker",
+  "grade": "faded_film",
+  "entry": "luma_fade",
+  "grain": 8,
+  "vignette": 0.55,
+  "tilt": 2.540391688223238,
+  "cap_font": "Sarpanch Black",
+  "cap_color": "peela",
+  "seed": 73688178,
+  "sig": "news|black_yellow|clean|marker|faded_film|luma_fade"
+ },
+ "caption": {
+  "font": "Sarpanch Black",
+  "color": "peela",
+  "anim": ""
+ },
+ "sprite_fid": "BQACAgUAAxkDAAISv2sVf4LJz_PedfRR_ni14ChT_TDbAAKnKAACstmpVOpRDKy7KCUKPQQ",
+ "sprite": {
+  "cols": 10,
+  "tw": 144,
+  "th": 256,
+  "n": 12
+ },
+ "score": 86,
+ "weak_lines": [],
+ "lines": [
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "1963 में जब दुनिया भारत पर हँस रही थी, तब डॉ. विक्रम साराभाई ने साइकिल पर पहला रॉकेट लॉन्चपैड तक पहुँचाया।",
+   "start": 0,
+   "end": 7.2,
+   "items": [
+    {
+     "type": "image",
+     "src": "entity (person)",
+     "credit": "Sitting fourth from left is Vikram Sarabhai. Baroda, 1950.jpg – Nathan Hughes Hamilton (CC BY 2.0), via Wikimedia Commons",
+     "tg_file_id": "BQACAgUAAxkDAAIStWsVf3uiNK2cG0TQikKlELCDk5bbAAKcKAACstmpVN8lgNdl-c6-PQQ",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/1/1f/Sitting_fourth_from_left_is_Vikram_Sarabhai._Baroda%2C_1950.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "tile": 0
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "केरल के एक छोटे से चर्च से शुरू हुई इस सोच ने भारत के अंतरिक्ष सफ़र की नींव रख दी।",
+   "start": 7.2,
+   "end": 11.54,
+   "items": [
+    {
+     "type": "image",
+     "src": "real photo (wiki/pinterest)",
+     "credit": "Wikimedia Commons – Chandrayaan Lunar Explorator Diagram, Drawing.jpg",
+     "tg_file_id": "BQACAgUAAxkDAAIStmsVf3yYsmZhoq0xUa3SKxGXOuOpAAKdKAACstmpVOfsJ2l9_HtIPQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Chandrayaan_Lunar_Explorator_Diagram%2C_Drawing.jpg/1280px-Chandrayaan_Lunar_Explorator_Diagram%2C_Drawing.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 1
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "साल 2014 में इसरो ने हॉलीवुड फिल्म से भी कम बजट में मंगलयान को पहली ही कोशिश में मंगल ग्रह पर पहुँचा दिया।",
+   "start": 11.54,
+   "end": 18.84,
+   "items": [
+    {
+     "type": "image",
+     "src": "pixabay photo (beat)",
+     "credit": "Pixabay – WikiImages (https://pixabay.com/photos/rocket-launch-rocket-lift-up-nasa-67641/)",
+     "tg_file_id": "BQACAgUAAxkDAAIStGsVf3s6K5lkzzj1-cD5-tsV8AIhAAKbKAACstmpVNRaDKnkSqmDPQQ",
+     "url": "https://pixabay.com/get/g0a26fdf217e70dfb1f2c2b731b9664e4f682d230e9139e6682870466e1df50378d8762c46dab7ae28f8b84a87692dd41_1280.jpg",
+     "tile": 2
+    },
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAISt2sVf3yQicbpP6x3UczswhJk4l1VAAKeKAACstmpVOVyXQ9rDDZ-PQQ",
+     "tile": 3
+    }
+   ],
+   "move": "",
+   "auto_move": "focus_push",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "इस एक कामयाबी ने अमेरिका, रूस, यूरोप और जापान की बड़ी स्पेस एजेंसियों को भी हैरान कर दिया।",
+   "start": 18.84,
+   "end": 25.93,
+   "items": [
+    {
+     "type": "video",
+     "src": "map multi",
+     "credit": "Map: Natural Earth",
+     "tg_file_id": "BQACAgUAAxkDAAISuGsVf31TLTXszrnH47RMIRno1V9iAAKfKAACstmpVH76ZhGnK_UfPQQ",
+     "tile": 4
+    },
+    {
+     "type": "video",
+     "src": "pixabay video ✓",
+     "credit": "Pixabay – Kanenori (https://pixabay.com/videos/id-240973/)",
+     "tg_file_id": "BQACAgUAAxkDAAISu2sVf37dw_e4aFWyn2ag4mbMcG9AAAKiKAACstmpVONj3-sQjjIqPQQ",
+     "url": "https://cdn.pixabay.com/video/2024/11/12/240973_large.mp4",
+     "tile": 5
+    }
+   ],
+   "move": "",
+   "auto_move": "mark",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "आगे चलकर चंद्रयान-3 ने चाँद के दक्षिणी ध्रुव पर उतरकर वो कर दिखाया जो कोई देश नहीं कर सका।",
+   "start": 25.93,
+   "end": 31.69,
+   "items": [
+    {
+     "type": "image",
+     "src": "wikimedia photo (beat)",
+     "credit": "Wikimedia Commons – NASA / Harrison H. Schmitt – Public domain (https://commons.wikimedia.org/wiki/File:NASA_Apollo_17_Lunar_Roving_Vehicle.jpg)",
+     "tg_file_id": "BQACAgUAAxkDAAISuWsVf3061HZfP6lcpMNoNMWEBtW6AAKgKAACstmpVARzJ445DzcDPQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/NASA_Apollo_17_Lunar_Roving_Vehicle.jpg/1920px-NASA_Apollo_17_Lunar_Roving_Vehicle.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 6
+    }
+   ],
+   "move": "",
+   "auto_move": "spotlight",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "उस दिन दुनिया के बड़े अख़बारों की हेडलाइन थी कि भारत ने अंतरिक्ष में नया इतिहास रच दिया।",
+   "start": 31.69,
+   "end": 37.49,
+   "items": [
+    {
+     "type": "image",
+     "src": "library (pixabay photo ✓)",
+     "credit": "Pixabay – Felix-Mittermeier (https://pixabay.com/photos/newspaper-old-1925-daily-newspaper-2608394/)",
+     "tg_file_id": "BQACAgUAAxkDAAISumsVf330cPwnJtOhN-k42GgQM3LnAAKhKAACstmpVNMghxGVI_2DPQQ",
+     "url": "https://pixabay.com/get/g84b9e2163b78f2307f7ebfc417d99e53d91865ce66f606982b83633620d24f8071de36d23f7f8cc46c9d7a0b36932409d6cb1b336c32f12e9110ff21d67a934e_1280.jpg",
+     "tile": 8
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "आज श्रीहरिकोटा से लेकर दुनिया के बड़े सैटेलाइट लॉन्च तक भारत एक भरोसेमंद स्पेस पावर बन चुका है।",
+   "start": 37.49,
+   "end": 43.26,
+   "items": [],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "सुपरकंप्यूटर और आधुनिक कंट्रोल रूम में बैठे भारतीय वैज्ञानिक आज नई पीढ़ी के मिशन तैयार कर रहे हैं।",
+   "start": 43.26,
+   "end": 48.67,
+   "items": [
+    {
+     "type": "video",
+     "src": "pixabay video (beat)",
+     "credit": "Pixabay – flutie8211 (https://pixabay.com/videos/id-372553/)",
+     "tg_file_id": "BQACAgUAAxkDAAISvWsVf4C6SafFUX_nrBuKff3W0J7TAAKlKAACstmpVE8tZO3jXeOyPQQ",
+     "url": "https://cdn.pixabay.com/video/2026/08/25/372553_large.mp4",
+     "tile": 9
+    }
+   ],
+   "move": "",
+   "auto_move": "speed_ramp",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "क्या भारत जल्द ही इंसान को भी अंतरिक्ष में भेजेगा, कमेंट में अपनी राय ज़रूर बताइए।",
+   "start": 48.67,
+   "end": 52.94,
+   "items": [
+    {
+     "type": "image",
+     "src": "nasa photo ✓",
+     "credit": "NASA – 61-mr4-51",
+     "tg_file_id": "BQACAgUAAxkDAAISvGsVf4AVb7HnLlWiXrnMDtVoFAneAAKkKAACstmpVIzPMLhIsCirPQQ",
+     "url": "https://images-assets.nasa.gov/image/61-mr4-51/61-mr4-51~medium.jpg",
+     "tile": 10
+    },
+    {
+     "type": "image",
+     "src": "pixabay photo (beat)",
+     "credit": "Pixabay – Sinousxl (https://pixabay.com/photos/astronaut-moon-landing-space-travel-5906014/)",
+     "tg_file_id": "BQACAgUAAxkDAAISvmsVf4GOzaIsAT8T9I1Los42o6t_AAKmKAACstmpVJ1Irn3ikSGGPQQ",
+     "url": "https://pixabay.com/get/gd070305d4e73bca18b343fb0aa784fe94a1601217aea1f8e856ba0d5e8828cf7e10c15c4493bee401f81d38210553defd9c066c42cca53e4096bff616deccd4e_1280.jpg",
+     "tile": 11
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  }
+ ],
+ "sfx_auto": [
+  {
+   "t": 2.35,
+   "cat": "riser",
+   "gain": 0.378
+  },
+  {
+   "t": 2.37,
+   "cat": "boom",
+   "gain": 0.405
+  },
+  {
+   "t": 11.42,
+   "cat": "whoosh",
+   "gain": 0.891
+  },
+  {
+   "t": 18.85,
+   "cat": "whoosh",
+   "gain": 0.891
+  },
+  {
+   "t": 23.64,
+   "cat": "click",
+   "gain": 0.255
+  },
+  {
+   "t": 0.08,
+   "cat": "whoosh",
+   "gain": 0.357
+  },
+  {
+   "t": 11.58,
+   "cat": "ding",
+   "gain": 0.36
+  },
+  {
+   "t": 31.74,
+   "cat": "paper",
+   "gain": 0.4
+  },
+  {
+   "t": 43.3,
+   "cat": "click",
+   "gain": 0.38
+  },
+  {
+   "t": 0.04,
+   "cat": "ding",
+   "gain": 0.34
+  }
+ ],
+ "sfx_edit": null,
+ "audio_add": [],
+ "music_volume": "22",
+ "voice_replace_fid": "",
+ "pid": "ve2612061530x6h9"
+}
