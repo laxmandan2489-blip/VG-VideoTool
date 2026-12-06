@@ -549,7 +549,7 @@ def _render_shot_core(item, dur, out, style, idx, effect=None, trans=None):
         if yes(style.get("watermark_crop", "haan")) and re.search(
                 r"(youtube|youtu\.be|\byt\b|news|wion|ndtv|aaj ?tak|ani\b|theprint|hindustan|zee|abp|india ?today|"
                 r"times ?now|republic|bbc|reuters|dd ?news|lallantop|asli clip)", _src_l):
-            vf = "crop=iw*0.84:ih*0.84:iw*0.08:ih*0.08," + vf
+            vf = "crop=iw*0.84:ih*0.78:iw*0.08:ih*0.10," + vf  # v8.8: top logo + bottom news banner dono saaf
         if yes(style.get("stabilize", "nahi")):                         # hilti footage sthir
             vf = "deshake," + vf
         if idx == 0 and yes(style.get("punch_shuru", "haan")):          # v3.20: smooth ease-out punch zoom
@@ -668,7 +668,7 @@ def write_ass(sents, path, style, total, events=(), hook=None, cards=(), endscre
         # v3.1 REFERENCE (Emergency reel jaisa): Title Case Hinglish, phrase dheere-dheere khulta hai (jo bola wahi
         # dikhe), Poppins SemiBold + zaroori shabd ExtraBold peela / khatre wala laal, patla outline + naram shadow
         capfont = "Mukta ExtraBold" if hindi else "Poppins ExtraBold"
-        size = int(num(style, "caption_ref_size", 40, 140) if style.get("caption_ref_size") else 88) * (W / 1080 if W < H else 0.9)
+        size = int(num(style, "caption_ref_size", 40, 140) if style.get("caption_ref_size") else (102 if W < H else 88)) * (W / 1080 if W < H else 0.9)
         size = int(size)
         n = max(n, int(num(style, "caption_ref_shabd", 2, 5)) if style.get("caption_ref_shabd") else 3)
         pos = (num(style, "caption_ref_jagah", 0.5, 0.9) if style.get("caption_ref_jagah") else 0.745) if W < H else 0.82

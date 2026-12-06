@@ -808,12 +808,13 @@ class Shot:
         W, H = self.W, self.H
         sp = self.sp
         mv = self.move
-        if mv == "mark" or sp.get("mark"):
+        # v8.8: khali pahaad/space par hawa me peela marker BAND (sirf jab label/year text ho)
+        if (mv == "mark" or sp.get("mark")) and (sp.get("label") or sp.get("year")):
             p = C.prog(t, self.focus, 0.55)
             if p > 0 and sbox:
                 self._draw_mark(fr, sbox, p)
         lab = sp.get("label")
-        if lab:
+        if lab and not (sp.get("year") and str(lab).strip() == str(sp.get("year")).strip()):
             p = C.ease_out(C.prog(t, self.focus + 0.12, 0.35))
             if p > 0:
                 if not hasattr(self, "_lab"):

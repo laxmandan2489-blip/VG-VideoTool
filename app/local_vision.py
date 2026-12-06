@@ -72,7 +72,7 @@ def _quality_metrics(pil_im):
         lap = float(cv2.Laplacian(gray, cv2.CV_64F).var())
 
         penalty = 0.0
-        bright_ok = 22.0 <= mean_b <= 238.0 and std_b >= 18.0
+        bright_ok = 24.0 <= mean_b <= 236.0 and std_b >= 24.0  # v8.8: khali dhundhla/orange frame reject
         if not bright_ok:
             penalty += 2.5
         sharp_ok = lap >= 32.0
@@ -130,3 +130,25 @@ def judge_rows(rows):
     except Exception as e:
         log(f"   ⚠️ local_vision skip: {str(e)[:90]}", show=True)
     return out
+
+
+_WRONG_COUNTRIES = (
+    "germany", "german", "thailand", "thai", "vietnam", "brazil", "mexico", "turkey", "spain",
+    "italy", "sweden", "norway", "poland", "greece", "nigeria", "kenya", "indonesia", "philippines",
+)
+
+
+def metadata_mismatch(meta_text, line_text):
+    """v8.8: Rejects obvious wrong-country / wrong-model stock (e.g., germany-flag for Indian flag, thailand for Tata, Nano for Jaguar)."""
+    m = str(meta_text or "").lower()
+    l = str(line_text or "").lower()
+    if not m or not l:
+        return ""
+    for wc in _WRONG_COUNTRIES:
+        if wc in m and wc not in l:
+            return f"wrong_country({wc})"
+    if ("jaguar" in l or "land rover" in l or "जगुआर" in l) and ("nano" in m and "jaguar" not in m):
+        return "wrong_car(nano_for_jlr)"
+    if ("rafale" in l or "राफेल" in l) and any(x in m for x in ("gripen", "saab", "f-16", "f16", "su-30")) and "rafale" not in m:
+        return "wrong_jet(not_rafale)"
+    return ""

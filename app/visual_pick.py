@@ -861,7 +861,27 @@ def improve(i, found, eng, line, keys, need, lock=None, film=None, shot=None):
     trace_rows = []
     for s, pi in enumerate(slots):
         pc = sorted(per_part[pi], key=lambda c: -c["_final"])
-        pc = [c for c in pc if _ok(c)]                 # v3.15: kachra / anjaan log / andhera / kamzor stock bahar
+        # v8.7: verified Wikipedia/Wikimedia portrait of the named person must NEVER be dropped as talking_head/religious_art
+        def _ok_v87(c):
+            try:
+                import local_vision as _lv_m
+                _mtxt = f"{c.get('url') or ''} {c.get('credit') or ''} {c.get('title') or ''}"
+                _ltxt = f"{eng} {line}"
+                _mm = _lv_m.metadata_mismatch(_mtxt, _ltxt)
+                if _mm:
+                    c["_why"] = _mm
+                    return False
+            except Exception:
+                pass
+            if _ok(c):
+                return True
+            src_l = str(c.get("src") or "").lower()
+            why_l = str(c.get("_why") or "").lower()
+            if ("wikipedia" in src_l or "wikimedia" in src_l) and any(k in why_l for k in ("talking_head", "religious_art")):
+                if c.get("entity") or c.get("title"):
+                    return True
+            return False
+        pc = [c for c in pc if _ok_v87(c)]             # v8.7: verified person portraits safe
         vids = [c for c in pc if c.get("kind") == "video"]
         imgs = [c for c in pc if c.get("kind") != "video"]
         best_img = imgs[0]["_score"] if imgs else 0.0

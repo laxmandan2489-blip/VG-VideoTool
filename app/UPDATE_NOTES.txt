@@ -1,3 +1,17 @@
+v8.8: REAL VIDEO AUDIT FIXES — WRONG COUNTRY/MODEL REJECT + NO EMPTY MARKER + CLEAN YT BANNER CROP + BIGGER CAPTIONS (6 Dec)
+- Gemini-Jaisa Strict Metadata & Country Guard (app/local_vision.py + app/visual_pick.py): Indian flag pe Germany flag, Ratan Tata pe Thailand building, Jaguar pe Tata Nano, Rafale pe Saab Gripen ab turant reject honge; dhundhle/khali orange frame (std < 24) reject.
+- Khali Pahaad/Space Par Peela Marker Band (app/cine/editbrain/shot.py): marker_stroke ab sirf asli text/year hone par chalega + duplicate year/label band.
+- Explicit [map: Ladakh] Tag Kabhi Skip Nahi Hoga (app/make_video.py): script me likha [map: ...] tag map cap se block nahi hoga.
+- Mobile-Friendly Bada Bold Caption & Saaf YouTube Crop (app/render.py): Shorts Hindi caption size 88 -> 102 aur YouTube news clip ka top logo + bottom banner (ALONG...) dono cleanly crop.
+
+v8.7: LIVE GEMINI VOICE + SFX PREVIEW + MAP/CARD REPLACE TAB + REAL PORTRAIT & SCORE FIX (6 Dec)
+- V-Editor Live Gemini Voice & SFX Sound: Play dabate hi Gemini ki asli voice bajegi aur har second ke saath sahi footage + caption auto-sync honge; "🔊 Suno" button se sirf current line ki voice suno; SFX badalne/jodne par live sound preview (ding/whoosh/boom/pop) bajega; MP3 encoding for universal iPhone + Android playback.
+- V-Editor "🗺 Map / Card" Replace Tab: kisi bhi frame (jaise Gujarat) ko 1-tap me 3D Map, Multi Fly-To Map (Gujarat -> Delhi -> MP), Newspaper Card, Stat Card, Tweet Card ya Year Card me badlo.
+- Real Log Bug Fixes (VISUAL_REPORT.json se pakde gaye):
+  * Verified Wikipedia/Wikimedia person portraits (jaise Ratan Tata) ab talking_head/religious_art bol kar reject nahi honge (app/visual_pick.py).
+  * Local Vision score ab "None/100" nahi balki asli average score (jaise 83/100) dikhayega (app/director.py).
+  * Photo ke peeche bada bhadda naam (text_behind) default band (allow_text_behind = nahi in editbrain).
+
 v8.6: ASLI INSHOT MULTI-TRACK V-EDITOR + ZERO-API 85+ LOCAL VISION SCORER (6 Dec)
 - Asli InShot-Style Mobile V-Editor (cloudflare_worker.js): Purana lamba HTML form poori tarah hata kar real 100dvh InShot layout lagaya — upar live preview + video par direct touch-drag/delete text + beat pills, beech me 4-Track Visual Timeline (Text + Video Clips + Cut '|' Transition + Voiceover Waveform + SFX pills) with Center Playhead, aur neeche 6-icon InShot Dock (Replace / Text / Audio Replace / SFX / Motion / FX-Look) jisme har button par clean bottom-sheet khulta hai.
 - Zero-API 85+ Local Vision Scorer (app/local_vision.py + app/director.py _clip_judge): Gemini/Groq/Cloudflare API quota khatam hone par ab CLIP_MAX = 5.5 ki wajah se score 60 ke neeche nahi girega aur achhi real HD footage reject nahi hogi. Multi-signal CPU scorer (CLIP semantic margin + OpenCV sharpness/exposure + OpenCV face verification) 24/7 bina kisi API key ke 7-9.2/10 tak sahi score deta hai. Switch: zero_api_vision = haan.

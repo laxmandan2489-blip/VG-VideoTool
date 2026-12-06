@@ -1481,8 +1481,9 @@ def main():
                     continue
                 place, _, lab = val.partition("|")
                 _pk = place.split(",")[-1].strip().lower() or place.strip().lower()
+                _explicit_map_tag = bool(re.search(r"\[map:", str(sents[i].get("script") or ""), re.I))
                 with _fx_map_lock:
-                    _skip_fxm = (_fx_map_state["count"] >= _fx_map_max or _pk in _fx_map_state["places"] or (i - _fx_map_state["last_i"]) < 6)
+                    _skip_fxm = (not _explicit_map_tag) and (_fx_map_state["count"] >= _fx_map_max or _pk in _fx_map_state["places"] or (i - _fx_map_state["last_i"]) < 6)
                 if _skip_fxm:
                     log(f"   line {i+1}: map limit/repeat skip ({place.strip()}) -> asli footage chalegi", show=False)
                     continue
