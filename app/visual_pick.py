@@ -877,9 +877,14 @@ def improve(i, found, eng, line, keys, need, lock=None, film=None, shot=None):
                 return True
             src_l = str(c.get("src") or "").lower()
             why_l = str(c.get("_why") or "").lower()
-            if ("wikipedia" in src_l or "wikimedia" in src_l) and any(k in why_l for k in ("talking_head", "religious_art")):
-                if c.get("entity") or c.get("title"):
+            if ("wikipedia" in src_l or "wikimedia" in src_l):
+                if any(k in why_l for k in ("talking_head", "religious_art")) and (c.get("entity") or c.get("title")):
                     return True
+                # v8.9.5: If person's name tokens match Wikimedia URL/title (e.g. Captain_Vikram_Batra.jpg), NEVER drop as kamzor stock!
+                _blob_u = (str(c.get("url") or "") + " " + str(c.get("title") or "")).lower()
+                if any(len(tk) >= 4 and tk in _blob_u for tk in re.findall(r"[a-z]{4,}", f"{eng} {line}".lower())):
+                    if not any(bad in why_l for bad in ("wrong_", "andhera", "blank", "watermark")):
+                        return True
             return False
         pc = [c for c in pc if _ok_v87(c)]             # v8.7: verified person portraits safe
         vids = [c for c in pc if c.get("kind") == "video"]

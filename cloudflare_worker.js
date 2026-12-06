@@ -25,6 +25,7 @@ const BOT_COMMANDS = [
   { command: "prompt", description: "▶️ Short script prompt (ChatGPT/Gemini me paste karo)" },
   { command: "longprompt", description: "🎬 Long script prompt (ChatGPT/Gemini me paste karo)" },
   { command: "veditor", description: "✏️ V-Editor: bani video ki photo/clip/effect/caption badlo" },
+  { command: "clearcookies", description: "🍪 Purani/expire YouTube cookies saaf karo (no-cookie mode)" },
   { command: "test", description: "🧪 Test: /test 6 = 6 alag category ki video (publish nahi, sirf report)" },
   { command: "series", description: "📺 5-6 Min Long Series Parts (Chori/Police/Karma/Shocking/Janwar)" },
   { command: "sprint", description: "👑 Category sprint (30 video) + views ka haal" },
@@ -494,6 +495,17 @@ export default {
     // 2b.55) v8.3: ✏️ /veditor – pichhli videos ke Edit link (V-Plan hata diya)
     if (tl === "/veditor" || tl.startsWith("/veditor ") || tl === "/vplan" || tl.startsWith("/vplan ")) {
       await handleVeditorCommand(env, chatId);
+      return new Response("ok", { status: 200 });
+    }
+    // 2b.55b) v8.9.5: 🍪 /clearcookies – expire YouTube/X/Pinterest cookies saaf karo
+    if (tl === "/clearcookies" || tl.startsWith("/clearcookies ") || tl === "/clearcookie") {
+      try {
+        const curCk = await readGhJson(env, "/contents/seekha/cookies_ref.json", {});
+        await writeGhJson(env, "/contents/seekha/cookies_ref.json", {}, curCk.sha, "v8.9.5 clear expired cookies");
+        await tgReply(env.TG_TOKEN, chatId, "🍪 Purani/expire cookies saaf kar di hain ✓\nAb YouTube bina cookies (tv/mweb client) se chalega. Jab chahein nayi cookies.txt bhej sakte hain.", false);
+      } catch (e) {
+        await tgReply(env.TG_TOKEN, chatId, "❌ Cookies saaf nahi hui: " + String(e).slice(0, 100), false);
+      }
       return new Response("ok", { status: 200 });
     }
     // 2b.56) v8.3: 🧪 /test N – alag category ki test videos (publish nahi, sirf report)

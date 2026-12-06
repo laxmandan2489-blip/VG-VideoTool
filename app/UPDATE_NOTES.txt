@@ -1,3 +1,12 @@
+v8.9.5: /clearcookies + ZERO-COOKIE YOUTUBE/X/PINTEREST + NO BLANK ORANGE SCREENS + REAL WIKIMEDIA PERSON LOCK (6 Dec)
+- /clearcookies Command (cloudflare_worker.js): Telegram par /clearcookies bhejte hi purani/expire cookies saaf, aur bot use script samajh kar reject nahi karega.
+- Zero-Cookie YouTube, X & Pinterest (app/cookie_jar.py + app/social_visuals.py):
+  * YouTube yt-dlp me tv/mweb player_client auto-enabled (kam bot block, bina cookies bhi chalega).
+  * Twitter/X me public fxtwitter JSON fallback (bina X_COOKIES HD video/photo) + Bing search backup jab DDG block ho.
+  * Pinterest ka fake placeholder logo (d53b014d86...png) block taaki sirf asli pin photos aayein.
+- No More "THE VIRAL GYAAN" Blank Orange Screens (app/director.py): explain_card None dene par non-existent file path return hona band.
+- Real Wikimedia Person Lock (app/visual_pick.py): Captain_Vikram_Batra.jpg jaisi naam-match Wikimedia photos ab kamzor stock bol kar reject nahi hongi.
+
 v8.9.4: [map: Kerala] TAG FIX + ZERO BLANK ORANGE SCREENS + NO SKETCH/GROUP/FOOTBALL ASTRONAUT + MULTI-ROUTE SPACING (6 Dec)
 - [map: ...] Tag Fix (app/make_video.py): fx.parse_tags() pehle [map: Kerala] ko script string se hata deta tha, jisse line 1480 use non-geography samajh kar skip kar deta tha! Ab explicit [map: ...] tag 100% hamesha chalega.
 - Zero Blank Orange Screens (app/make_video.py): render.text_card("") fallback band — ab topic keyword / clean visual fallback lagega, 6 sec ki khali orange screen kabhi nahi aayegi.

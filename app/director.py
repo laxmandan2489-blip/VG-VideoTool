@@ -1467,10 +1467,12 @@ def judge_and_fill(found, sents, eng, keys, work, W, H, topic="", skip_lines=(),
                     from cine.editbrain import cards as _ebc
                     _cp = Path(work) / "ai_visuals" / f"explain_card_{i}_{j}.jpg"
                     _cp.parent.mkdir(parents=True, exist_ok=True)
-                    _ebc.explain_card(b.get("show") or prompt, W, H, _cp, seed=i * 131 + j,
+                    _made_cp = _ebc.explain_card(b.get("show") or prompt, W, H, _cp, seed=i * 131 + j,
                                       headline=_line_text(sents[i]) if i < len(sents) else None)
-                    log(f"   🃏 line {i+1} beat {j+1}: AI photo nahi bani -> samjhane wala card", show=True)
-                    return (i, j, _cp, "EXPLAIN_CARD")
+                    if _made_cp and Path(_made_cp).exists():
+                        log(f"   🃏 line {i+1} beat {j+1}: AI photo nahi bani -> samjhane wala card", show=True)
+                        return (i, j, _made_cp, "EXPLAIN_CARD")
+                    log(f"   ⚠️ line {i+1} beat {j+1}: explain card skipped -> blank orange screen nahi lagayenge", show=False)
                 except Exception as _ece:
                     log(f"   (explain card fail: {str(_ece)[:80]})", show=True)
         return (i, j, p, prompt)

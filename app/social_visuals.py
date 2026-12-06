@@ -35,6 +35,19 @@ def _ddg_links(query, limit=6):
                 urls.append(u)
             if len(urls) >= limit:
                 break
+        if not urls:
+            # v8.9.5: Bing search fallback when DuckDuckGo blocks cloud IP
+            try:
+                rb = _S.get("https://www.bing.com/search", params={"q": query, "count": str(limit * 2)}, timeout=7)
+                if rb.ok:
+                    for m in re.finditer(r'href="(https?://(?:www\.|mobile\.)?(?:x\.com|twitter\.com|pinterest\.[a-z.]+)/[^"\s]+)"', rb.text):
+                        u = m.group(1)
+                        if u not in urls:
+                            urls.append(u)
+                        if len(urls) >= limit:
+                            break
+            except Exception:
+                pass
         return urls
     except Exception:
         return []
@@ -105,8 +118,8 @@ def pinterest_images(q, limit=6):
                     continue
                 imgs = re.findall(r"https://i\.pinimg\.com/(?:originals|736x|564x)/[a-zA-Z0-9/_-]+\.(?:jpg|jpeg|png|webp)", pr.text)
                 for img in imgs:
-                    if img in seen:
-                        continue
+                    if img in seen or "d53b014d86a6b6761bf649a0ed813c2b" in img:
+                        continue  # v8.9.5: skip fake Pinterest placeholder logo
                     seen.add(img)
                     # Upgrade 564x -> 736x when available
                     hi = img.replace("/564x/", "/736x/")
@@ -449,6 +462,24 @@ def grab(page, secs=None):
         except Exception: pass
     try:
         r = _ytdlp(ck + ["-J", "-f", "best[ext=mp4][height<=1080]/best[height<=1080]/best", page], 30)
+        if (r.returncode != 0 or not r.stdout.strip()) and pl == "x":
+            # v8.9.5: Public fxtwitter API fallback when X blocks yt-dlp without login cookies
+            try:
+                mx = _X_RE.search(page)
+                if mx:
+                    fxr = _S.get(f"https://api.fxtwitter.com/{mx.group(1)}/status/{mx.group(2)}", timeout=8)
+                    if fxr.ok:
+                        tw = (fxr.json().get("tweet") or {})
+                        vids = ((tw.get("media") or {}).get("videos") or [])
+                        if vids and vids[0].get("url"):
+                            r = type("R", (), {"returncode": 0, "stdout": _json.dumps({
+                                "url": vids[0]["url"],
+                                "duration": float(vids[0].get("duration") or 5.0),
+                                "title": str(tw.get("text") or "")[:120],
+                                "uploader": str((tw.get("author") or {}).get("name") or mx.group(1)),
+                            }), "stderr": ""})()
+            except Exception:
+                pass
         if r.returncode != 0 or not r.stdout.strip():
             err = (r.stderr or "").strip()[-200:]
             if "youtube" in err.lower() and pl == "pin":

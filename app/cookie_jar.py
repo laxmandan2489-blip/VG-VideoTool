@@ -127,8 +127,10 @@ def proxy():
 
 
 def args(name):
-    """yt-dlp ke extra args (cookies + proxy)."""
+    """yt-dlp ke extra args (cookies + proxy + v8.9.5 YouTube tv/mweb no-cookie client)."""
     a = []
+    if str(name).lower() == "youtube":
+        a += ["--extractor-args", "youtube:player_client=tv,mweb,web"]
     p = path(name)
     if p: a += ["--cookies", str(p)]
     if proxy(): a += ["--proxy", proxy()]
