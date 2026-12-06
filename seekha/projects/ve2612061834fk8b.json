@@ -1,0 +1,386 @@
+{
+ "v": 1,
+ "ts": 1796582078,
+ "mode": "SHORT",
+ "title": "पिता की मौत के बाद Virat का 90 रनों का इतिहास",
+ "category": "general",
+ "voice_fid": "BQACAgUAAxkDAAITEmsVqrVQ-XCXVl-mt_PYvaeEazG9AAIMKQACstmpVGYbvGWynDdBPQQ",
+ "duration": 54.19,
+ "look": {
+  "world": "desk",
+  "tint": "#6b4428",
+  "palette": "cream_maroon",
+  "tag_style": "clean",
+  "tag_font": "AlfaSlabOne-Regular.ttf",
+  "big_font": "AbrilFatface-Regular.ttf",
+  "mark": "marker",
+  "grade": "warm_doc",
+  "entry": "iris",
+  "grain": 4,
+  "vignette": 0.55,
+  "tilt": 2.9733138318735146,
+  "cap_font": "Sarpanch Black",
+  "cap_color": "hara",
+  "seed": 20480076,
+  "sig": "desk|cream_maroon|clean|marker|warm_doc|iris"
+ },
+ "caption": {
+  "font": "Sarpanch Black",
+  "color": "hara",
+  "anim": ""
+ },
+ "sprite_fid": "BQACAgUAAxkDAAITHmsVqr16c5aCUF6sZS5KdATf21MyAAIYKQACstmpVE3qxTJvvkQ1PQQ",
+ "sprite": {
+  "cols": 10,
+  "tw": 144,
+  "th": 256,
+  "n": 11
+ },
+ "score": 89,
+ "weak_lines": [],
+ "lines": [
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "18 दिसंबर 2006, दिल्ली का फिरोज शाह कोटला मैदान।",
+   "start": 0,
+   "end": 4.29,
+   "items": [],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "रणजी ट्रॉफी मैच के दौरान कर्नाटक के खिलाफ दिल्ली की टीम खेल रही थी।",
+   "start": 4.29,
+   "end": 7.72,
+   "items": [],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "विराट कोहली तब सिर्फ 18 साल के युवा खिलाड़ी थे।",
+   "start": 7.72,
+   "end": 11.33,
+   "items": [
+    {
+     "type": "image",
+     "src": "pixabay photo (beat)",
+     "credit": "Pixabay – yogendras31 (https://pixabay.com/photos/cricket-player-bat-cricketer-sport-6972297/)",
+     "tg_file_id": "BQACAgUAAxkDAAITE2sVqrjgJ1h5G1YmuZx6jWNhQnvCAAINKQACstmpVBydVMsi9xE1PQQ",
+     "url": "https://pixabay.com/get/g950cad9f8e01d59f61a2216eeff3d9e4cfa1f526ff07a43240b81ce83b69afc22a7e5f9074b6a5b51d3f09689babc28f5702a543bdfb26cae269d764c23a4414_1280.jpg",
+     "tile": 0
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "रात के वक्त अचानक उनके पिता प्रेम कोहली का निधन हो गया।",
+   "start": 11.33,
+   "end": 14.97,
+   "items": [
+    {
+     "type": "image",
+     "src": "entity (person)",
+     "credit": "Sid Kohli x Virat Kohli - Wimbledon.jpg – BroadcastTalent (CC BY-SA 4.0), via Wikimedia Commons",
+     "tg_file_id": "BQACAgUAAxkDAAITFmsVqriHFtpv-JgjTzRbmOP8uoTrAAIQKQACstmpVANJxOTmLUndPQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Sid_Kohli_x_Virat_Kohli_-_Wimbledon.jpg/1920px-Sid_Kohli_x_Virat_Kohli_-_Wimbledon.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 1
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "सुबह विराट को इस बात की जानकारी मिली।",
+   "start": 14.97,
+   "end": 17.43,
+   "items": [
+    {
+     "type": "image",
+     "src": "pixabay photo (beat)",
+     "credit": "Pixabay – yogendras31 (https://pixabay.com/photos/cricket-sports-player-cricketer-5348882/)",
+     "tg_file_id": "BQACAgUAAxkDAAITFGsVqrguPx9tO20lvVHEDPptnjbpAAIOKQACstmpVE1nZ3U6IAamPQQ",
+     "url": "https://pixabay.com/get/g6ca8151b1f86beb8a463bf488b4c4eb607c948f29f2f3e36ed6462a3382b76d537fd846ed25071f72667e0fa4489148cef7801bc2d04b546c478322373bc8ff9_1280.jpg",
+     "tile": 2
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "पूरी टीम शोक में डूबी थी और मैच का दूसरा दिन था।",
+   "start": 17.43,
+   "end": 20.91,
+   "items": [
+    {
+     "type": "image",
+     "src": "pixabay photo (beat)",
+     "credit": "Pixabay – Stewardesign (https://pixabay.com/photos/cricket-sport-throwing-player-6625451/)",
+     "tg_file_id": "BQACAgUAAxkDAAITFWsVqrgBRHZvo7M36uEbOR1VkkAAAw8pAAKy2alUaALG_tLID5w9BA",
+     "url": "https://pixabay.com/get/g1f04a2888051c509b30cfc2f428764cd57aec49f12debbf4a5f92da96665cea4a4e0717a78a5f4b9691a0444f94cebcc133af9c4346bf3e2611f0936bb53c24d_1280.jpg",
+     "tile": 3
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "FUNERAL",
+   "auto_year": "",
+   "text": "घर पर अंतिम संस्कार की तैयारियां चल रही थीं।",
+   "start": 20.91,
+   "end": 23.73,
+   "items": [
+    {
+     "type": "image",
+     "src": "pixabay photo (beat)",
+     "credit": "Pixabay – Henning_W (https://pixabay.com/photos/grief-rose-white-fall-funeral-9826220/)",
+     "tg_file_id": "BQACAgUAAxkDAAITF2sVqrlIN1jnqNwxVTqGdMciDflsAAIRKQACstmpVDFMYEicPiVSPQQ",
+     "url": "https://pixabay.com/get/g9c6ee8ae7443e9751230d2b07bcd6466e1759ed520408dce45161ea1e520e3db79118fc2a4d7ec303353b0a09f946caa3fa1743a92c8a2bba71b31e4540d3d41_1280.jpg",
+     "tile": 4
+    },
+    {
+     "type": "image",
+     "src": "pixabay photo ✓",
+     "credit": "Pixabay – Ayan_Bose (https://pixabay.com/photos/hinduism-india-street-people-crowd-7841938/)",
+     "tg_file_id": "BQACAgUAAxkDAAITHGsVqrwOsgnOSUd3lzNhjoU1dRZRAAIWKQACstmpVG6iCnbqvPV2PQQ",
+     "url": "https://pixabay.com/get/gd693e05c70723b5551fd3378da8cb60303c427926f87b88942e2f8441b4d62a57a0991b4fa3eaa81b8663a99f89e05ef37e95f42089bdae0795495847d3ce5e3_1280.jpg",
+     "tile": 5
+    }
+   ],
+   "move": "",
+   "auto_move": "mark",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "लेकिन विराट ने एक ऐसा फैसला लिया जिसने सबको हैरान कर दिया।",
+   "start": 23.73,
+   "end": 27.48,
+   "items": [
+    {
+     "type": "image",
+     "src": "pixabay photo (beat)",
+     "credit": "Pixabay – yogendras31 (https://pixabay.com/photos/cricket-sports-player-cricketer-5348883/)",
+     "tg_file_id": "BQACAgUAAxkDAAITGGsVqrkmRXseu5Mt5ja4y-LBVEwsAAISKQACstmpVOWt6fBz0avTPQQ",
+     "url": "https://pixabay.com/get/ga878a7438b8dbec50aa70fc9295414b08e8f84b1ddc87a1faac3bbe4dec76aa3d3ab6acb74fe83e08277f278863027156c0a9552b6c1200bedc76d14c948db0b_1280.jpg",
+     "tile": 6
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "वह सीधे मैदान पर पहुंचे और बल्लेबाजी करने उतर गए।",
+   "start": 27.48,
+   "end": 30.94,
+   "items": [],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "उन्होंने उस मुश्किल वक्त में शानदार 90 रनों की पारी खेली।",
+   "start": 30.94,
+   "end": 34.71,
+   "items": [
+    {
+     "type": "video",
+     "src": "explainer (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAITGmsVqrvl4378K8g866KAn72pZcuIAAIUKQACstmpVKW84YkB-MjePQQ",
+     "tile": 7
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "शव का अंतिम संस्कार करने के बाद वह सीधे वापस मैदान लौटे।",
+   "start": 34.71,
+   "end": 38.04,
+   "items": [
+    {
+     "type": "image",
+     "src": "pixabay photo (beat)",
+     "credit": "Pixabay – JoanjoCastello (https://pixabay.com/photos/bonfires-fire-firemen-bonfire-4777444/)",
+     "tg_file_id": "BQACAgUAAxkDAAITGWsVqroNtLaQZxROJayRN4Ppfe8SAAITKQACstmpVC65FVokDGinPQQ",
+     "url": "https://pixabay.com/get/g9e9da85104dd09f1c2387430d6009b161a3070e176298c55c05c55639e6cb18b403293db5cbdfbf93b35e6fae3024c5bd963ee4c708053f34a1787c9536f6d4d_1280.jpg",
+     "tile": 8
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "अपनी भावनाओं पर काबू रखकर उन्होंने टीम को हार से बचाया।",
+   "start": 38.04,
+   "end": 42.54,
+   "items": [
+    {
+     "type": "video",
+     "src": "explainer (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAITHWsVqryXbuLFluyw3JjBN-iuH4wMAAIXKQACstmpVO_VdtZZxS_BPQQ",
+     "tile": 9
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "इस पारी ने उन्हें एक साधारण खिलाड़ी से देश का भविष्य बना दिया।",
+   "start": 42.54,
+   "end": 46.4,
+   "items": [
+    {
+     "type": "image",
+     "src": "person: Virat Kohli",
+     "credit": "AR Rahman and Virat Kohli at Premier Futsal Press Meet.jpg – Sriram Narasimhan Silverscreen Media Inc. (https://silverscreen.in) (CC BY-SA 3.0), via Wikimedia C",
+     "tg_file_id": "BQACAgUAAxkDAAITG2sVqrvqPlAjps4ReSoaKoYi_YqEAAIVKQACstmpVFQ8nKrkdMbhPQQ",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/3/3b/AR_Rahman_and_Virat_Kohli_at_Premier_Futsal_Press_Meet.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "tile": 10
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "मुश्किल समय में कर्तव्य को सबसे ऊपर रखने की यही जिद उन्हें विराट बनाती है।",
+   "start": 46.4,
+   "end": 50.48,
+   "items": [],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "ऐसी ही प्रेरणादायक कहानियों के लिए चैनल को सब्सक्राइब करें。",
+   "start": 50.48,
+   "end": 54.19,
+   "items": [],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  }
+ ],
+ "sfx_auto": [
+  {
+   "t": 2.35,
+   "cat": "riser",
+   "gain": 0.378
+  },
+  {
+   "t": 2.37,
+   "cat": "boom",
+   "gain": 0.405
+  },
+  {
+   "t": 11.39,
+   "cat": "heartbeat",
+   "gain": 0.55
+  },
+  {
+   "t": 25.61,
+   "cat": "drone",
+   "gain": 0.22
+  },
+  {
+   "t": 22.73,
+   "cat": "pop",
+   "gain": 0.272
+  },
+  {
+   "t": 30.82,
+   "cat": "whoosh",
+   "gain": 0.891
+  },
+  {
+   "t": 46.29,
+   "cat": "whoosh",
+   "gain": 0.891
+  },
+  {
+   "t": 0.08,
+   "cat": "whoosh",
+   "gain": 0.357
+  },
+  {
+   "t": 50.48,
+   "cat": "whoosh",
+   "gain": 0.35
+  },
+  {
+   "t": 51.28,
+   "cat": "click",
+   "gain": 0.5
+  },
+  {
+   "t": 7.76,
+   "cat": "ding",
+   "gain": 0.36
+  },
+  {
+   "t": 17.47,
+   "cat": "ding",
+   "gain": 0.36
+  }
+ ],
+ "sfx_edit": null,
+ "audio_add": [],
+ "music_volume": "22",
+ "voice_replace_fid": "",
+ "pid": "ve2612061834fk8b"
+}
