@@ -7,14 +7,14 @@
    "handle": "@FactTechz",
    "catKey": "legends",
    "fmt": "SHORT",
-   "views": 2488731,
+   "views": 2488779,
    "dur": 44,
    "ageDays": 10,
-   "velScore": 23414.298734489155,
+   "velScore": 23379.43342455108,
    "url": "https://www.youtube.com/watch?v=DvYdKUT8O0Q",
    "outlierMult": 1.2,
    "viralRating": 6.6,
-   "score": 8.840639273135544
+   "score": 8.839420448451966
   },
   {
    "id": "q9OAaotiYmc",
@@ -23,14 +23,14 @@
    "handle": "@FactTechz",
    "catKey": "legends",
    "fmt": "SHORT",
-   "views": 2108777,
+   "views": 2109237,
    "dur": 50,
    "ageDays": 4,
-   "velScore": 42741.801323176434,
+   "velScore": 42592.439678356604,
    "url": "https://www.youtube.com/watch?v=q9OAaotiYmc",
    "outlierMult": 1,
    "viralRating": 6.3,
-   "score": 8.313188810167553
+   "score": 8.314883668826793
   },
   {
    "id": "oe-D9ePugJ4",
@@ -42,11 +42,11 @@
    "views": 58214,
    "dur": 60,
    "ageDays": 19,
-   "velScore": 324.3449763152295,
+   "velScore": 324.0806419471995,
    "url": "https://www.youtube.com/watch?v=oe-D9ePugJ4",
    "outlierMult": 0.6,
    "viralRating": 5.4,
-   "score": 1.297741517258571
+   "score": 1.2977198065054563
   }
  ],
  "catKey": "legends",
@@ -396,5 +396,5 @@
    "oe-D9ePugJ4"
   ]
  },
- "ts": 1796529028369
+ "ts": 1796530577964
 }
