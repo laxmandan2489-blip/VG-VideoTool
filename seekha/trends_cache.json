@@ -1,40 +1,25 @@
 {
  "items": [
   {
-   "id": "ARNWy11yBic",
-   "title": "IKEA Se Ambani Ke Cafe Tak: BILL Guess Karo! #shorts",
-   "channel": "warikoo",
-   "handle": "@warikoo",
+   "id": "42lDCl7bUR4",
+   "title": "Virat Kohli's Emotional Story🥺❤️‍🩹 #viratkohli #viratkohlistory",
+   "channel": "@MOTIVATWITHME ",
+   "handle": "",
+   "subs": 116000,
+   "baseline": 52200,
    "catKey": "legends",
    "fmt": "SHORT",
-   "views": 49442,
-   "dur": 64,
-   "ageDays": 12,
-   "velScore": 388.2341865630792,
-   "url": "https://www.youtube.com/watch?v=ARNWy11yBic",
-   "outlierMult": 0.7,
-   "viralRating": 5.7,
-   "score": 2.629570270332573
+   "views": 669496,
+   "dur": 61,
+   "ageDays": 15,
+   "outlierMult": 12.8,
+   "viralRating": 9.9,
+   "score": 338.40646041681333,
+   "url": "https://www.youtube.com/watch?v=42lDCl7bUR4"
   },
   {
-   "id": "RkJjX813gPE",
-   "title": "Tata NANO Ki Booking: Paisa Wapas Ya Interest Ke Saath Intezaar? #shorts",
-   "channel": "warikoo",
-   "handle": "@warikoo",
-   "catKey": "legends",
-   "fmt": "SHORT",
-   "views": 36136,
-   "dur": 44,
-   "ageDays": 2,
-   "velScore": 1120.1972201636431,
-   "url": "https://www.youtube.com/watch?v=RkJjX813gPE",
-   "outlierMult": 0.5,
-   "viralRating": 5.2,
-   "score": 1.9026290057172663
-  },
-  {
-   "id": "seed:Ratan Tata ne Ford ki beizzati ka badla Jaguar Land Rover khareed kar kaise liya",
-   "title": "Ratan Tata ne Ford ki beizzati ka badla Jaguar Land Rover khareed kar kaise liya",
+   "id": "seed:MS Dhoni ticket collector se World Cup captain",
+   "title": "MS Dhoni ticket collector se World Cup captain",
    "channel": "📌 Pakka topic (evergreen)",
    "handle": "seed",
    "catKey": "legends",
@@ -50,8 +35,8 @@
    "score": 0.01
   },
   {
-   "id": "seed:Dhirubhai Ambani petrol pump ke naukar se Reliance tak",
-   "title": "Dhirubhai Ambani petrol pump ke naukar se Reliance tak",
+   "id": "seed:Narayana Murthy ne patni se 10000 rupaye udhaar le kar Infosys kaise banayi",
+   "title": "Narayana Murthy ne patni se 10000 rupaye udhaar le kar Infosys kaise banayi",
    "channel": "📌 Pakka topic (evergreen)",
    "handle": "seed",
    "catKey": "legends",
@@ -67,8 +52,25 @@
    "score": 0.01
   },
   {
-   "id": "seed:APJ Abdul Kalam pilot nahi ban paaye – phir Missile Man kaise bane",
-   "title": "APJ Abdul Kalam pilot nahi ban paaye – phir Missile Man kaise bane",
+   "id": "seed:Amitabh Bachchan diwaliya hone ke baad KBC se comeback",
+   "title": "Amitabh Bachchan diwaliya hone ke baad KBC se comeback",
+   "channel": "📌 Pakka topic (evergreen)",
+   "handle": "seed",
+   "catKey": "legends",
+   "fmt": "SHORT",
+   "views": 0,
+   "dur": 0,
+   "ageDays": 1,
+   "velScore": 0,
+   "url": "",
+   "seed": true,
+   "outlierMult": 1.3,
+   "viralRating": 6,
+   "score": 0.01
+  },
+  {
+   "id": "seed:Shah Rukh Khan Delhi se 'King Khan' tak ka sabse bada faisla",
+   "title": "Shah Rukh Khan Delhi se 'King Khan' tak ka sabse bada faisla",
    "channel": "📌 Pakka topic (evergreen)",
    "handle": "seed",
    "catKey": "legends",
@@ -438,8 +440,13 @@
    "RkJjX813gPE",
    "seed:Ratan Tata ne Ford ki beizzati ka badla Jaguar Land Rover khareed kar kaise liya",
    "seed:Dhirubhai Ambani petrol pump ke naukar se Reliance tak",
-   "seed:APJ Abdul Kalam pilot nahi ban paaye – phir Missile Man kaise bane"
+   "seed:APJ Abdul Kalam pilot nahi ban paaye – phir Missile Man kaise bane",
+   "42lDCl7bUR4",
+   "seed:MS Dhoni ticket collector se World Cup captain",
+   "seed:Narayana Murthy ne patni se 10000 rupaye udhaar le kar Infosys kaise banayi",
+   "seed:Amitabh Bachchan diwaliya hone ke baad KBC se comeback",
+   "seed:Shah Rukh Khan Delhi se 'King Khan' tak ka sabse bada faisla"
   ]
  },
- "ts": 1796580207185
+ "ts": 1796580231500
 }
