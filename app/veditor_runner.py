@@ -119,7 +119,7 @@ def prepare(script_path, style):
         out.append(f"MODE: {proj['category']}")
     for i, ln in enumerate(lines):
         its = [x for x in (ln.get("items") or []) if isinstance(x, dict) and (x.get("tg_file_id") or x.get("url")
-                                                                              or x.get("type") == "ai_prompt")][:3]
+                                                                              or x.get("type") in ("ai_prompt", "map_3d", "map_fly", "card_news", "card_stat", "card_tweet", "card_year"))][:3]
         if its:
             VP["locks"][i] = its
         mv = str(ln.get("move") or "").strip()
@@ -210,6 +210,41 @@ def fetch_item(pk, work, tag, W=1080, H=1920, keys=None):
             import cloud_visuals
             return cloud_visuals.generate_scene_image(pk.get("prompt") or "", d, topic="", W=W, H=H, keys=keys or {},
                                                       variation=7, raw=True, force=True)
+        if typ == "map_3d":
+            from cine import mapanim
+            out_m = d / f"{tag}_map3d.mp4"
+            place_nm = str(pk.get("place") or pk.get("prompt") or "India").strip()
+            dur_m = max(2.2, float(pk.get("dur") or 3.2))
+            mapanim.render_name(place_nm, dur_m, str(out_m), W, H, {"map_3d_only": "haan"}, fps=30)
+            return out_m if out_m.exists() and out_m.stat().st_size > 2000 else None
+        if typ == "map_fly":
+            from cine import map_fly
+            out_f = d / f"{tag}_mapfly.mp4"
+            raw_p = str(pk.get("place") or pk.get("prompt") or "India -> China")
+            parts = [x.strip() for x in re.split(r"->|→|,", raw_p) if x.strip()][:12]
+            india_m = bool(pk.get("india_mode"))
+            stops = [{"name": nm, "label": nm.upper()} for nm in parts]
+            dur_f = max(2.5, float(pk.get("dur") or 4.0))
+            return map_fly.render_fly_to(stops, dur_f, str(out_f), W, H, {}, fps=30, india_mode=india_m)
+        if typ in ("card_news", "card_stat", "card_tweet", "card_year"):
+            from cine import doc_cards
+            out_c = d / f"{tag}_{typ}.mp4"
+            pal = {"accent": [212, 168, 83], "accent2": [210, 65, 55], "bg": [16, 18, 26], "text": [255, 255, 255]}
+            dur_c = max(2.2, float(pk.get("dur") or 3.2))
+            if typ == "card_news":
+                doc_cards.render_news_highlight(str(pk.get("source") or "NEWS REPORT"), str(pk.get("headline") or pk.get("prompt") or ""),
+                                                str(pk.get("highlight") or ""), dur_c, str(out_c), W, H, {}, pal, fps=30)
+            elif typ == "card_stat":
+                doc_cards.render_stat_pro(str(pk.get("value") or "100%"), str(pk.get("label") or pk.get("prompt") or ""),
+                                          dur_c, str(out_c), W, H, {}, pal, stamp=str(pk.get("stamp") or ""), fps=30)
+            elif typ == "card_tweet":
+                doc_cards.render_tweet_card(str(pk.get("author") or "Official"), str(pk.get("handle") or "@verified"),
+                                            str(pk.get("body") or pk.get("prompt") or ""), str(pk.get("highlight") or ""),
+                                            dur_c, str(out_c), W, H, {}, pal, fps=30)
+            else:
+                doc_cards.render_year_reveal(str(pk.get("year") or "1947"), str(pk.get("subtitle") or pk.get("prompt") or ""),
+                                             dur_c, str(out_c), W, H, {}, pal, fps=30)
+            return out_c if out_c.exists() and out_c.stat().st_size > 2000 else None
         if pk.get("tg_file_id"):
             p = _tg_file(pk["tg_file_id"], d / f"{tag}{'.mp4' if typ == 'video' else '.jpg'}")
             if p:

@@ -98,10 +98,10 @@ def build_and_register(data, token, chat, mode, title, score=None, weak_lines=No
     # 1) awaaz (opus – chhoti) – re-render me wahi awaaz, wahi timing
     voice_fid = ""
     try:
-        ogg = tmp / "voice.ogg"
-        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(vc.get("wav")), "-c:a", "libopus", "-b:a", "64k", str(ogg)],
+        mp3 = tmp / "voice.mp3"
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(vc.get("wav")), "-c:a", "libmp3lame", "-b:a", "96k", str(mp3)],
                        timeout=120, capture_output=True)
-        voice_fid, mid = _upload(token, chat, ogg, "voice.ogg")
+        voice_fid, mid = _upload(token, chat, mp3, "voice.mp3")
         if mid:
             msg_ids.append(mid)
     except Exception as e:

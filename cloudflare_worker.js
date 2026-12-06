@@ -2731,7 +2731,7 @@ async function handleTgMediaBridge(env, pathname, fallbackUrl = "", headOnly = f
   const dot = raw.lastIndexOf(".");
   const fid = decodeURIComponent(dot > 0 ? raw.slice(0, dot) : raw).trim();
   const ext = (dot > 0 ? raw.slice(dot + 1) : "jpg").toLowerCase();
-  const ctype = ext === "mp4" ? "video/mp4" : "image/jpeg";
+  const ctype = ext === "mp4" ? "video/mp4" : (ext === "mp3" ? "audio/mpeg" : (ext === "ogg" ? "audio/ogg" : (ext === "wav" ? "audio/wav" : (ext === "m4a" ? "audio/mp4" : "image/jpeg"))));
   if (token && fid && fid.length >= 10) {
     try {
       const gf = await fetchWithTimeout(`https://api.telegram.org/bot${token}/getFile?file_id=${encodeURIComponent(fid)}`, {}, 8000);
@@ -5434,7 +5434,7 @@ textarea{min-height:58px;resize:vertical}
 </div>
 <div class="ctrl">
  <span class="tc" id="tc">0.0s / 0.0s</span>
- <button class="playbtn" id="bPlay">▶</button>
+ <div style="display:flex;gap:8px;align-items:center"><button class="playbtn" id="bPlay">▶</button><button class="ibtn" id="bLineAud" style="height:28px;font-size:11.5px">🔊 Suno</button></div>
  <span class="tc" id="fmtb">9:16 • Frame 1</span>
 </div>
 <div class="playhead"></div>
@@ -5458,7 +5458,7 @@ textarea{min-height:58px;resize:vertical}
 <div class="sheet" id="sheet"><div class="sh-h"><b id="shTitle">Edit</b><button class="ibtn" id="shClose">✕</button></div><div class="sh-b" id="sheetBody"></div></div>
 <input type="file" id="file" accept="image/*,video/*" style="display:none">
 <input type="file" id="afile" accept="audio/*,.mp3,.m4a,.wav,.ogg,.aac" style="display:none">
-<input type="file" id="vrepfile" accept="audio/*,.mp3,.m4a,.wav,.ogg,.aac" style="display:none">
+<input type="file" id="vrepfile" accept="audio/*,.mp3,.m4a,.wav,.ogg,.aac" style="display:none"><audio id="vAud" preload="auto" style="display:none"></audio>
 <div class="toast" id="toast"></div>
 <script>
 var Q=new URLSearchParams(location.search),AUTH={c:Q.get("c"),p:Q.get("p"),e:Q.get("e"),s:Q.get("s")};
@@ -5537,13 +5537,13 @@ function syncPvTag(){
  el.style.left=((so.text_x!=null?so.text_x:0.5)*100)+"%";el.style.top=((so.text_y!=null?so.text_y:0.28)*100)+"%";
  $("pvtagX").onclick=function(ev){ev.stopPropagation();snap();l.shot=l.shot||{};l.shot.label="";l.changed=true;syncPvTag();drawTimeline();toast("🗑 Text hata diya")};
 }
-function pick(i){
+function pick(i,fromAud){
  CUR=Math.max(0,Math.min(P.lines.length-1,i));BEAT=0;var l=P.lines[CUR];
  drawTimeline();drawBeats();preview(l.items[0]);syncPvTag();
  $("pvcap").textContent=l.text;$("pvcap").style.color=(COLS.find(function(c){return c[0]===P.caption.color})||["","#ffdd00"])[1];
  $("tc").textContent=(l.start||0).toFixed(1)+"s / "+(P.duration||0).toFixed(1)+"s";
  $("fmtb").textContent=(portrait()?"9:16":"16:9")+" • Frame "+(CUR+1)+"/"+P.lines.length;
- var frs=$("strip").querySelectorAll(".fr");if(frs[CUR])frs[CUR].scrollIntoView({behavior:"smooth",inline:"center",block:"nearest"});
+ var frs=$("strip").querySelectorAll(".fr");if(frs[CUR])frs[CUR].scrollIntoView({behavior:"smooth",inline:"center",block:"nearest"});if(!fromAud&&$("vAud")&&$("vAud").readyState>=1){try{$("vAud").currentTime=Math.max(0,l.start||0)}catch(e){}}
 }
 /* Direct On-Canvas Touch Drag + Double-Tap Edit */
 (function(){var el=$("pvtag"),pv=$("preview"),drag=false;
@@ -5557,15 +5557,22 @@ function pick(i){
 })();
 /* Bottom Sheet Builders (InShot Tools) */
 function openReplace(k){REPL=(k!=null?k:BEAT);
- openSheet("🔄 Replace Clip (Frame "+(CUR+1)+")",'<div class="chips"><button class="chip on" id="tS">🔎 Stock / Wiki</button><button class="chip" id="tP">📱 Phone Gallery</button><button class="chip" id="tA">✨ AI Scene</button>'+(P.lines[CUR].items.length>1?'<button class="chip" id="tD" style="background:#5a1d1d">🗑 Delete Beat</button>':"")+'</div><div id="rb"></div>');
- $("tS").onclick=function(){rTab("S")};$("tP").onclick=function(){rTab("P")};$("tA").onclick=function(){rTab("A")};
+ openSheet("🔄 Replace Clip (Frame "+(CUR+1)+")",'<div class="chips"><button class="chip on" id="tS">🔎 Stock / Wiki</button><button class="chip" id="tP">📱 Phone Gallery</button><button class="chip" id="tA">✨ AI Scene</button><button class="chip" id="tM">🗺 Map / Card</button>'+(P.lines[CUR].items.length>1?'<button class="chip" id="tD" style="background:#5a1d1d">🗑 Delete Beat</button>':"")+'</div><div id="rb"></div>');
+ $("tS").onclick=function(){rTab("S")};$("tP").onclick=function(){rTab("P")};$("tA").onclick=function(){rTab("A")};$("tM").onclick=function(){rTab("M")};
  if($("tD"))$("tD").onclick=function(){snap();P.lines[CUR].items.splice(BEAT,1);P.lines[CUR].changed=true;closeSheet();pick(CUR);toast("🗑 Clip hata di")};
  rTab("S")}
-function rTab(t){["S","P","A"].forEach(function(x){$("t"+x).className="chip"+(x===t?" on":"")});var rb=$("rb");
+function rTab(t){["S","P","A","M"].forEach(function(x){if($("t"+x))$("t"+x).className="chip"+(x===t?" on":"")});var rb=$("rb");
  if(t==="S"){rb.innerHTML='<div class="row"><input type="text" id="q" placeholder="Search e.g. Ratan Tata, ISRO rocket"><button class="chip on" id="go" style="flex:0 0 auto">Khojo</button></div><div class="grid" id="res"></div>';
   $("go").onclick=function(){doSearch(1)};$("q").onkeydown=function(e){if(e.key==="Enter")doSearch(1)};$("q").focus()}
  if(t==="P"){rb.innerHTML='<button class="btn r" id="up">📱 Gallery se Photo / Video Chuno (19MB max)</button><div id="ups" class="hint"></div>';$("up").onclick=function(){$("file").click()}}
- if(t==="A"){rb.innerHTML='<textarea id="ap" placeholder="English scene likho e.g. ancient fort aerial view cinematic sunset"></textarea><button class="btn r" id="ag">✨ AI Photo Banao</button><div id="ar"></div>';$("ag").onclick=aiGen}}
+ if(t==="A"){rb.innerHTML='<textarea id="ap" placeholder="English scene likho e.g. ancient fort aerial view cinematic sunset"></textarea><button class="btn r" id="ag">✨ AI Photo Banao</button><div id="ar"></div>';$("ag").onclick=aiGen}
+ if(t==="M"){rb.innerHTML='<select id="mcType"><option value="map_3d">🗺 3D Map (e.g. Gujarat, Delhi, USA)</option><option value="map_fly">✈️ Multi Fly-To Map (Jaipur -> Delhi -> MP)</option><option value="card_news">📰 Newspaper Card</option><option value="card_stat">📊 Stat / Number Card</option><option value="card_tweet">🐦 Tweet / X Card</option><option value="card_year">📅 Year Card</option></select>'+
+  '<input type="text" id="mcMain" placeholder="Jagah / Headline / Number (e.g. Gujarat ya India -> China -> Russia)" style="margin-top:8px">'+
+  '<input type="text" id="mcSub" placeholder="Highlight / Label / Subtitle (optional)" style="margin-top:8px">'+
+  '<label class="hint" style="display:flex;gap:6px;align-items:center;margin-top:8px"><input type="checkbox" id="mcInd" checked> India States/Cities mode (Fly-To Map ke liye)</label>'+
+  '<button class="btn r" id="mcGo" style="margin-top:10px">✓ Is Frame Par Lagao</button>';
+  $("mcGo").onclick=function(){var tp=$("mcType").value,mn=$("mcMain").value.trim(),sb=$("mcSub").value.trim();if(!mn){toast("Pehle naam/text likho!");return}
+   var it={type:tp,src:tp,place:mn,headline:mn,value:mn,body:mn,year:mn,highlight:sb,label:sb,subtitle:sb,india_mode:$("mcInd").checked};setItem(REPL,it)}}}
 function setItem(k,it){snap();var l=P.lines[CUR];if(k>=l.items.length)l.items.push(it);else l.items[k]=it;l.changed=true;closeSheet();pick(CUR);toast("✓ Clip Replace ho gayi!")}
 function doSearch(pg){var q=$("q").value.trim();if(!q)return;$("res").innerHTML='<div class="hint">Khoj raha hoon…</div>';
  api("search",{q:q,page:pg,fmt:P.mode}).then(function(r){var res=$("res");res.innerHTML="";(r.items||[]).forEach(function(it){var b=document.createElement("button");b.className="cand";b.style.backgroundImage="url('"+it.thumb+"')";b.innerHTML="<i>"+(it.type==="video"?"🎞 ":"🖼 ")+esc(it.src)+"</i>";b.onclick=function(){setItem(REPL,it)};res.appendChild(b)});if(!(r.items||[]).length)res.innerHTML='<div class="hint">Kuch nahi mila.</div>'})}
@@ -5603,9 +5610,9 @@ function openSfxSheet(){
   h+='<div class="row" style="margin-top:4px">'+(ed?'<select data-sc="'+i+'">'+SFXN.map(function(n){return"<option"+(n===x.cat?" selected":"")+">"+n+"</option>"}).join("")+'</select><input type="number" step="0.1" data-st="'+i+'" value="'+(+x.t).toFixed(1)+'" style="max-width:72px"><button class="chip" data-sd="'+i+'" style="flex:0 0 auto">×</button>':'<span class="hint">🔊 '+esc(x.cat)+' @ '+(+x.t).toFixed(1)+'s</span>')+'</div>'});
  openSheet("🔊 Sound Effects (SFX Track)",h);
  $("sfxAddNow").onclick=function(){if(!Array.isArray(P.sfx_edit))P.sfx_edit=(P.sfx_auto||[]).map(function(x){return{t:x.t,cat:x.cat,gain:x.gain||0.5}});
-  P.sfx_edit.push({t:+(P.lines[CUR].start+0.05).toFixed(2),cat:"whoosh",gain:0.6});P._audChg=true;drawTimeline();openSfxSheet();toast("🔊 SFX jud gaya!")};
+  P.sfx_edit.push({t:+(P.lines[CUR].start+0.05).toFixed(2),cat:"whoosh",gain:0.6});playSfxDemo("whoosh");P._audChg=true;drawTimeline();openSfxSheet();toast("🔊 SFX jud gaya!")};
  $("sfxAuto").onclick=function(){P.sfx_edit=null;P._audChg=true;drawTimeline();openSfxSheet()};
- $("sheetBody").querySelectorAll("[data-sc]").forEach(function(e){e.onchange=function(){P.sfx_edit[+e.dataset.sc].cat=e.value;P._audChg=true;drawTimeline()}});
+ $("sheetBody").querySelectorAll("[data-sc]").forEach(function(e){e.onchange=function(){P.sfx_edit[+e.dataset.sc].cat=e.value;P._audChg=true;drawTimeline();playSfxDemo(e.value)}});
  $("sheetBody").querySelectorAll("[data-st]").forEach(function(e){e.onchange=function(){P.sfx_edit[+e.dataset.st].t=Math.max(0,+e.value||0);P._audChg=true;drawTimeline()}});
  $("sheetBody").querySelectorAll("[data-sd]").forEach(function(e){e.onclick=function(){P.sfx_edit.splice(+e.dataset.sd,1);P._audChg=true;drawTimeline();openSfxSheet()}});
 }
@@ -5637,8 +5644,28 @@ function openFxSheet(){var l=P.lines[CUR];l.shot=l.shot||{};var so=l.shot;
 $("dRep").onclick=function(){openReplace(BEAT)};$("dTxt").onclick=openTextSheet;$("dAud").onclick=openAudioSheet;$("dSfx").onclick=openSfxSheet;$("dMot").onclick=openMotionSheet;$("dFx").onclick=openFxSheet;
 $("bUndo").onclick=function(){if(!UNDO.length){toast("Kuch undo nahi");return}REDO.push(JSON.stringify(P.lines));P.lines=JSON.parse(UNDO.pop());pick(CUR);toast("↶ Undo")};
 $("bRedo").onclick=function(){if(!REDO.length){toast("Kuch redo nahi");return}UNDO.push(JSON.stringify(P.lines));P.lines=JSON.parse(REDO.pop());pick(CUR);toast("↷ Redo")};
-$("bPlay").onclick=function(){PLAYING=!PLAYING;$("bPlay").textContent=PLAYING?"⏸":"▶";clearInterval(PLAY_T);
- if(PLAYING){PLAY_T=setInterval(function(){if(!P||!P.lines.length)return;pick((CUR+1)%P.lines.length)},1600)}};
+var AC=null,STOP_AT=null;
+function playSfxDemo(cat){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();
+ var o=AC.createOscillator(),g=AC.createGain(),now=AC.currentTime;o.connect(g);g.connect(AC.destination);
+ if(cat==="ding"||cat==="cash"){o.type="sine";o.frequency.setValueAtTime(cat==="cash"?1200:880,now);o.frequency.exponentialRampToValueAtTime(1760,now+0.12);g.gain.setValueAtTime(0.35,now);g.gain.exponentialRampToValueAtTime(0.001,now+0.45);o.start(now);o.stop(now+0.46)}
+ else if(cat==="boom"||cat==="impact"){o.type="triangle";o.frequency.setValueAtTime(140,now);o.frequency.exponentialRampToValueAtTime(32,now+0.35);g.gain.setValueAtTime(0.5,now);g.gain.exponentialRampToValueAtTime(0.001,now+0.4);o.start(now);o.stop(now+0.42)}
+ else if(cat==="pop"||cat==="click"){o.type="sine";o.frequency.setValueAtTime(420,now);o.frequency.exponentialRampToValueAtTime(140,now+0.08);g.gain.setValueAtTime(0.4,now);g.gain.exponentialRampToValueAtTime(0.001,now+0.1);o.start(now);o.stop(now+0.11)}
+ else{o.type="sawtooth";o.frequency.setValueAtTime(260,now);o.frequency.exponentialRampToValueAtTime(680,now+0.18);g.gain.setValueAtTime(0.22,now);g.gain.exponentialRampToValueAtTime(0.001,now+0.28);o.start(now);o.stop(now+0.3)}
+}catch(e){}}
+function loadVoiceAudio(){var a=$("vAud");if(!a||!P)return;var fid=P.voice_replace_fid||P.voice_fid;if(!fid)return;
+ var u=media(fid,"mp3");if(a.dataset.u!==u){a.src=u;a.dataset.u=u;a.load()}}
+$("vAud").ontimeupdate=function(){var a=$("vAud");if(!P||!P.lines.length)return;var ct=a.currentTime;
+ if(STOP_AT!=null&&ct>=STOP_AT){a.pause();STOP_AT=null;PLAYING=false;$("bPlay").textContent="▶";return}
+ $("tc").textContent=ct.toFixed(1)+"s / "+(P.duration||0).toFixed(1)+"s";
+ for(var i=0;i<P.lines.length;i++){if(ct>=P.lines[i].start&&ct<P.lines[i].end){if(i!==CUR)pick(i,true);break}}};
+$("vAud").onended=function(){PLAYING=false;$("bPlay").textContent="▶";STOP_AT=null};
+$("bPlay").onclick=function(){var a=$("vAud");loadVoiceAudio();STOP_AT=null;
+ if(PLAYING){PLAYING=false;$("bPlay").textContent="▶";try{a.pause()}catch(e){}clearInterval(PLAY_T);return}
+ PLAYING=true;$("bPlay").textContent="⏸";
+ if(a&&a.src){try{if(P.lines[CUR])a.currentTime=Math.max(0,P.lines[CUR].start||0);a.play().catch(function(){toast("⚠️ Voice load nahi hui, silent play")})}catch(e){}}
+ else{PLAY_T=setInterval(function(){if(!P||!P.lines.length)return;pick((CUR+1)%P.lines.length)},1600)}};
+$("bLineAud").onclick=function(){var a=$("vAud");loadVoiceAudio();var l=P.lines[CUR];if(!l||!a||!a.src){toast("Voice available nahi");return}
+ STOP_AT=l.end;PLAYING=true;$("bPlay").textContent="⏸";a.currentTime=Math.max(0,l.start||0);a.play().catch(function(){toast("Tap again to play audio")})};
 $("file").onchange=function(){var f=this.files[0];this.value="";if(!f)return;if(f.size>19*1024*1024){toast("19 MB max",3000);return}
  toast("Upload ho raha hai…",6000);var fd=new FormData();fd.append("file",f);
  var qs="?c="+encodeURIComponent(AUTH.c)+"&p="+encodeURIComponent(AUTH.p)+"&e="+AUTH.e+"&s="+AUTH.s;
@@ -5663,7 +5690,7 @@ api("load").then(function(r){if(!r.ok){document.body.innerHTML="<p style='paddin
  $("ttl").textContent=P.title||"V-Editor Pro";
  var sc=P.score;$("sub").textContent=(sc!=null?sc+"/100":"Edit");$("sub").className="bdg "+(sc>=85?"ok":(sc!=null?"bad":""));
  if(!portrait())$("preview").className="land";
- var fw=(P.weak_lines||[])[0];pick(fw?Math.max(0,Math.min(P.lines.length-1,fw-1)):0)});
+ loadVoiceAudio();var fw=(P.weak_lines||[])[0];pick(fw?Math.max(0,Math.min(P.lines.length-1,fw-1)):0)});
 </script></body></html>`;
 
 

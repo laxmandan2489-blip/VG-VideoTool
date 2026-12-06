@@ -393,6 +393,8 @@ class Session:
                 self.fx_last = t0
         except Exception:
             pass
+        if mv == "text_behind" and not _yes(self.style.get("allow_text_behind", "nahi")):
+            mv = "focus_push"                         # v8.7: photo ke peeche bada naam (bhadda) default band
         if mv == "text_behind":                       # v8.3: bada shabd insaan ke peechhe (label dobara nahi)
             spec["big_word"] = str(lp.get("label") or lp.get("year") or "").strip()[:16]
             self.label_done.add(li)

@@ -745,7 +745,7 @@ def judge(rows, keys, batch=10, threads=2):
         if _lb.sirf_local():
             r = _clip_judge(rows)
             if r:
-                STATE["judge"] = "clip"
+                STATE["judge"] = "local-vision" if any("local-vision" in str(v[2]) for v in r.values()) else "clip"
             return r or {}
     except Exception:
         pass
@@ -776,7 +776,9 @@ def judge(rows, keys, batch=10, threads=2):
     if miss:
         r = _clip_judge(miss)
         if r:
-            res.update(r); who.add("clip")
+            res.update(r)
+            _jtag = "local-vision" if any("local-vision" in str(v[2]) for v in r.values()) else "clip"
+            who.add(_jtag)
     if who:
         old = set(x for x in str(STATE.get("judge") or "").split("+") if x and x != "none")
         STATE["judge"] = "+".join(sorted(old | who))
