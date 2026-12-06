@@ -1,0 +1,281 @@
+{
+ "v": 1,
+ "ts": 1796573320,
+ "mode": "SHORT",
+ "title": "टायगर हिल पर दम घुटने वाला सच: विक्रम बत्रा का खतरनाक फैसला",
+ "category": "general",
+ "voice_fid": "BQACAgUAAxkDAAISzmsViIFxGLyRY0WWJNZW2OdjlazJAAK_KAACstmpVBhkmJ9OyRkfPQQ",
+ "duration": 57.4,
+ "look": {
+  "world": "paper",
+  "tint": "#ddd3bd",
+  "palette": "yellow_red",
+  "tag_style": "clean",
+  "tag_font": "ArchivoBlack-Regular.ttf",
+  "big_font": "BlackOpsOne-Regular.ttf",
+  "mark": "marker",
+  "grade": "faded_film",
+  "entry": "slide",
+  "grain": 8,
+  "vignette": 0.25,
+  "tilt": 1.9275780849838544,
+  "cap_font": "Mukta ExtraBold",
+  "cap_color": "neela",
+  "seed": 10156559,
+  "sig": "paper|yellow_red|clean|marker|faded_film|slide"
+ },
+ "caption": {
+  "font": "Mukta ExtraBold",
+  "color": "neela",
+  "anim": ""
+ },
+ "sprite_fid": "BQACAgUAAxkDAAIS12sViIeYbkJVkr7v_JwYFutMV6G3AALIKAACstmpVLyc3YvnYbZnPQQ",
+ "sprite": {
+  "cols": 10,
+  "tw": 144,
+  "th": 256,
+  "n": 10
+ },
+ "score": 86,
+ "weak_lines": [],
+ "lines": [
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "साल 1999 में जब कारगिल की बर्फीली पहाड़ियों पर कब्ज़ा हुआ, तो कैप्टन विक्रम बत्रा ने सबसे खतरनाक चोटी चुन ली।",
+   "start": 0,
+   "end": 7.72,
+   "items": [],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "हिमाचल प्रदेश के पालमपुर से निकले इस शेरशाह ने युद्ध में ही अपना मशहूर कोडवर्ड दिया था, ये दिल मांगे मोर।",
+   "start": 7.72,
+   "end": 14.81,
+   "items": [],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "माइनस दस डिग्री तापमान और सीधी खड़ी चट्टानों पर चढ़कर भारतीय सैनिकों ने दुश्मन के बंकर तबाह कर दिए।",
+   "start": 14.81,
+   "end": 21.57,
+   "items": [
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIS0WsViITytmrPBKnuI7fZ89ygnG8SAALCKAACstmpVB4mivlsYd2KPQQ",
+     "tile": 1
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "इस जीत ने भारत, अमेरिका, रूस और ब्रिटेन समेत पूरी दुनिया को भारतीय सेना की ताकत दिखा दी।",
+   "start": 21.57,
+   "end": 28.44,
+   "items": [
+    {
+     "type": "video",
+     "src": "map multi",
+     "credit": "Map: Natural Earth",
+     "tg_file_id": "BQACAgUAAxkDAAIS0msViIV-D8cNyPCO_M3S0f8IE-qpAALDKAACstmpVGwuzA9EfucUPQQ",
+     "tile": 2
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "भारतीय वायुसेना के मिराज और मिग लड़ाकू विमानों ने पहाड़ियों पर सटीक निशाना लगाकर इतिहास पलट दिया।",
+   "start": 28.44,
+   "end": 35.16,
+   "items": [
+    {
+     "type": "image",
+     "src": "pixabay photo ✓",
+     "credit": "Pixabay – StevePortugal (https://pixabay.com/photos/su27-jet-fighter-airplane-aircraft-4372548/)",
+     "tg_file_id": "BQACAgUAAxkDAAISz2sViISnJvijgVWmSEjgPGiuCiAhAALAKAACstmpVAABnDc8UOGVNj0E",
+     "url": "https://pixabay.com/get/g351a4a13a2d51fe873024aceace6682eeac7cd5b47dfc0ed67966fa1906a278e2bc172ac7b640ad9b75a18fb85834f89c936f3debf8f34939bf5a4429ca193af_1280.jpg",
+     "tile": 3
+    }
+   ],
+   "move": "",
+   "auto_move": "mark",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "TIGER HILL",
+   "auto_year": "",
+   "text": "उस दिन देश के हर बड़े अख़बार की हेडलाइन थी कि भारत ने टाइगर हिल और पॉइंट 4875 पर तिरंगा फहरा दिया।",
+   "start": 35.16,
+   "end": 42.11,
+   "items": [
+    {
+     "type": "image",
+     "src": "library (pixabay photo (beat))",
+     "credit": "Pixabay – GraphicGearsCom (https://pixabay.com/photos/independence-day-india-indian-man-7395657/)",
+     "tg_file_id": "BQACAgUAAxkDAAIS0GsViIQ59brQaCcwxur5nnie6sW6AALBKAACstmpVFHyLuXHxxnVPQQ",
+     "url": "https://pixabay.com/get/g169c5ba2d3201c3113ec77056fd51f53eb3047b2e0bdbc46e2236fd897069713d8d4e597d32821e2ce20e26deaa59d31308d8fe4c25d44d79ccda3014445fbf1_1280.jpg",
+     "tile": 5
+    }
+   ],
+   "move": "",
+   "auto_move": "print",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "आज भी सियाचिन से लेकर लद्दाख की सीमा तक हमारे जवान हर मौसम में देश की रक्षा कर रहे हैं।",
+   "start": 42.11,
+   "end": 47.58,
+   "items": [
+    {
+     "type": "video",
+     "src": "pixabay video (beat)",
+     "credit": "Pixabay – HarshitAggarwal (https://pixabay.com/videos/id-200297/)",
+     "tg_file_id": "BQACAgUAAxkDAAIS1msViIavxeDy7FmVhlDsK6NC3jd3AALHKAACstmpVImhaxpIDnk0PQQ",
+     "url": "https://cdn.pixabay.com/video/2024/02/12/200297-912370117_large.mp4",
+     "tile": 6
+    },
+    {
+     "type": "video",
+     "src": "pixabay video (beat)",
+     "credit": "Pixabay – dbghale (https://pixabay.com/videos/id-153821/)",
+     "tg_file_id": "BQACAgUAAxkDAAIS1GsViIZZ20sKY8yxumetrwjlaglKAALFKAACstmpVHwIj2zTj3LkPQQ",
+     "url": "https://cdn.pixabay.com/video/2023/03/08/153821-806526710_large.mp4",
+     "tile": 7
+    },
+    {
+     "type": "image",
+     "src": "pixabay photo (beat)",
+     "credit": "Pixabay – YaoMuyu (https://pixabay.com/photos/nepal-abc-trek-annapurna-base-camp-10512824/)",
+     "tg_file_id": "BQACAgUAAxkDAAIS02sViIXmk2WYlXV1CCLdR9UWDk_nAALEKAACstmpVMi8Mfg5r9FMPQQ",
+     "url": "https://pixabay.com/get/g4f3b113c80b8952fcf302415106e4ac31ea1926034e94f34fd33ffffa11de0eec4ccd2d7c7aa853ac58ca0c8c370f4417de06ea8002d2190c6859568dd19a5fe_1280.jpg",
+     "tile": 8
+    }
+   ],
+   "move": "",
+   "auto_move": "mark",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "कैप्टन विक्रम बत्रा को उनकी अदम्य वीरता के लिए देश के सर्वोच्च सम्मान परमवीर चक्र से नवाज़ा गया।",
+   "start": 47.58,
+   "end": 53.22,
+   "items": [],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "इस वीर बलिदान के लिए कमेंट में एक बार जय हिंद ज़रूर लिखिए।",
+   "start": 53.22,
+   "end": 57.4,
+   "items": [
+    {
+     "type": "image",
+     "src": "pixabay photo ✓",
+     "credit": "Pixabay – 29458918 (https://pixabay.com/photos/uniform-army-war-republic-day-7406028/)",
+     "tg_file_id": "BQACAgUAAxkDAAIS1WsViIbwXc_Nu3AuTCgu-T8_5rCFAALGKAACstmpVMAj4BtmiXWAPQQ",
+     "url": "https://pixabay.com/get/gdc795507b94c8ff0adc27bdba97968e4fcd88df7a7c4f307d582e6c9e03b803b7f76b8f00ce3f2520a644537cfa3202b97006609127d0f3a4665426895964827_1280.jpg",
+     "tile": 9
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  }
+ ],
+ "sfx_auto": [
+  {
+   "t": 2.35,
+   "cat": "riser",
+   "gain": 0.378
+  },
+  {
+   "t": 2.37,
+   "cat": "boom",
+   "gain": 0.405
+  },
+  {
+   "t": 31.8,
+   "cat": "drone",
+   "gain": 0.22
+  },
+  {
+   "t": 21.59,
+   "cat": "whoosh",
+   "gain": 0.891
+  },
+  {
+   "t": 30.4,
+   "cat": "click",
+   "gain": 0.255
+  },
+  {
+   "t": 37.79,
+   "cat": "pop",
+   "gain": 0.272
+  },
+  {
+   "t": 41.99,
+   "cat": "whoosh",
+   "gain": 0.323
+  },
+  {
+   "t": 46.51,
+   "cat": "click",
+   "gain": 0.255
+  },
+  {
+   "t": 7.78,
+   "cat": "boom",
+   "gain": 0.44
+  },
+  {
+   "t": 28.49,
+   "cat": "paper",
+   "gain": 0.4
+  },
+  {
+   "t": 35.2,
+   "cat": "ding",
+   "gain": 0.36
+  }
+ ],
+ "sfx_edit": null,
+ "audio_add": [],
+ "music_volume": "22",
+ "voice_replace_fid": "",
+ "pid": "ve2612061608788e"
+}
