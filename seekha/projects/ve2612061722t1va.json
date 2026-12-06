@@ -1,0 +1,356 @@
+{
+ "v": 1,
+ "ts": 1796577733,
+ "mode": "SHORT",
+ "title": "1998 Secret: CIA Satellites Defeated by Pokhran Test",
+ "category": "general",
+ "voice_fid": "BQACAgUAAxkDAAIS7msVmbgroh6Wz4vE92iB564_pJOsAALfKAACstmpVK37Jd1C5_GpPQQ",
+ "duration": 51.45,
+ "look": {
+  "world": "studio",
+  "tint": "#c2410c",
+  "palette": "black_yellow",
+  "tag_style": "clean",
+  "tag_font": "Kanit-Black.ttf",
+  "big_font": "AlfaSlabOne-Regular.ttf",
+  "mark": "marker",
+  "grade": "warm_doc",
+  "entry": "whip",
+  "grain": 8,
+  "vignette": 0.35,
+  "tilt": 3.06812227664091,
+  "cap_font": "Khand",
+  "cap_color": "peela",
+  "seed": 27551090,
+  "sig": "studio|black_yellow|clean|marker|warm_doc|whip"
+ },
+ "caption": {
+  "font": "Khand",
+  "color": "peela",
+  "anim": ""
+ },
+ "sprite_fid": "BQACAgUAAxkDAAIS_WsVmcST2DGkHsfNu4ZL_t-ncJvPAALuKAACstmpVNW8lgrhhmiiPQQ",
+ "sprite": {
+  "cols": 10,
+  "tw": 144,
+  "th": 256,
+  "n": 16
+ },
+ "score": 91,
+ "weak_lines": [],
+ "lines": [
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "साल 1998 में जब पूरी दुनिया की नज़र भारत पर थी, तब राजस्थान के रेगिस्तान में कुछ बड़ा होने वाला था।",
+   "start": 0,
+   "end": 5.81,
+   "items": [
+    {
+     "type": "video",
+     "src": "map",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIS82sVmb7MSX-qLgqo_Frh24u0jTOqAALkKAACstmpVBZs8szzqexGPQQ",
+     "tile": 0
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "अमेरिका की CIA अपने सबसे ताकतवर जासूसी सैटेलाइट से भारत के हर कदम पर नज़र रख रही थी।",
+   "start": 5.81,
+   "end": 11.52,
+   "items": [
+    {
+     "type": "video",
+     "src": "map",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIS8GsVmbypFCk3wPMxkJ7gmsn7GFCFAALhKAACstmpVLhojxLPdN5dPQQ",
+     "tile": 1
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "लेकिन डॉ. एपीजे अब्दुल कलाम और उनकी टीम ने दिन की जगह रात के अंधेरे में सारा काम किया।",
+   "start": 11.52,
+   "end": 16.76,
+   "items": [
+    {
+     "type": "image",
+     "src": "wikipedia real photo ✓",
+     "credit": "Wikipedia – A. P. J. Abdul Kalam (https://en.wikipedia.org/wiki/A._P._J._Abdul_Kalam)",
+     "tg_file_id": "BQACAgUAAxkDAAIS8WsVmbwySBw8Jq0ghMQHCWNjTPlsAALiKAACstmpVMFWsb22wviUPQQ",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/6/6e/A._P._J._Abdul_Kalam.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+     "tile": 2
+    },
+    {
+     "type": "image",
+     "src": "pixabay photo (beat)",
+     "credit": "Pixabay – Pexels (https://pixabay.com/photos/arch-dark-light-light-streaks-1868703/)",
+     "tg_file_id": "BQACAgUAAxkDAAIS72sVmbwmHw5BU1gMd68IEVUo9zSSAALgKAACstmpVMD3Dwm46YMcPQQ",
+     "url": "https://pixabay.com/get/g2eb02e29c78b46754c831878469558648226b07ec5f63b8606144187976c8361e1169fe01a72870c4eee9027b5a3baa61c93af06258a8e2b081338d3a6ac7a42_1280.jpg",
+     "tile": 3
+    }
+   ],
+   "move": "",
+   "auto_move": "focus_push",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "DECEPTION",
+   "auto_year": "",
+   "text": "सैटेलाइट को चकमा देने के लिए वैज्ञानिकों ने फौजी वर्दी पहनी और ट्रकों को पेड़ों के नीचे छुपाया।",
+   "start": 16.76,
+   "end": 21.8,
+   "items": [
+    {
+     "type": "video",
+     "src": "pinterest (yt-dlp)",
+     "credit": "Pinterest: Punit Pathania (https://www.pinterest.com/pin/935271047614981037/)",
+     "tg_file_id": "BQACAgUAAxkDAAIS9GsVmb4hnIczo3EoilXjI9liwX91AALlKAACstmpVK7K6VNCm9HtPQQ",
+     "url": "https://www.pinterest.com/pin/935271047614981037/",
+     "tile": 4
+    },
+    {
+     "type": "image",
+     "src": "wikipedia real photo ✓",
+     "credit": "Wikimedia Commons – Indian Army patrolling team.jpg",
+     "tg_file_id": "BQACAgUAAxkDAAIS8msVmb2HNFTXScFwRWTFq1nlVDsNAALjKAACstmpVBHKb-krmNB_PQQ",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/5/53/Indian_Army_patrolling_team.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "tile": 5
+    }
+   ],
+   "move": "",
+   "auto_move": "mark",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "UNDERGROUND",
+   "auto_year": "",
+   "text": "रेगिस्तान के नीचे गहरे गड्ढों में चुपचाप परमाणु बम फिट किए जा रहे थे।",
+   "start": 21.8,
+   "end": 25.78,
+   "items": [
+    {
+     "type": "video",
+     "src": "pixabay video ✓",
+     "credit": "Pixabay – N_H_imon (https://pixabay.com/videos/id-280065/)",
+     "tg_file_id": "BQACAgUAAxkDAAIS92sVmb8U17UUJGVJPlUDTaG2BdcOAALoKAACstmpVALulRgcSINkPQQ",
+     "url": "https://cdn.pixabay.com/video/2025/05/19/280065_large.mp4",
+     "tile": 6
+    },
+    {
+     "type": "image",
+     "src": "pixabay photo (beat)",
+     "credit": "Pixabay – geralt (https://pixabay.com/photos/atomic-bomb-mushroom-cloud-explosion-1011738/)",
+     "tg_file_id": "BQACAgUAAxkDAAIS9WsVmb8KLUx6DB__QXDHgbi7HdWYAALmKAACstmpVPA4s6lv0GkvPQQ",
+     "url": "https://pixabay.com/get/g6324e6da89ef0b41f24934824cc8cb2fa65441ae6d13bf487a909f1759c2cb263249aa5ace160d38cdbcce1fc16203d94d2bf2aec114fbb6f9abaa98a4538263_1280.jpg",
+     "tile": 7
+    }
+   ],
+   "move": "",
+   "auto_move": "focus_push",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "11 मई 1998 को पोखरण की धरती अचानक कांप उठी और भारत ने एक साथ तीन परमाणु धमाके कर दिए।",
+   "start": 25.78,
+   "end": 33,
+   "items": [
+    {
+     "type": "image",
+     "src": "pixabay photo ✓",
+     "credit": "Pixabay – Steves_AI_Creations (https://pixabay.com/photos/nuclear-explosion-war-fire-flame-7607954/)",
+     "tg_file_id": "BQACAgUAAxkDAAIS9msVmb_ITYeOhp6fxmoiFmIOwoITAALnKAACstmpVIUJlTvUEtzjPQQ",
+     "url": "https://pixabay.com/get/g725afa55d95a9167bc6b6fb4710cbbdd66a9929784270335c10379cff2c52838cd4eb45791bf3bc87619a384167adfd08997ec6255ea5a70859cfacba8c6ea46_1280.jpg",
+     "tile": 8
+    }
+   ],
+   "move": "",
+   "auto_move": "speed_ramp",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "इस मिशन के बाद प्रधानमंत्री अटल बिहारी वाजपेयी ने दुनिया के सामने भारत की ताकत का ऐलान किया।",
+   "start": 33,
+   "end": 37.84,
+   "items": [
+    {
+     "type": "image",
+     "src": "wikipedia real photo ✓",
+     "credit": "Wikipedia – Atal Bihari Vajpayee (https://en.wikipedia.org/wiki/Atal_Bihari_Vajpayee)",
+     "tg_file_id": "BQACAgUAAxkDAAIS-GsVmcGIYMWcma5CvNXcvQABAwNYXgAC6SgAArLZqVRQKV6HAjSROj0E",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/b/be/Atal_Bihari_Vajpayee_%28crop_2%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+     "tile": 10
+    }
+   ],
+   "move": "",
+   "auto_move": "focus_push",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "गुस्से में आकर अमेरिका और जापान ने भारत पर कड़े आर्थिक प्रतिबंध लगा दिए।",
+   "start": 37.84,
+   "end": 41.67,
+   "items": [
+    {
+     "type": "video",
+     "src": "map multi",
+     "credit": "Map: Natural Earth",
+     "tg_file_id": "BQACAgUAAxkDAAIS_GsVmcNgf0ne0Us-7zA2WFtAafIcAALtKAACstmpVMOXgLWhz0d6PQQ",
+     "tile": 11
+    },
+    {
+     "type": "image",
+     "src": "wikimedia ✓",
+     "credit": "Wikimedia Commons – Benjamin Henry Latrobe – Public domain (https://commons.wikimedia.org/wiki/File:Latrobe_White_House_cropa2.jpg)",
+     "tg_file_id": "BQACAgUAAxkDAAIS-WsVmcFQD-yyI2kHidw3g9JuBYFBAALqKAACstmpVAmmQFB3ijtDPQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Latrobe_White_House_cropa2.jpg/1920px-Latrobe_White_House_cropa2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 12
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "लेकिन भारत झुका नहीं और डॉ. कलाम ने देश को दुनिया की छठी परमाणु ताकत बना दिया।",
+   "start": 41.67,
+   "end": 46.11,
+   "items": [
+    {
+     "type": "image",
+     "src": "real photo (wiki/pinterest)",
+     "credit": "Wikimedia Commons – A. P. J. Abdul Kalam in 2008.jpg",
+     "tg_file_id": "BQACAgUAAxkDAAIS-msVmcJw7P358itZxASy_WAVSq1fAALrKAACstmpVOwnw4lVzIKlPQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/A._P._J._Abdul_Kalam_in_2008.jpg/1280px-A._P._J._Abdul_Kalam_in_2008.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 13
+    }
+   ],
+   "move": "",
+   "auto_move": "spotlight",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "आज भी पोखरण का वो दिन भारत के इतिहास का सबसे बड़ा सीक्रेट मिशन माना जाता है।",
+   "start": 46.11,
+   "end": 51.45,
+   "items": [
+    {
+     "type": "video",
+     "src": "pixabay video ✓",
+     "credit": "Pixabay – Niteshkr0475 (https://pixabay.com/videos/id-149899/)",
+     "url": "https://cdn.pixabay.com/video/2023/02/09/149899-797491517_large.mp4",
+     "tile": 14
+    },
+    {
+     "type": "image",
+     "src": "pixabay photo (beat)",
+     "credit": "Pixabay – shalender (https://pixabay.com/photos/travel-delhi-gate-culture-stone-4813653/)",
+     "tg_file_id": "BQACAgUAAxkDAAIS-2sVmcIv0G-rf8izKQ-aFsiySzFqAALsKAACstmpVA2X7HCorCzqPQQ",
+     "url": "https://pixabay.com/get/g894a10160fd129b571c86b1bd17c13aedec2d51eec4e770da93425c45c723d77b0031de855b206aa0afd4f0d0b412f7f20de017a2c15d30846267215e2e081f3_1280.jpg",
+     "tile": 15
+    }
+   ],
+   "move": "",
+   "auto_move": "speed_ramp",
+   "changed": false
+  }
+ ],
+ "sfx_auto": [
+  {
+   "t": 2.35,
+   "cat": "riser",
+   "gain": 0.378
+  },
+  {
+   "t": 2.37,
+   "cat": "boom",
+   "gain": 0.405
+  },
+  {
+   "t": 11.58,
+   "cat": "heartbeat",
+   "gain": 0.55
+  },
+  {
+   "t": 29.39,
+   "cat": "drone",
+   "gain": 0.22
+  },
+  {
+   "t": 5.82,
+   "cat": "whoosh",
+   "gain": 0.891
+  },
+  {
+   "t": 16.78,
+   "cat": "whoosh",
+   "gain": 0.323
+  },
+  {
+   "t": 21.69,
+   "cat": "whoosh",
+   "gain": 0.891
+  },
+  {
+   "t": 33.02,
+   "cat": "whoosh",
+   "gain": 0.891
+  },
+  {
+   "t": 41.55,
+   "cat": "whoosh",
+   "gain": 0.891
+  },
+  {
+   "t": 45.99,
+   "cat": "whoosh",
+   "gain": 0.323
+  },
+  {
+   "t": 0.05,
+   "cat": "whoosh",
+   "gain": 0.95
+  },
+  {
+   "t": 25.83,
+   "cat": "boom",
+   "gain": 0.95
+  }
+ ],
+ "sfx_edit": null,
+ "audio_add": [],
+ "music_volume": "22",
+ "voice_replace_fid": "",
+ "pid": "ve2612061722t1va"
+}
