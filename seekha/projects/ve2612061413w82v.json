@@ -274,7 +274,7 @@
    ],
    "move": "",
    "auto_move": "print",
-   "changed": false
+   "changed": true
   },
   {
    "shot": {},
@@ -400,5 +400,6 @@
  "audio_add": [],
  "music_volume": "22",
  "voice_replace_fid": "",
- "pid": "ve2612061413w82v"
+ "pid": "ve2612061413w82v",
+ "edited_ts": 1796567155529
 }
