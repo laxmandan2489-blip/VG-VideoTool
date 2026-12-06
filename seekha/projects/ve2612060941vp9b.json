@@ -1,0 +1,377 @@
+{
+ "v": 1,
+ "ts": 1796550105,
+ "mode": "SHORT",
+ "title": "जियो का 2000 करोड़ का दांव: पूरा देश free में?",
+ "category": "general",
+ "voice_fid": "BQACAgUAAxkDAAISHmsVLcikKxHD39UUxU_n1CGymCxhAAJIJwACstmpVCqble6xwcs1PQQ",
+ "duration": 46.41,
+ "look": {
+  "world": "news",
+  "tint": "#cfcac0",
+  "palette": "cyan_dark",
+  "tag_style": "clean",
+  "tag_font": "PermanentMarker-Regular.ttf",
+  "big_font": "BebasNeue-Regular.ttf",
+  "mark": "marker",
+  "grade": "faded_film",
+  "entry": "glitch_in",
+  "grain": 10,
+  "vignette": 0.55,
+  "tilt": 4.130118777499082,
+  "cap_font": "Hind",
+  "cap_color": "peela",
+  "seed": 73767540,
+  "sig": "news|cyan_dark|clean|marker|faded_film|glitch_in"
+ },
+ "caption": {
+  "font": "Hind",
+  "color": "peela",
+  "anim": ""
+ },
+ "sprite_fid": "BQACAgUAAxkDAAISM2sVLdjwt8yJKPDX_Ohv_ngsiS3NAAJdJwACstmpVBwSks6MfFTmPQQ",
+ "sprite": {
+  "cols": 10,
+  "tw": 144,
+  "th": 256,
+  "n": 20
+ },
+ "score": 86,
+ "weak_lines": [],
+ "lines": [
+  {
+   "shot": {},
+   "auto_label": "JIO",
+   "auto_year": "",
+   "text": "2016 में जब मुकेश अंबानी ने जियो को छह महीने के लिए बिल्कुल फ्री किया, तो हर टेलीकॉम कंपनी हँस रही थी।",
+   "start": 0,
+   "end": 6.22,
+   "items": [
+    {
+     "type": "video",
+     "src": "youtube (youtube search)",
+     "credit": "YouTube: \"Mukesh Ambani's Speech at Reliance Jio Employee Launch | #CelebratingJ\" – Reliance Updates (https://www.youtube.com/watch?v=FgmKrqT-NgA&t=415)",
+     "tg_file_id": "BQACAgUAAxkDAAISIGsVLcypJfojYFBUhT-rmJ_McySTAAJKJwACstmpVK_i64s1WUk6PQQ",
+     "url": "https://www.youtube.com/watch?v=FgmKrqT-NgA&t=415",
+     "tile": 0
+    },
+    {
+     "type": "video",
+     "src": "youtube (youtube search)",
+     "credit": "YouTube: \"Reliance AGM 2016 - Jio unveiled by Mukesh Ambani #JioDigitalLife\" – Jio (https://www.youtube.com/watch?v=e6-zbtDgDuw&t=1439)",
+     "tg_file_id": "BQACAgUAAxkDAAISIWsVLcxnId4Vowaro2PvDbgPI-4zAAJLJwACstmpVCcTeYjXXdMcPQQ",
+     "url": "https://www.youtube.com/watch?v=e6-zbtDgDuw&t=1439",
+     "tile": 1
+    },
+    {
+     "type": "image",
+     "src": "youtube screenshot (copyright-safe)",
+     "credit": "YouTube: \"FULL SPEECH: Mukesh Ambani gets emotional as son Anant Ambani talks ab\" – ANI News (https://www.youtube.com/watch?v=Tbnvo4afgEI&t=217)",
+     "tg_file_id": "BQACAgUAAxkDAAISH2sVLcs8xbDDXqifs8WH68v5gk4MAAJJJwACstmpVDK1EMY3rzbRPQQ",
+     "url": "https://www.youtube.com/watch?v=Tbnvo4afgEI&t=217",
+     "tile": 2
+    }
+   ],
+   "move": "",
+   "auto_move": "freeze_frame",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "गुजरात से शुरू हुई इस सोच ने देखते ही देखते पूरे देश के इंटरनेट का खेल बदल दिया।",
+   "start": 6.22,
+   "end": 11.52,
+   "items": [
+    {
+     "type": "video",
+     "src": "map",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAISI2sVLc5Fm3bGok7TgXes2AUyPiriAAJNJwACstmpVBkEnYbKOEiSPQQ",
+     "tile": 3
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "4G",
+   "auto_year": "",
+   "text": "नीता अंबानी और रिलायंस की टीम ने 2000 करोड़ से ज़्यादा के नेटवर्क निवेश से हर गाँव तक 4जी पहुँचाया।",
+   "start": 11.52,
+   "end": 18.18,
+   "items": [
+    {
+     "type": "video",
+     "src": "youtube (youtube cc)",
+     "credit": "YouTube: \"Mukesh Ambani  India&#39;s richest man&#39;s biography|founder of reli\" – Peak Tenz Facts (https://www.youtube.com/watch?v=yymFPtZKrjo&t=45)",
+     "tg_file_id": "BQACAgUAAxkDAAISImsVLc4j7KgUlKQCriMZIN3AyPwmAAJMJwACstmpVNBf4LY6blAPPQQ",
+     "url": "https://www.youtube.com/watch?v=yymFPtZKrjo&t=45",
+     "tile": 4
+    },
+    {
+     "type": "video",
+     "src": "youtube (youtube search)",
+     "credit": "YouTube: \"Smt Nita Ambani | Chairperson | Reliance Foundation (Background Footag\" – Reliance Updates (https://www.youtube.com/watch?v=vCjbmg-rXcc&t=509)",
+     "tg_file_id": "BQACAgUAAxkDAAISJGsVLc4jf3C1QVgoRonijzqydyRsAAJOJwACstmpVJKo8YGnNqbNPQQ",
+     "url": "https://www.youtube.com/watch?v=vCjbmg-rXcc&t=509",
+     "tile": 5
+    },
+    {
+     "type": "image",
+     "src": "pixabay photo (beat)",
+     "credit": "Pixabay – DAVID_UNDERLAND (https://pixabay.com/photos/building-architecture-office-4884852/)",
+     "tg_file_id": "BQACAgUAAxkDAAISJWsVLc-7I1AwNAsTILIbsLAcykEqAAJPJwACstmpVIKC7h12OOJ_PQQ",
+     "url": "https://pixabay.com/get/gdb15930b4f55b49e77f758d03b572a904e3f88fb4ac716814181f25c59417367eb0a5f210fc5c2e5ad002f7a1bf6fe918d41d33acfd347d6fba15ffb1dc0da95_1280.jpg",
+     "tile": 6
+    }
+   ],
+   "move": "",
+   "auto_move": "print",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "इस एक दांव ने भारत, अमेरिका, जापान और ब्रिटेन की बड़ी टेक कंपनियों को भारत में निवेश करने पर मजबूर कर दिया।",
+   "start": 18.18,
+   "end": 25.36,
+   "items": [
+    {
+     "type": "video",
+     "src": "map multi",
+     "credit": "Map: Natural Earth",
+     "tg_file_id": "BQACAgUAAxkDAAISJ2sVLdBaGut6j4gCFs0FfnWiQgbMAAJRJwACstmpVPeKclPKlVVsPQQ",
+     "tile": 7
+    },
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAISJmsVLc9J1VVFhXTqXuHBwCRWeWbaAAJQJwACstmpVE3zGvpr-GqPPQQ",
+     "tile": 8
+    },
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAISKGsVLdBBRKcqYxcpfMyROlo6_dZZAAJSJwACstmpVAsPQg6jUmDSPQQ",
+     "tile": 9
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "समुद्र के नीचे बिछी अंडरसी केबल और 5जी नेटवर्क ने भारत को दुनिया का सबसे बड़ा डेटा बाज़ार बना दिया।",
+   "start": 25.36,
+   "end": 31.57,
+   "items": [
+    {
+     "type": "video",
+     "src": "ai explainer",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAISKmsVLdFGDmkqMDkCnDCIFm_84mv8AAJUJwACstmpVHh03-RC_eWkPQQ",
+     "tile": 10
+    },
+    {
+     "type": "image",
+     "src": "real photo (wiki/pinterest)",
+     "credit": "Wikimedia Commons – India Gate 1 (New Delhi).jpg",
+     "tg_file_id": "BQACAgUAAxkDAAISKWsVLdARF7PwR8a-s0XuzlzjDtFPAAJTJwACstmpVLiDRavmMzZhPQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/India_Gate_1_%28New_Delhi%29.jpg/1280px-India_Gate_1_%28New_Delhi%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 11
+    },
+    {
+     "type": "image",
+     "src": "real photo (wiki/pinterest)",
+     "credit": "Wikimedia Commons – India Gate in New Delhi 03-2016.jpg",
+     "tg_file_id": "BQACAgUAAxkDAAISK2sVLdEqM_OPyqlMA1S5z3j3_m9uAAJVJwACstmpVK8Out08xFlzPQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/India_Gate_in_New_Delhi_03-2016.jpg/1280px-India_Gate_in_New_Delhi_03-2016.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 12
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "सिर्फ़ तीन साल में जियो चालीस करोड़ से ज़्यादा ग्राहकों के साथ देश की नंबर वन कंपनी बन गई।",
+   "start": 31.57,
+   "end": 37.31,
+   "items": [
+    {
+     "type": "image",
+     "src": "real photo (wiki/pinterest)",
+     "credit": "Wikimedia Commons – Jio LYF building.jpg",
+     "tg_file_id": "BQACAgUAAxkDAAISLGsVLdHQEQs_WJHYlOnOWbFsN0pBAAJWJwACstmpVIsEuYuiKY2cPQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Jio_LYF_building.jpg/960px-Jio_LYF_building.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 13
+    },
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAISLWsVLdIShYBcsGuGiXdKsltgkuJpAAJXJwACstmpVD-BlHpEr1_FPQQ",
+     "tile": 14
+    },
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAISLmsVLdORgmlkbsU0HIQuFb96D5VSAAJYJwACstmpVCAq_wXGB8HOPQQ",
+     "tile": 15
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "CASE STUDY",
+   "auto_year": "",
+   "text": "आज मुंबई से लेकर पूरी दुनिया इस बिज़नेस मास्टरस्ट्रोक की केस स्टडी पढ़ाती है।",
+   "start": 37.31,
+   "end": 41.3,
+   "items": [
+    {
+     "type": "video",
+     "src": "youtube (youtube cc)",
+     "credit": "YouTube: \"CBD Belapur Sector 15 Aerial View | Stunning Drone Footage of Navi Mum\" – LolsFun (https://www.youtube.com/watch?v=mD9a7gFjW2I&t=83)",
+     "tg_file_id": "BQACAgUAAxkDAAISMGsVLdPfu4xYfj1j6otlfPjOFx4aAAJaJwACstmpVF5KEDjIbA6CPQQ",
+     "url": "https://www.youtube.com/watch?v=mD9a7gFjW2I&t=83",
+     "tile": 16
+    },
+    {
+     "type": "image",
+     "src": "real photo (wiki/pinterest)",
+     "credit": "Wikipedia – 2008 Mumbai attacks (https://en.wikipedia.org/wiki/2008_Mumbai_attacks)",
+     "tg_file_id": "BQACAgUAAxkDAAISL2sVLdMtEGGhiGrpWgGoIfTIirFqAAJZJwACstmpVEoLCpL41IgtPQQ",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/3/37/2008_Mumbai_terror_attacks_Taj_dome_burned_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+     "tile": 17
+    }
+   ],
+   "move": "",
+   "auto_move": "speed_ramp",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "क्या जियो के बिना आज भारत डिजिटल सुपरपावर बन पाता, कमेंट में ज़रूर बताइए।",
+   "start": 41.3,
+   "end": 46.41,
+   "items": [
+    {
+     "type": "video",
+     "src": "pixabay video ✓",
+     "credit": "Pixabay – nuwaus (https://pixabay.com/videos/id-205589/)",
+     "tg_file_id": "BQACAgUAAxkDAAISMWsVLdQjg1xFURhc1tl5V4f37SdaAAJbJwACstmpVDxssODxFWYUPQQ",
+     "url": "https://cdn.pixabay.com/video/2024/03/25/205589-927335742_large.mp4",
+     "tile": 18
+    },
+    {
+     "type": "video",
+     "src": "pixabay video ✓",
+     "credit": "Pixabay – 43073801 (https://pixabay.com/videos/id-205702/)",
+     "tg_file_id": "BQACAgUAAxkDAAISMmsVLdUqPUaD_IKrunum8X03f2YJAAJcJwACstmpVBgSBErSzSc8PQQ",
+     "url": "https://cdn.pixabay.com/video/2024/03/26/205702-927672755_large.mp4",
+     "tile": 19
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  }
+ ],
+ "sfx_auto": [
+  {
+   "t": 2.35,
+   "cat": "riser",
+   "gain": 0.378
+  },
+  {
+   "t": 2.37,
+   "cat": "boom",
+   "gain": 0.405
+  },
+  {
+   "t": 25.41,
+   "cat": "heartbeat",
+   "gain": 0.55
+  },
+  {
+   "t": 1.38,
+   "cat": "click",
+   "gain": 0.306
+  },
+  {
+   "t": 6.25,
+   "cat": "whoosh",
+   "gain": 0.891
+  },
+  {
+   "t": 12.3,
+   "cat": "pop",
+   "gain": 0.272
+  },
+  {
+   "t": 18.19,
+   "cat": "whoosh",
+   "gain": 0.891
+  },
+  {
+   "t": 37.62,
+   "cat": "pop",
+   "gain": 0.272
+  },
+  {
+   "t": 0.08,
+   "cat": "whoosh",
+   "gain": 0.357
+  },
+  {
+   "t": 6.26,
+   "cat": "click",
+   "gain": 0.38
+  },
+  {
+   "t": 11.56,
+   "cat": "ding",
+   "gain": 0.36
+  },
+  {
+   "t": 31.61,
+   "cat": "ding",
+   "gain": 0.36
+  },
+  {
+   "t": 37.36,
+   "cat": "paper",
+   "gain": 0.4
+  },
+  {
+   "t": 0.04,
+   "cat": "ding",
+   "gain": 0.34
+  }
+ ],
+ "sfx_edit": null,
+ "audio_add": [],
+ "music_volume": "22",
+ "voice_replace_fid": "",
+ "pid": "ve2612060941vp9b"
+}
