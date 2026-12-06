@@ -518,6 +518,11 @@ def main():
     lines, hints, title, topic_kw = read_script(sp)
     if not lines:
         fail("script.txt khaali hai.")
+    try:                                          # v8.9: naam/label registry har video me saaf
+        import v89_guard as _v89r
+        _v89r.reset()
+    except Exception:
+        pass
     if FORMAT["v"]:
         style["format"] = FORMAT["v"]
     LEARN = {}; LEARN_NOTE = ""
@@ -1465,6 +1470,21 @@ def main():
                                 return ([{"kind": "video", "path": _o2, "credit": "", "src": "map multi", "whole": True, "ss": 0.0}], [])
                 except Exception as _mre2:
                     log(f"   (multi route skip: {str(_mre2)[:60]})", show=False)
+                try:                                   # v8.9: line me 3+ desh (Singapore jaisa chhota bhi) -> hamesha multi_route
+                    from cine import multi_route as _mr4
+                    _cn4 = _mr4.countries_in(str(sents[i].get("script") or sents[i]["text"] or ""), eng[i] if i < len(eng) else "")
+                    for x_ in [x_.strip() for x_ in re.split(r"->|→", val.split("|")[0]) if x_.strip()]:
+                        _r4 = places_resolve_country(x_)
+                        if _r4 and _r4 not in _cn4:
+                            _cn4.append(_r4)
+                    if len(_cn4) >= 3:
+                        _o4 = work / "shots" / f"mroute_{i:02d}.mp4"
+                        if _mr4.render(_cn4, dur, _o4, W, H, style, fps=render.FPS,
+                                       times=_mr4.word_times(sents[i], _cn4, spans[i][0])):
+                            log(f"   🗺 line {i+1}: {len(_cn4)} desh -> multi route ({' → '.join(_cn4)})")
+                            return ([{"kind": "video", "path": _o4, "credit": "", "src": "map multi", "whole": True, "ss": 0.0}], [])
+                except Exception as _mre4:
+                    log(f"   (v8.9 multi route skip: {str(_mre4)[:60]})", show=False)
                 try:
                     from cine import route_map as _rmap
                     out = work / "shots" / f"route_{i:02d}.mp4"
@@ -1489,7 +1509,25 @@ def main():
                     continue
                 out = work / "shots" / f"map_{i:02d}.mp4"
                 log(f"   line {i+1}: map bana raha hoon – {place.strip()}")
-                _mok = fx.map_clip(place.strip(), lab.strip() or place.split(",")[0].strip(), dur, out, W, H, style, work)
+                _mok = False
+                try:                                   # v8.9: line me subject (UPI / 4G / Data / Modi / ISRO) -> map ke upar icon popup
+                    import v89_guard as _v89m
+                    _ms_lab, _ms_ic = _v89m.map_subject(_m_line_hi + " " + (eng[i] if i < len(eng) else ""))
+                    if _ms_lab and _v89m.sw("map_subject_popup", style) and yes(style.get("fly_to_map", "haan")):
+                        from cine import map_fly as _mfy2
+                        _p_nm2 = place.split(",")[0].strip()
+                        _ic_p = _v89m.make_icon(_ms_ic, work / "shots" / f"mapicon_{i:02d}.png")
+                        _ind2 = bool(places_resolve_country(_p_nm2) in (None, "India")) and _p_nm2.lower() not in ("india", "bharat")
+                        _mok = bool(_mfy2.render_fly_to([{"name": _p_nm2, "label": (lab.strip() or _p_nm2).upper(), "sub": _ms_lab,
+                                                          "cutout": str(_ic_p) if _ic_p else None}],
+                                                        dur, out, W, H, style, fps=render.FPS, india_mode=_ind2))
+                        if _mok:
+                            log(f"   🗺 line {i+1}: map + subject popup – {_p_nm2} • {_ms_lab}")
+                except Exception as _v89me:
+                    log(f"   (v8.9 map popup skip: {str(_v89me)[:60]})", show=False)
+                    _mok = False
+                if not _mok:
+                    _mok = fx.map_clip(place.strip(), lab.strip() or place.split(",")[0].strip(), dur, out, W, H, style, work)
                 if not _mok and yes(style.get("fly_to_map", "haan")):           # v8.9: Fly-To Map + Cutout Popup support
                     try:
                         from cine import map_fly as _mfy
@@ -1944,6 +1982,15 @@ def main():
                     pts = _ldt.subject_times(i, s, _HS_SUBJ, st, en)
                 except Exception:
                     pass
+            if k > 1 and not (items and (items[0].get("face") or items[0].get("whole"))):
+                try:                                    # v8.9: koi shot 1.4s se chhota nahi (0.6-0.8s flash cut band)
+                    import v89_guard as _v89s
+                    _k0 = k
+                    pts, items, k = _v89s.min_shot(pts, items, float(style.get("min_shot", "1.4") or 1.4), style)
+                    if k != _k0:
+                        log(f"   line {i+1}: {_k0} -> {k} shot (har shot >= 1.4s)", show=False)
+                except Exception as _mse:
+                    log(f"   (min shot skip: {_mse})", show=False)
             if BEATS and k > 1:                         # v2.14: line ke andar ke cut music ki beat pe
                 for q in range(1, k):
                     near = [b for b in BEATS if abs(b - pts[q]) <= 0.3 and b - pts[q - 1] >= 1.0 and pts[q + 1] - b >= 1.0]
@@ -2046,7 +2093,9 @@ def main():
                                 _doc_forced = {"kind": "video", "path": _bc, "credit": "", "src": "kinetic card", "ss": 0.0}
                                 _DOC_BEATS["stat"] += 1; _DOC_BEATS["last_line"] = i
                         # Beat Y (v6.0 Nitish Rajput): Multi-Year Horizontal Timeline Scrubber OR Giant Year Reveal (BOTH Short & Long!)
-                        elif _DOC_BEATS["year"] < _year_cap and _yr_m and not (_is_action_line and items):
+                        elif _DOC_BEATS["year"] < _year_cap and _yr_m and not (_is_action_line and items) \
+                                and not (i == 0 and yes(style.get("hook_line1_only", "haan")) and
+                                         (yes(style.get("hf_hook", "haan")) or yes(style.get("hook_text", "haan")))):   # v8.9: hook me saal hai -> neeche dobara nahi
                             _all_yrs = list(dict.fromkeys(re.findall(r"\b(19[4-9]\d|20[0-2]\d)\b", _ltxt)))
                             _yr_s = _all_yrs[-1] if _all_yrs else _yr_m.group(1)
                             _bc = work / "shots" / f"doc_year_{i:02d}.mp4"
@@ -2347,10 +2396,20 @@ def main():
                     if _hook_on and pts[j] < 3.2: it = dict(it, show_name=False)
                     NAME_SHOWN.add(en_)
                     if it.get("show_name", True) is not False and en_:
+                        try:                                # v8.9: ek naam ek hi baar (NARENDRA MODI x2 nahi)
+                            import v89_guard as _v89n
+                            if _v89n.sw("ek_naam_ek_baar") and _v89n.name_seen(en_):
+                                it = dict(it, show_name=False)
+                            else:
+                                _v89n.mark_name(en_)
+                        except Exception:
+                            pass
+                    if it.get("show_name", True) is not False and en_:
                         NAME_T.append((pts[j], pts[j] + 2.8))
                     HERO_N[0] += 1
                     it = dict(it, motion=("depth_push", "pan", "pull_out")[HERO_N[0] % 3], seed=HERO_N[0])   # card-frame nahi
                 if (it.get("hero") and it.get("role") != "logo" and j == 0 and SB and i < len(SB) and SB[i].get("kw")
+                        and yes(style.get("allow_text_behind", "nahi"))     # v8.9: photo ke peeche bada kata naam (BENGALU) band
                         and not (_hook_on and pts[j] < 3.2)
                         and SB[i].get("kind") != "name" and re.match(r"^[A-Z0-9%₹ .,-]+$", str(SB[i]["kw"]))):
                     it = dict(it, kw_behind=SB[i]["kw"]); KW_BEHIND.add(i)   # v3.1: keyword subject ke peechhe
@@ -2801,6 +2860,17 @@ def main():
                            "SACH", "SECRET", "MYSTERY", "FACT", "FACTS", "INTERNET", "VIDEO", "PEOPLE", "LOG", "THING",
                            "SURPRISE", "HAIRAAN", "CHAUKANE", "UNBELIEVABLE", "INCREDIBLE", "WOW", "TODAY", "AAJ"}
                 SBk = [dict(x, kw=None) if str(x.get("kw") or "").strip().upper() in GENERIC else x for x in SBk]
+                if yes(style.get("hook_line1_only", "haan")) and (yes(style.get("hf_hook", "haan")) or yes(style.get("hook_text", "haan"))):
+                    # v8.9: Line 1 ka saal/number hook title me hai -> keyword typography me dobara "2016" nahi
+                    SBk = [dict(x, kw=None) if (x.get("i") == 0 and re.search(r"\d", str(x.get("kw") or ""))) else x for x in SBk]
+                try:                                     # v8.9: ek frame me caption ke alawa EK hi text – Editor Brain label/saal
+                    _jb_v89 = {j_[0]: j_[1] for j_ in jobs if isinstance(j_[1], dict)}
+                    for _n_v, (_pa_v, _pb_v, _pit_v) in enumerate(plan):
+                        _eb_v = (_jb_v89.get(_n_v) or {}).get("eb") or {}
+                        if isinstance(_eb_v, dict) and (_eb_v.get("label") or _eb_v.get("year") or _eb_v.get("number")):
+                            busy_k.append((max(0.0, _pa_v - 0.15), _pb_v + 0.15))
+                except Exception:
+                    pass
                 kin = kinetic.events(SBk, sents, total, W, H, BIBLE, render.ass_time, style, busy_k)
                 fx_ev = list(fx_ev) + kin
                 for x in (SBk if yes(style.get("keyword_sfx", "haan")) else []):
@@ -2854,7 +2924,18 @@ def main():
                     _w0 = re.sub(r'[।,!?"\'“”]', "", lines[0]).split()
                     _t1 = _badge_h
                     _t2 = " ".join(_tw(x) for x in _w0[:5])
-                if hf_hook.render_hook(_t1, _t2, HFH, hl=sources.KEYW.get(0, ""), W=W, H=H, badge=_badge_h, accent=_acc_h):
+                _hl_h = sources.KEYW.get(0, "")
+                try:                                    # v8.9: hook SIRF Line 1/2 ke subject se, shabd par kata, saal ek baar
+                    import v89_guard as _v89h
+                    if _v89h.sw("hook_line1_only", style):
+                        _t1, _t2, _hy = _v89h.hook_titles(lines, title, _tw, badge=_badge_h)
+                        if _hl_h and not any(_v89h._low(_hl_h) in _v89h._low(x_) for x_ in (_t1, _t2, lines[0])):
+                            _hl_h = ""                  # highlight shabd Line 1 ka hi ho
+                        if _hy:
+                            style["_v89_hook_year"] = _hy   # niche dobara "2016" nahi
+                except Exception as _v89he:
+                    log(f"   (v8.9 hook skip: {_v89he})", show=False)
+                if hf_hook.render_hook(_t1, _t2, HFH, hl=_hl_h, W=W, H=H, badge=_badge_h, accent=_acc_h):
                     hook = None                      # ASS wala upar ka text nahi (do title ek saath nahi)
                     effects.append((0.08, "sfx", ("boom" if LONG else "whoosh", 0.42)))
             except Exception as _he:

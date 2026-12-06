@@ -911,6 +911,18 @@ def improve(i, found, eng, line, keys, need, lock=None, film=None, shot=None):
             if u in used: continue
             vt = _kw(parts[pi], main) or full_kw
             it = materialize(c, i, vt, avoid)
+            if it and it.get("kind") == "image" and it.get("path"):
+                try:                                   # v8.9: chhapa quote/text wali photo (Pinterest poster) -> reject
+                    import v89_guard as _v89
+                    if _v89.sw("quote_photo_reject"):
+                        _th = _v89.text_heavy(str(it.get("path")), line or eng)
+                        if _th[0]:
+                            c["_junk"] = "quote/text photo (" + _th[2] + ")"
+                            used.add(u)
+                            log(f"   🚫 line {i+1}: quote/text wali photo hatayi – {_th[2]}", show=False)
+                            continue
+                except Exception:
+                    pass
             if it:
                 got = dict(it, part=pi, part_text=parts[pi][:120], score=c["_score"])
                 used.add(u); used.add(str(it.get("path")))

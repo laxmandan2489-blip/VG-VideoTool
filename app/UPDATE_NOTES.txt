@@ -1,3 +1,34 @@
+v8.9.1: ZERO-API GUARD — API QUOTA KHATAM HO TAB BHI WAHI SAHI VIDEO + 9 ASLI GALTIYAN FIX (Claude, 6 Dec)
+Naya dimaag app/v89_guard.py (sirf CPU + OpenCV + regex, koi API key / internet nahi). Test: python app/v89_selftest.py
+- Hook title SIRF Line 1/2 ke subject se ("ISRO SPACE HISTORY" jaisa aage ka shabd nahi), shabd par kata (aadha vaakya
+  nahi), Line 1 ka saal hook me ho to neeche dobara "2016" card/keyword nahi (make_video.py). switch: hook_line1_only
+- text_behind ka asli leak band: editbrain me mv badalta tha par spec["move"] text_behind hi reh jaata tha, aur
+  shot.py label ko 16 akshar par kaat ke peeche likhta tha ("BENGALU"). Ab editbrain + shot.py + make_video (kw_behind)
+  teeno jagah band. switch: allow_text_behind = nahi (default)
+- Ek naam ek hi baar: "NARENDRA MODI" naam-patti ke baad Editor Brain ka "PM MODI" label nahi. switch: ek_naam_ek_baar
+- Person label ("PM MODI") SIRF usi insaan ki verified photo (entity / Wikimedia + naam) par – stock sadhu/baba par
+  kabhi nahi. switch: person_label_lock
+- Live video par phata kagaz "SOURCE: RESEARCH REPORT" (pro_composer torn_proof) default band. switch: torn_source_overlay = nahi
+- Quote/text wali photo (Kalam ke chehre par English quote) offline OpenCV detector se 0/10 reject – director,
+  local_vision, visual_pick teeno me; CLIP negative "motivational quote text written on a photo" bhi. Akhbaar/headline
+  wali line me text allowed. switch: quote_photo_reject
+- Har beat ka apna subject (zero-API Hindi/English lexicon): "Kalam + ISRO rocket" = alag beat, "Modi + chhote
+  dukaandar UPI" = alag beat; ek insaan max 2 beat jab doosra subject bhi ho; Kalam ki photo ISRO beat par -3 penalty
+  (director.py). switch: beat_subject_lock
+- Route map: 3+ desh (Singapore/Bahrain/Maldives jaise chhote desh = pin) hamesha multi_route; "SINGAPORE, SINGAPO"
+  label fix; HUD box caption zone se upar; route map ka "kala screen" fix (world_map.json ki zameen ab banti hai).
+  switches: multi_route_small_pin, route_map_clean
+- Galat desh/context reject: Dubai/Burj Khalifa/New York/Eiffel/London/Germany/Thailand (India line par), India Gate /
+  Taj Mahal spam (line me zikr na ho), UPI/tech line par ret-phone / polaroid-Earth / purani gali. Bare "India" beat
+  par ab India Gate nahi. switches: wrong_country_strict, india_gate_spam_band
+- Concept line (UPI / Big Tech / Data center / Digital India / Futuristic India) + asli footage < 6.5 -> seedha free
+  AI chain (Cloudflare FLUX -> Pollinations -> HF -> local CPU) apne saaf documentary prompt se. switch: concept_ai_first
+- Map ke upar subject popup: Gujarat + 4G, Bengaluru + UPI, India + Data Hub, Modi, ISRO – offline icon badge ke saath
+  map_fly. switch: map_subject_popup
+- Clean timing: koi shot 1.4s se chhota nahi (alag subject wala shot bachta hai, duplicate hatta hai). switch: min_shot_14
+  (min_shot = 1.4). Chhoti (<480px) photo reject. switch: min_res_480
+Sab switch default = haan (allow_text_behind / torn_source_overlay default = nahi). Kuch bhi toote to purana raasta.
+
 v8.9: NO DOUBLE NEWSPAPER / NO TORN FACT-BRIEF / NO POLAROID ON VIDEO / NO WHITE CUTOUT / SUBJECT MAP POPUPS (6 Dec)
 - Akhbaar Card Safai (app/cine/editbrain/cards.py + app/make_video.py):
   * Ek Short me max 1 akhbaar card (kabhi lagatar 2 nahi); akhbaar ke andar AI English prompt ("A montage of...") chhapna band (brief="").

@@ -119,6 +119,16 @@ def judge_rows(rows):
             sharp_ok, bright_ok, has_face, q_pen = _quality_metrics(im)
             s = max(1.0, s - q_pen)
 
+            try:                                   # v8.9: photo par pehle se chhapa bada quote/text -> 0/10
+                import v89_guard as _v89
+                if _v89.sw("quote_photo_reject"):
+                    _th = _v89.text_heavy(im, lt)
+                    if _th[0]:
+                        out[cid] = (0.0, max(0, best - 1), "local-vision quote/text photo (" + _th[2] + ")")
+                        continue
+            except Exception:
+                pass
+
             want_person = bool(_PERSON_HINT.search(" ".join(texts)))
             if want_person and has_face and s >= 5.0:
                 s = min(9.2, s + 0.6)
@@ -151,4 +161,9 @@ def metadata_mismatch(meta_text, line_text):
         return "wrong_car(nano_for_jlr)"
     if ("rafale" in l or "राफेल" in l) and any(x in m for x in ("gripen", "saab", "f-16", "f16", "su-30")) and "rafale" not in m:
         return "wrong_jet(not_rafale)"
+    try:                                          # v8.9: Dubai/Burj Khalifa/New York/Eiffel/London + India Gate spam
+        import v89_guard as _v89
+        return _v89.meta_reject(meta_text, line_text)
+    except Exception:
+        pass
     return ""

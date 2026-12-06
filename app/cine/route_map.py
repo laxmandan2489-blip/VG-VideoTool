@@ -146,6 +146,11 @@ def _build_map_canvas(W, H, lat1, lon1, lat2, lon2):
     try:
         world = places.world()
         feats = world.get("features") if isinstance(world, dict) else []
+        if not feats and isinstance(world, dict):
+            # v8.9 FIX ("kala screen"): repo ka world_map.json {desh: {"rings": [[lon, lat], ...]}} hai, GeoJSON nahi –
+            # pehle ek bhi zameen nahi banti thi. Ab har desh ki rings "Polygon" bana ke wahi raasta.
+            feats = [{"geometry": {"type": "MultiPolygon", "coordinates": [[r_] for r_ in (c_.get("rings") or [])]}}
+                     for c_ in world.values() if isinstance(c_, dict)]
         for feat in feats:
             geom = (feat or {}).get("geometry") or {}
             gtype = geom.get("type")
@@ -211,6 +216,17 @@ def render_route(spec, dur, out, W, H, style, pal=None, fps=30):
         return x, y, math.atan2(dy, dx)
 
     f_city = _font("bold", max(24, int(min(W, H) * 0.032)))
+    try:
+        import v89_guard as _v89
+        _V89_LBL = _v89.sw("route_map_clean", style)
+    except Exception:
+        _V89_LBL = False
+    _cap_top = H * 0.70                          # caption safe zone
+
+    def _clean_lbl(nm):
+        parts = [p_.strip() for p_ in str(nm or "").split(",") if p_.strip()]
+        nm2 = parts[0] if parts else str(nm or "")
+        return nm2.upper()
     f_hud = _font("bold", max(36, int(min(W, H) * 0.056)))
     f_sub = _font("bold", max(20, int(min(W, H) * 0.024)))
     num_m = re.search(r"(\d[\d,\.]*)", badge or "")
@@ -271,11 +287,22 @@ def render_route(spec, dur, out, W, H, style, pal=None, fps=30):
         d = ImageDraw.Draw(im)
 
         # City Labels
-        lbl_a = name_a.upper()[:18]
-        lbl_b = name_b.upper()[:18]
-        d.text((max(24, min(W - 220, ax - 40)), min(H - 90, ay + 22)), lbl_a, font=f_city, fill=(115, 240, 255, 255), stroke_width=4, stroke_fill=(6, 10, 16, 255))
-        if prog >= 0.45:
-            d.text((max(24, min(W - 220, bx - 40)), min(H - 90, by + 22)), lbl_b, font=f_city, fill=(255, 222, 85, 255), stroke_width=4, stroke_fill=(6, 10, 16, 255))
+        if _V89_LBL:                              # v8.9: "SINGAPORE, SINGAPO" nahi – saaf naam, screen ke andar
+            lbl_a, lbl_b = _clean_lbl(name_a), _clean_lbl(name_b)
+            for (_lx, _ly, _lt, _lc, _show) in ((ax, ay, lbl_a, (115, 240, 255, 255), True),
+                                                (bx, by, lbl_b, (255, 222, 85, 255), prog >= 0.45)):
+                if not _show:
+                    continue
+                _tw = d.textlength(_lt, font=f_city)
+                _x = max(24, min(W - 24 - _tw, _lx - _tw / 2))
+                _y = min(_cap_top - f_city.size - 20, _ly + 22)
+                d.text((_x, _y), _lt, font=f_city, fill=_lc, stroke_width=4, stroke_fill=(6, 10, 16, 255))
+        else:
+            lbl_a = name_a.upper()[:18]
+            lbl_b = name_b.upper()[:18]
+            d.text((max(24, min(W - 220, ax - 40)), min(H - 90, ay + 22)), lbl_a, font=f_city, fill=(115, 240, 255, 255), stroke_width=4, stroke_fill=(6, 10, 16, 255))
+            if prog >= 0.45:
+                d.text((max(24, min(W - 220, bx - 40)), min(H - 90, by + 22)), lbl_b, font=f_city, fill=(255, 222, 85, 255), stroke_width=4, stroke_fill=(6, 10, 16, 255))
 
         # Glassmorphism HUD Badge at lower-center
         if badge:
@@ -284,6 +311,8 @@ def render_route(spec, dur, out, W, H, style, pal=None, fps=30):
             ch = 148 if H > W else 128
             cx0 = (W - cw) // 2
             cy0 = int(H * (0.72 if H > W else 0.76) + (1 - hp) * 35)
+            if _V89_LBL:                          # v8.9: HUD caption zone (H*0.70) se UPAR – Hindi caption par nahi chadhega
+                cy0 = int(H * (0.10 if H > W else 0.07) - (1 - hp) * 35)
             d.rounded_rectangle([cx0, cy0, cx0 + cw, cy0 + ch], radius=22, fill=(10, 16, 28, 225), outline=(*arc_rgb, 210), width=3)
             disp = badge.upper()
             if num_m:
@@ -297,8 +326,11 @@ def render_route(spec, dur, out, W, H, style, pal=None, fps=30):
                 except Exception:
                     pass
             tw = d.textlength(disp, font=f_hud)
-            d.text(((W - tw) / 2, cy0 + 22), disp, font=f_hud, fill=(*arc_rgb, 255))
-            sub_txt = f"{lbl_a}  →  {lbl_b}"
+            _fh = f_hud
+            while _V89_LBL and tw > cw - 40 and getattr(_fh, "size", 0) > 22:     # v8.9: lamba badge – font chhota, kata nahi
+                _fh = _font("bold", int(_fh.size * 0.9)); tw = d.textlength(disp, font=_fh)
+            d.text(((W - tw) / 2, cy0 + 22), disp, font=_fh, fill=(*arc_rgb, 255))
+            sub_txt = f"{lbl_a}  →  {lbl_b}" if not _V89_LBL else f"{lbl_a}  >  {lbl_b}"   # v8.9: font me → nahi (tofu)
             sw = d.textlength(sub_txt, font=f_sub)
             d.text(((W - sw) / 2, cy0 + ch - 44), sub_txt, font=f_sub, fill=(215, 230, 245, 230))
 

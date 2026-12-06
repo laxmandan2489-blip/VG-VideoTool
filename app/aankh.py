@@ -29,6 +29,7 @@ NEG = [
     "empty green grass park lawn with no subject",
     "camera equipment tripod microphone or filming gear on a desk",
     "person setting up a video camera indoors",
+    "motivational quote text written on a photo",      # v8.9: Pinterest quote poster (Kalam ke chehre par English quote)
 ]
 
 

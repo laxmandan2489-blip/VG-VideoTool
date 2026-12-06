@@ -78,6 +78,13 @@ def place_queries(subject):
         return []
     s = re.sub(r"\s+", " ", str(subject or "").strip().lower())
     s = re.sub(r"^(the )", "", s)
+    if s in ("india", "bharat", "hindustan", "indian") and os.environ.get("VG_INDIA_GATE_SPAM", "0") != "1":
+        try:                                       # v8.9: har anjaan line par India Gate / random gali nahi
+            import v89_guard as _v89
+            if _v89.sw("india_gate_spam_band"):
+                return []
+        except Exception:
+            return []
     if s in _LANDMARK:
         return list(_LANDMARK[s])
     try:

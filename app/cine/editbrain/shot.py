@@ -329,6 +329,13 @@ class Shot:
         if move == "cutout_pop":
             self._prep_cutout()
         if move == "text_behind":
+            try:                                              # v8.9: text_behind HAR jagah default band (allow_text_behind)
+                import v89_guard as _v89
+                if not _v89.sw("allow_text_behind", None, "nahi"):
+                    self.move = move = "focus_push"
+            except Exception:
+                self.move = move = "focus_push"
+        if move == "text_behind":
             if self.vsrc is not None or not self._big_word():
                 self.move = "focus_push"
             else:

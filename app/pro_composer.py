@@ -292,7 +292,8 @@ def plan_story_composition(sents, found, style, long_mode=False, title=""):
             audio_cues.append((t_start, "compare_split", {"line": i}))
 
         # 3) TORN-PAPER PROOF CUTOUT + YELLOW MARKER SWEEP + RED CIRCLE (+ optional timeline!)
-        elif proof_m and last_mode != "torn_proof":
+        elif proof_m and last_mode != "torn_proof" and yes((style or {}).get("torn_source_overlay", "nahi")):
+            # v8.9: live video/photo ke upar phata kagaz "SOURCE: RESEARCH REPORT" default BAND (torn_source_overlay = haan se wapas)
             hl_phrase = stats[0] if stats else (date_str or proof_m.group(0).strip())
             comp = {
                 "mode": "torn_proof",

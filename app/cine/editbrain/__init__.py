@@ -395,6 +395,9 @@ class Session:
             pass
         if mv == "text_behind" and not _yes(self.style.get("allow_text_behind", "nahi")):
             mv = "focus_push"                         # v8.7: photo ke peeche bada naam (bhadda) default band
+            spec["move"] = mv                         # v8.9 FIX: pehle sirf mv badalta tha, spec me text_behind reh jaata tha
+            if self.line_lock.get(li) == "text_behind":
+                self.line_lock.pop(li, None)
         if mv == "text_behind":                       # v8.3: bada shabd insaan ke peechhe (label dobara nahi)
             spec["big_word"] = str(lp.get("label") or lp.get("year") or "").strip()[:16]
             self.label_done.add(li)
@@ -403,9 +406,20 @@ class Session:
         # label: line me ek baar + v8.5 Shorts me max 3 mukhya jagahon par hi (har line pe nahi!)
         _max_tags = int(float(self.style.get("max_tags_short") or (3 if self.H > self.W else 6)))
         lab = str(lp.get("label") or "").strip()
+        try:                                          # v8.9: "PM MODI" sirf Modi ki verified photo par; naam dobara nahi
+            import v89_guard as _v89
+            if lab and not _v89.label_ok(lab, it, who, self.style):
+                lab = ""
+        except Exception:
+            pass
         if lab and li not in self.label_done and len(self.label_done) < _max_tags and mv not in ("year", "counter", "compare"):
             spec["label"] = lab
             self.label_done.add(li)
+            try:
+                import v89_guard as _v89m
+                _v89m.mark_name(lab)                    # v8.9: ek naam poori video me ek hi baar
+            except Exception:
+                pass
         _one_txt = _yes(self.style.get("ek_frame_ek_text", "haan"))      # v8.4.1: caption ke alawa ek frame me ek hi text
         if lp.get("year") and li not in self.year_done and (mv == "year" or lp.get("type") == "time_jump"):
             if _one_txt and spec.get("label") and mv != "year":

@@ -172,6 +172,13 @@ def search_all(beats_by_line, keys, have_urls=(), per_beat=3, max_dl=60, budget_
                                                         f"{c.get('url', '')}", _ctx)]
             except Exception:
                 pass
+            try:                            # v8.9: galat desh (Dubai/Burj Khalifa) / India Gate spam / ret-phone metadata se hi
+                import v89_guard as _v89
+                _ctx2 = _txt(b) + " " + str(b.get("line") or "")
+                cs = [c for c in cs if not _v89.meta_reject(f"{c.get('title', '')} {c.get('tags', '')} {c.get('credit', '')} "
+                                                            f"{c.get('url', '')}", _ctx2)]
+            except Exception:
+                pass
             return i, j, b, _rank(cs, b)
         except Exception:
             return i, j, b, []

@@ -30,11 +30,23 @@ _HI_NAME = {"India": "भारत", "Pakistan": "पाकिस्तान", 
             "China": "चीन", "United Kingdom": "ब्रिटेन", "United States of America": "अमेरिका", "Russia": "रूस",
             "Singapore": "सिंगापुर", "United Arab Emirates": "दुबई / UAE", "Switzerland": "स्विट्ज़रलैंड",
             "Australia": "ऑस्ट्रेलिया", "South Africa": "दक्षिण अफ्रीका", "Taiwan": "ताइवान", "Japan": "जापान",
-            "Indonesia": "इंडोनेशिया", "Sri Lanka": "श्रीलंका", "Greece": "ग्रीस", "Egypt": "मिस्र"}
+            "Indonesia": "इंडोनेशिया", "Sri Lanka": "श्रीलंका", "Greece": "ग्रीस", "Egypt": "मिस्र",
+            "France": "फ्रांस", "Germany": "जर्मनी", "Bahrain": "बहरीन", "Maldives": "मालदीव", "Qatar": "कतर"}   # v8.9
 
 
 def _nk(s):
     return (s or "").replace("़", "")          # nukta hatao: अफ़ग़ानिस्तान == अफगानिस्तान
+
+
+def _small():
+    """v8.9: world_map.json me polygon nahi (Singapore, Bahrain, Maldives...) -> lat/lon pin."""
+    try:
+        import v89_guard as _v89
+        if _v89.sw("multi_route_small_pin"):
+            return _v89
+    except Exception:
+        pass
+    return None
 
 
 def countries_in(text_hi="", text_en=""):
@@ -43,6 +55,10 @@ def countries_in(text_hi="", text_en=""):
     found = []
     hi = _nk(text_hi or "")
     keys = dict(_EXTRA)
+    _sm = _small()
+    if _sm is not None:                          # v8.9: यूएई / संयुक्त अरब अमीरात / सिंगापुर / बहरीन ...
+        for k_, v_ in list(_sm.COUNTRY_ALIAS.items()) + list(_sm.SMALL_HI.items()):
+            keys.setdefault(_nk(k_), v_)
     try:
         for k, v in places.COUNTRY_EXTRA_HI.items():
             if v:
@@ -56,11 +72,18 @@ def countries_in(text_hi="", text_en=""):
     for nm in w:
         for m in re.finditer(r"\b" + re.escape(nm) + r"\b", en, re.I):
             found.append((10000 + m.start(), nm))
+    if _sm is not None:
+        for rx_, nm_ in _sm.COUNTRY_ALIAS_EN.items():
+            for m in re.finditer(rx_, en, re.I):
+                found.append((10000 + m.start(), nm_))
     found.sort()
     out = []
     for _, nm in found:
         nm2 = places._world_name(nm) or nm
-        if nm2 in w and nm2 not in out:
+        if nm2 not in w and nm in w:
+            nm2 = nm
+        ok = nm2 in w or (_sm is not None and nm2 in _sm.SMALL_COUNTRIES)
+        if ok and nm2 not in out:
             out.append(nm2)
     return out
 
@@ -89,7 +112,13 @@ def _ease(t):
 class MultiRoute:
     def __init__(self, names, W, H, dur, times=None, acc=(255, 196, 0)):
         self.W, self.H, self.dur = W, H, max(2.5, dur)
-        w = places.world()
+        w = dict(places.world())
+        _sm = _small()
+        if _sm is not None:                       # v8.9: chhota desh = chhota gol pin (SINGAPORE gayab nahi)
+            for nm_ in names:
+                if nm_ not in w and nm_ in _sm.SMALL_COUNTRIES:
+                    la_, lo_ = _sm.SMALL_COUNTRIES[nm_]
+                    w[nm_] = {"rings": [_sm.small_ring(la_, lo_)]}
         self.names = [n for n in names if n in w][:10]
         self.acc = tuple(acc)
         self.rings = {}
@@ -212,6 +241,9 @@ def word_times(sent, names, st):
     words = (sent or {}).get("words") or []
     for nm in names:
         keys = [_nk(k) for k, v in _EXTRA.items() if v == nm] + [nm.lower()]
+        _sm = _small()
+        if _sm is not None:                       # v8.9: यूएई / सिंगापुर bhi time par chamke
+            keys += [_nk(k) for k, v in list(_sm.COUNTRY_ALIAS.items()) + list(_sm.SMALL_HI.items()) if v == nm]
         hit = None
         for wd in words:
             wt = _nk(str(wd.get("w") or wd.get("word") or "").strip(",.।!? ").lower())

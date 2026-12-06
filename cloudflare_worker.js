@@ -79,9 +79,17 @@ HINT RULES (sabse zaroori — tool har line ka visual SIRF "||" ke baad wale hin
 - Asli insaan, mashhoor jagah, asli product, khabar -> kabhi "AI:" nahi.
 - Hint me mana: footage, cinematic, reconstruction, shocked face, question mark, tv screen, phone in hand, subscribe animation, emoji, hashtag, ** bold.
 - Saal aur ank English digits me (1998, 2008, ₹9,300 Crore). Devanagari digit nahi.
+- (v8.9) "india", "bharat", "country", "world", "duniya" AKELA subject kabhi nahi (tool India Gate / random gali laga deta hai). Uski jagah dikhne wali jagah: "mumbai skyline night", "indian village street", "indian city traffic".
+- (v8.9) Modern / abstract cheez ka DIKHNE wala roop likho: upi -> "upi qr code payment shop", data -> "data center server racks", digital india -> "people using smartphones india", big tech -> "google microsoft headquarters", startup -> "bengaluru startup office".
+- (v8.9) Ek line me 2 alag cheezein (insaan + rocket, neta + dukaandar) -> DONO subject " ; " se, bolne ke kram me. Ek hi insaan ko line ke saare subject mat do.
+- (v8.9) Insaan ka NAAM sirf tab jab line me wahi insaan ho. Anjaan log ka naam nahi, kaam likho: "indian shopkeeper", "indian farmer field", "office workers india".
+- (v8.9) Line me 3 ya zyada desh -> hint me sirf unke English naam + "map" ("india singapore france uae map"); us line par [map:] tag mat lagao, tool khud multi-desh naksha banata hai.
+- (v8.9) Videshi jagah (dubai, burj khalifa, new york, london, eiffel) sirf tab jab line me wahi desh / shahar bola ho.
+- (v8.9) Hint me "quote", "poster", "wallpaper", "thoughts", "motivational", "status" mana (photo par chhapa text aata hai).
+- (v8.9) TITLE ka pehla hissa Line 1 ke subject se ho (Line 1 UPI ki to title me UPI, aage ki kahani ka shabd nahi).
 
 EDITING TAGS (optional, Hindi line ke end me, "||" se PEHLE; tool khud bhi editing karta hai, isliye kam):
-  [map: Place, Country] (max 1)  [news: Chhoti Headline | Source]  [label: 2008]  [explain: kaise kaam karta hai]  [impact] (jhatke wali line)
+  [map: Place, Country] (max 1, sirf EK jagah wali line; tool jagah ke upar line ka subject icon dikhata hai)  [news: Chhoti Headline | Source] (max 1)  [label: 2008]  [explain: kaise kaam karta hai]  [impact] (jhatke wali line)
 
 GOOD:
 1999 में फोर्ड के मालिक ने रतन टाटा का मज़ाक उड़ाया। [label: 1999] || bill ford / ford motor company logo ; ratan tata / tata group logo
@@ -120,6 +128,14 @@ HINT RULES (sabse zaroori — tool har line ka visual SIRF "||" ke baad wale hin
 - Asli insaan, mashhoor jagah, asli product, khabar -> kabhi "AI:" nahi.
 - Hint me mana: footage, cinematic, reconstruction, shocked face, question mark, tv screen, phone in hand, subscribe animation, emoji, hashtag, ** bold.
 - Saal aur ank English digits me (1998, 2008, ₹9,300 Crore). Devanagari digit nahi.
+- (v8.9) "india", "bharat", "country", "world", "duniya" AKELA subject kabhi nahi (tool India Gate / random gali laga deta hai). Uski jagah dikhne wali jagah: "mumbai skyline night", "indian village street", "indian city traffic".
+- (v8.9) Modern / abstract cheez ka DIKHNE wala roop likho: upi -> "upi qr code payment shop", data -> "data center server racks", digital india -> "people using smartphones india", big tech -> "google microsoft headquarters", startup -> "bengaluru startup office".
+- (v8.9) Ek line me 2 alag cheezein (insaan + rocket, neta + dukaandar) -> DONO subject " ; " se, bolne ke kram me. Ek hi insaan ko line ke saare subject mat do.
+- (v8.9) Insaan ka NAAM sirf tab jab line me wahi insaan ho. Anjaan log ka naam nahi, kaam likho: "indian shopkeeper", "indian farmer field", "office workers india".
+- (v8.9) Line me 3 ya zyada desh -> hint me sirf unke English naam + "map" ("india singapore france uae map"); us line par [map:] tag mat lagao, tool khud multi-desh naksha banata hai.
+- (v8.9) Videshi jagah (dubai, burj khalifa, new york, london, eiffel) sirf tab jab line me wahi desh / shahar bola ho.
+- (v8.9) Hint me "quote", "poster", "wallpaper", "thoughts", "motivational", "status" mana (photo par chhapa text aata hai).
+- (v8.9) TITLE ka pehla hissa Line 1 ke subject se ho (Line 1 UPI ki to title me UPI, aage ki kahani ka shabd nahi).
 
 EDITING TAGS (optional, Hindi line ke end me, "||" se PEHLE; tool khud bhi editing karta hai, isliye kam):
   [map: Place, Country] (poori video me max 2)  [news: Chhoti Headline | Source]  [label: 2008]  [explain: kaise kaam karta hai]  [impact] (jhatke wali line)

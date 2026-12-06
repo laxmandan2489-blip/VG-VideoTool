@@ -448,6 +448,18 @@ def plan(sents, eng, spans, keys, main="", long_mode=False, chunk=8):
             b0 = bs[len(bs) % len(bs)]
             bs.append(dict(b0, ai=f"another view, close-up detail, {b0['ai']}", phrase=""))
         STATE["beats"][i] = bs[:need]
+    try:                                              # v8.9: har beat ka apna subject (Kalam + ISRO rocket), zero-API
+        import v89_guard as _v89
+        _fx_lines = set(STATE.get("fixed_beats", ()))
+        _bb = {i_: v_ for i_, v_ in STATE["beats"].items() if i_ not in _fx_lines}
+        _before = {i_: len(v_) for i_, v_ in _bb.items()}
+        _v89.fix_beats(_bb, [_line_text(s_) for s_ in sents], eng, spans, main=main)
+        for i_, v_ in _bb.items():
+            STATE["beats"][i_] = v_
+            if len(v_) != _before.get(i_):
+                STATE["fixed_beats"].add(i_)            # naye subject beat ko trim mat karo
+    except Exception as _v89e:
+        log(f"   (v8.9 beat lock skip: {str(_v89e)[:80]})", show=False)
     STATE["on"] = True
     good = sum(1 for i in range(n) if STATE["beats"].get(i))
     log(f"   🎬 Director: {good}/{n} lines ke liye {sum(len(v) for v in STATE['beats'].values())} alag beat-shot plan bane")
@@ -1225,6 +1237,34 @@ def judge_and_fill(found, sents, eng, keys, work, W, H, topic="", skip_lines=(),
                     log(f"   🧑 Chehra check: {STATE['face_rej']} frame me galat insaan tha – hata diye")
         except Exception as _fce:
             log(f"   (chehra check skip: {str(_fce)[:80]})", show=False)
+    # v8.9: photo par pehle se chhapa quote/text (Pinterest motivational poster) + galat desh -> 0/10 (zero-API, OpenCV)
+    try:
+        import v89_guard as _v89q
+        _qrej = 0
+        for _r in rows:
+            _cid, _lt, _et = _r[0], _r[1], _r[2]
+            _it_q = cmap[_cid][1]
+            _mrej = _v89q.meta_reject(" ".join(str(_it_q.get(k_) or "") for k_ in ("title", "tags", "credit", "url", "_q")),
+                                      f"{_lt} {_et}")
+            _th = (False, 0, "")
+            if _v89q.sw("quote_photo_reject") and not str(_it_q.get("src") or "").lower().startswith(SKIP_SRC):
+                _th = _v89q.text_heavy(_r[4], _lt)
+            if not _mrej and _it_q.get("kind") == "image" and _v89q.sw("min_res_480"):
+                try:                                    # v8.9 Step B: chhoti (< 480px) photo HD video me dhundhli
+                    from PIL import Image as _PILq
+                    with _PILq.open(str(_it_q.get("path"))) as _pq:
+                        if max(_pq.size) < 480:
+                            _mrej = f"low-res {_pq.size[0]}x{_pq.size[1]}"
+                except Exception:
+                    pass
+            if _mrej or _th[0]:
+                _old = J.get(_cid) or (5.0, 0, "")
+                J[_cid] = (0.0, _old[1], ("v8.9 " + (_mrej or ("quote/text photo: " + _th[2])))[:90])
+                _qrej += 1
+        if _qrej:
+            log(f"   🚫 v8.9: {_qrej} photo/clip hataye (chhapa quote-text / galat desh / India Gate spam)")
+    except Exception as _v89qe:
+        log(f"   (v8.9 text/country check skip: {str(_v89qe)[:80]})", show=False)
     # --- a2) Planner ne jahan "map" kaha (aur line sach me jagah ki baat kare) -> asli satellite map (Google Earth jaisa)
     map_items = {}
     # v6.41 FIX: Never spam random maps on every city mention! Max 1 map only when genuinely needed (strict_subject_sync=haan)
@@ -1316,6 +1356,10 @@ def judge_and_fill(found, sents, eng, keys, work, W, H, topic="", skip_lines=(),
                                          "ss": 0.0, "dir": True, "vscore": None, "vwhy": "animated explain", "beat": j}
                     log(f"   ✨ line {i + 1}: animated explainer beat ready")
     # --- b) har beat ko sabse achha visual (pehle na laga, video ko thodi preference)
+    try:
+        import v89_guard as _V89
+    except Exception:
+        _V89 = None
     plan_out, need_ai = {}, []
     cand_by = {}
     for i in lines_todo:
@@ -1368,9 +1412,20 @@ def judge_and_fill(found, sents, eng, keys, work, W, H, topic="", skip_lines=(),
                     + (0.7 if vertical and ar < 0.8 else 0.0) - (0.4 if vertical and ar > 1.9 else 0.0) \
                     + (0.3 if str(c["it"].get("src", "")).startswith("library") else 0.0) \
                     - (2.5 if _RM is not None and _RM.recent(c["it"]) else 0.0)   # v6.6: pichhli videos me lag chuki
+                if _V89 is not None:                    # v8.9: Kalam ki photo ISRO-rocket beat par nahi (beat ka apna subject)
+                    eff += _V89.beat_affinity(c["it"], beats, j)
                 if eff > best_eff:
                     best, best_eff = c, eff
             _clip_ok = V637_FIX and best is not None and "clip andaza" in str(best.get("why")) and best["s"] >= 5.0
+            if _V89 is not None and best is not None and _V89.sw("concept_ai_first") and best["s"] < 6.5 \
+                    and _V89.is_concept_beat(beats[j], _line_text(sents[i])):
+                # v8.9: UPI / Big Tech / Data center jaisa concept + asli footage kamzor -> sand-phone / Earth / India Gate
+                # ki jagah seedha free AI chain (Cloudflare FLUX -> Pollinations -> HF -> local CPU)
+                need_ai.append((i, j, None))
+                continue
+            if _V89 is not None and best is not None and _V89.beat_affinity(best["it"], beats, j) <= -3.0:
+                need_ai.append((i, j, None))             # sirf doosre beat ka subject mila -> is beat ka nahi
+                continue
             if best is not None and (best["s"] >= PASS or (beats[j].get("real") and best["s"] >= 5.0)
                                      or (REAL_FIRST and best.get("judged") and best["s"] >= MIN_USE
                                          and "clip andaza" not in str(best.get("why")))
