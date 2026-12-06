@@ -375,6 +375,13 @@ def _template_queries(p):
             (r"drone|ड्रोन", ["military drone flying", "quadcopter drone aerial"]),
             (r"para\s*sf|कमांडो", ["indian army para sf commando", "special forces soldiers"]),
             (r"arjun\s*tank|अर्जुन\s*टैंक", ["indian army tank desert", "main battle tank"]),
+            # v8.9: explanation lines -> exact concept footage (no random glass building / jungle road!)
+            (r"गाँव.*4जी|गांव.*4जी|village.*4g|rural.*internet", ["indian village mobile tower", "rural india smartphone 4g"]),
+            (r"टेक\s*कंपनि|tech\s*compan|big\s*tech", ["big tech companies logos google apple meta", "silicon valley tech headquarters"]),
+            (r"डेटा\s*बाज़ार|डेटा\s*बाजार|data\s*market|data\s*center", ["modern server room data center glowing", "global digital network india map"]),
+            (r"डिजिटल\s*सुपरपावर|digital\s*superpower|digital\s*india", ["digital india futuristic technology network", "india smartphone upi digital payment"]),
+            (r"पूरी\s*दुनिया.*केस\s*स्टडी|world.*case\s*study|पूरी\s*दुनिया", ["world map global network glowing", "business school lecture presentation"]),
+            (r"टेलीकॉम|telecom", ["telecom tower 5g antenna india", "smartphone network signal"]),
         ]
         for _pat, _cqs in _CONCEPTS:
             if re.search(_pat, _raw_t, re.I):

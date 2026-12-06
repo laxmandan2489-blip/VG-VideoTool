@@ -75,11 +75,11 @@ def _quality_metrics(pil_im):
         bright_ok = 24.0 <= mean_b <= 236.0 and std_b >= 24.0  # v8.8: khali dhundhla/orange frame reject
         if not bright_ok:
             penalty += 2.5
-        sharp_ok = lap >= 32.0
-        if lap < 18.0:
-            penalty += 2.0
-        elif lap < 32.0:
-            penalty += 0.8
+        sharp_ok = lap >= 45.0
+        if lap < 25.0:
+            penalty += 2.8  # v8.9: low-quality blurry clip reject
+        elif lap < 45.0:
+            penalty += 1.2
 
         has_face = False
         det = _face_detector()

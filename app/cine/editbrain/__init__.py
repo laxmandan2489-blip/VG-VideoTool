@@ -243,7 +243,7 @@ class Session:
         def ok(mv):
             if _hook_line and mv in ("year", "counter"):
                 return False
-            if not img and mv in ("cutout_pop", "collage", "compare", "text_behind"):
+            if not img and mv in ("cutout_pop", "collage", "compare", "text_behind", "print"):  # v8.9: video pe polaroid card band
                 return False
             if img and mv in ("freeze_frame", "speed_ramp"):
                 return False
@@ -251,7 +251,7 @@ class Session:
                 return False
             if mv == "text_behind" and not ((lp or {}).get("label") or (lp or {}).get("year")):
                 return False
-            if mv == "cutout_pop" and not _yes(self.style.get("edit_brain_cutout", "haan")):
+            if mv == "cutout_pop" and not _yes(self.style.get("edit_brain_cutout", "nahi")):  # v8.9: rough white outline cutout default band
                 return False
             if recent and recent[-1] == mv and mv not in ("collage",):
                 return False

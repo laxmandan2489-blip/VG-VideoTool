@@ -1490,6 +1490,20 @@ def main():
                 out = work / "shots" / f"map_{i:02d}.mp4"
                 log(f"   line {i+1}: map bana raha hoon – {place.strip()}")
                 _mok = fx.map_clip(place.strip(), lab.strip() or place.split(",")[0].strip(), dur, out, W, H, style, work)
+                if not _mok and yes(style.get("fly_to_map", "haan")):           # v8.9: Fly-To Map + Cutout Popup support
+                    try:
+                        from cine import map_fly as _mfy
+                        _p_nm = place.split(",")[0].strip()
+                        _sub_m = ""
+                        if re.search(r"इंटरनेट|internet|4जी|5जी|टावर|tower|नेटवर्क", _m_line_hi, re.I): _sub_m = "INTERNET & 4G/5G"
+                        elif re.search(r"मोदी|modi", _m_line_hi, re.I): _sub_m = "NARENDRA MODI"
+                        elif re.search(r"डेटा|data", _m_line_hi, re.I): _sub_m = "GLOBAL DATA HUB"
+                        elif re.search(r"राफेल|rafale|सेना|army", _m_line_hi, re.I): _sub_m = "DEFENCE DEPLOYMENT"
+                        if _sub_m:
+                            _ind_m = _p_nm.lower() in ("gujarat", "ladakh", "delhi", "new delhi", "rajasthan", "jaipur", "mumbai", "maharashtra", "punjab", "kashmir", "kerala", "tamil nadu", "uttar pradesh", "madhya pradesh", "bihar", "assam", "bengal", "karnataka", "goa")
+                            _mok = bool(_mfy.render_fly_to([{"name": _p_nm, "label": _p_nm.upper(), "sub": _sub_m}], dur, out, W, H, style, fps=render.FPS, india_mode=_ind_m))
+                    except Exception:
+                        _mok = False
                 if not _mok and yes(style.get("map_3d_fallback", "haan")):      # v8.3.2: internet/satellite fail -> 3D map
                     try:
                         from cine import mapanim as _ma3
@@ -2067,6 +2081,7 @@ def main():
                             _ym = re.search(r"\b(1[89]\d\d|20[0-2]\d)\b", _ltxt)
                             _nm = re.search(r"(रिपोर्ट|रिसर्च|सर्वे|अदालत|कोर्ट|सुप्रीम|सरकार|ब्रेकिंग|न्यूज़|खबर|वैज्ञानिक|अध्ययन|स्टडी|घोषणा|कानून|फैसला|report|study|survey|court|breaking|news|research|government|official|confirmed)", _ltxt, re.I)
                             _hl = (_ym.group(1) if _ym else (_kw_i[:20] if _kw_i else (_nm.group(1) if _nm else "FACT"))).strip()
+                            if not yes(style.get("fact_brief_overlay", "nahi")): continue  # v8.9: torn FACT BRIEF overlay default band
                             _dtag = f"ARCHIVE • {_ym.group(1)}" if _ym else "NEWS & FACT BRIEF"
                             _bc = work / "shots" / f"doc_news_{i:02d}.mp4"
                             if not _bc.exists():
@@ -2142,7 +2157,7 @@ def main():
                                             _kw_d = str(sources.KEYW.get(i) or "")
                                             # v5.4.2: NEVER put fake newspaper card on non-news duplicate lines!
                                             if re.search(r"(रिपोर्ट|खबर|अखबार|कोर्ट|सुप्रीम|सरकार|ब्रेकिंग|report|news|court|study|announced)", _lt, re.I):
-                                                _dcd.render_news_highlight(_safe_trim(_clean_title(title, "FACT BRIEF"), 28), _safe_trim(_lt, 110),
+                                                yes(style.get("fact_brief_overlay", "nahi")) and _dcd.render_news_highlight(_safe_trim(_clean_title(title, "FACT BRIEF"), 28), _safe_trim(_lt, 110),
                                                                            _kw_d, max(1.0, pts[j + 1] - pts[j] + 0.15),
                                                                            _dup_mp4, W, H, style, _pal_d, fps=render.FPS)
                                             else:

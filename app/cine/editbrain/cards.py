@@ -21,21 +21,29 @@ def short_text(subject, max_words=4):
     return " ".join(words[:max_words]).upper()
 
 
+_NEWS_CAP = {"n": 0, "last_hl": ""}
+
+
 def explain_card(subject, W, H, out, seed=0, world=None, headline=None, source=""):
-    """v8.3.2: visual na mile -> ASLI AKHBAAR jaisa card (Broadsheet / Portal), headline = us line ki baat (Hindi),
-    neeche saar + aur khabrein, highlight + marker. Purana 'saade kagaz par English shabd' wala card band."""
+    """v8.9: AI prompt akhbaar me kabhi nahi chhapega (brief=""), aur ek Short me max 1 akhbaar card (kabhi lagatar 2 nahi)."""
     try:
         from cine import doc_cards as _dc
         hl = re.sub(r"\s*\[[^\]]*\]", "", str(headline or "")).strip(" ।|") or short_text(subject, 6).title()
-        variant = ("broadsheet", "portal")[int(seed) % 2]
+        max_n = 1 if H > W else 2
+        if _NEWS_CAP["n"] >= max_n or (hl and hl == _NEWS_CAP["last_hl"]):
+            return None
+        _NEWS_CAP["n"] += 1
+        _NEWS_CAP["last_hl"] = hl
+        variant = "broadsheet"
+        # v8.9: brief="" taaki AI prompt ("A montage of...") akhbaar me kabhi na chhape!
         card = _dc.RealisticNewsProofCard(source or "THE VIRAL GYAAN", hl, hl, W, H, {}, 3.0, "",
-                                          variant=variant, brief=str(subject or "")[:140])
+                                          variant=variant, brief="")
         fr = card.frame(int(3.0 * 30) - 1, 30)
         fr.convert("RGB").save(str(out), quality=93)
         return out
     except Exception:
         pass
-    return _old_explain_card(subject, W, H, out, seed, world)
+    return None
 
 
 def _old_explain_card(subject, W, H, out, seed=0, world=None):

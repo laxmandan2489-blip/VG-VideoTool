@@ -1,3 +1,15 @@
+v8.9: NO DOUBLE NEWSPAPER / NO TORN FACT-BRIEF / NO POLAROID ON VIDEO / NO WHITE CUTOUT / SUBJECT MAP POPUPS (6 Dec)
+- Akhbaar Card Safai (app/cine/editbrain/cards.py + app/make_video.py):
+  * Ek Short me max 1 akhbaar card (kabhi lagatar 2 nahi); akhbaar ke andar AI English prompt ("A montage of...") chhapna band (brief="").
+  * Live photo ke upar chipakne wala phata kagaz "SOURCE: FACT BRIEF" overlay default band (style: fact_brief_overlay = nahi).
+- Video Par Polaroid Band & Low-Quality Reject (app/cine/editbrain/__init__.py + app/local_vision.py):
+  * Polaroid/print frame ab SIRF image par chalega, video clip par kabhi nahi (video hamesha full-screen HD).
+  * Chehre ke charon taraf rough white outline cutout (cutout_pop) default band (edit_brain_cutout = nahi).
+  * Dhundhli/low-quality video clips (Laplacian < 45) par sakht reject.
+- Subject-Wise Explanation Visuals & Map Popups (app/visual_brain.py + app/make_video.py):
+  * Gaon 4G, Big Tech logos, Data Market, Digital India, World Case Study ke liye exact concept queries (random building/jungle road band).
+  * [map: ...] tag ke saath subject label/cutout popup (Gujarat + Internet/Modi, India + Data Hub) via map_fly.
+
 v8.8: REAL VIDEO AUDIT FIXES — WRONG COUNTRY/MODEL REJECT + NO EMPTY MARKER + CLEAN YT BANNER CROP + BIGGER CAPTIONS (6 Dec)
 - Gemini-Jaisa Strict Metadata & Country Guard (app/local_vision.py + app/visual_pick.py): Indian flag pe Germany flag, Ratan Tata pe Thailand building, Jaguar pe Tata Nano, Rafale pe Saab Gripen ab turant reject honge; dhundhle/khali orange frame (std < 24) reject.
 - Khali Pahaad/Space Par Peela Marker Band (app/cine/editbrain/shot.py): marker_stroke ab sirf asli text/year hone par chalega + duplicate year/label band.
