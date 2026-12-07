@@ -1,0 +1,359 @@
+{
+ "v": 1,
+ "ts": 1796665543,
+ "mode": "SHORT",
+ "title": "120 जवान बनाम चीन: रेजांग ला का खून-खराबा",
+ "category": "general",
+ "voice_fid": "BQACAgUAAxkDAAITsWsW8L02lLbL4GRCR9qS9Br-YuNaAAJ9IQACsCG5VHYJOvhXzkxjPQQ",
+ "duration": 51.82,
+ "look": {
+  "world": "news",
+  "tint": "#d6d2c8",
+  "palette": "yellow_red",
+  "tag_style": "clean",
+  "tag_font": "BebasNeue-Regular.ttf",
+  "big_font": "Anton-Regular.ttf",
+  "mark": "marker",
+  "grade": "bw_accent",
+  "entry": "flash",
+  "grain": 6,
+  "vignette": 0.45,
+  "tilt": 1.2742708264179852,
+  "cap_font": "Khand",
+  "cap_color": "orange",
+  "seed": 7797919,
+  "sig": "news|yellow_red|clean|marker|bw_accent|flash"
+ },
+ "caption": {
+  "font": "Khand",
+  "color": "orange",
+  "anim": ""
+ },
+ "sprite_fid": "BQACAgUAAxkDAAITvmsW8MZuDxsg-edG6wam26r2YX3_AAKKIQACsCG5VD7We0mcsM2YPQQ",
+ "sprite": {
+  "cols": 10,
+  "tw": 144,
+  "th": 256,
+  "n": 12
+ },
+ "score": 91,
+ "weak_lines": [],
+ "lines": [
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "1962 में 120 भारतीय सैनिकों ने हजारों फीट ऊँचाई पर इतिहास रच दिया।",
+   "start": 0,
+   "end": 4.08,
+   "items": [
+    {
+     "type": "image",
+     "src": "library (pixabay photo (beat))",
+     "credit": "Pixabay – GraphicGearsCom (https://pixabay.com/photos/independence-day-india-indian-man-7395657/)",
+     "tg_file_id": "BQACAgUAAxkDAAITtGsW8MAhdwr6_MXkVBK_-HcaVm0lAAKAIQACsCG5VHxZTeK0oTIyPQQ",
+     "url": "https://pixabay.com/get/ged8f8947b127bcbbdd982c5738a7339bc67b2c2bc28f0dc4fd0a01d85916843933a37d46ba90207c143f37d36f2881bb53f21a3e9a8a38e58e9ded997083b653_1280.jpg",
+     "tile": 0
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "सामने थी दुश्मन की बड़ी सेना, लेकिन भारतीय जवान पीछे नहीं हटे।",
+   "start": 4.08,
+   "end": 9.01,
+   "items": [
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAITsmsW8L9Mx-1wxSlN-ohf1gOfWoNyAAJ-IQACsCG5VM9OgxYL1yqLPQQ",
+     "tile": 1
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "यह कहानी है लद्दाख की रेजांग ला चौकी पर लड़ी गई लड़ाई की।",
+   "start": 9.01,
+   "end": 11.78,
+   "items": [
+    {
+     "type": "video",
+     "src": "map",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAITtWsW8MCyKLXzlxTlME5dbXQyF7DEAAKBIQACsCG5VCANEqF-Kot3PQQ",
+     "tile": 2
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "यहाँ 13 कुमाऊँ रेजिमेंट की चार्ली कंपनी तैनात थी।",
+   "start": 11.78,
+   "end": 15.83,
+   "items": [
+    {
+     "type": "video",
+     "src": "topic B-roll: pixabay video ✓",
+     "credit": "Pixabay – DespiertaYa (https://pixabay.com/videos/id-273921/)",
+     "tg_file_id": "BQACAgUAAxkDAAITs2sW8MAGoTUKpK1pfWNAKjaECasYAAJ_IQACsCG5VP1LrsYGLS6TPQQ",
+     "url": "https://cdn.pixabay.com/video/2025/04/23/273921_large.mp4",
+     "tile": 3
+    }
+   ],
+   "move": "",
+   "auto_move": "speed_ramp",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "उनका नेतृत्व कर रहे थे मेजर शैतान सिंह भाटी।",
+   "start": 15.83,
+   "end": 18.3,
+   "items": [
+    {
+     "type": "image",
+     "src": "library (wikipedia real photo)",
+     "credit": "Wikimedia Commons – Sam Manekshaw 2008 stamp of India.jpg",
+     "tg_file_id": "BQACAgUAAxkDAAITtmsW8MIFr3EqUHpn9VRj0NHe-xPbAAKCIQACsCG5VB4YWbdv02Z3PQQ",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/f/f8/Sam_Manekshaw_2008_stamp_of_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "tile": 4
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "18 नवंबर 1962 को चीनी सेना ने इस चौकी पर हमला किया।",
+   "start": 18.3,
+   "end": 22.78,
+   "items": [],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "भारतीय सैनिकों ने बेहद कठिन परिस्थितियों में भी मुकाबला जारी रखा।",
+   "start": 22.78,
+   "end": 26.74,
+   "items": [
+    {
+     "type": "image",
+     "src": "library (pixabay photo ✓)",
+     "credit": "Pixabay – Pexels (https://pixabay.com/photos/bonfire-burning-dark-fire-flames-1850646/)",
+     "tg_file_id": "BQACAgUAAxkDAAITt2sW8MKOl1m76FpxCuFd-qhdFqiaAAKDIQACsCG5VKc9RptLufXZPQQ",
+     "url": "https://pixabay.com/get/g26759211df842f1871a168582c02c466ae112b4037a0cba381d90aed3bcda50ca3d7291ad645b15c73fbf5d1c0551e5c887dae53866809656fbae45b4e491712_1280.jpg",
+     "tile": 5
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "मेजर शैतान सिंह घायल होने के बावजूद अपने जवानों का हौसला बढ़ाते रहे।",
+   "start": 26.74,
+   "end": 31.14,
+   "items": [
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAITuGsW8MJpyDrysEjWyT7VGIi8WoBTAAKEIQACsCG5VGW6jlEd6Ux1PQQ",
+     "tile": 6
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "इस लड़ाई में चार्ली कंपनी के 114 सैनिक शहीद हो गए।",
+   "start": 31.14,
+   "end": 34.66,
+   "items": [
+    {
+     "type": "video",
+     "src": "topic B-roll: pixabay video ✓",
+     "credit": "Pixabay – olenchic (https://pixabay.com/videos/id-208082/)",
+     "tg_file_id": "BQACAgUAAxkDAAITvWsW8MXffAM4SDqK40Ia7hhqrH_KAAKJIQACsCG5VK9JtByRtWQrPQQ",
+     "url": "https://cdn.pixabay.com/video/2024/04/15/208082_large.mp4",
+     "tile": 7
+    }
+   ],
+   "move": "",
+   "auto_move": "counter",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "मेजर शैतान सिंह भी देश की रक्षा करते हुए वीरगति को प्राप्त हुए।",
+   "start": 34.66,
+   "end": 38.51,
+   "items": [
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAITuWsW8MOgXlNhwKZpS3HiWXZdL0YSAAKFIQACsCG5VEdXiJwLKHbdPQQ",
+     "tile": 8
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "उनके अदम्य साहस के लिए उन्हें मरणोपरांत परमवीर चक्र मिला।",
+   "start": 38.51,
+   "end": 42.5,
+   "items": [
+    {
+     "type": "image",
+     "src": "entity (person)",
+     "credit": "Major Shaitan Singh statue at Param Yodha Sthal Delhi.jpg – Krishna Chaitanya Velaga (CC BY-SA 4.0), via Wikimedia Commons",
+     "tg_file_id": "BQACAgUAAxkDAAITumsW8MPk1TSHSdxGC-NjEibZFfblAAKGIQACsCG5VDtIpSmVVQtMPQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Major_Shaitan_Singh_statue_at_Param_Yodha_Sthal_Delhi.jpg/1920px-Major_Shaitan_Singh_statue_at_Param_Yodha_Sthal_Delhi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 9
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "रेजांग ला की यह लड़ाई आज भी भारतीय सेना के साहस की मिसाल है।",
+   "start": 42.5,
+   "end": 46.41,
+   "items": [
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAITu2sW8MT1Za7I87wNBOv0PO50w2WJAAKHIQACsCG5VGqGenClq8DfPQQ",
+     "tile": 10
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "क्या आप इस वीरता की कहानी पहले जानते थे? ऐसी कहानियों के लिए The Viral Gyaan सब्सक्राइब करें।",
+   "start": 46.41,
+   "end": 51.82,
+   "items": [
+    {
+     "type": "image",
+     "src": "pixabay photo (beat)",
+     "credit": "Pixabay – 29458918 (https://pixabay.com/photos/uniform-army-war-republic-day-7406028/)",
+     "tg_file_id": "BQACAgUAAxkDAAITvGsW8MR_mF5qx-5bIoVDFygJz1xdAAKIIQACsCG5VEKgVUFlGrsfPQQ",
+     "url": "https://pixabay.com/get/g2434e7252e3fa31f8b0855803cabc8b613919c239076f0024423c0d9fae3c87f2e3ac1c93febc7a04dbb7e34e76b305f46bf2b9dd0069e8d5004f559937f3a2c_1280.jpg",
+     "tile": 11
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  }
+ ],
+ "sfx_auto": [
+  {
+   "t": 2.35,
+   "cat": "riser",
+   "gain": 0.378
+  },
+  {
+   "t": 2.37,
+   "cat": "boom",
+   "gain": 0.405
+  },
+  {
+   "t": 4.09,
+   "cat": "whoosh",
+   "gain": 0.891
+  },
+  {
+   "t": 18.19,
+   "cat": "whoosh",
+   "gain": 0.891
+  },
+  {
+   "t": 0.08,
+   "cat": "whoosh",
+   "gain": 0.357
+  },
+  {
+   "t": 46.41,
+   "cat": "whoosh",
+   "gain": 0.35
+  },
+  {
+   "t": 47.21,
+   "cat": "click",
+   "gain": 0.5
+  },
+  {
+   "t": 11.82,
+   "cat": "ding",
+   "gain": 0.36
+  },
+  {
+   "t": 31.18,
+   "cat": "ding",
+   "gain": 0.36
+  },
+  {
+   "t": 0.04,
+   "cat": "ding",
+   "gain": 0.34
+  }
+ ],
+ "sfx_edit": null,
+ "audio_add": [],
+ "music_volume": "22",
+ "voice_replace_fid": "",
+ "pid": "ve2612071745r2ww"
+}
