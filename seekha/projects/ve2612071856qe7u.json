@@ -1,0 +1,300 @@
+{
+ "v": 1,
+ "ts": 1796669819,
+ "mode": "SHORT",
+ "title": "120 जवान बनी बहादुरी की दीवार! लोंगेवाला की असली कहानी",
+ "category": "general",
+ "voice_fid": "BQACAgUAAxkDAAITzmsXAXH6J18lR1bQpBmeqhuanYLiAAKXIQACsCG5VFElDgSEVZZHPQQ",
+ "duration": 36.68,
+ "look": {
+  "world": "desk",
+  "tint": "#4e3322",
+  "palette": "cream_maroon",
+  "tag_style": "clean",
+  "tag_font": "PermanentMarker-Regular.ttf",
+  "big_font": "RussoOne-Regular.ttf",
+  "mark": "marker",
+  "grade": "warm_doc",
+  "entry": "glitch_in",
+  "grain": 6,
+  "vignette": 0.55,
+  "tilt": 1.3867588597537646,
+  "cap_font": "Sarpanch Black",
+  "cap_color": "peela",
+  "seed": 7914670,
+  "sig": "desk|cream_maroon|clean|marker|warm_doc|glitch_in"
+ },
+ "caption": {
+  "font": "Sarpanch Black",
+  "color": "peela",
+  "anim": ""
+ },
+ "sprite_fid": "BQACAgUAAxkDAAIT2WsXAXqAv8Sg9sJBDfus2RhqXqX6AAKiIQACsCG5VDcG5kCmByJPPQQ",
+ "sprite": {
+  "cols": 10,
+  "tw": 144,
+  "th": 256,
+  "n": 10
+ },
+ "score": 58,
+ "weak_lines": [
+  6
+ ],
+ "lines": [
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "4 दिसंबर 1971 की रात राजस्थान की लोंगेवाला पोस्ट पर सिर्फ 120 भारतीय जवान तैनात थे।",
+   "start": 0,
+   "end": 5.67,
+   "items": [
+    {
+     "type": "video",
+     "src": "map",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAITz2sXAXWbDqbTu_eFcNhoYZuZtv8hAAKYIQACsCG5VCgMsto1HfrTPQQ",
+     "tile": 0
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "उनकी कमान मेजर कुलदीप सिंह चांदपुरी के हाथ में थी।",
+   "start": 5.67,
+   "end": 8.74,
+   "items": [
+    {
+     "type": "image",
+     "src": "subject: Major Kuldeep Singh Chandpuri",
+     "credit": "Wikipedia – List of people from Punjab, India (https://en.wikipedia.org/wiki/List_of_people_from_Punjab,_India)",
+     "tg_file_id": "BQACAgUAAxkDAAIT0WsXAXYe8W0NLRfMNn2vB2kr3QgFAAKaIQACsCG5VM1TUHjk9lhzPQQ",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/4/41/Sikh_pilgrim_at_the_Golden_Temple_%28Harmandir_Sahib%29_in_Amritsar%2C_India.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+     "tile": 1
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "अंधेरे में पाकिस्तानी टैंक पूरी रफ्तार से इस छोटी सी पोस्ट की तरफ बढ़ने लगे।",
+   "start": 8.74,
+   "end": 12.92,
+   "items": [
+    {
+     "type": "image",
+     "src": "topic B-roll: thing: Pakistan Army",
+     "credit": "SSG R8B5233.jpg – Russian Ministry of Defense (CC BY 4.0), via Wikimedia Commons",
+     "tg_file_id": "BQACAgUAAxkDAAIT02sXAXYfex-n8Ao4L5JCLcXetoTkAAKcIQACsCG5VLinUg3NhE1bPQQ",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/9/90/SSG_R8B5233.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "tile": 2
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "भारतीय जवानों ने पीछे हटने से साफ इनकार कर दिया।",
+   "start": 12.92,
+   "end": 16.04,
+   "items": [
+    {
+     "type": "image",
+     "src": "subject: Major Kuldeep Singh Chandpuri",
+     "credit": "Wikipedia – List of people from Punjab, India (https://en.wikipedia.org/wiki/List_of_people_from_Punjab,_India)",
+     "tg_file_id": "BQACAgUAAxkDAAIT0GsXAXbFaI5INGsi9egO6MwFBAjzAAKZIQACsCG5VExYAdIme3toPQQ",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/4/41/Sikh_pilgrim_at_the_Golden_Temple_%28Harmandir_Sahib%29_in_Amritsar%2C_India.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+     "tile": 3
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "जवानों ने रात भर दुश्मन को रोके रखा और कई टैंक रेत में फंस गए।",
+   "start": 16.04,
+   "end": 19.26,
+   "items": [
+    {
+     "type": "image",
+     "src": "topic B-roll: thing: Indian Army",
+     "credit": "A Musalman Rajput Havildar of the 5th light infantry and a Jat Havildar of the 6th Jat light infantry.jpg – A.C. Lovett (Public domain), via Wikimedia Commons",
+     "tg_file_id": "BQACAgUAAxkDAAIT0msXAXazhfBQdqxXFkdLzCNmZe0MAAKbIQACsCG5VJOlbNoFgCFsPQQ",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/7/7b/A_Musalman_Rajput_Havildar_of_the_5th_light_infantry_and_a_Jat_Havildar_of_the_6th_Jat_light_infantry.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "tile": 4
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "सुबह होते ही जैसलमेर से भारतीय वायुसेना के हंटर विमान उड़े।",
+   "start": 19.26,
+   "end": 23.17,
+   "items": [
+    {
+     "type": "image",
+     "src": "wikimedia ✓",
+     "credit": "Wikimedia Commons – Kanishk Samota – CC BY 4.0 (https://commons.wikimedia.org/wiki/File:IIT_Kharagpur_Hawker_Hunter_BA335_(Front).jpg)",
+     "tg_file_id": "BQACAgUAAxkDAAIT1GsXAXc7PCXBDHOutEOpE47C4svpAAKdIQACsCG5VFawG-1Qu8adPQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/IIT_Kharagpur_Hawker_Hunter_BA335_%28Front%29.jpg/1920px-IIT_Kharagpur_Hawker_Hunter_BA335_%28Front%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 5
+    },
+    {
+     "type": "image",
+     "src": "wikimedia ✓",
+     "credit": "Wikimedia Commons – Kanishk Samota – CC BY 4.0 (https://commons.wikimedia.org/wiki/File:IIT_Kharagpur_Hawker_Hunter_BA335_(Side).jpg)",
+     "tg_file_id": "BQACAgUAAxkDAAIT1WsXAXfgJuWxHCovpkQWqSkwZIqeAAKeIQACsCG5VNW1ccPvoc_1PQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/IIT_Kharagpur_Hawker_Hunter_BA335_%28Side%29.jpg/1920px-IIT_Kharagpur_Hawker_Hunter_BA335_%28Side%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 6
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "हंटर विमानों के हमले ने पाकिस्तानी टैंकों की कतार तबाह कर दी।",
+   "start": 23.17,
+   "end": 26.61,
+   "items": [
+    {
+     "type": "image",
+     "src": "subject: Major Kuldeep Singh Chandpuri",
+     "credit": "Wikipedia – List of people from Punjab, India (https://en.wikipedia.org/wiki/List_of_people_from_Punjab,_India)",
+     "tg_file_id": "BQACAgUAAxkDAAIT12sXAXg06FhW5HznrZ-nWAQzqB0bAAKgIQACsCG5VKiYF9stCxpVPQQ",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/4/41/Sikh_pilgrim_at_the_Golden_Temple_%28Harmandir_Sahib%29_in_Amritsar%2C_India.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+     "tile": 7
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "लोंगेवाला की जीत 1971 के युद्ध की सबसे बड़ी मिसालों में गिनी जाती है।",
+   "start": 26.61,
+   "end": 30.67,
+   "items": [
+    {
+     "type": "image",
+     "src": "topic B-roll: thing: Indian Army",
+     "credit": "A group of Indian peacekeepers perform a martial arts demonstration in Goma, Nord-Kivu, RD Congo.jpg – MONUSCO Photos (CC BY-SA 2.0), via Wikimedia Commons",
+     "tg_file_id": "BQACAgUAAxkDAAIT1msXAXjfMzmOaCUEpVcuBGAW1wjjAAKfIQACsCG5VJpRtr7b2KjIPQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/A_group_of_Indian_peacekeepers_perform_a_martial_arts_demonstration_in_Goma%2C_Nord-Kivu%2C_RD_Congo.jpg/1920px-A_group_of_Indian_peacekeepers_perform_a_martial_arts_demonstration_in_Goma%2C_Nord-Kivu%2C_RD_Congo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 8
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "मेजर चांदपुरी को उनकी बहादुरी के लिए महावीर चक्र से सम्मानित किया गया।",
+   "start": 30.67,
+   "end": 34.28,
+   "items": [
+    {
+     "type": "image",
+     "src": "subject: Major Kuldeep Singh Chandpuri",
+     "credit": "Wikipedia – List of people from Punjab, India (https://en.wikipedia.org/wiki/List_of_people_from_Punjab,_India)",
+     "tg_file_id": "BQACAgUAAxkDAAIT2GsXAXl5cJ_M-fm3gd7-fgj25LnfAAKhIQACsCG5VIJcEii7gHQTPQQ",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/4/41/Sikh_pilgrim_at_the_Golden_Temple_%28Harmandir_Sahib%29_in_Amritsar%2C_India.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+     "tile": 9
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "ऐसी ही सच्ची कहानियों के लिए सब्सक्राइब करें।",
+   "start": 34.28,
+   "end": 36.68,
+   "items": [],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  }
+ ],
+ "sfx_auto": [
+  {
+   "t": 2.35,
+   "cat": "riser",
+   "gain": 0.378
+  },
+  {
+   "t": 2.37,
+   "cat": "boom",
+   "gain": 0.405
+  },
+  {
+   "t": 8.8,
+   "cat": "heartbeat",
+   "gain": 0.55
+  },
+  {
+   "t": 8.62,
+   "cat": "whoosh",
+   "gain": 0.891
+  },
+  {
+   "t": 15.92,
+   "cat": "whoosh",
+   "gain": 0.891
+  },
+  {
+   "t": 34.28,
+   "cat": "whoosh",
+   "gain": 0.35
+  },
+  {
+   "t": 35.08,
+   "cat": "click",
+   "gain": 0.5
+  },
+  {
+   "t": 26.67,
+   "cat": "boom",
+   "gain": 0.44
+  }
+ ],
+ "sfx_edit": null,
+ "audio_add": [],
+ "music_volume": "22",
+ "voice_replace_fid": "",
+ "pid": "ve2612071856qe7u"
+}
