@@ -1,0 +1,417 @@
+{
+ "v": 1,
+ "ts": 1796650831,
+ "mode": "SHORT",
+ "title": "Apple छोड़कर क्रांति: Steve Jobs की वापसी का राज",
+ "category": "general",
+ "voice_fid": "BQACAgUAAxkDAAITZWsWt0DooyysffrZhAZYMBke01aRAALsIQACsCGxVKy0-krSLAs5PQQ",
+ "duration": 37.69,
+ "look": {
+  "world": "paper",
+  "tint": "#ddd3bd",
+  "palette": "orange_dark",
+  "tag_style": "clean",
+  "tag_font": "Kanit-Black.ttf",
+  "big_font": "RussoOne-Regular.ttf",
+  "mark": "marker",
+  "grade": "bw_accent",
+  "entry": "whip",
+  "grain": 6,
+  "vignette": 0.55,
+  "tilt": 3.873723438272335,
+  "cap_font": "Khand",
+  "cap_color": "peela",
+  "seed": 37116516,
+  "sig": "paper|orange_dark|clean|marker|bw_accent|whip"
+ },
+ "caption": {
+  "font": "Khand",
+  "color": "peela",
+  "anim": ""
+ },
+ "sprite_fid": "BQACAgUAAxkDAAITd2sWt05S4JCx_IY90FN2_ns8h8jjAAL-IQACsCGxVE5SWKm-BksoPQQ",
+ "sprite": {
+  "cols": 10,
+  "tw": 144,
+  "th": 256,
+  "n": 17
+ },
+ "score": 81,
+ "weak_lines": [],
+ "lines": [
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "जिस कंपनी को बनाया, उसी से बाहर कर दिए गए।",
+   "start": 0,
+   "end": 3.16,
+   "items": [
+    {
+     "type": "image",
+     "src": "entity (person)",
+     "credit": "Ambassador Betty E. King at Steve Jobs Exhibit Opening.jpg – United States Mission Geneva (CC BY 2.0), via Wikimedia Commons",
+     "tg_file_id": "BQACAgUAAxkDAAITZ2sWt0Rf0f6X83LOlt6lKPamqJONAALuIQACsCGxVDtUi7_rbVwUPQQ",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Ambassador_Betty_E._King_at_Steve_Jobs_Exhibit_Opening.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "tile": 0
+    },
+    {
+     "type": "image",
+     "src": "entity (person)",
+     "credit": "Steve Jobs Headshot 2010-CROP2.jpg – MetalGearLiquid, based on File:Steve_Jobs_Headshot_2010-CROP.jpg made by Matt Yo (CC BY-SA 3.0), via Wikimedia Commons",
+     "tg_file_id": "BQACAgUAAxkDAAITaGsWt0QmMfvuaVrCpLnUAAHtpKnltgAC7yEAArAhsVSZrlwKTcTpkj0E",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Steve_Jobs_Headshot_2010-CROP2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "tile": 1
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "यह कहानी है Apple के संस्थापक Steve Jobs की।",
+   "start": 3.16,
+   "end": 6.72,
+   "items": [
+    {
+     "type": "image",
+     "src": "person: Steve Jobs",
+     "credit": "Apple Museum (Prague) la montre de Steve Jobs (Seiko 1977 Chronograph Vintage LCD M159-5028 Stainless Steel).jpg – Benoît Prieur (CC0), via Wikimedia Commons",
+     "tg_file_id": "BQACAgUAAxkDAAITZmsWt0QtV88HeFQe_Rjo75nOTY5UAALtIQACsCGxVNXgcMH7PiWMPQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Apple_Museum_%28Prague%29_la_montre_de_Steve_Jobs_%28Seiko_1977_Chronograph_Vintage_LCD_M159-5028_Stainless_Steel%29.jpg/1920px-Apple_Museum_%28Prague%29_la_montre_de_Steve_Jobs_%28Seiko_1977_Chronograph_Vintage_LCD_M159-5028_Stainless_Steel%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 2
+    }
+   ],
+   "move": "",
+   "auto_move": "focus_push",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "साल 1976 में उन्होंने Apple की शुरुआत की।",
+   "start": 6.72,
+   "end": 9.98,
+   "items": [
+    {
+     "type": "video",
+     "src": "pixabay video (beat)",
+     "credit": "Pixabay – Coverr-Free-Footage (https://pixabay.com/videos/id-3188/)",
+     "tg_file_id": "BQACAgUAAxkDAAITaWsWt0Xjgsq0uFE_UlIAAQ8sszQQ-AAC8CEAArAhsVT4TqiLJMPs5T0E",
+     "url": "https://cdn.pixabay.com/video/2016/05/12/3188-166339073_large.mp4",
+     "tile": 3
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "GROWTH",
+   "auto_year": "",
+   "text": "कुछ ही वर्षों में कंपनी तेजी से आगे बढ़ी।",
+   "start": 9.98,
+   "end": 12.48,
+   "items": [
+    {
+     "type": "video",
+     "src": "pinterest (yt-dlp)",
+     "credit": "Pinterest: Appleioshub (https://www.pinterest.com/pin/885801820482097629/)",
+     "tg_file_id": "BQACAgUAAxkDAAITa2sWt0W-2ngvPDFFrmT1mxXGxsHgAALyIQACsCGxVFE3kcjxWd-uPQQ",
+     "url": "https://www.pinterest.com/pin/885801820482097629/",
+     "tile": 4
+    },
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAITamsWt0Xbbc7JahJROvXv7_147g_-AALxIQACsCGxVDAuUGEsDCjKPQQ",
+     "tile": 5
+    }
+   ],
+   "move": "",
+   "auto_move": "speed_ramp",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "लेकिन कंपनी के अंदर मतभेद बढ़ने लगे।",
+   "start": 12.48,
+   "end": 14.72,
+   "items": [
+    {
+     "type": "image",
+     "src": "person: Steve Jobs",
+     "credit": "Steve Jobs Headshot 2010-CROP2.jpg – MetalGearLiquid, based on File:Steve_Jobs_Headshot_2010-CROP.jpg made by Matt Yo (CC BY-SA 3.0), via Wikimedia Commons",
+     "tg_file_id": "BQACAgUAAxkDAAITbGsWt0bDR6pgZ4yRF2mxOTpetyaPAALzIQACsCGxVH0Wl6KuEMrKPQQ",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Steve_Jobs_Headshot_2010-CROP2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "tile": 6
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "साल 1985 में Jobs को Apple छोड़ना पड़ा।",
+   "start": 14.72,
+   "end": 18.39,
+   "items": [
+    {
+     "type": "video",
+     "src": "pixabay video (beat)",
+     "credit": "Pixabay – cryptoblender (https://pixabay.com/videos/id-217981/)",
+     "tg_file_id": "BQACAgUAAxkDAAITb2sWt0geCvhS0LzS9v7C_4pHt0pjAAL2IQACsCGxVNZRoYCWcxjDPQQ",
+     "url": "https://cdn.pixabay.com/video/2024/06/24/217981_large.mp4",
+     "tile": 7
+    },
+    {
+     "type": "image",
+     "src": "wikipedia real photo ✓",
+     "credit": "Wikipedia – Steve Jobs (https://en.wikipedia.org/wiki/Steve_Jobs)",
+     "tg_file_id": "BQACAgUAAxkDAAITbWsWt0f7UwESH4KjsfUm8Z86Gg66AAL0IQACsCGxVIcZeVIBkX1fPQQ",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Steve_Jobs_Headshot_2010_%28cropped_6%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+     "tile": 8
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "जिस कंपनी को बनाया, उससे उनका रिश्ता टूट गया।",
+   "start": 18.39,
+   "end": 21.47,
+   "items": [
+    {
+     "type": "image",
+     "src": "explain card",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAITdGsWt0pfzIWnMehvDRQVlHiVM3IwAAL7IQACsCGxVGH8uQz0TVosPQQ",
+     "tile": 9
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "लेकिन उन्होंने हार मानकर घर नहीं बैठा।",
+   "start": 21.47,
+   "end": 23.68,
+   "items": [
+    {
+     "type": "image",
+     "src": "wikimedia ✓",
+     "credit": "Wikimedia Commons – Photo: Bernard Gotfryd - Edited from tif by Cart – Public domain (https://commons.wikimedia.org/wiki/File:Steve_Jobs_and_Macintosh_computer,",
+     "tg_file_id": "BQACAgUAAxkDAAITbmsWt0dMxUsW-QbsBfiolt7Ah4UFAAL1IQACsCGxVL0sthFJbhdwPQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Steve_Jobs_and_Macintosh_computer%2C_January_1984%2C_by_Bernard_Gotfryd_-_edited.jpg/1920px-Steve_Jobs_and_Macintosh_computer%2C_January_1984%2C_by_Bernard_Gotfryd_-_edited.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 10
+    },
+    {
+     "type": "video",
+     "src": "pixabay video (beat)",
+     "credit": "Pixabay – Coverr-Free-Footage (https://pixabay.com/videos/id-10822/)",
+     "tg_file_id": "BQACAgUAAxkDAAITcWsWt0iINsXMpFO0BIyxkxPLMTGAAAL4IQACsCGxVKN4Y0U7RWFJPQQ",
+     "url": "https://cdn.pixabay.com/video/2017/07/23/10822-226624975_large.mp4",
+     "tile": 11
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "उन्होंने NeXT नाम की नई कंपनी शुरू की।",
+   "start": 23.68,
+   "end": 26.15,
+   "items": [
+    {
+     "type": "image",
+     "src": "person: Steve Jobs",
+     "credit": "Ambassador Betty E. King at Steve Jobs Exhibit Opening.jpg – United States Mission Geneva (CC BY 2.0), via Wikimedia Commons",
+     "tg_file_id": "BQACAgUAAxkDAAITcGsWt0hBEZ4wWJo1AY4btVygtzqxAAL3IQACsCGxVFjJBUSgGIKKPQQ",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Ambassador_Betty_E._King_at_Steve_Jobs_Exhibit_Opening.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "tile": 12
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Pixar में भी उन्होंने बड़ा निवेश किया।",
+   "start": 26.15,
+   "end": 28.75,
+   "items": [
+    {
+     "type": "image",
+     "src": "entity (brand)",
+     "credit": "Pixaranimationstudios.jpg – Coolcaesar (CC BY-SA 3.0), via Wikimedia Commons",
+     "tg_file_id": "BQACAgUAAxkDAAITcmsWt0qDFhpHqy0ariIGtkA-W0EOAAL5IQACsCGxVEy1Q8sc9qobPQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Pixaranimationstudios.jpg/1920px-Pixaranimationstudios.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 13
+    },
+    {
+     "type": "video",
+     "src": "pixabay video (beat)",
+     "credit": "Pixabay – ilbellodelweb (https://pixabay.com/videos/id-33517/)",
+     "tg_file_id": "BQACAgUAAxkDAAITc2sWt0qA_dnpeCFuV3ClkTTfBbV6AAL6IQACsCGxVMM_sP37Oh9XPQQ",
+     "url": "https://cdn.pixabay.com/video/2020/03/11/33517-397143847_large.mp4",
+     "tile": 14
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "1997",
+   "auto_year": "",
+   "text": "साल 1997 में Apple ने NeXT को खरीद लिया।",
+   "start": 28.75,
+   "end": 32.15,
+   "items": [
+    {
+     "type": "image",
+     "src": "person: Steve Jobs",
+     "credit": "Mourning Steve Jobs.jpg – davitydave (CC BY 2.0), via Wikimedia Commons",
+     "tg_file_id": "BQACAgUAAxkDAAITdmsWt03xWujbZj0BoZX3WV_R8hslAAL9IQACsCGxVBshDhdU_eH9PQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Mourning_Steve_Jobs.jpg/1920px-Mourning_Steve_Jobs.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 15
+    }
+   ],
+   "move": "",
+   "auto_move": "print",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "और Jobs वापस Apple की कमान संभालने लौटे।",
+   "start": 32.15,
+   "end": 34.63,
+   "items": [
+    {
+     "type": "image",
+     "src": "person: Steve Jobs",
+     "credit": "Museu da imagem e do som de são paulo exposição “steve jobs, o visionário” (34531425964).jpg – Gabriel Fernandes from São Paulo, Brasil (CC BY-SA 2.0), via Wiki",
+     "tg_file_id": "BQACAgUAAxkDAAITdWsWt0ty9BkTQ74bsyz2_INhbGR1AAL8IQACsCGxVDdx-FIyfWXBPQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Museu_da_imagem_e_do_som_de_s%C3%A3o_paulo_exposi%C3%A7%C3%A3o_%E2%80%9Csteve_jobs%2C_o_vision%C3%A1rio%E2%80%9D_%2834531425964%29.jpg/1920px-Museu_da_imagem_e_do_som_de_s%C3%A3o_paulo_exposi%C3%A7%C3%A3o_%E2%80%9Csteve_jobs%2C_o_vision%C3%A1rio%E2%80%9D_%2834531425964%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 16
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "ऐसी ही सच्ची कहानियों के लिए सब्सक्राइब करें।",
+   "start": 34.63,
+   "end": 37.69,
+   "items": [],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  }
+ ],
+ "sfx_auto": [
+  {
+   "t": 2.35,
+   "cat": "riser",
+   "gain": 0.378
+  },
+  {
+   "t": 2.37,
+   "cat": "boom",
+   "gain": 0.405
+  },
+  {
+   "t": 6.59,
+   "cat": "whoosh",
+   "gain": 0.891
+  },
+  {
+   "t": 31.36,
+   "cat": "pop",
+   "gain": 0.272
+  },
+  {
+   "t": 0.08,
+   "cat": "whoosh",
+   "gain": 0.357
+  },
+  {
+   "t": 34.63,
+   "cat": "whoosh",
+   "gain": 0.35
+  },
+  {
+   "t": 35.43,
+   "cat": "click",
+   "gain": 0.5
+  },
+  {
+   "t": 6.76,
+   "cat": "click",
+   "gain": 0.38
+  },
+  {
+   "t": 14.76,
+   "cat": "click",
+   "gain": 0.38
+  },
+  {
+   "t": 28.79,
+   "cat": "click",
+   "gain": 0.38
+  },
+  {
+   "t": 6.76,
+   "cat": "ding",
+   "gain": 0.34
+  },
+  {
+   "t": 14.76,
+   "cat": "ding",
+   "gain": 0.34
+  },
+  {
+   "t": 28.79,
+   "cat": "ding",
+   "gain": 0.34
+  }
+ ],
+ "sfx_edit": null,
+ "audio_add": [],
+ "music_volume": "22",
+ "voice_replace_fid": "",
+ "pid": "ve26120713407gwm"
+}
