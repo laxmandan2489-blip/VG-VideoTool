@@ -25,7 +25,7 @@ _EXTRA = {"भारत": "India", "हिंदुस्तान": "India", "�
           "सिंगापुर": "Singapore", "लंदन": "United Kingdom", "दुबई": "United Arab Emirates",
           "स्विस": "Switzerland", "स्विट्जरलैंड": "Switzerland", "स्विटजरलैंड": "Switzerland",
           "ऑस्ट्रेलिया": "Australia", "आस्ट्रेलिया": "Australia", "दक्षिण अफ्रीका": "South Africa",
-          "ताइवान": "Taiwan", "यूरोप": "France", "europe": "France", "इंडोनेशिया": "Indonesia", "ग्रीस": "Greece", "कनाडा": "Canada", "ब्राजील": "Brazil"}
+          "ताइवान": "Taiwan", "यूरोप": "France", "europe": "France", "अफ्रीका": "Kenya", "africa": "Kenya", "एशिया": "India", "asia": "India", "मिडिल ईस्ट": "Saudi Arabia", "middle east": "Saudi Arabia", "इंडोनेशिया": "Indonesia", "ग्रीस": "Greece", "कनाडा": "Canada", "ब्राजील": "Brazil"}
 _HI_NAME = {"India": "भारत", "Pakistan": "पाकिस्तान", "Iran": "ईरान", "Afghanistan": "अफ़ग़ानिस्तान",
             "China": "चीन", "United Kingdom": "ब्रिटेन", "United States of America": "अमेरिका", "Russia": "रूस",
             "Singapore": "सिंगापुर", "United Arab Emirates": "दुबई / UAE", "Switzerland": "स्विट्ज़रलैंड",

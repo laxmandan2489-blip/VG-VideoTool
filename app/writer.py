@@ -31,7 +31,7 @@ FOR EACH LINE also give "visual" (v8.3: har subject ke saath " / doosra raasta" 
 AI IMAGE RULE (MAX 15-20% lines ONLY): If a line has NO accurate real footage possible (secret closed-door meetings, disguised/unfilmed actions, underground/inside mechanisms, pre-1850 history, or abstract/microscopic science), prefix "visual" with "AI: <12-18 vivid documentary words describing the FULL-LINE scene in English>" so the AI image explains the entire line accurately. NEVER use "AI:" for real people, famous buildings/forts/cities, real products/weapons/documents, or news events!
 
 OPTIONAL "fx" for a line (max 4 in the whole script, only where it really helps the viewer):
-  "map: <English place, region>"   when the line is about a specific real place (city/state/country/sea)
+  "map: <English city/state/country>"   ONLY exact country/state/city (NEVER continents like Africa/Asia); use First+Last Name for people in "visual"
   "label: <short English text>"   a date, time, name or number shown as a red tag (e.g. "30 October", "1:14 PM")
   "news: <short headline> | <source name>"   when the line cites a real report/study (source like NASA, WHO, BBC)
   "gola"   when the line points at something specific in the shot ("ye dekho", "yahi wo jagah")
