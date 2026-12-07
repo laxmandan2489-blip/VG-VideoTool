@@ -394,8 +394,11 @@ def _template_queries(p):
     elif c == "history":
         h = ev or subj
         q = [f"{h} painting", f"{h} map", f"{who} portrait" if who and who != h else f"{h} historical"]
-    elif c == "business" and p["org"]:
-        q = [f"{p['org']} logo", f"{p['org']} headquarters", f"{p['person'] or p['org']} interview"]
+    elif p["org"] and not p["person"]:
+        # v9.1: company bola -> LOGO (aur uska product). Building / headquarters SIRF jab line me building/daftar bola ho.
+        _bld = re.search(r"(बिल्डिंग|इमारत|मुख्यालय|हेडक्वार्टर|दफ्तर|दफ़्तर|ऑफिस|कैंपस|फैक्ट्री|प्लांट|building|headquarter|"
+                         r"office|campus|factory|plant)", f"{p.get('hi') or ''} {p.get('en') or ''}", re.I)
+        q = [f"{p['org']} logo", f"{p['org']} brand"] + ([f"{p['org']} headquarters building"] if _bld else [])
     elif c == "business" and who:
         q = [f"{who} interview", f"{who} {act}".strip()[:60], f"{who} portrait"]
     elif c == "sports":

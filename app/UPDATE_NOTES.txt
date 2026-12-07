@@ -1,3 +1,45 @@
+v9.1: BINA API SAHI VISUAL – REAL/AI HINT, PAKSH WALI FAUJ, PREMIUM AI DRISHYA, NAKSHA SIRF TAG PAR, ASLI AKHBAAR (Claude, 8 Dec)
+- Telegram /prompt + /longprompt (cloudflare_worker.js): ChatGPT har line ko "|| REAL: ..." (asli insaan / logo / product /
+  jagah) ya "|| AI: <poori line ka drishya>" deta hai. [map: Desh | Neta] = naksha + neta ki asli photo popup.
+- '|| REAL:' line par Pixabay/stock kabhi nahi (sirf Wikimedia/YouTube/news/logo). '|| AI:' line par stock khoj nahi,
+  seedha AI; "drishya 1 ; drishya 2" = lambi line ke 2 hisse (max 2). switch: ai_hint_sirf_ai
+- Stock sakht: Pixabay/stock tabhi jab line se pakka mel (7/10+). switch: stock_sakht
+- Paksh: "पाकिस्तानी टैंक" -> pakistan army tanks 1971 (Indian Army nahi); chini / amriki / roosi fauj bhi. Hamla / takkar
+  wali line = AI drishya dono fauj ke saath (vardi, jagah, raat, saal). switch: scene_ai_first
+- Premium AI prompt: ultra-realistic film look (cloud_visuals._doc_prompt).
+- Company = LOGO (building sirf jab line me building/daftar bola). Product (iPhone 16 Pro, Galaxy S25 Ultra) poora naam.
+  Purana insaan (Akbar 1556) = portrait painting. Insaan / jagah ke liye asli VIDEO photo se pehle (+1.2).
+- Naksha SIRF [map:] / [route:] tag par. switch: map_sirf_tag = haan (nahi = purana auto map)
+- Akhbaar card: sirf [news:] tag par, Short 1 / Long 2, chhoti headline ("मानेकशॉ की रणनीति से भारत ने पाकिस्तान को
+  हराया"), neeche tareekh/jagah (script line dobara nahi). AI fail par akhbaar card band (explain_card = nahi).
+- Editing zaroorat par: saal / ank / pehli baar naam / tulna / saboot wali line ke pehle shot par hi effect; purani /
+  black-white / archive photo par koi effect nahi; random FX band. switches: edit_zaroorat_par, edit_fx = nahi
+- Clip line ke andar poori: 0.74x-1.4x speed se fit, chhoti clip loop nahi. switch: clip_fit
+- Purani library se footage band, har baar taaza khoj. switch: library_use = nahi
+Test: python app/v90_selftest.py (26/26), python app/v89_selftest.py (32/32)
+
+v9.0: ZERO-API FAUJ/ITIHAAS VISUAL FIX – API khatam ho tab bhi sahi footage, kachra photo / khali card kam (Claude, 7 Dec)
+Asli wajah (Longewala + Rezang La video ke project JSON se pakdi):
+- Bina Gemini, director har line ki search query = English anuvaad ke PEHLE 40 AKSHAR ("True story of the historic
+  encount") -> Pixabay ne library ki kitaabein, aatishbaazi, rocket, airshow, Red Baron, phool diye.
+- v8.6 local vision ne CLIP 0.25 = 7/10 PASS kar diya -> ye kachra photo bhi pass ho gayi.
+- v8.9 lexicon me sirf UPI/tech shabd the – fauj/jung ka ek bhi nahi.
+- AI prompt me "real Indian people" + barf = gaon/pahaadi log, sainik nahi.
+- "[AI: ...]" tag aur "LONG:" awaaz/caption me bol diya jaata tha.
+Fix:
+- Fauji lexicon (app/v89_guard.py): tank, Hunter/fighter jet, landmine, radio, jeep/recoilless, tope, bunker/chowki,
+  shaheed/memorial, Param Vir Chakra/medal, mukhyalay, firing, sainik, yuddh. Poori script se domain + mausam
+  (barf/registan/jungle) + daur (1962/1971) -> "indian army soldiers snow mountains", "army tank desert".
+  'पंजाब रेजिमेंट' / 'चीनी सेना' = jagah ki photo nahi. Bina-subject line = topic ka visual. switch: domain_fallback
+- director.py: 40-akshar query hata kar line ke asli shabd.
+- local_vision.py: off-topic guard – photo line se zyada kisi baahri vishay (library, fireworks, phool, rocket,
+  airshow, robot, mandir, party...) jaisi ho to 3/10; baal-baal bachi photo 6.4 se upar nahi (PASS nahi).
+- Metadata junk block fauji video me (library/fireworks/airshow/golden-temple/tourism/ww2/reenactment...). switch: military_junk_block
+- cloud_visuals.py: fauji AI prompt = Indian Army vardi, helmet, rifle; barf me snow parka; 1962/1971 me us daur ki vardi.
+- AI photo na bane (quota khatam) -> likha card se pehle theek asli footage (5+/10). switch: stock_before_card
+- make_video.py: "[AI: ...]" = AI hint (bola nahi jaata), "LONG:/SHORT:" prefix hatta hai.
+Test: python app/v90_selftest.py (20/20) + python app/v89_selftest.py (32/32)
+
 v8.9.5: /clearcookies + ZERO-COOKIE YOUTUBE/X/PINTEREST + NO BLANK ORANGE SCREENS + REAL WIKIMEDIA PERSON LOCK (6 Dec)
 - /clearcookies Command (cloudflare_worker.js): Telegram par /clearcookies bhejte hi purani/expire cookies saaf, aur bot use script samajh kar reject nahi karega.
 - Zero-Cookie YouTube, X & Pinterest (app/cookie_jar.py + app/social_visuals.py):

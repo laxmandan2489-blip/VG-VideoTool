@@ -38,6 +38,22 @@ def _yes(v):
     return str(v or "").strip().lower() in ("haan", "han", "ha", "yes", "y", "1", "true", "on", "chalu")
 
 
+def _old_photo(path, src=""):
+    """v9.1: purani / archive photo? (black-white / sepia rang, ya Wikimedia ki purani file) -> uspar effect nahi."""
+    try:
+        if re.search(r"archive|archival|wikimedia|wikipedia|commons|openverse|flickr", str(src or ""), re.I):
+            from PIL import Image, ImageStat
+            with Image.open(str(path)) as im:
+                im = im.convert("RGB").resize((96, 96))
+                r, g, b = ImageStat.Stat(im).mean
+                hsv = im.convert("HSV")
+                sat = ImageStat.Stat(hsv).mean[1]
+            return sat < 38 or (r > g > b and sat < 70)          # black-white ya halka bhura (sepia)
+    except Exception:
+        return False
+    return False
+
+
 def _norm(w):
     return _NORM.sub("", str(w or "")).lower()
 
@@ -341,6 +357,16 @@ class Session:
             return it
         locked = self.line_lock.get(li)
         _user_mv = self.moves_lock.get(li)                # v8.3: V-Editor me aapne effect chuna
+        if not _user_mv and not locked and _yes(self.style.get("edit_zaroorat_par", "haan")):
+            # v9.1: editing SIRF zaroorat par. Saal / ank / pehli baar naam / tulna / saboot ho tabhi effect;
+            # warna saaf shot (sirf halka zoom). Purani / archive / black-white photo par kabhi effect nahi.
+            _lp0 = self.lplan[li] if 0 <= li < len(self.lplan) else {}
+            _need = bool(_lp0.get("year") or _lp0.get("number") or _lp0.get("label")
+                         or _lp0.get("type") in ("compare", "proof", "impact"))
+            _k0 = (self.line_shots.get(li, [n]) or [n])
+            if not _need or n != _k0[0] or (kind == "image" and _old_photo(path, src)):
+                self.plain_run += 1; self.eb_run = 0
+                return it
         if _user_mv == "plain":
             self.plain_run += 1; self.eb_run = 0
             return it
@@ -387,7 +413,7 @@ class Session:
             "type": lp.get("type"),
         }
         try:                                           # v8.3.2: FX (glow/VHS/god rays/focus pull ...) – switch edit_fx
-            if _yes(self.style.get("edit_fx", "haan")) and t0 - self.fx_last > 10.0 and self.rng.random() < 0.30:
+            if _yes(self.style.get("edit_fx", "nahi")) and t0 - self.fx_last > 10.0 and self.rng.random() < 0.30:
                 from . import fxlib as _FXL
                 spec["fx"] = _FXL.auto_pick(self.category or self.look.get("world"), self.rng, mv)
                 self.fx_last = t0

@@ -134,7 +134,7 @@ _LEX = [
     ("rbi", "org", r"आरबीआई|रिज़र्व\s*बैंक|रिजर्व\s*बैंक|\brbi\b", "Reserve Bank of India",
      ["Reserve Bank of India building Mumbai"], "", False),
     ("big_tech", "concept", r"बड़ी\s*टेक|बड़ी\s*बड़ी\s*टेक|बिग\s*टेक|टेक\s*कंपनि|big\s*tech|tech\s+giants?|tech\s+compan",
-     "Big Tech companies", ["Google Microsoft Apple Amazon headquarters", "big tech company logos", "Silicon Valley tech campus"],
+     "Big Tech companies", ["big tech company logos", "Google Microsoft Apple Amazon logos", "Silicon Valley tech campus"],
      "glass headquarters of global technology companies, Silicon Valley campus at golden hour, documentary photo", True),
     ("google_pay", "org", r"गूगल\s*पे|google\s*pay|gpay", "Google Pay UPI", ["Google Pay UPI payment phone"], "", True),
     ("phonepe", "org", r"फोनपे|फ़ोनपे|phonepe", "PhonePe UPI", ["PhonePe QR code shop India"], "", True),
@@ -174,7 +174,8 @@ _LEX = [
      "semiconductor wafer and microchips in a clean-room factory, documentary photo", True),
     ("rocket", "object", r"रॉकेट|राकेट|rocket", "rocket launch", ["rocket launch India", "rocket lift off"],
      "rocket lifting off from launch pad, documentary photo", False),
-    ("satellite", "object", r"सैटेलाइट|उपग्रह|satellite", "satellite in orbit", ["satellite orbit earth"],
+    ("satellite", "object", r"सैटेलाइट|उपग्रह|satellite", "satellite in orbit",
+     ["NASA satellite in orbit photo", "ISRO satellite", "satellite orbit earth"],
      "satellite orbiting Earth, documentary render", False),
     ("cash", "object", r"नकद|कैश|\bcash\b|नोट(?:ों)?\b|नोटबंदी|demoneti", "Indian rupee notes",
      ["Indian rupee currency notes", "cash payment India market"], "", False),
@@ -183,13 +184,65 @@ _LEX = [
     ("farmer", "object", r"किसान|farmer", "Indian farmer", ["Indian farmer field"], "", False),
     ("startup", "concept", r"स्टार्टअप|startup", "Indian startup office", ["Indian startup office team", "Bengaluru startup"],
      "young team working in a modern Bengaluru startup office, documentary photo", True),
+    # --- v9.0 FAUJ / YUDDH (zero-API). Pehle army/war ka ek bhi shabd yahan nahi tha -> bina Gemini query =
+    #     anuvaad ke pehle 40 akshar ("True story of the historic encount") -> Pixabay se library/fireworks/rocket.
+    ("tank", "military", r"टैंक|टैंकों|\btanks?\b", "army tank",
+     ["army tank desert", "main battle tank firing", "military tanks convoy"],
+     "military battle tanks advancing across open terrain kicking up dust, documentary war photo", False),
+    ("hunter_jet", "military", r"हंटर\s*विमान|हॉकर\s*हंटर|hawker\s+hunter|hunter\s+(?:jet|aircraft|plane)s?",
+     "Hawker Hunter fighter jet", ["Hawker Hunter jet", "vintage fighter jet flying", "fighter jet airshow"],
+     "vintage Hawker Hunter fighter jet flying low over desert, documentary photo", False),
+    ("fighter_jet", "military", r"लड़ाकू\s*विमान|लड़ाकू\s*जहाज|फाइटर\s*जेट|वायुसेना|वायु\s*सेना|एयरबेस|एयर\s*फोर्स|"
+     r"fighter\s*(?:jet|plane|aircraft)s?|air\s*force|airbase|air\s*strike|बमबारी|bombing",
+     "fighter jet", ["fighter jet military", "air force fighter jet flying", "military aircraft runway"],
+     "military fighter jet flying low over the battlefield, documentary photo", False),
+    ("landmine", "military", r"माइंस|माइन्स|बारूदी\s*सुरंग|लैंडमाइन|land\s*mines?|anti[- ]tank\s+mines?",
+     "anti-tank landmine", ["landmine warning sign", "anti tank mine", "minefield warning"],
+     "anti-tank landmine half buried in sand, warning sign behind, documentary photo", False),
+    ("radio", "military", r"रेडियो|वायरलेस|वॉकी\s*टॉकी|\bradio\b|wireless|walkie", "military radio",
+     ["soldier military radio", "army radio communication", "vintage military radio"],
+     "army soldier speaking into a field radio handset inside a sandbag bunker, documentary photo", False),
+    ("jeep_gun", "military", r"जीप|रिकॉइललेस|रिकॉयललेस|\bjeeps?\b|recoilless", "military jeep",
+     ["military jeep", "army jeep mounted gun", "military vehicle desert"],
+     "olive-green military jeep with a mounted recoilless gun in the desert, documentary photo", False),
+    ("artillery", "military", r"तोप|तोपें|तोपखान|आर्टिलरी|artillery|howitzer|cannon", "artillery gun",
+     ["artillery gun firing", "howitzer army", "artillery smoke"],
+     "army artillery gun firing with smoke and dust, documentary war photo", False),
+    ("bunker", "military", r"बंकर|चौकी|मोर्चे?|पोस्ट\s*पर|bunker|outpost|trench|खाई", "army bunker post",
+     ["army bunker sandbags", "military outpost border", "soldiers trench"],
+     "soldiers in a sandbag bunker at a remote army border post, documentary photo", False),
+    ("martyr", "military", r"शहीद|वीरगति|बलिदान|शहादत|martyr|memorial|स्मारक", "war memorial",
+     ["war memorial wreath", "soldier memorial flowers", "army memorial salute"],
+     "solemn war memorial with flower wreaths, upturned rifle and helmet, soft light, documentary photo", False),
+    ("medal", "military", r"परमवीर\s*चक्र|महावीर\s*चक्र|वीर\s*चक्र|अशोक\s*चक्र|शौर्य\s*चक्र|गैलेंट्री|"
+     r"param\s*vir|maha\s*vir\s+chakra|gallantry|military\s+medal", "gallantry medal",
+     ["military medal", "gallantry medal ceremony", "medal of honor close up"],
+     "military gallantry medal with ribbon on dark velvet, close-up, documentary photo", False),
+    ("command_hq", "military", r"मुख्यालय|कमांडर|headquarters|commander", "army command post",
+     ["military command center", "army officers map", "soldiers planning map"],
+     "army officers studying a war map on a table inside a command tent, documentary photo", False),
+    ("firing", "military", r"फायरिंग|फ़ायरिंग|गोलीबारी|गोलियां|गोलियाँ|धमाक|विस्फोट|firing|gunfire|explosion|shelling",
+     "battle gunfire", ["soldiers firing rifles", "explosion battlefield", "war smoke fire"],
+     "soldiers firing from cover at night with muzzle flashes, documentary war photo", False),
+    ("soldiers", "military", r"सैनिक|सैनिकों|जवान|जवानों|फौज|फ़ौज|सेना|आर्मी|रेजिमेंट|ब्रिगेड|इन्फैंट्री|बटालियन|"
+     r"\bsoldiers?\b|\barmy\b|\btroops?\b|regiment|brigade|infantry|battalion",
+     "army soldiers", ["indian army soldiers", "army soldiers patrol", "soldiers with rifles"],
+     "", False),
+    ("war", "military", r"युद्ध|जंग|लड़ाई|हमला|हमले|आक्रमण|\bwar\b|battle|attack|invasion", "battlefield",
+     ["war battlefield smoke", "soldiers battle", "army war"],
+     "smoke-filled battlefield with soldiers advancing, documentary war photo", True),
 ]
 _LEXC = [(i, k, re.compile(p, re.I), n, q, a, c) for i, k, p, n, q, a, c in _LEX]
 # ek subject doosre ko "kha" jaata hai (dono ek hi beat ki baat)
 _ABSORB = {"isro": ("rocket", "satellite"), "shopkeeper_upi": ("upi", "google_pay", "phonepe", "paytm", "npci", "cash"),
            "data_center": ("data",), "chandrayaan": ("rocket", "isro"), "mangalyaan": ("rocket", "isro"),
            "upi": ("google_pay", "phonepe", "paytm", "npci", "smartphone"), "digital_india": ("internet_4g",),
-           "jio": ("internet_4g",), "semiconductor": ("ai_tech",)}
+           "jio": ("internet_4g",), "semiconductor": ("ai_tech",),
+           # v9.0 fauj: thos cheez (tank/jet/medal) aam shabd (war/firing/soldiers) ko kha jaati hai
+           "tank": ("war", "firing"), "hunter_jet": ("fighter_jet", "war", "firing"), "fighter_jet": ("war", "firing"),
+           "landmine": ("war",), "jeep_gun": ("firing", "war"), "artillery": ("firing", "war"),
+           "martyr": ("war", "soldiers", "firing"), "medal": ("war", "soldiers", "martyr"),
+           "bunker": ("war",), "firing": ("war",), "soldiers": ("war",), "radio": ("war",)}
 _PLACES_HI = {"गुजरात": "Gujarat", "बेंगलुरु": "Bengaluru", "बेंगलुरू": "Bengaluru", "बैंगलोर": "Bengaluru",
               "बंगलौर": "Bengaluru", "दिल्ली": "Delhi", "मुंबई": "Mumbai", "कोलकाता": "Kolkata", "चेन्नई": "Chennai",
               "हैदराबाद": "Hyderabad", "पुणे": "Pune", "लद्दाख": "Ladakh", "कश्मीर": "Kashmir", "केरल": "Kerala",
@@ -200,6 +253,197 @@ _PLACES_EN = ("gujarat", "bengaluru", "bangalore", "delhi", "mumbai", "kolkata",
               "ladakh", "kashmir", "kerala", "rajasthan", "punjab", "bihar", "singapore", "france", "uae", "dubai",
               "sriharikota", "japan", "china")
 _COUNTRY_BARE = {"india", "bharat", "indian", "hindustan", "भारत", "इंडिया", "हिंदुस्तान", "देश", "country"}
+
+
+# ----------------------------------------------------------------- v9.0 video-level context (zero API)
+# Gemini poori script padh ke samajhta tha "ye 1962 ki barf wali jung hai". Bina API yahi kaam: poori script se
+# domain (fauj?), jagah ka mausam (barf / registan) aur daur (1962 / 1971) nikaalo, aur har fauji query + AI prompt
+# me jodo. Jis line me koi cheez na mile, wahan bhi topic ka visual (anuvaad ke 40 akshar nahi).
+CTX = {"domain": "", "terrain": "", "era": "", "india": False}
+_MIL_RX = re.compile(r"सैनिक|जवान|फौज|फ़ौज|सेना|आर्मी|रेजिमेंट|ब्रिगेड|युद्ध|जंग|टैंक|परमवीर|शहीद|मेजर|कैप्टन|"
+                     r"लेफ्टिनेंट|कर्नल|सूबेदार|हवलदार|चौकी|बंकर|दुश्मन|\bsoldiers?\b|\barmy\b|\bwar\b|battle|"
+                     r"regiment|\btanks?\b|military|troops", re.I)
+_TERRAIN = [
+    ("snow", re.compile(r"बर्फ|बर्फ़|हिमालय|लद्दाख|सियाचिन|ग्लेशियर|रेजांग|रेज़ांग|कारगिल|गलवान|तवांग|माइनस|"
+                        r"\bsnow|ladakh|siachen|glacier|himalaya|rezang|kargil|galwan|tawang|high[- ]altitude", re.I)),
+    ("desert", re.compile(r"रेगिस्तान|रेगिस्तानी|थार|राजस्थान|जैसलमेर|लोंगेवाला|बाड़मेर|रेत|\bdesert|thar\b|rajasthan|"
+                          r"jaisalmer|longewala|barmer|\bsand\b", re.I)),
+    ("jungle", re.compile(r"जंगल|घने\s*जंगल|\bjungle|rainforest", re.I)),
+]
+_INDIA_RX = re.compile(r"भारत|भारतीय|हिंदुस्तान|इंडिया|india|indian|bharat", re.I)
+_TERRAIN_Q = {"snow": "snow mountains", "desert": "desert", "jungle": "jungle"}
+_TERRAIN_AI = {
+    "snow": "high-altitude Himalayan snow, white-and-grey snow camouflage parkas, frosted helmets, icy mountain ridge",
+    "desert": "Thar desert sand dunes, desert khaki combat uniforms",
+    "jungle": "dense green jungle, jungle camouflage uniforms",
+}
+
+
+def video_context(line_texts, eng=None):
+    """Poori script -> CTX (domain / terrain / era / india). fix_beats har baar pehle ise chalata hai."""
+    txt = " \n ".join(str(x or "") for x in list(line_texts or []) + list(eng or []))
+    n = max(1, len([x for x in (line_texts or []) if str(x or "").strip()]))
+    mil = sum(1 for x in (line_texts or []) if _MIL_RX.search(str(x or "")))
+    CTX["domain"] = "military" if (mil >= 2 and mil >= n * 0.25) else ""
+    cnt = {k: len(rx.findall(txt)) for k, rx in _TERRAIN}
+    best = max(cnt.items(), key=lambda kv: kv[1]) if cnt else ("", 0)
+    CTX["terrain"] = best[0] if best[1] >= 1 else ""
+    yrs = [int(y) for y in _YEAR.findall(txt.translate(_DEV_DIG))]
+    CTX["era"] = str(min(yrs)) if yrs and min(yrs) < 2000 else ""
+    CTX["india"] = bool(_INDIA_RX.search(txt))
+    return dict(CTX)
+
+
+def _line_terrain(hi, en):
+    t = f"{hi} {en}"
+    for k, rx in _TERRAIN:
+        if rx.search(t):
+            return k
+    return CTX.get("terrain") or ""
+
+
+def military_ai(text_or_name, hi="", en=""):
+    """Fauji AI prompt: vardi, helmet, hathiyar + mausam + daur. Positive-only (FLUX negative nahi samajhta)."""
+    ter = _line_terrain(hi, en)
+    era = CTX.get("era") or ""
+    _sd = _side_of(hi, en)
+    who = _sd[2].split(" in ")[0] if _sd else "army soldiers"
+    era_s = ""
+    if era and int(era) < 1990:
+        era_s = f", authentic {era[:3]}0s-era military uniforms, steel helmets and vintage rifles"
+    return (f"{text_or_name}, {who} in proper military combat uniform with helmets and rifles, disciplined "
+            f"professional soldiers{era_s}, {_TERRAIN_AI.get(ter, 'rugged border terrain')}, documentary war photo")
+
+
+# v9.1 PAKSH (kiski fauj): "पाकिस्तानी टैंक" par Indian Army nahi. (regex, stock naam, AI vardi)
+_SIDES = [
+    ("pakistan", r"पाकिस्तान|पाक\s*(?:सेना|फौज|फ़ौज|सैनिक|आर्मी)|\bpakistan", "pakistan army",
+     "Pakistani Army soldiers in khaki-olive combat uniforms"),
+    ("china", r"चीन|चीनी|\bchina\b|chinese|\bpla\b", "chinese army",
+     "Chinese PLA soldiers in green padded winter uniforms with fur caps"),
+    ("usa", r"अमेरिक|\bus\s+army|american|\busa\b|united states", "us army",
+     "US Army soldiers in combat uniforms"),
+    ("russia", r"रूस|रूसी|russia|russian|soviet|सोवियत", "russian army", "Russian Army soldiers in combat uniforms"),
+    ("ukraine", r"यूक्रेन|ukrain", "ukraine army", "Ukrainian soldiers in combat uniforms"),
+    ("israel", r"इज़राइल|इजराइल|israel", "israel army idf", "Israeli IDF soldiers in combat uniforms"),
+    ("india", r"भारत|भारतीय|हिंदुस्तान|इंडियन|\bindia|indian", "indian army", "Indian Army soldiers in combat uniforms"),
+]
+_SIDES_C = [(k, re.compile(rx, re.I), q, a) for k, rx, q, a in _SIDES]
+_ACTION_RX = re.compile(r"हमला|हमले|चढ़ाई|घेर|आगे\s*बढ़|पीछे\s*हट|टूट\s*पड़|बमबारी|गोलीबारी|फायरिंग|लड़\s*रहे|मुकाबला|"
+                        r"घुसपैठ|कब्ज़ा|कब्जा|तबाह|धमाक|विस्फोट|डूब|जल\s*(?:गया|गई|उठ)|गिर\s*(?:गया|गई|पड़)|भाग\s*(?:गए|खड़े)|"
+                        r"बचा(?:या|ने)|attack|advanc|invad|retreat|bomb|fir(?:ed|ing)|fight|clash|destroy|explod|sank|"
+                        r"crash|burn|escap|rescu|captur", re.I)
+_TIME_RX = [("night", re.compile(r"रात|अंधेर|आधी\s*रात|night|midnight|dark", re.I)),
+            ("dawn", re.compile(r"सुबह|भोर|पहली\s*किरण|dawn|morning|sunrise", re.I))]
+
+
+def sides_in(hi="", en=""):
+    """Line me kaun-kaun si fauj/desh (bolne ke kram me)."""
+    t = f"{hi} \n {en}"
+    out = []
+    for k, rx, q, a in _SIDES_C:
+        m = rx.search(t)
+        if m:
+            out.append((m.start(), k, q, a))
+    return [(k, q, a) for _p, k, q, a in sorted(out)]
+
+
+def _side_of(hi, en):
+    """Line ka mukhya paksh: videshi fauj ka zikr ho to wahi (bharat default)."""
+    sd = sides_in(hi, en)
+    if not sd:
+        return ("india", "indian army", "Indian Army soldiers in combat uniforms") if CTX.get("india") else None
+    for k, q, a in sd:          # 'पाकिस्तानी टैंक' / 'चीनी सेना' – adjective seedha fauj ke saath
+        rx = dict((k_, r_) for k_, r_, _q, _a in _SIDES_C)[k]
+        if re.search("(?:" + rx.pattern + ")" + r"\S*\s*(?:की\s*)?(?:\S+\s*)?(?:सेना|फौज|फ़ौज|सैनिक|टैंक|आर्मी|ब्रिगेड|विमान|जवान|army|soldiers|tanks?|troops|forces)",
+                     f"{hi} {en}", re.I):
+            return (k, q, a)
+    return sd[0]
+
+
+def scene_line(hi="", en="", subs=None):
+    """Kya ye line ek DRISHYA hai (ghatna/takkar) jo stock me milna mushkil? -> AI pehle."""
+    subs = subs if subs is not None else line_subjects(hi, en)
+    if any(s_["kind"] in ("person", "org") for s_ in subs):
+        return False
+    t = f"{hi} {en}"
+    two_sides = len({k for k, _q, _a in sides_in(hi, en)}) >= 2
+    return bool(_ACTION_RX.search(t) and (two_sides or CTX.get("domain") == "military" or len(subs) >= 2))
+
+
+def scene_prompt(hi="", en="", subs=None):
+    """Poori line se ek saaf, ultra-realistic drishya (zero API). Paksh + cheezein + mausam + samay + daur."""
+    subs = subs if subs is not None else line_subjects(hi, en)
+    t = f"{hi} {en}"
+    parts = []
+    sd = sides_in(hi, en)
+    if len(sd) == 1 and sd[0][0] != "india" and CTX.get("india") and CTX.get("domain") == "military":
+        sd = sd + [("india", "indian army", "Indian Army soldiers in combat uniforms")]   # saamne bharat
+    _post = any(s_["id"] == "bunker" for s_ in subs)
+    objs = [s_ for s_ in subs if s_.get("kind") in ("military", "object", "tech", "concept")
+            and s_["id"] not in ("war", "soldiers", "bunker", "firing")]
+    obj_txt = ", ".join(dict.fromkeys(s_["name"] for s_ in objs[:2]))
+    if len(sd) >= 2:
+        att = _side_of(hi, en) or sd[0]
+        oth = next((x for x in sd if x[0] != att[0]), sd[1])
+        parts.append(f"{att[2]}{(' with ' + obj_txt) if obj_txt else ''} advancing toward the border")
+        parts.append(f"{oth[2]} holding defensive positions behind sandbag bunkers{' of a small border post' if _post else ''}")
+    elif sd and CTX.get("domain") == "military":
+        parts.append(f"{sd[0][2]}{(' with ' + obj_txt) if obj_txt else ''} in action")
+    elif obj_txt:
+        parts.append(obj_txt)
+    if en and not parts:
+        parts.append(re.sub(r"\s+", " ", en).strip(" .")[:160])
+    ter = _line_terrain(hi, en)
+    if ter:
+        parts.append(_TERRAIN_AI.get(ter, ""))
+    for nm, rx in _TIME_RX:
+        if rx.search(t):
+            parts.append("at night, moonlight and muzzle flashes" if nm == "night" else "at first light of dawn")
+            break
+    era = CTX.get("era") or ""
+    if era and int(era) < 1995:
+        parts.append(f"authentic {era} era uniforms, weapons and vehicles")
+    return ", ".join(p_ for p_ in parts if p_)
+
+
+def _militarize(sub, hi, en):
+    ter = _line_terrain(hi, en)
+    tq = _TERRAIN_Q.get(ter, "")
+    side = _side_of(hi, en)
+    if sub["id"] == "soldiers":
+        base = (side[1] + " soldiers") if side else "army soldiers"
+        q = ([f"{base} {tq}", f"soldiers {tq}"] if tq else []) + [base, "army soldiers patrol"]
+        sub["q"] = list(dict.fromkeys(x.strip() for x in q if x.strip()))[:4]
+        sub["name"] = f"{base} {tq}".strip()
+    elif tq and sub["id"] in ("tank", "bunker", "firing", "war", "jeep_gun", "artillery"):
+        sub["q"] = list(dict.fromkeys([f"{sub['q'][0].split(' desert')[0]} {tq}"] + sub["q"]))[:4]
+    if side and side[0] != "india" and sub["id"] in ("tank", "soldiers", "artillery", "fighter_jet", "war", "firing"):
+        _era = CTX.get("era") or ""
+        _w = {"tank": "tanks", "soldiers": "soldiers", "artillery": "artillery", "fighter_jet": "air force jet",
+              "war": "war", "firing": "war"}[sub["id"]]
+        sub["q"] = list(dict.fromkeys([f"{side[1]} {_w} {_era}".strip(),
+                                       f"{side[1]} {_era}".strip()] + sub["q"]))[:4]
+    sub["ai"] = military_ai(sub.get("ai") or sub["name"], hi, en)
+    if side and side[0] != "india":
+        sub["ai"] = sub["ai"].replace("Indian Army soldiers", side[2].split(" in ")[0])
+    return sub
+
+
+def domain_fallback(hi="", en=""):
+    """Line me koi cheez nahi mili, par video fauj ki hai -> topic ka visual (zero API)."""
+    if CTX.get("domain") != "military":
+        return None
+    t = f"{hi} {en}"
+    pick = "soldiers"
+    if re.search(r"रात|अंधेर|\bnight\b|dark", t, re.I):
+        pick = "firing" if re.search(r"फायर|गोली|हमला|attack|fir", t, re.I) else "soldiers"
+    for sid, kind, rx, name, qs, ai, conc in _LEXC:
+        if sid == pick:
+            sub = {"id": sid, "kind": kind, "name": name, "q": list(qs), "ai": ai or "", "concept": bool(conc),
+                   "pos": 0, "word": ""}
+            return _militarize(sub, hi, en)
+    return None
 
 
 def line_subjects(hi="", en="", max_n=3):
@@ -236,10 +480,18 @@ def line_subjects(hi="", en="", max_n=3):
                 found["pl_" + nm] = {"id": "pl_" + nm, "kind": "place", "name": nm, "q": [f"{nm} landmark"],
                                      "ai": "", "concept": False, "pos": 5000 + m.start(), "word": pe}
     # Hindi line ke andar likhe English naam (Steve Jobs, Apple) bhi
-    runs = re.findall(r"[A-Za-z][A-Za-z.'&-]*(?:\s+[A-Za-z][A-Za-z.'&-]*)*", txt_hi)
+    runs = re.findall(r"[A-Za-z][A-Za-z0-9.'&+-]*(?:\s+[A-Za-z0-9][A-Za-z0-9.'&+-]*)*", txt_hi)
     if runs and not txt_en:
         txt_en = " , ".join(r_[:1].upper() + r_[1:] for r_ in runs if len(r_) >= 2)
         low_en = txt_en.lower()
+    _PROD_RX = re.compile(r"\b(iphone|ipad|macbook|galaxy|pixel|oneplus|redmi|xiaomi|vivo|oppo|realme|nothing\s+phone|"
+                          r"playstation|xbox|tesla\s+model|rafale|brahmos|tejas|boeing|airbus)\b", re.I)
+    for r_ in runs or []:                            # v9.1: Hindi line me likha product naam poora (iPhone 16 Pro)
+        r_ = r_.strip(" .,'")
+        if _PROD_RX.search(r_) and len(r_) >= 4:
+            found["pr_" + r_.lower()] = {"id": "pr_" + r_.lower(), "kind": "object", "name": r_,
+                                         "q": [r_, f"{r_} hands on", f"{r_} official"], "ai": "", "concept": False,
+                                         "pos": txt_hi.find(r_), "word": r_}
     # English capitalised naam (offline entity rules) – jo lexicon me nahi
     if txt_en:
         try:
@@ -252,11 +504,48 @@ def line_subjects(hi="", en="", max_n=3):
                     if nl in _COUNTRY_BARE or nl in known or any(t in known for t in name_tokens(nm)):
                         continue
                     pos = low_en.find(nl)
+                    _bld = re.search(r"बिल्डिंग|इमारत|मुख्यालय|दफ्तर|ऑफिस|फैक्ट्री|building|headquarter|office|factory",
+                                     both, re.I)
+                    _prod = re.search(r"\b(iphone|ipad|macbook|galaxy|pixel|oneplus|redmi|xiaomi|vivo|oppo|realme|"
+                                      r"nothing\s+phone|playstation|xbox|tesla\s+model|rafale|brahmos|tejas|boeing|"
+                                      r"airbus)\b|\b(?:pro|ultra|max|plus|mini|lite|fold|flip)\b|[a-z]\d{2,}", nm, re.I)
+                    if _prod:
+                        kind_ = "object"                # v9.1: product / model -> asli product photo/video
+                    if kind_ == "person" and re.search(r"\b(motors?|rover|ltd|limited|inc|corp|group|industries|bank|"
+                                                       r"airlines?|airways|technologies|tech|labs|systems|pharma|"
+                                                       r"steel|power|energy|electric|company|co)\b", nm, re.I):
+                        kind_ = "org"                   # 'Jaguar Land Rover' insaan nahi, company
+                    _old_era = bool(re.search(r"(?<!\d)1[0-8]\d\d(?!\d)", both.translate(_DEV_DIG))) or \
+                        bool(CTX.get("era") and int(CTX["era"]) < 1900)
+                    if kind_ == "object" and any(nm.lower() in f["name"].lower() or f["name"].lower() in nm.lower()
+                                                 for f in found.values() if f.get("kind") == "object"):
+                        continue
+                    _qq = ([nm, f"{nm} hands on", f"{nm} official"] if kind_ == "object" else
+                           [f"{nm} portrait painting", nm] if (kind_ == "person" and _old_era) else
+                           [f"{nm} speech", nm, f"{nm} portrait"] if kind_ == "person" else
+                           [f"{nm} logo", f"{nm} brand"] + ([f"{nm} headquarters building"] if _bld else [])
+                           if kind_ == "org" else [nm])
                     found["er_" + nl] = {"id": "er_" + nl, "kind": kind_, "name": nm,
-                                         "q": [nm] + ([f"{nm} portrait"] if kind_ == "person" else []),
+                                         "q": _qq,
                                          "ai": "", "concept": False, "pos": 5000 + max(0, pos), "word": nm}
         except Exception:
             pass
+    for f_ in found.values():                       # v9.0: fauji subject = mausam/daur ke saath query + AI prompt
+        if f_.get("kind") == "military":
+            _militarize(f_, txt_hi, txt_en)
+    for k_ in [k_ for k_, f_ in found.items() if re.search(r"viral\s*gyaan|वायरल\s*ज्ञान", f_.get("name", ""), re.I)]:
+        found.pop(k_, None)                         # v9.0: apne channel ka naam subject nahi
+    if CTX.get("domain") == "military":
+        has_mil = any(f_.get("kind") == "military" for f_ in found.values())
+        for k_, f_ in list(found.items()):
+            if f_.get("kind") != "place":
+                continue
+            # 'पंजाब रेजिमेंट' / 'चीनी सेना' / 'Pakistani army' = fauj ki pehchaan, jagah ki photo nahi (naksha alag)
+            if has_mil:
+                found.pop(k_, None)
+                continue
+            tq = _TERRAIN_Q.get(_line_terrain(txt_hi, txt_en), "")
+            f_["q"] = list(dict.fromkeys([f"{f_['name']} {tq}".strip(), f"{f_['name']} army", f_["name"]]))[:3]
     out = sorted(found.values(), key=lambda f: f["pos"])
     if len(out) > max_n:          # jagah (map/popup sambhalta hai) se pehle asli subject bachao, phir bolne ka kram
         keep = sorted(out, key=lambda f: (f["kind"] == "place", f["pos"]))[:max_n]
@@ -423,6 +712,22 @@ def beat_from_subject(s_, phrase=""):
             "v89_subject": s_["id"], "v89_kind": s_["kind"], "v89_concept": bool(s_.get("concept"))}
 
 
+def _mark_scene(bs, hi, en, subs, style=None):
+    """v9.1: drishya wali line (do fauj / ghatna) -> beat ko 'AI pehle' + poori line se bana prompt. Max 2 beat,
+    dono ek hi drishya ke (ek look) – wide, phir kareeb se."""
+    if not sw("scene_ai_first", style) or not scene_line(hi, en, subs):
+        return
+    pr = scene_prompt(hi, en, subs)
+    if not pr:
+        return
+    for j, b in enumerate(bs):
+        if not isinstance(b, dict) or b.get("type") in ("person", "map", "explain") or b.get("who"):
+            continue
+        b["v89_concept"] = True
+        b["v89_scene"] = True
+        b["ai"] = f"{('wide establishing view', 'closer view of the same scene', 'another angle of the same scene')[j % 3]}, {pr}"
+
+
 def fix_beats(beats_by_line, line_texts, eng=None, spans=None, main="", fixed=(), style=None, min_shot=1.4):
     """Har line: (a) 2+ subject ho to har subject ka kam se kam 1 apna beat, (b) ek insaan ki >2 beat nahi jab
     doosra subject bhi ho, (c) bare 'India' beat -> line ka asli subject / concept. In-place + returns count."""
@@ -430,6 +735,10 @@ def fix_beats(beats_by_line, line_texts, eng=None, spans=None, main="", fixed=()
         return 0
     changed = 0
     eng = eng or []
+    try:
+        video_context(line_texts, eng)
+    except Exception:
+        pass
     for i, bs in list(beats_by_line.items()):
         try:
             if not isinstance(bs, list) or not bs:
@@ -438,6 +747,16 @@ def fix_beats(beats_by_line, line_texts, eng=None, spans=None, main="", fixed=()
             en = str(eng[i] if i < len(eng) else "")
             subs = line_subjects(hi, en)
             if not subs:
+                _df = domain_fallback(hi, en) if sw("domain_fallback", style) else None
+                if _df and all(isinstance(b, dict) and not b.get("v89_subject") and not b.get("real")
+                               and b.get("type") not in ("map", "explain", "person", "archive") for b in bs):
+                    for j in range(len(bs)):          # v9.0: anuvaad ke 40 akshar ki jagah topic ka visual
+                        nb = beat_from_subject(_df)
+                        if j:
+                            nb["ai"] = f"{('close-up detail', 'wide shot', 'another angle')[j % 3]}, {nb['ai']}"
+                            nb["q"] = nb["q"][j % len(nb["q"]):] + nb["q"][:j % len(nb["q"])]
+                        bs[j] = nb
+                    changed += 1
                 continue
             k = len(bs)
             # (c) bare country / main=India beat
@@ -458,6 +777,7 @@ def fix_beats(beats_by_line, line_texts, eng=None, spans=None, main="", fixed=()
                                 nb["ai"] = f"{('close-up detail', 'wide shot', 'another angle')[j % 3]}, {nb['ai']}" if nb["ai"] else ""
                             bs[j] = nb
                         changed += 1
+                _mark_scene(bs, hi, en, subs, style)
                 continue
             # (a) multi-subject: kaun-sa subject kis beat me
             hits = [(_beat_hits(b, subs) if isinstance(b, dict) else set()) for b in bs]
@@ -514,10 +834,21 @@ def fix_beats(beats_by_line, line_texts, eng=None, spans=None, main="", fixed=()
                         return s_["pos"]
                 h = _beat_hits(b, subs) if isinstance(b, dict) else set()
                 return min((subs[n_]["pos"] for n_ in h), default=10 ** 6)
+            if CTX.get("domain") == "military" and sw("domain_fallback", style):
+                # v9.0: bacha hua bina-subject beat (show = poori anuvaad line) -> line ka pehla fauji subject
+                _mil = [s_ for s_ in subs if s_.get("kind") == "military"] or [domain_fallback(hi, en)]
+                for j, b in enumerate(bs):
+                    if _mil[0] and isinstance(b, dict) and not b.get("v89_subject") and not b.get("real") \
+                            and b.get("type") not in ("map", "explain", "person", "archive") and not _beat_hits(b, subs):
+                        nb = beat_from_subject(_mil[j % len(_mil)])
+                        nb["ai"] = f"{('wide shot', 'close-up detail', 'another angle')[j % 3]}, {nb['ai']}"
+                        bs[j] = nb
+                        changed += 1
             if any(isinstance(b, dict) and b.get("v89_subject") for b in bs):
                 order = sorted(range(len(bs)), key=lambda j_: (_pos(bs[j_]), j_))
                 if order != list(range(len(bs))):
                     bs[:] = [bs[j_] for j_ in order]
+            _mark_scene(bs, hi, en, subs, style)
             beats_by_line[i] = bs
         except Exception as e:
             log(f"   (v8.9 beat lock line {i + 1} skip: {str(e)[:80]})", show=False)
@@ -778,6 +1109,14 @@ _MODERN_LINE = re.compile(r"(यूपीआई|upi|डिजिटल|digital|�
                           r"रास्ता\s*दिखा|दुनिया\s*को)", re.I)
 
 
+_JUNK_MIL = ("library", "books", "fireworks", "firework", "flower", "flowers", "robot", "airshow", "air-show", "air show",
+             "reno", "red-baron", "aerobatic", "space-shuttle", "astronomy", "astrophotography", "galaxy",
+             "festival", "festive", "celebration", "bonfire", "campfire", "tourism", "tourist", "wedding", "fashion",
+             "reenactment", "toy", "lego", "airsoft", "paintball", "costume", "halloween", "ireland", "dublin",
+             "remembrance-day", "poppy", "ww1", "ww2", "world-war", "nazi", "wehrmacht", "golden-temple", "sikh",
+             "woman-robot", "rocket-launch")
+
+
 def meta_reject(meta_text, line_text, style=None):
     """'' = theek; warna wajah. Candidate metadata (title/tags/url/credit) vs line (Hindi + English)."""
     if not sw("wrong_country_strict", style):
@@ -788,6 +1127,12 @@ def meta_reject(meta_text, line_text, style=None):
     if not m or not l:
         return ""
     india_line = bool(_INDIA_CTX.search(l))
+    if CTX.get("domain") == "military" and sw("military_junk_block", style):
+        # v9.0: fauji video – Pixabay ke 'ireland-library-books', 'fireworks', 'reno-airshow', 'red-baron',
+        # 'space-shuttle', 'golden-temple', 'jaisalmer-fort-tourism' jaise photo (line me zikr na ho to) reject
+        for w in _JUNK_MIL:
+            if re.search(r"(?<![a-z])" + re.escape(w) + r"(?![a-z])", m) and w.replace("-", " ") not in ll and w not in ll:
+                return f"military_junk({w})"
     for k, ctx in _FOREIGN.items():
         if re.search(r"\b" + re.escape(k) + r"\b", m) and not re.search(ctx, ll, re.I):
             if india_line or k in ("burj khalifa", "dubai", "eiffel", "new york", "london", "germany", "thailand"):
@@ -1045,3 +1390,59 @@ def map_real_subject(line):
         if re.search(rx, s, re.I):
             return q, lab
     return "", ""
+
+
+# ----------------------------------------------------------------- v9.1 akhbaar ki headline (zero API)
+_HL_FILL = re.compile(r"^(?:लेकिन|और|फिर|तब|तो|अब|दरअसल|असल\s*में|सोचिए|यह|ये|इस|उस|वो|वह|हैरानी\s*की\s*बात\s*(?:यह|ये)\s*है\s*कि|"
+                      r"क्या\s*आप\s*जानते\s*हैं\s*(?:कि)?|आपको\s*जानकर\s*हैरानी\s*होगी\s*कि)\s+")
+_HL_TAIL = re.compile(r"\s+(?:था|थी|थे|है|हैं|हो\s*गया|हो\s*गई|हो\s*गए|कर\s*दिया|कर\s*दी|कर\s*दिए|"
+                      r"रहा|रही|रहे|हुआ|हुई|हुए)$")
+_HL_MONTHS = ("जनवरी", "फरवरी", "फ़रवरी", "मार्च", "अप्रैल", "मई", "जून", "जुलाई", "अगस्त", "सितंबर", "सितम्बर", "अक्टूबर",
+              "नवंबर", "नवम्बर", "दिसंबर", "दिसम्बर")
+
+
+def news_headline(hi="", tag_head="", max_w=12):
+    """Bola hua lamba vaakya -> akhbaar jaisi chhoti headline. Tag me likhi headline ho to wahi (chhoti).
+    Saal/tareekh headline se hat kar neeche deck me jaati hai, kriya (हराया / बंद) bachi rehti hai."""
+    t = str(tag_head or "").strip() or str(hi or "")
+    t = re.sub(r"\[[^\]]*\]|\|\|.*$", "", t).strip(" ।.!?|")
+    for _ in range(3):
+        t2 = _HL_FILL.sub("", t)
+        if t2 == t:
+            break
+        t = t2
+    if not tag_head:
+        t = re.sub(r"\d{1,2}\s+(?:" + "|".join(_HL_MONTHS) + r")(?:\s+(?:1[5-9]\d\d|20\d\d))?\s*(?:की\s+रात\s+)?(?:में|को)?\s*", "", t)
+        t = re.sub(r"(?:साल\s+)?(?<!\d)(?:1[5-9]\d\d|20\d\d)(?!\d)\s*(?:में|को|के\s+दौरान)\s*", "", t).strip()
+        t = re.sub(r"\s+(?:ही|भी|तो|इतनी|इतना|इतने|बेहद|काफी|करीब)(?=\s)", "", " " + t + " ").strip()
+    w = t.split()
+    if len(w) > 9:
+        m = [k for k, x in enumerate(w) if x in ("और", "लेकिन", "जबकि", "क्योंकि", "ताकि") and k >= 5]
+        if m:
+            w = w[:m[0]]
+    for _ in range(2):
+        t = _HL_TAIL.sub("", " ".join(w)).strip(); w = t.split()
+    if len(w) > max_w:
+        w = w[:max_w]
+    return " ".join(w).strip(" ,।")
+
+
+def news_deck(hi="", headline=""):
+    """Headline ke neeche chhoti alag line (script ki line dobara nahi): saal • jagah • ank."""
+    s = str(hi or "").translate(_DEV_DIG)
+    bits = []
+    dm = re.search(r"\d{1,2}\s+(?:" + "|".join(_HL_MONTHS) + r")(?:\s+(?:1[5-9]\d\d|20\d\d))?", s)
+    y = _YEAR.search(s)
+    if dm:
+        bits.append(dm.group(0) if (not y or y.group(0) in dm.group(0)) else f"{dm.group(0)} {y.group(0)}")
+        s = s.replace(dm.group(0), " ")
+    elif y:
+        bits.append(y.group(0))
+    for hk, en_nm in _PLACES_HI.items():
+        if hk in s and hk not in str(headline or ""):
+            bits.append(hk)
+            break
+    nums = [n for n in re.findall(r"\b\d[\d,]*\b", s) if not _YEAR.fullmatch(n) and n not in str(headline or "")]
+    if nums:
+        bits.append(f"{nums[0]} का आँकड़ा")
+    return " • ".join(bits) or "विशेष रिपोर्ट"

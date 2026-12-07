@@ -104,6 +104,8 @@ def _vplan_on():
 
 
 USER_AI_HINT = {}  # v3.58: line -> explicit "|| AI: ..." cinematic AI scene prompt
+_NEWS_N = {"n": 0, "last": -9}   # v9.1: poori video ka ek hi akhbaar-card hisaab
+USER_REAL = set()  # v9.1: '|| REAL: ...' lines – stock (Pixabay) nahi, sirf asli (Wikimedia/YouTube/news/logo)
 
 # v3.18: '/' ya '//' ke baad = visual hint ("लाइन / Voyager 1 spacecraft"). Hint NAHI maana jaata jab slash:
 # URL ka hissa ho (https://), do number ke beech ho (24/7, 1/2), ya do Hindi shabdon me chipka ho (और/या).
@@ -205,6 +207,19 @@ def read_script(path):
             continue
         if s.startswith("#"):
             continue
+        # v9.0: "LONG: 1971 के ..." / "SHORT - ..." – mode shabd line ke aage chipka ho to awaaz/caption me na aaye
+        _mpre = re.match(r"^(LONG|SHORT|LAMBI)\s*[:\-–—|]\s*(?=\S)", s, re.I)
+        if _mpre and re.search(r"[ऀ-ॿ]", s[_mpre.end():]):
+            if not lines:
+                FORMAT["v"] = "short" if _mpre.group(1).upper() == "SHORT" else "lambi"
+            s = s[_mpre.end():].strip()
+        # v9.0: "[AI: photorealistic ...] Hindi line" – [AI:] tag pehle bolne/likhne me aa jaata tha. Ab ye
+        # '|| AI: ...' hint ban jaata hai (wahi AI photo prompt), Hindi line saaf rehti hai.
+        _ai_tags = re.findall(r"\[\s*(?:AI|AI\s*IMAGE|AI\s*PHOTO|IMAGE|VISUAL)\s*:\s*([^\]]+)\]", s, re.I)
+        if _ai_tags:
+            s = re.sub(r"\s*\[\s*(?:AI|AI\s*IMAGE|AI\s*PHOTO|IMAGE|VISUAL)\s*:\s*[^\]]+\]\s*", " ", s, flags=re.I).strip()
+            if "||" not in s and not re.search(r"//\s*AI\s*:", s, re.I):
+                s = f"{s} || AI: {_ai_tags[0].strip()}".strip()   # sirf tag wali line -> agli line ka hint
         up = s.upper()
         if not lines and up.strip(" .:!") in ("LONG", "LAMBI", "LONG VIDEO", "LAMBI VIDEO", "FORMAT: LONG", "FORMAT: LAMBI"):
             FORMAT["v"] = "lambi"; continue
@@ -768,6 +783,9 @@ def main():
                 h = sources.translate(h) or h
             except Exception:
                 pass
+        if h and re.match(r"^\s*real\s*:\s*", h, re.I):
+            h = re.sub(r"^\s*real\s*:\s*", "", h, flags=re.I).strip()   # v9.1: '|| REAL: ...' = sirf asli photo/video
+            USER_REAL.add(i)
         if h and re.match(r"^\s*ai\s*:\s*", h, re.I):
             _aip = re.sub(r"^\s*ai\s*:\s*", "", h, flags=re.I).strip()
             if _aip:
@@ -1213,7 +1231,7 @@ def main():
         if i in prev_items and i not in redo:
             its = [dict(it, path=Path(it["path"])) for it in prev_items[i] if Path(it["path"]).exists()]
             if its: return (its, [])
-        if yes(style.get("multi_desh_map", "haan")) and i not in face_lines:   # v8.4.1: 3+ desh -> duniya ka naksha + teer
+        if yes(style.get("multi_desh_map", "nahi" if yes(style.get("map_sirf_tag", "haan")) else "haan")) and i not in face_lines:   # v8.4.1: 3+ desh -> duniya ka naksha + teer
             try:
                 from cine import multi_route as _mr
                 _cn = _mr.countries_in(str(sents[i].get("script") or sents[i]["text"] or ""), eng[i] if i < len(eng) else "")
@@ -1428,6 +1446,8 @@ def main():
         _fx_map_max = int(float(style.get("auto_map", 2 if LONG else 1) or (2 if LONG else 1)))
     except Exception:
         _fx_map_max = 2 if LONG else 1
+    if yes(style.get("map_sirf_tag", "haan")):
+        _fx_map_max = 0      # v9.1: naksha SIRF jahan script me [map:] / [route:] likha – apne-aap map band
     def places_resolve_country(nm):
         try:
             from cine import places as _pl, multi_route as _mr3
@@ -1513,6 +1533,17 @@ def main():
                     _p_parts = [x_.strip() for x_ in place.split(",") if x_.strip()]
                     _real_cut_p = None
                     _real_q, _real_lab = _v89m.map_real_subject(_m_line_hi + " " + (eng[i] if i < len(eng) else ""))
+                    # v9.1: [map: United States | Donald Trump] -> desh ka naksha, phir wahin se Trump ki ASLI photo nikle
+                    if lab.strip() and re.search(r"[A-Za-z]{3,}", lab) and not places_resolve_country(lab.strip()):
+                        _real_q, _real_lab = lab.strip(), lab.strip().upper()[:28]
+                    if not _real_q:
+                        try:                            # line me bada naam (person) ho to wahi cutout
+                            import entity_rules as _ERmp
+                            _pp = (_ERmp.entities(eng[i] if i < len(eng) else "") or {}).get("person") or []
+                            if _pp:
+                                _real_q, _real_lab = _pp[0], _pp[0].upper()[:28]
+                        except Exception:
+                            pass
                     if _real_q and yes(style.get("map_real_cutout", "haan")) and yes(style.get("fly_to_map", "haan")) and _map_cutout_state["count"] < int(num(style, "map_real_cutout_max", 2, 10)):
                         try:
                             import director as _dir_mc
@@ -1621,22 +1652,31 @@ def main():
                 except Exception as _twe:
                     log(f"   (tweet card fallback: {str(_twe)[:70]})", show=False)
             if name == "news" and val and yes(style.get("news_card", "haan")):
-                try:                                     # v6.3: akhbaar card sirf khabar/report wali line pe
-                    import director as _dnw
-                    if not _dnw.NEWS_RE.search(str(lines[i] if i < len(lines) else "")):
-                        log(f"   line {i+1}: [news:] tag skip – line khabar ki nahi (asli footage chalegi)", show=False)
+                # v9.1: aapka likha [news:] tag hi akhbaar lagata hai (apne-aap nahi). Poori video me Short = 1, Long = 2.
+                with _fx_map_lock:
+                    if _NEWS_N["n"] >= int(num(style, "news_card_max", 0, 6) if style.get("news_card_max") else (2 if LONG else 1)) \
+                            or i - _NEWS_N["last"] < 2:
+                        log(f"   line {i+1}: akhbaar card seema poori – asli footage chalegi", show=False)
                         continue
+                    _NEWS_N["n"] += 1; _NEWS_N["last"] = i
+                head, _, srcn = val.partition("|")
+                try:                                     # v9.1: asli akhbaar jaisi chhoti headline, script ki line nahi
+                    import v89_guard as _v9n
+                    head = _v9n.news_headline(lines[i] if i < len(lines) else "", head.strip()) or head
                 except Exception:
                     pass
-                head, _, srcn = val.partition("|")
                 out = work / "shots" / f"news_{i:02d}.mp4"
                 log(f"   line {i+1}: realistic news proof card bana raha hoon")
                 try:
                     from cine import doc_cards as _dc_n
                     _pal = (BIBLE.get("palette") if isinstance(BIBLE, dict) else None) or {}
                     # v4.35: Show Bold Headline + ACTUAL spoken Hindi news detail paragraph highlighted in yellow!
-                    _art_para = _safe_trim(lines[i], 145) if (i < len(lines) and len(str(lines[i] or "").strip()) >= 18) else head.strip()
-                    if _dc_n.render_news_highlight(_safe_trim(srcn.strip() or "NEWS REPORT", 28), _safe_trim(head.strip(), 72), _art_para, dur, out, W, H, style, _pal):  # v8.9.3 whole card
+                    try:                                 # v9.1: neeche alag chhoti line (saal • jagah • ank), poori script line nahi
+                        _art_para = _v9n.news_deck(lines[i] if i < len(lines) else "", head)
+                        _yr_n = (_v9n._YEAR.search(str(lines[i] if i < len(lines) else "").translate(_v9n._DEV_DIG)) or [None])[0] or ""
+                    except Exception:
+                        _art_para, _yr_n = "", ""
+                    if _dc_n.render_news_highlight(_safe_trim(srcn.strip() or "NEWS REPORT", 28), _safe_trim(head.strip(), 72), _art_para, dur, out, W, H, style, _pal, date_str=_yr_n):  # v8.9.3 whole card
                         return ([{"kind": "video", "path": out, "credit": "", "src": "news card", "whole": True, "ss": 0.0}], [])
                 except Exception as _dce:
                     log(f"   (realistic news card fallback: {str(_dce)[:80]})", show=False)
@@ -1695,6 +1735,7 @@ def main():
                 _t_ = str(sents[i_].get("script") or sents[i_]["text"] or "").lower()
                 pass   # v5.3: subscribe/CTA line bhi Director bharta hai (pehle purani kamzor photo dobara aati thi)
             _dtopic = (LOCK or {}).get("main_subject") or (" ".join(topic_kw) if topic_kw else _clean_title(title, ""))
+            _dir2.STATE["real_only"] = set(USER_REAL)
             DIRECTOR_REP = _dir2.judge_and_fill(found, sents, eng, keys, work, W, H, topic=_dtopic, skip_lines=_skip,
                                                 user_ai=dict(USER_AI_HINT), face_lines=face_lines, style=style,
                                                 search_fn=job, spans=spans,

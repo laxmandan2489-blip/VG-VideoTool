@@ -54,7 +54,7 @@ const SERIES_CATALOG = {
   janwar_kaand: { label: "🐾 Janwar Kaand", desc: "Wildlife & clever animal clips" },
 };
 
-const SHORTS_PROMPT = `▶️ SHORT SCRIPT PROMPT (v8.3) — ye poora copy karke ChatGPT / Gemini me paste karo, upar TOPIC ya APNI SCRIPT bharo. Jo jawab aaye wo seedha Telegram bot ko bhej do.
+const SHORTS_PROMPT = `▶️ SHORT SCRIPT PROMPT (v9.1) — ye poora copy karke ChatGPT / Gemini me paste karo, upar TOPIC ya APNI SCRIPT bharo. Jo jawab aaye wo seedha Telegram bot ko bhej do.
 
 CATEGORY: <<< legends / army / science / history / business / mystery / crime / sports / technology / reviews >>>
 TOPIC: <<< yahan topic likho — ya khaali chhodo agar neeche apni script di hai >>>
@@ -70,40 +70,44 @@ SCRIPT RULES:
 - Sirf sacche facts, sahi saal aur ank. Pakka na ho to mat likho.
 - Aakhri line: ऐसी ही सच्ची कहानियों के लिए सब्सक्राइब करें। || <kahani ka mukhya subject / doosra raasta>
 
-HINT RULES (sabse zaroori — tool har line ka visual SIRF "||" ke baad wale hint se dhoondhta hai):
-- EVERY line (aakhri CTA bhi) ke end me " || " + hint. Hint lowercase English.
-- Line me jitni concrete cheezein BOLI gayi, utne subject, BOLNE KE KRAM me, " ; " se alag (max 3). Tool har subject ka ALAG shot banata hai, usi shabd par jab wo bola jaata hai.
-- Har subject 2-5 shabd, camera me dikhne wali cheez: naam wala insaan ("ratan tata"), jagah/building ("bombay house mumbai"), cheez/product ("tata indica car 1998"), dikhne wala kaam ("rocket launch sriharikota"). Kabhi abstract nahi (success, decision, growth, crisis, history, economy, emotion).
-- Har subject ke baad " / " laga kar EK doosra raasta do — pehla na mile to tool doosra dhoondhega. Doosra raasta bhi WAHI matlab dikhaye, bas aasaani se milne wala:
-  "ratan tata / tata group logo" , "ford dearborn headquarters / ford logo building" , "tata indica car 1998 / tata indica car"
-- Jis line ka koi asli camera shot ho hi nahi sakta (purana itihaas bina photo, space ke andar, misaal / kalpana: teer nishane par, khali batua, aadmi chauraahe par) -> "|| AI: <8-14 shabd ka saaf drishya, kisi asli insaan ka chehra nahi>". Max 20-25% lines.
-- Asli insaan, mashhoor jagah, asli product, khabar -> kabhi "AI:" nahi.
-- Hint me mana: footage, cinematic, reconstruction, shocked face, question mark, tv screen, phone in hand, subscribe animation, emoji, hashtag, ** bold.
-- Saal aur ank English digits me (1998, 2008, ₹9,300 Crore). Devanagari digit nahi.
-- (v8.9) "india", "bharat", "country", "world", "duniya" AKELA subject kabhi nahi (tool India Gate / random gali laga deta hai). Uski jagah dikhne wali jagah: "mumbai skyline night", "indian village street", "indian city traffic".
-- (v8.9) Modern / abstract cheez ka DIKHNE wala roop likho: upi -> "upi qr code payment shop", data -> "data center server racks", digital india -> "people using smartphones india", big tech -> "google microsoft headquarters", startup -> "bengaluru startup office".
-- (v8.9) Ek line me 2 alag cheezein (insaan + rocket, neta + dukaandar) -> DONO subject " ; " se, bolne ke kram me. Ek hi insaan ko line ke saare subject mat do.
-- (v8.9) Insaan ka NAAM sirf tab jab line me wahi insaan ho. Anjaan log ka naam nahi, kaam likho: "indian shopkeeper", "indian farmer field", "office workers india".
-- (v8.9) Line me 3 ya zyada desh -> hint me sirf unke English naam + "map" ("india singapore france uae map"); us line par [map:] tag mat lagao, tool khud multi-desh naksha banata hai.
-- (v8.9) Videshi jagah (dubai, burj khalifa, new york, london, eiffel) sirf tab jab line me wahi desh / shahar bola ho.
-- (v8.9) Hint me "quote", "poster", "wallpaper", "thoughts", "motivational", "status" mana (photo par chhapa text aata hai).
-- (v8.9) TITLE ka pehla hissa Line 1 ke subject se ho (Line 1 UPI ki to title me UPI, aage ki kahani ka shabd nahi).
+HINT RULES (v9.1 — sabse zaroori. Har line ke liye TUM tay karo: ASLI cheez milegi ya AI se banegi. Tool bina kisi API ke yahi maanta hai):
+- EVERY line (aakhri CTA bhi) ke end me " || " + hint. Hint English me.
+- Pehle soch kar har line ko 2 me se EK do:
+  (A) "|| REAL: ..."  -> line me koi ASLI, pehchaan wali cheez hai jiski asli photo/video duniya me hai: naam wala insaan (neta, CEO, khiladi, jawan ka naam), company/brand, mashhoor jagah/building, asli product/model (Rafale, iPhone 16, Tata Nano), asli ghatna ki footage (Chandrayaan 3 landing, Parliament session). Tool SIRF asli source (Wikimedia / YouTube / news / logo) se lega, Pixabay-type stock kabhi nahi.
+  (B) "|| AI: ..."  -> line ek DRISHYA/ghatna hai jiski asli photo milna mushkil hai (do fauj aamne-saamne, purana itihaas bina photo, raat ka hamla, misaal/kalpana, andar ka kaam jaise sharir/space). Tool stock nahi dhoondhega, seedha ultra-realistic AI photo banayega.
+- REAL ka format: subject BOLNE KE KRAM me, " ; " se alag (Short me max 2, Long me max 3), har subject ke baad " / " + doosra raasta:
+  "|| REAL: sam manekshaw 1971 / sam manekshaw portrait ; indian army 1971 war / indian army archive"
+- COMPANY/BRAND bola -> uska LOGO: "tata motors logo / tata motors brand". Building / headquarters SIRF jab line me building, daftar, factory bola ho.
+- INSAAN bola -> pehle uska asli video: "vladimir putin speech / vladimir putin portrait". Anjaan log ka naam nahi.
+- FAUJ / DESH: kiski fauj hai wahi likho, saal ke saath: "pakistan army tanks 1971", "chinese army 1962", "indian army ladakh". Pakistan ki baat par Indian Army kabhi nahi.
+- AI ka format: POORI LINE ka ek saaf drishya, 20-35 English shabd: KAUN (paksh/desh/vardi) + KYA kar raha hai + KAHAN (registan/barf/shehar) + KAB (saal/raat/subah) + mahaul. Koi mashhoor asli insaan ka chehra nahi (anjaan sainik/log theek hain). Shabd "photo", "camera", "lens", "text", "logo" mat likho.
+  "|| AI: Pakistani Army tanks advancing across the Thar desert toward a small Indian border post at night in 1971, a few Indian soldiers in khaki uniforms defending from sandbag bunkers, moonlight and dust"
+- Lambi line me do alag drishya -> AI me " ; " se 2 hisse (pehla aadhi line, doosra baaki aadhi). Kabhi 2 se zyada nahi.
+- Abstract shabd (success, growth, history, crisis, emotion) kabhi subject nahi. "india", "world" akela subject nahi.
+- Hint me mana: footage, cinematic, reconstruction, shocked face, question mark, tv screen, subscribe animation, emoji, hashtag, quote, poster, wallpaper, motivational, ** bold.
+- Saal aur ank English digits me (1998, 2008, ₹9,300 Crore).
+- TITLE ka pehla hissa Line 1 ke subject se ho.
 
 EDITING TAGS (optional, Hindi line ke end me, "||" se PEHLE; tool khud bhi editing karta hai, isliye kam):
-  [map: Place, Country] (max 1, sirf EK jagah wali line; tool jagah ke upar line ka subject icon dikhata hai)  [news: Chhoti Headline | Source] (max 1)  [label: 2008]  [explain: kaise kaam karta hai]  [impact] (jhatke wali line)
+  NAKSHA SIRF tab dikhega jab tum [map:] likhoge (tool apne-aap map nahi lagata). Short me max 1:
+  [map: United States | Donald Trump]  = desh ka naksha, phir wahin se Trump ki asli photo cinematic popup
+  [map: Rajasthan, India]  = sirf jagah   •   [route: India -> Bangladesh -> Myanmar] = raasta
+  [news: Chhoti Headline 6-10 shabd | Source] = akhbaar card, SIRF asli khabar / ghoshna / faisla wali line par, Short me max 1
+  [label: 1971]  [impact] (jhatke wali line)
 
 GOOD:
-1999 में फोर्ड के मालिक ने रतन टाटा का मज़ाक उड़ाया। [label: 1999] || bill ford / ford motor company logo ; ratan tata / tata group logo
+1999 में फोर्ड के मालिक ने रतन टाटा का मज़ाक उड़ाया। [label: 1999] || REAL: bill ford / ford motor company logo ; ratan tata / ratan tata portrait
+रात के अंधेरे में पाकिस्तानी टैंक लोंगेवाला पोस्ट की तरफ बढ़ने लगे। || AI: Pakistani Army tanks rolling across the Thar desert at night in 1971 toward a tiny Indian border post, Indian soldiers watching from sandbag bunkers, moonlight and dust
 
 OUTPUT (sirf ye, koi aur baat nahi):
 MODE: <upar wala mode>
 TITLE: <45-60 akshar ka Hindi title> | <2-3 bade thumbnail shabd>
-<line 1> || <subject / doosra> ; <subject / doosra>
+<line 1> || REAL: <subject / doosra> ; <subject / doosra>    (ya)    || AI: <poori line ka drishya>
 <line 2> || <...>
 ...
 ऐसी ही सच्ची कहानियों के लिए सब्सक्राइब करें। || <mukhya subject / doosra>`;
 
-const LONG_PROMPT = `🎬 LONG SCRIPT PROMPT (v8.3) — ye poora copy karke ChatGPT / Gemini me paste karo, upar TOPIC ya APNI SCRIPT bharo. Jo jawab aaye wo seedha Telegram bot ko bhej do.
+const LONG_PROMPT = `🎬 LONG SCRIPT PROMPT (v9.1) — ye poora copy karke ChatGPT / Gemini me paste karo, upar TOPIC ya APNI SCRIPT bharo. Jo jawab aaye wo seedha Telegram bot ko bhej do.
 
 CATEGORY: <<< legends / army / science / history / business / mystery / crime / sports / technology / reviews >>>
 TOPIC: <<< yahan topic likho — ya khaali chhodo agar neeche apni script di hai >>>
@@ -119,36 +123,40 @@ STRUCTURE (5-6 min, 42-55 lines, har line 10-16 shabd):
 - Chahe to "## Chapter ka naam" (sirf naam, "भाग 2" nahi).
 - Sirf sacche facts. Pakka na ho to mat likho.
 
-HINT RULES (sabse zaroori — tool har line ka visual SIRF "||" ke baad wale hint se dhoondhta hai):
-- EVERY line (aakhri CTA bhi) ke end me " || " + hint. Hint lowercase English.
-- Line me jitni concrete cheezein BOLI gayi, utne subject, BOLNE KE KRAM me, " ; " se alag (max 3). Tool har subject ka ALAG shot banata hai, usi shabd par jab wo bola jaata hai.
-- Har subject 2-5 shabd, camera me dikhne wali cheez: naam wala insaan ("ratan tata"), jagah/building ("bombay house mumbai"), cheez/product ("tata indica car 1998"), dikhne wala kaam ("rocket launch sriharikota"). Kabhi abstract nahi (success, decision, growth, crisis, history, economy, emotion).
-- Har subject ke baad " / " laga kar EK doosra raasta do — pehla na mile to tool doosra dhoondhega. Doosra raasta bhi WAHI matlab dikhaye, bas aasaani se milne wala:
-  "ratan tata / tata group logo" , "ford dearborn headquarters / ford logo building" , "tata indica car 1998 / tata indica car"
-- Jis line ka koi asli camera shot ho hi nahi sakta (purana itihaas bina photo, space ke andar, misaal / kalpana: teer nishane par, khali batua, aadmi chauraahe par) -> "|| AI: <8-14 shabd ka saaf drishya, kisi asli insaan ka chehra nahi>". Max 20-25% lines.
-- Asli insaan, mashhoor jagah, asli product, khabar -> kabhi "AI:" nahi.
-- Hint me mana: footage, cinematic, reconstruction, shocked face, question mark, tv screen, phone in hand, subscribe animation, emoji, hashtag, ** bold.
-- Saal aur ank English digits me (1998, 2008, ₹9,300 Crore). Devanagari digit nahi.
-- (v8.9) "india", "bharat", "country", "world", "duniya" AKELA subject kabhi nahi (tool India Gate / random gali laga deta hai). Uski jagah dikhne wali jagah: "mumbai skyline night", "indian village street", "indian city traffic".
-- (v8.9) Modern / abstract cheez ka DIKHNE wala roop likho: upi -> "upi qr code payment shop", data -> "data center server racks", digital india -> "people using smartphones india", big tech -> "google microsoft headquarters", startup -> "bengaluru startup office".
-- (v8.9) Ek line me 2 alag cheezein (insaan + rocket, neta + dukaandar) -> DONO subject " ; " se, bolne ke kram me. Ek hi insaan ko line ke saare subject mat do.
-- (v8.9) Insaan ka NAAM sirf tab jab line me wahi insaan ho. Anjaan log ka naam nahi, kaam likho: "indian shopkeeper", "indian farmer field", "office workers india".
-- (v8.9) Line me 3 ya zyada desh -> hint me sirf unke English naam + "map" ("india singapore france uae map"); us line par [map:] tag mat lagao, tool khud multi-desh naksha banata hai.
-- (v8.9) Videshi jagah (dubai, burj khalifa, new york, london, eiffel) sirf tab jab line me wahi desh / shahar bola ho.
-- (v8.9) Hint me "quote", "poster", "wallpaper", "thoughts", "motivational", "status" mana (photo par chhapa text aata hai).
-- (v8.9) TITLE ka pehla hissa Line 1 ke subject se ho (Line 1 UPI ki to title me UPI, aage ki kahani ka shabd nahi).
+HINT RULES (v9.1 — sabse zaroori. Har line ke liye TUM tay karo: ASLI cheez milegi ya AI se banegi. Tool bina kisi API ke yahi maanta hai):
+- EVERY line (aakhri CTA bhi) ke end me " || " + hint. Hint English me.
+- Pehle soch kar har line ko 2 me se EK do:
+  (A) "|| REAL: ..."  -> line me koi ASLI, pehchaan wali cheez hai jiski asli photo/video duniya me hai: naam wala insaan (neta, CEO, khiladi, jawan ka naam), company/brand, mashhoor jagah/building, asli product/model (Rafale, iPhone 16, Tata Nano), asli ghatna ki footage (Chandrayaan 3 landing, Parliament session). Tool SIRF asli source (Wikimedia / YouTube / news / logo) se lega, Pixabay-type stock kabhi nahi.
+  (B) "|| AI: ..."  -> line ek DRISHYA/ghatna hai jiski asli photo milna mushkil hai (do fauj aamne-saamne, purana itihaas bina photo, raat ka hamla, misaal/kalpana, andar ka kaam jaise sharir/space). Tool stock nahi dhoondhega, seedha ultra-realistic AI photo banayega.
+- REAL ka format: subject BOLNE KE KRAM me, " ; " se alag (max 3), har subject ke baad " / " + doosra raasta:
+  "|| REAL: sam manekshaw 1971 / sam manekshaw portrait ; indian army 1971 war / indian army archive"
+- COMPANY/BRAND bola -> uska LOGO: "tata motors logo / tata motors brand". Building / headquarters SIRF jab line me building, daftar, factory bola ho.
+- INSAAN bola -> pehle uska asli video: "vladimir putin speech / vladimir putin portrait". Anjaan log ka naam nahi.
+- FAUJ / DESH: kiski fauj hai wahi likho, saal ke saath: "pakistan army tanks 1971", "chinese army 1962", "indian army ladakh". Pakistan ki baat par Indian Army kabhi nahi.
+- AI ka format: POORI LINE ka ek saaf drishya, 20-35 English shabd: KAUN (paksh/desh/vardi) + KYA kar raha hai + KAHAN (registan/barf/shehar) + KAB (saal/raat/subah) + mahaul. Koi mashhoor asli insaan ka chehra nahi (anjaan sainik/log theek hain). Shabd "photo", "camera", "lens", "text", "logo" mat likho.
+  "|| AI: Pakistani Army tanks advancing across the Thar desert toward a small Indian border post at night in 1971, a few Indian soldiers in khaki uniforms defending from sandbag bunkers, moonlight and dust"
+- Lambi line me do alag drishya -> AI me " ; " se 2 hisse (pehla aadhi line, doosra baaki aadhi). Kabhi 2 se zyada nahi.
+- Abstract shabd (success, growth, history, crisis, emotion) kabhi subject nahi. "india", "world" akela subject nahi.
+- Hint me mana: footage, cinematic, reconstruction, shocked face, question mark, tv screen, subscribe animation, emoji, hashtag, quote, poster, wallpaper, motivational, ** bold.
+- Saal aur ank English digits me (1998, 2008, ₹9,300 Crore).
+- TITLE ka pehla hissa Line 1 ke subject se ho.
 
 EDITING TAGS (optional, Hindi line ke end me, "||" se PEHLE; tool khud bhi editing karta hai, isliye kam):
-  [map: Place, Country] (poori video me max 2)  [news: Chhoti Headline | Source]  [label: 2008]  [explain: kaise kaam karta hai]  [impact] (jhatke wali line)
+  NAKSHA SIRF tab dikhega jab tum [map:] likhoge (tool apne-aap map nahi lagata). Poori video me max 2-3:
+  [map: United States | Donald Trump]  = desh ka naksha, phir wahin se Trump ki asli photo cinematic popup
+  [map: Rajasthan, India]  = sirf jagah   •   [route: India -> Bangladesh -> Myanmar] = raasta
+  [news: Chhoti Headline 6-10 shabd | Source] = akhbaar card, SIRF asli khabar / ghoshna / faisla wali line par, poori video me max 2
+  [label: 1971]  [impact] (jhatke wali line)
 
 GOOD:
-1999 में फोर्ड के मालिक ने रतन टाटा का मज़ाक उड़ाया। [label: 1999] || bill ford / ford motor company logo ; ratan tata / tata group logo
+1999 में फोर्ड के मालिक ने रतन टाटा का मज़ाक उड़ाया। [label: 1999] || REAL: bill ford / ford motor company logo ; ratan tata / ratan tata portrait
+रात के अंधेरे में पाकिस्तानी टैंक लोंगेवाला पोस्ट की तरफ बढ़ने लगे। || AI: Pakistani Army tanks rolling across the Thar desert at night in 1971 toward a tiny Indian border post, Indian soldiers watching from sandbag bunkers, moonlight and dust
 
 OUTPUT (sirf ye, koi aur baat nahi):
 LONG
 MODE: <upar wala mode>
 TITLE: <45-60 akshar ka Hindi title> | <2-3 bade thumbnail shabd>
-<line 1> || <subject / doosra> ; <subject / doosra>
+<line 1> || REAL: <subject / doosra> ; <subject / doosra>    (ya)    || AI: <poori line ka drishya>
 ...
 इस कहानी पर आपकी क्या राय है? कमेंट में बताइए और ऐसी ही रिसर्च वीडियो के लिए सब्सक्राइब कीजिए। || <mukhya subject / doosra>`;
 

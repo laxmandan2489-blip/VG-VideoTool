@@ -119,6 +119,10 @@ def _is_indian(text):
         str(text or ""), re.I))
 
 
+_MIL_AI = re.compile(r"\b(soldiers?|army|troops?|military|regiment|infantry|battalion|brigade|commando|platoon|"
+                     r"jawans?|war|battle|battlefield|bunker|trench|frontline|sainik)\b|सैनिक|जवान|सेना|फौज|फ़ौज", re.I)
+
+
 def _doc_prompt(scene_desc, topic="", W=1080, H=1920, raw=False):
     """v5.0: Saaf photoreal prompt. Pehle prompt me "ZERO text, ZERO Chinese, signs, screens..." likha tha –
     FLUX me negative prompt hota hi nahi, ye shabd likhne se ULTA wahi cheezein aati thi. Ab sirf ye likhte hain ki
@@ -128,13 +132,28 @@ def _doc_prompt(scene_desc, topic="", W=1080, H=1920, raw=False):
         return ""
     combined = f"{clean} {topic}"
     loc = "Real Indian location and real Indian people, natural skin texture. " if _is_indian(combined) else ""
+    if _MIL_AI.search(combined):
+        # v9.0: "real Indian people" + "snow" pe FLUX gaon ke log / aadivasi pahaadi kapdon me bana deta tha. Fauji
+        # scene me saaf likho: vardi, helmet, hathiyar, fauji anushasan (positive shabd – FLUX negative nahi samajhta).
+        _ind = "Indian Army" if _is_indian(combined) or re.search(r"भारत|indian", combined, re.I) else "army"
+        _yr = re.search(r"\b(19[0-8]\d)\b", combined)
+        _kit = ("vintage woollen battle-dress uniforms, steel helmets, webbing belts and bolt-action rifles of that era"
+                if _yr else "combat helmets, load-bearing vests, boots and service rifles")
+        loc = (f"The people are {_ind} soldiers in proper military uniforms with {_kit}, clean-shaven or trimmed "
+               "moustache, disciplined professional military posture. ")
+        if re.search(r"snow|ice|himalaya|ladakh|glacier|siachen|kargil|rezang|high[- ]altitude", combined, re.I):
+            loc += "Snow camouflage parkas and woollen balaclavas over uniforms, high-altitude Himalayan snow. "
+        elif re.search(r"desert|thar|rajasthan|sand|longewala|jaisalmer", combined, re.I):
+            loc += "Desert khaki combat uniforms, Thar desert sand. "
     frame = ("Vertical 9:16 composition with the main subject large and centered in the middle of the frame. "
              if H > W else "Wide cinematic composition. ")
     ctx = "" if raw or not topic or topic.lower() in clean.lower() else f" Context: {topic}."
     # v6.6: "Shot on a full-frame camera / photojournalism" HATAYA – isi se tasveer me camera ban jaata tha.
-    return (f"Photorealistic real-world scene: {clean}.{ctx} {loc}{frame}"
-            "Natural light, realistic colors, sharp focus on the main subject, true-to-life detail, "
-            "the subject fills the frame.")
+    # v9.1 PREMIUM LOOK: ultra-realistic, film jaisa light / texture (camera / lens shabd NAHI – warna camera ban jaata)
+    return (f"Ultra-realistic premium documentary still: {clean}.{ctx} {loc}{frame}"
+            "Cinematic natural lighting with soft atmospheric depth, rich true-to-life colors, crisp detail on "
+            "faces, skin, fabric, metal and terrain, realistic proportions and anatomy, the main subject large and "
+            "clear, high-end film look.")
 
 
 def _save_resized(img_bytes, out_path, W, H, trim_watermark=False):

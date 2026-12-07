@@ -440,7 +440,15 @@ def plan(sents, eng, spans, keys, main="", long_mode=False, chunk=8):
             show = _s((getattr(sources, "SHOW", {}) or {}).get(i) if sources else "", 200) or _s(rp.get("show"), 200) \
                 or _s(eng[i] if i < len(eng) else "", 200)
             ai_p = _s(rp.get("ai_prompt"), 400) or show
-            qs = [q_ for q_ in (rp.get("q") or []) if isinstance(q_, str)][:4] or [show[:40]]
+            qs = [q_ for q_ in (rp.get("q") or []) if isinstance(q_, str)][:4]
+            if not qs:
+                # v9.0: pehle yahan "show[:40]" tha = anuvaad ke pehle 40 akshar ("True story of the historic encount")
+                # -> Pixabay library/fireworks/rocket deta tha. Ab line ke 2-3 asli shabd (v89 lock baad me subject lagata hai).
+                try:
+                    _kw = sources.keywords(show) if sources else []
+                except Exception:
+                    _kw = []
+                qs = [x_ for x_ in (" ".join(_kw[:3]), " ".join(_kw[:2])) if x_] or [show[:40]]
             angles = ("wide establishing shot", "medium shot", "close-up detail shot", "low angle shot")
             bs = [{"show": show, "q": [qs[k % len(qs)]], "ai": f"{angles[k % 4]}, {ai_p}", "phrase": "",
                    "real": False} for k in range(need)]
@@ -1072,6 +1080,8 @@ def judge_and_fill(found, sents, eng, keys, work, W, H, topic="", skip_lines=(),
                 continue
             texts = [b["show"] for b in STATE["beats"][i]] + [q for b in STATE["beats"][i] for q in (b.get("q") or [])]
             have = {str(x.get("url") or "") for x in (found[i][0] or [])}
+            if not _on("library_use", "nahi"):       # v9.1: purani library band – har video har line ki taaza khoj
+                continue
             for e in _lib.find(texts, n=3, exclude=have):
                 lib_jobs.append((i, e))
         if lib_jobs:
@@ -1257,6 +1267,10 @@ def judge_and_fill(found, sents, eng, keys, work, W, H, topic="", skip_lines=(),
                             _mrej = f"low-res {_pq.size[0]}x{_pq.size[1]}"
                 except Exception:
                     pass
+            _src_q = str(_it_q.get("src") or "").lower()
+            if (not _mrej and cmap[_cid][0] in STATE.get("real_only", set())
+                    and re.search(r"pixabay|pexels|openverse|library|stock|topic b-roll|coverr|mixkit|videvo", _src_q)):
+                _mrej = "REAL hint: stock nahi (sirf asli)"      # v9.1: '|| REAL:' line pe Pixabay/stock kabhi nahi
             if _mrej or _th[0]:
                 _old = J.get(_cid) or (5.0, 0, "")
                 J[_cid] = (0.0, _old[1], ("v8.9 " + (_mrej or ("quote/text photo: " + _th[2])))[:90])
@@ -1270,6 +1284,8 @@ def judge_and_fill(found, sents, eng, keys, work, W, H, topic="", skip_lines=(),
     # v6.41 FIX: Never spam random maps on every city mention! Max 1 map only when genuinely needed (strict_subject_sync=haan)
     _strict_sync = _on("strict_subject_sync", "haan")
     _eff_max_maps = min(max_maps, 1) if _strict_sync else (max(max_maps, (8 if long_mode else 3)) if EXPLAIN_OVER_REAL else max_maps)
+    if max_maps <= 0:
+        _eff_max_maps = 0                              # v9.1: map sirf script ke [map:] tag par (apne-aap nahi)
     if map_fn is not None and _eff_max_maps > 0:
         mj = []
         _last_mp = ""
@@ -1411,12 +1427,18 @@ def judge_and_fill(found, sents, eng, keys, work, W, H, topic="", skip_lines=(),
                     - (2.6 if (EXPLAIN_OVER_REAL and not GENERIC_STOCK_ON and _is_gen_stock) else 0.0) \
                     + (0.7 if vertical and ar < 0.8 else 0.0) - (0.4 if vertical and ar > 1.9 else 0.0) \
                     + (0.3 if str(c["it"].get("src", "")).startswith("library") else 0.0) \
-                    - (2.5 if _RM is not None and _RM.recent(c["it"]) else 0.0)   # v6.6: pichhli videos me lag chuki
+                    - (2.5 if _RM is not None and _RM.recent(c["it"]) else 0.0) \
+                    + (1.2 if (c["it"].get("kind") == "video" and c["s"] >= MIN_USE
+                               and (beats[j].get("type") == "person" or beats[j].get("real"))) else 0.0)
+                # v9.1: insaan / jagah / sanstha: asli VIDEO (Putin bolte hue, Parliament) photo se pehle
                 if _V89 is not None:                    # v8.9: Kalam ki photo ISRO-rocket beat par nahi (beat ka apna subject)
                     eff += _V89.beat_affinity(c["it"], beats, j)
                 if eff > best_eff:
                     best, best_eff = c, eff
             _clip_ok = V637_FIX and best is not None and "clip andaza" in str(best.get("why")) and best["s"] >= 5.0
+            if user_ai.get(i) and _on("ai_hint_sirf_ai"):
+                need_ai.append((i, j, None))             # v9.1: '|| AI:' line = stock nahi, seedha AI drishya
+                continue
             if _V89 is not None and best is not None and _V89.sw("concept_ai_first") and best["s"] < 6.5 \
                     and _V89.is_concept_beat(beats[j], _line_text(sents[i])):
                 # v8.9: UPI / Big Tech / Data center jaisa concept + asli footage kamzor -> sand-phone / Earth / India Gate
@@ -1426,10 +1448,13 @@ def judge_and_fill(found, sents, eng, keys, work, W, H, topic="", skip_lines=(),
             if _V89 is not None and best is not None and _V89.beat_affinity(best["it"], beats, j) <= -3.0:
                 need_ai.append((i, j, None))             # sirf doosre beat ka subject mila -> is beat ka nahi
                 continue
-            if best is not None and (best["s"] >= PASS or (beats[j].get("real") and best["s"] >= 5.0)
-                                     or (REAL_FIRST and best.get("judged") and best["s"] >= MIN_USE
+            _stk = bool(re.search(r"pixabay|pexels|openverse|stock|b-roll|coverr|mixkit|videvo|library",
+                                  str((best or {}).get("it", {}).get("src") or ""), re.I)) and _on("stock_sakht")
+            if best is not None and (best["s"] >= PASS or (beats[j].get("real") and best["s"] >= 5.0 and not _stk)
+                                     or (REAL_FIRST and best.get("judged") and best["s"] >= MIN_USE and not _stk
                                          and "clip andaza" not in str(best.get("why")))
-                                     or _clip_ok):
+                                     or (_clip_ok and not _stk)):
+                # v9.1: Pixabay/stock SIRF tab jab line se pakka mel (7/10+); thoda-sa mel = AI drishya
                 # v6.3: asli visual 6/10+ (AI aankh ne jaancha) -> wahi; AI photo sirf jab asli na mile
                 used.add(best["cid"])
                 it = dict(best["it"], dir=True, vscore=best["s"] if best.get("judged") else None, vwhy=best["why"], beat=j)
@@ -1447,14 +1472,16 @@ def judge_and_fill(found, sents, eng, keys, work, W, H, topic="", skip_lines=(),
                                              _line_text(sents[i]), re.I):
             return (i, j, None, "")                  # v7.4: subscribe line pe AI nahi (tasveer me ulta-pulta Hindi likha aata tha)
         if i in user_ai and user_ai.get(i):
-            prompt = f"{user_ai[i]}, {('wide shot', 'medium shot', 'close-up', 'low angle')[j % 4]}"
+            _parts = [x_.strip() for x_ in str(user_ai[i]).split(";") if x_.strip()][:2]   # v9.1: 'drishya 1 ; drishya 2'
+            _pp = _parts[j % len(_parts)] if _parts else str(user_ai[i])
+            prompt = f"{('wide establishing view', 'closer view', 'detail view', 'low angle view')[j % 4]}, {_pp}"
         else:
             prompt = b.get("ai") or b.get("show")
         if best is not None and not best.get("judged") and best["s"] >= 5.0:
             return (i, j, None, prompt)              # jaanch band – theek-thaak asli clip ko andhe me AI se nahi badlenge
         if b.get("real") and best is not None and best["s"] >= 4.0:
             return (i, j, None, prompt)              # asli event/insaan: nakli AI se behtar asli (thoda kamzor) clip
-        if b.get("real") and _vb is not None and (_vb.PLAN.get(i) or {}).get("person"):
+        if b.get("real") and _vb is not None and (_vb.PLAN.get(i) or {}).get("person") and not user_ai.get(i):
             return (i, j, None, prompt)              # asli insaan ki nakli AI photo kabhi nahi
         p = _ai_image(prompt, work, W, H, keys, topic, seed=i * 31 + j * 7 + 1)
         if p is None:                                # v8.0: ek baar seedhe-saade prompt se dobara
@@ -1462,7 +1489,10 @@ def judge_and_fill(found, sents, eng, keys, work, W, H, topic="", skip_lines=(),
                           topic, seed=i * 31 + j * 7 + 4441)
         if p is None:
             STATE["ai_fail"] += 1
-            if _on("explain_card"):                  # v8.0: AI bhi nahi -> matlab samjhane wala card (pichhli photo nahi)
+            if best is not None and best["s"] >= 5.0 and "off-topic" not in str(best.get("why")) and _on("stock_before_card"):
+                log(f"   🎞 line {i+1} beat {j+1}: AI photo nahi bani -> card ki jagah theek asli footage ({best['s']}/10)", show=False)
+                return (i, j, None, prompt)          # v9.0: neeche 'final' me ye stock lagega (likha hua card nahi)
+            if _on("explain_card", "nahi"):                  # v8.0: AI bhi nahi -> matlab samjhane wala card (pichhli photo nahi)
                 try:
                     from cine.editbrain import cards as _ebc
                     _cp = Path(work) / "ai_visuals" / f"explain_card_{i}_{j}.jpg"
@@ -1557,6 +1587,13 @@ def judge_and_fill(found, sents, eng, keys, work, W, H, topic="", skip_lines=(),
                 if guard: guard.register(it)
             elif st is not None and (st["s"] >= MIN_USE or _st_clip_ok) and not (guard and guard.is_duplicate(st["it"])):
                 it = dict(st["it"], dir=True, vscore=st["s"] if st.get("judged") else None, vwhy=st["why"], beat=j)
+                chosen[j] = it
+                if guard: guard.register(it)
+            elif (ai is None and st is not None and st["s"] >= 5.0 and "off-topic" not in str(st.get("why"))
+                  and _on("stock_before_card") and not (guard and guard.is_duplicate(st["it"]))):
+                # v9.0: AI bani hi nahi (quota khatam) -> khaali/likha card ki jagah theek-thaak asli footage
+                it = dict(st["it"], dir=True, vscore=st["s"] if st.get("judged") else None,
+                          vwhy=str(st["why"]) + " (AI nahi bani – asli)", beat=j)
                 chosen[j] = it
                 if guard: guard.register(it)
             elif ai and ai[0] >= 4.0:
@@ -1713,7 +1750,7 @@ def judge_and_fill(found, sents, eng, keys, work, W, H, topic="", skip_lines=(),
                     if others:
                         lst.remove(c)                      # galat/kamzor shot hatao — pichhla achha shot lamba chalega
                         _n_drop += 1
-                    elif _on("explain_card"):
+                    elif _on("explain_card", "nahi"):
                         try:
                             from cine.editbrain import cards as _ebc
                             _cp = Path(work) / "ai_visuals" / f"fix_card_{i_}_{j_}.jpg"

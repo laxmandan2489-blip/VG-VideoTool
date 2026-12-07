@@ -95,6 +95,50 @@ def _quality_metrics(pil_im):
         return True, True, False, 0.0
 
 
+# v9.0 OFF-TOPIC GUARD: CLIP ka akela number (0.25 = 7/10) dhokha deta hai – "true story" line pe library ki kitaabein,
+# "aasmaan se kahar" pe aatishbaazi / rocket, Param Vir Chakra pe phool bhi 7+ le jaate the. Ab har photo ko aam
+# stock-photo vishayon se bhi milaate hain: agar photo line se zyada kisi BAAHRI vishay jaisi hai -> reject.
+# (prompt, regex: line me ye shabd ho to ye vishay baahri nahi)
+_DISTRACT = [
+    ("books on library shelves", r"book|library|किताब|पुस्तक|लाइब्रेरी"),
+    ("fireworks in the night sky", r"firework|diwali|आतिशबाज|पटाख|दिवाली"),
+    ("a flower close-up", r"flower|फूल|garden|बगीच"),
+    ("a space rocket or space shuttle launch", r"rocket|space|isro|nasa|रॉकेट|अंतरिक्ष|इसरो"),
+    ("colorful aerobatic airshow planes with smoke trails", r"airshow|air show|एयर\s*शो"),
+    ("a robot or humanoid android", r"robot|android|रोबोट"),
+    ("a woman in a fashion portrait", r"woman|women|girl|lady|महिला|लड़की|औरत|रानी|queen"),
+    ("a wedding or party celebration", r"wedding|party|celebrat|शादी|पार्टी|जश्न"),
+    ("food on a plate", r"food|dish|meal|खाना|भोजन|व्यंजन"),
+    ("a tropical beach with sea", r"beach|sea|ocean|island|समुद्र|बीच|द्वीप"),
+    ("modern city skyline with skyscrapers", r"city|skyline|building|tower|शहर|इमारत|बिल्डिंग"),
+    ("business people in an office meeting", r"office|business|company|meeting|ऑफिस|कंपनी|बिजनेस|बैठक"),
+    ("a campfire or bonfire", r"campfire|bonfire|अलाव|आग|fire"),
+    ("a cute pet dog or cat", r"dog|cat|pet|कुत्त|बिल्ली"),
+    ("a Hindu temple or religious statue", r"temple|statue|god|मंदिर|मूर्ति|भगवान|गुरुद्वारा|gurdwara"),
+    ("a concert stage with lights", r"concert|music|stage|singer|गाना|संगीत|मंच"),
+    ("children playing", r"child|kid|boy|बच्च|लड़का"),
+    ("a smartphone or laptop screen", r"phone|laptop|computer|screen|app|फोन|मोबाइल|कंप्यूटर"),
+    ("a football or cricket sports match", r"football|cricket|match|sport|फुटबॉल|क्रिकेट|मैच|खेल"),
+]
+_DIS_CACHE = {}
+
+
+def _off_topic(aankh, im, texts, line_txt, best_v):
+    """(is_off, worst_label, margin). Line ke shabdon wale vishay chhod ke baaki se milaao."""
+    try:
+        low = (str(line_txt or "") + " " + " ".join(str(t or "") for t in texts)).lower()
+        labs = [d for d, rx in _DISTRACT if not re.search(rx, low, re.I)]
+        if not labs:
+            return False, "", 1.0
+        sim, _n = aankh.scores_batch([im], labs)
+        row = list(sim[0])
+        k = max(range(len(row)), key=lambda x: row[x])
+        dv = float(row[k])
+        return dv > best_v + 0.004, labs[k], round(best_v - dv, 3)
+    except Exception:
+        return False, "", 1.0
+
+
 def judge_rows(rows):
     """Multi-signal offline vision scorer returning {cid: (score_0_10, best_beat_idx, reason)}."""
     out = {}
@@ -121,6 +165,14 @@ def judge_rows(rows):
 
             sharp_ok, bright_ok, has_face, q_pen = _quality_metrics(im)
             s = max(1.0, s - q_pen)
+
+            _is_ai = str(cid).startswith(("ai:", "card:", "fix:"))   # apni banayi AI photo ka prompt hi line hai
+            _off, _olab, _om = (False, "", 1.0) if _is_ai else _off_topic(aankh, im, texts, lt, v)
+            if _off:                                # v9.0: photo line se zyada kisi baahri vishay jaisi -> reject
+                out[cid] = (min(s, 3.0), max(0, best - 1), f"local-vision off-topic ({_olab})")
+                continue
+            if _om < 0.012:                         # baal-baal bachi: line se pakka mel nahi -> PASS (7) se neeche
+                s = min(s, 6.4)
 
             try:                                   # v8.9: photo par pehle se chhapa bada quote/text -> 0/10
                 import v89_guard as _v89

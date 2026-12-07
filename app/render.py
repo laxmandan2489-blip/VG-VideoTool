@@ -559,11 +559,24 @@ def _render_shot_core(item, dur, out, style, idx, effect=None, trans=None):
             z = 1.05
             xs = f"(iw-ow)*t/{max(dur, 0.5):.2f}" if idx % 2 == 0 else f"(iw-ow)*(1-t/{max(dur, 0.5):.2f})"
             vf += f",scale={int(W*z)//2*2}:{int(H*z)//2*2},crop={W}:{H}:x='{xs}':y='(ih-oh)/2'"
+        # v9.1 CLIP FIT: clip line jitni (ya thodi chhoti/badi) ho to POORI clip line ke andar – halki speed badal kar
+        # (0.74x-1.4x). Pehle 8s clip 7s line pe beech me kat-ti thi, aur chhoti clip LOOP hoti thi (wahi scene dobara).
+        _fit = (total and not item.get("face") and yes(style.get("clip_fit", "haan"))
+                and float(item.get("ss") or 0.0) < 0.05 and total <= dur * 1.4 + 0.05)
+        _fit_pad = 0.0
+        if _fit:
+            start = 0.0
+            SHOT_SS[str(out)] = 0.0
+            _fac = max(0.74, min(1.4, dur / max(0.1, total)))
+            _fit_pad = max(0.0, dur - total * _fac)
+            vf = f"setpts=PTS*{_fac:.4f}," + vf
+            if _fit_pad > 0.04:                        # bahut chhoti clip: aakhri frame thoda ruke, loop nahi
+                vf += f",tpad=stop_mode=clone:stop_duration={_fit_pad + 0.1:.2f}"
         vf += f",fps={FPS},setsar=1{grade_vf(style)}{post}"
         # v3.1 FIX (atka frame): clip shot se chhoti ho to LOOP karo – pehle kam frames bante the aur video atak jaati
         # v3.13 (Bug C): 'ss' wali (map/chehra) clip bhi chhoti ho to loop – pehle sirf bina-ss wali loop hoti thi
-        lp = ["-stream_loop", "-1"] if (total and total < start + dur + 0.15 and not item.get("face")) else []
-        tt = [] if lp else ["-t", f"{dur:.3f}"]
+        lp = ["-stream_loop", "-1"] if (not _fit and total and total < start + dur + 0.15 and not item.get("face")) else []
+        tt = [] if (lp or _fit) else ["-t", f"{dur:.3f}"]
         cmd = ["ffmpeg", "-y", "-v", "error"] + lp + ["-ss", f"{start:.2f}"] + tt + ["-i", src,
                "-vf", vf, "-an", "-frames:v", str(frames)] + enc_args(style) + [out]
         try:
