@@ -1,0 +1,329 @@
+{
+ "v": 1,
+ "ts": 1796627332,
+ "mode": "SHORT",
+ "title": "1971: कराची बंदरगाह पर भारत का रहस्यमय समुद्री हमला",
+ "category": "general",
+ "voice_fid": "BQACAgUAAxkDAAITLmsWW3qe_OyPq9hgsFUyvn-dHJw1AALbIAACsCGxVNF9bkNI3XboPQQ",
+ "duration": 41.04,
+ "look": {
+  "world": "dark",
+  "tint": "#121212",
+  "palette": "lime_dark",
+  "tag_style": "clean",
+  "tag_font": "AlfaSlabOne-Regular.ttf",
+  "big_font": "AlfaSlabOne-Regular.ttf",
+  "mark": "marker",
+  "grade": "bw_accent",
+  "entry": "drop",
+  "grain": 10,
+  "vignette": 0.25,
+  "tilt": 1.5722861529865968,
+  "cap_font": "Sarpanch Black",
+  "cap_color": "hara",
+  "seed": 95432403,
+  "sig": "dark|lime_dark|clean|marker|bw_accent|drop"
+ },
+ "caption": {
+  "font": "Sarpanch Black",
+  "color": "hara",
+  "anim": ""
+ },
+ "sprite_fid": "BQACAgUAAxkDAAITP2sWW4R9H5c47C48WxGPBtYn7H_MAALsIAACsCGxVDAZXMVebUMFPQQ",
+ "sprite": {
+  "cols": 10,
+  "tw": 144,
+  "th": 256,
+  "n": 16
+ },
+ "score": 81,
+ "weak_lines": [],
+ "lines": [
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "1971",
+   "text": "4 दिसंबर 1971 की रात भारतीय नौसेना ने पाकिस्तान के सबसे बड़े कराची बंदरगाह पर चुपचाप हमला बोल दिया।",
+   "start": 0,
+   "end": 7.54,
+   "items": [
+    {
+     "type": "image",
+     "src": "wikimedia ✓",
+     "credit": "Wikimedia Commons – US Navy – Public domain (https://commons.wikimedia.org/wiki/File:INS_Mysore_(D60),_PLAN_Sanya_(D574),_and_INS_Ranvijay_steam_alongside_USS_A",
+     "tg_file_id": "BQACAgUAAxkDAAITMGsWW33bk6ECN_M5e6bKIkS0abgAA90gAAKwIbFUFaDS_2kEXuU9BA",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/INS_Mysore_%28D60%29%2C_PLAN_Sanya_%28D574%29%2C_and_INS_Ranvijay_steam_alongside_USS_Antietam_%28CG_54%29_during_an_exercise.jpg/1920px-INS_Mysore_%28D60%29%2C_PLAN_Sanya_%28D574%29%2C_and_INS_Ranvijay_steam_alongside_USS_Antietam_%28CG_54%29_during_an_exercise.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 0
+    },
+    {
+     "type": "image",
+     "src": "pixabay photo ✓",
+     "credit": "Pixabay – BruceEmmerling (https://pixabay.com/photos/ship-navy-dock-pier-military-6278912/)",
+     "tg_file_id": "BQACAgUAAxkDAAITMmsWW30QiDzRih3MmSE_hBzzzhxBAALfIAACsCGxVKxqcqFN8NJIPQQ",
+     "url": "https://pixabay.com/get/gae8be2405aaede7d027943b9b47f88f99b1a86b21e033113ece819aeb8ca98addf338a0a876c2972ecf9532c44fc94fe811ab9aba93d4423545e1c42cfd87d90_1280.jpg",
+     "tile": 1
+    },
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAITMWsWW32r4iSd0wTNeN6nV3BLM66xAALeIAACsCGxVIhC-FMt333RPQQ",
+     "tile": 2
+    }
+   ],
+   "move": "",
+   "auto_move": "print",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "सैटेलाइट और रडार से बचने के लिए भारत की छोटी मिसाइल बोट्स ने रशियन भाषा में कोड मैसेज भेजे।",
+   "start": 7.54,
+   "end": 13.4,
+   "items": [
+    {
+     "type": "image",
+     "src": "nasa photo (beat)",
+     "credit": "NASA – Artist concept of satellite in orbit above the earth",
+     "tg_file_id": "BQACAgUAAxkDAAITL2sWW30ZMIjsTmM0Jy4lvYqDJLtFAALcIAACsCGxVINs2ujM7xfAPQQ",
+     "url": "https://images-assets.nasa.gov/image/S81-38291/S81-38291~medium.jpg",
+     "tile": 3
+    },
+    {
+     "type": "video",
+     "src": "pixabay video (beat)",
+     "credit": "Pixabay – SquirrelMonkey (https://pixabay.com/videos/id-86063/)",
+     "tg_file_id": "BQACAgUAAxkDAAITNmsWW381JQowdXA1pGuUO0bOleehAALjIAACsCGxVPe9iWp4FEOMPQQ",
+     "url": "https://cdn.pixabay.com/video/2021/08/23/86063-593058981_large.mp4",
+     "tile": 4
+    }
+   ],
+   "move": "",
+   "auto_move": "focus_push",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "समुद्र के बीचों-बीच भारतीय युद्धपोतों ने एक के बाद एक चार खतरनाक मिसाइलें दाग दीं।",
+   "start": 13.4,
+   "end": 19.12,
+   "items": [
+    {
+     "type": "image",
+     "src": "wikimedia ✓",
+     "credit": "Wikimedia Commons – U.S. Navy photo taken by Justin Lescar and Patrick Dunn – Public domain (https://commons.wikimedia.org/wiki/File:Naval_Strike_Missile_launch",
+     "tg_file_id": "BQACAgUAAxkDAAITM2sWW343IXIFOaJuQTTm5X0vn-EJAALgIAACsCGxVMEL3UE2JdqIPQQ",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/8/83/Naval_Strike_Missile_launch_from_USS_Coronado_%28LCS-4%29_in_September_2014.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "tile": 5
+    },
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAITNGsWW3_auvR6-WYufGL5chSE_PjzAALhIAACsCGxVNtyodBe0WLnPQQ",
+     "tile": 6
+    }
+   ],
+   "move": "",
+   "auto_move": "mark",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "इस सटीक हमले से कराची बंदरगाह के बड़े तेल के टैंक धधक उठे और सात दिन तक आग जलती रही।",
+   "start": 19.12,
+   "end": 25,
+   "items": [
+    {
+     "type": "image",
+     "src": "wikimedia ✓",
+     "credit": "Wikimedia Commons – United States Air Force photo 110346 – Public domain (https://commons.wikimedia.org/wiki/File:Aerial_reconnaissance_view_of_burning_Esso_She",
+     "tg_file_id": "BQACAgUAAxkDAAITNWsWW38CI7Yt9WVbJvvMc1sJaR57AALiIAACsCGxVMEHBXy6oCqxPQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Aerial_reconnaissance_view_of_burning_Esso_Shell_oil_storage_tank%2C_Phnom_Penh%2C_17_April_1975.jpg/1920px-Aerial_reconnaissance_view_of_burning_Esso_Shell_oil_storage_tank%2C_Phnom_Penh%2C_17_April_1975.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 7
+    },
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAITN2sWW4D8j9DEqqsqcpUn3Vjo0XaDAALkIAACsCGxVPyjSZh8BTEkPQQ",
+     "tile": 8
+    },
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAITOGsWW4A4482bmVlHKedFoY4Lq3QtAALlIAACsCGxVGcvF-YbLMlVPQQ",
+     "tile": 9
+    }
+   ],
+   "move": "",
+   "auto_move": "spotlight",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "CONFUSION",
+   "auto_year": "",
+   "text": "पाकिस्तान की नौसेना को समझ ही नहीं आया कि यह हमला हवा से हुआ या समुद्र के रास्ते।",
+   "start": 25,
+   "end": 30.11,
+   "items": [
+    {
+     "type": "video",
+     "src": "map",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAITOWsWW4FcW64X-s9bg3zw70reYsUGAALmIAACsCGxVAFjPzII3g5NPQQ",
+     "tile": 10
+    },
+    {
+     "type": "image",
+     "src": "wikimedia ✓",
+     "credit": "Wikimedia Commons – Ebrahim Ismailzadeh – CC BY 4.0 (https://commons.wikimedia.org/wiki/File:Pakistani_Flotilla_Arrives_in_Iran_for_Joint_Navy_Drills_(8).jpg)",
+     "tg_file_id": "BQACAgUAAxkDAAITOmsWW4EbOLrfmJVsKz0DYZTG3HABAALnIAACsCGxVOi8tXfPthq4PQQ",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Pakistani_Flotilla_Arrives_in_Iran_for_Joint_Navy_Drills_%288%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "tile": 11
+    },
+    {
+     "type": "image",
+     "src": "real photo (wiki/pinterest)",
+     "credit": "Wikimedia Commons – Pak Navy Sailors.jpg",
+     "tg_file_id": "BQACAgUAAxkDAAITO2sWW4E0YTW2zezFVHH88jxe9Qv6AALoIAACsCGxVAuRmDx5tRMnPQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Pak_Navy_Sailors.jpg/1280px-Pak_Navy_Sailors.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 12
+    }
+   ],
+   "move": "",
+   "auto_move": "focus_push",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "SAM MANEKSHAW",
+   "auto_year": "",
+   "text": "इस ऐतिहासिक जीत के पीछे फील्ड मार्शल सैम मानेकशॉ और नौसेना की सटीक रणनीति थी।",
+   "start": 30.11,
+   "end": 35.66,
+   "items": [
+    {
+     "type": "image",
+     "src": "wikipedia real photo ✓",
+     "credit": "Wikipedia – India–Pakistan war of 1971 (https://en.wikipedia.org/wiki/India–Pakistan_war_of_1971)",
+     "tg_file_id": "BQACAgUAAxkDAAITPGsWW4L5-KqF7S1PK1eF1dlYbzM_AALpIAACsCGxVOxuKFLXqVMcPQQ",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/1/16/1971_Instrument_of_Surrender.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+     "tile": 13
+    },
+    {
+     "type": "image",
+     "src": "wikimedia photo (beat)",
+     "credit": "Wikimedia Commons – Chinmay26r – Public domain (https://commons.wikimedia.org/wiki/File:Sam_Manekshaw%27s_statue_in_Pune_Cantonment.jpg)",
+     "tg_file_id": "BQACAgUAAxkDAAITPWsWW4LqVQIvByC8ZQHbiewCEH4MAALqIAACsCGxVJqb97XoCDTrPQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Sam_Manekshaw%27s_statue_in_Pune_Cantonment.jpg/1920px-Sam_Manekshaw%27s_statue_in_Pune_Cantonment.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 14
+    }
+   ],
+   "move": "",
+   "auto_move": "focus_push",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "इसी दिन की याद में भारत हर साल 4 दिसंबर को इंडियन नेवी डे बड़े गर्व से मनाता है।",
+   "start": 35.66,
+   "end": 41.04,
+   "items": [
+    {
+     "type": "image",
+     "src": "subject: Indian Navy",
+     "credit": "Wikimedia Commons – Middle Ground Coastal Battery, Arabian Sea, Mumbai, India.jpg",
+     "tg_file_id": "BQACAgUAAxkDAAITPmsWW4LqL59qZSaCnEmGoFukpVEzAALrIAACsCGxVNP_uTkOczkyPQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Middle_Ground_Coastal_Battery%2C_Arabian_Sea%2C_Mumbai%2C_India.jpg/1280px-Middle_Ground_Coastal_Battery%2C_Arabian_Sea%2C_Mumbai%2C_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 15
+    }
+   ],
+   "move": "",
+   "auto_move": "mark",
+   "changed": false
+  }
+ ],
+ "sfx_auto": [
+  {
+   "t": 2.35,
+   "cat": "riser",
+   "gain": 0.378
+  },
+  {
+   "t": 2.37,
+   "cat": "boom",
+   "gain": 0.405
+  },
+  {
+   "t": 7.42,
+   "cat": "whoosh",
+   "gain": 0.891
+  },
+  {
+   "t": 16.8,
+   "cat": "click",
+   "gain": 0.255
+  },
+  {
+   "t": 18.99,
+   "cat": "whoosh",
+   "gain": 0.891
+  },
+  {
+   "t": 25,
+   "cat": "pop",
+   "gain": 0.272
+  },
+  {
+   "t": 29.99,
+   "cat": "whoosh",
+   "gain": 0.891
+  },
+  {
+   "t": 37.07,
+   "cat": "click",
+   "gain": 0.255
+  },
+  {
+   "t": 0.08,
+   "cat": "whoosh",
+   "gain": 0.357
+  },
+  {
+   "t": 0.05,
+   "cat": "whoosh",
+   "gain": 0.95
+  },
+  {
+   "t": 13.45,
+   "cat": "boom",
+   "gain": 0.95
+  },
+  {
+   "t": 25.06,
+   "cat": "boom",
+   "gain": 0.44
+  },
+  {
+   "t": 0.04,
+   "cat": "ding",
+   "gain": 0.34
+  }
+ ],
+ "sfx_edit": null,
+ "audio_add": [],
+ "music_volume": "22",
+ "voice_replace_fid": "",
+ "pid": "ve2612070708gmbx"
+}
