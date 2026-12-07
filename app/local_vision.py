@@ -189,6 +189,8 @@ def metadata_mismatch(meta_text, line_text):
         return "wrong_landmark(gate_spam)"
     if any(x in m for x in ("snow", "glacier", "blizzard", "winter")) and any(x in l for x in ("desert", "रेगिस्तान", "pokhran", "पोखरण", "rajasthan", "राजस्थान", "thar")):
         return "wrong_weather(snow_in_desert)"
+    if any(x in l for x in ("निधन", "मौत", "शोक", "अंतिम संस्कार", "death", "funeral", "mourning", "passed away")) and any(x in m for x in ("wimbledon", "press_meet", "futsal", "award", "red_carpet", "party", "celebration")):
+        return "wrong_mood(happy_event_on_sad_line)"
     if any(x in m for x in ("indian-boy", "indian boy", "child", "kid")) and not any(x in l for x in ("child", "kid", "boy", "बच्चा", "बच्चे", "लड़का")):
         return "wrong_subject(random_kid)"
     try:                                          # v8.9: Dubai/Burj Khalifa/New York/Eiffel/London + India Gate spam
