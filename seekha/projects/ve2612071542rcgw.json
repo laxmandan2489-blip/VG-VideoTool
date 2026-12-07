@@ -1,0 +1,784 @@
+{
+ "v": 1,
+ "ts": 1796658144,
+ "mode": "LONG",
+ "title": "120 vs 2000: लोंगेवाला की असली कहानी, पाक को हराया",
+ "category": "general",
+ "voice_fid": "BQACAgUAAxkDAAIThmsW08nXxAABYTIeU6c74_-8I2QKBgADIQACsCG5VJ1QNwQ8ekyNPQQ",
+ "duration": 154.88,
+ "look": {
+  "world": "blueprint",
+  "tint": "#1b3f57",
+  "palette": "black_yellow",
+  "tag_style": "clean",
+  "tag_font": "PermanentMarker-Regular.ttf",
+  "big_font": "BebasNeue-Regular.ttf",
+  "mark": "marker",
+  "grade": "cold_doc",
+  "entry": "iris",
+  "grain": 4,
+  "vignette": 0.45,
+  "tilt": 3.834473930086822,
+  "cap_font": "Hind",
+  "cap_color": "neela",
+  "seed": 29210611,
+  "sig": "blueprint|black_yellow|clean|marker|cold_doc|iris"
+ },
+ "caption": {
+  "font": "Hind",
+  "color": "neela",
+  "anim": ""
+ },
+ "sprite_fid": "BQACAgUAAxkDAAITq2sW09_Jx27QiarI4nCE1ARC-GinAAIlIQACsCG5VPPHt6CcIEnsPQQ",
+ "sprite": {
+  "cols": 10,
+  "tw": 144,
+  "th": 80,
+  "n": 38
+ },
+ "score": 79,
+ "weak_lines": [
+  14,
+  16,
+  23
+ ],
+ "lines": [
+  {
+   "shot": {},
+   "auto_label": "LONGEWALA",
+   "auto_year": "",
+   "text": "LONG: 1971 के भारत-पाक युद्ध में लोंगेवाला में हुए ऐतिहासिक मुकाबले की सच्ची कथा",
+   "start": 0,
+   "end": 8.22,
+   "items": [
+    {
+     "type": "video",
+     "src": "library (pixabay video ✓)",
+     "credit": "Pixabay – N_H_imon (https://pixabay.com/videos/id-280065/)",
+     "tg_file_id": "BQACAgUAAxkDAAITimsW09CY_5TgjThVVzDJO8g9-ORUAAIEIQACsCG5VFIH4EzTOYs9PQQ",
+     "url": "https://cdn.pixabay.com/video/2025/05/19/280065_large.mp4",
+     "tile": 0
+    },
+    {
+     "type": "image",
+     "src": "pixabay photo (beat)",
+     "credit": "Pixabay – LeBonVieuxMax (https://pixabay.com/photos/ireland-library-books-dublin-7374959/)",
+     "tg_file_id": "BQACAgUAAxkDAAITiGsW089iyrlb7NZpLnxRE3SOV8pEAAICIQACsCG5VHwnJYxDBc7oPQQ",
+     "url": "https://pixabay.com/get/g5511af3bcc1e5c62275e9e49c4c07041814531f3a7280d43438205fb22e140ba39230e2dd3b0b669f02d8a00ec46709cc0494905144fdf27448a2ddd48885c52_1280.jpg",
+     "tile": 1
+    }
+   ],
+   "move": "",
+   "auto_move": "mark",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "1971 के भारत-पाक युद्ध में एक ऐसा मोर्चा भी था जहां सिर्फ 120 भारतीय जवान खड़े थे।",
+   "start": 8.22,
+   "end": 14.2,
+   "items": [
+    {
+     "type": "video",
+     "src": "pinterest (yt-dlp)",
+     "credit": "Pinterest: Punit Pathania (https://www.pinterest.com/pin/935271047614981037/)",
+     "tg_file_id": "BQACAgUAAxkDAAITiWsW09CJlqdWkBGku4O6qG2za2dcAAIDIQACsCG5VPX7o36NiEP1PQQ",
+     "url": "https://www.pinterest.com/pin/935271047614981037/",
+     "tile": 2
+    },
+    {
+     "type": "image",
+     "src": "library (wikipedia real photo)",
+     "credit": "Wikimedia Commons – Indian Army patrolling team.jpg",
+     "tg_file_id": "BQACAgUAAxkDAAITh2sW089lQTx_ZCKYXHMjIw_9eu1mAAIBIQACsCG5VEYN57I-knQdPQQ",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/5/53/Indian_Army_patrolling_team.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "tile": 3
+    }
+   ],
+   "move": "",
+   "auto_move": "counter",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "1971",
+   "text": "4 दिसंबर 1971 की रात पाकिस्तान ने राजस्थान के लोंगेवाला पोस्ट पर हमला कर दिया।",
+   "start": 14.2,
+   "end": 21.02,
+   "items": [
+    {
+     "type": "image",
+     "src": "pixabay photo ✓",
+     "credit": "Pixabay – akbarnemati (https://pixabay.com/photos/astronomy-astrophotgraphy-9937087/)",
+     "tg_file_id": "BQACAgUAAxkDAAITi2sW09GymECEaglP-Hkcy1k-oA9DAAIFIQACsCG5VHopqsp_p4JAPQQ",
+     "url": "https://pixabay.com/get/g53b57bb0f3e163f56a0163ebe28d0cf544be1f7d3740b8885faf40a7997190552a14abe2b3f925ed553f5e3e2440980a7467d540e6af85416adcc797de602beb_1280.jpg",
+     "tile": 4
+    },
+    {
+     "type": "video",
+     "src": "pixabay video ✓",
+     "credit": "Pixabay – Kanenori (https://pixabay.com/videos/id-283431/)",
+     "url": "https://cdn.pixabay.com/video/2025/06/03/283431_large.mp4",
+     "tile": 5
+    }
+   ],
+   "move": "",
+   "auto_move": "focus_push",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "सामने पाकिस्तान की 51वीं इन्फैंट्री ब्रिगेड के 2,000 से ज्यादा सैनिक और 45 टैंक मौजूद थे।",
+   "start": 21.02,
+   "end": 27.44,
+   "items": [
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAITjGsW09Hg2N0SNFMVI1aH4nPJv78PAAIGIQACsCG5VI0az5N54QGDPQQ",
+     "tile": 6
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "क्या मुट्ठी भर भारतीय जवान इस भारी-भरकम पाकिस्तानी फौज को रात भर रोक पाएंगे?",
+   "start": 27.44,
+   "end": 30.85,
+   "items": [
+    {
+     "type": "image",
+     "src": "pixabay photo (beat)",
+     "credit": "Pixabay – peter-gamal (https://pixabay.com/photos/soldier-gun-army-military-war-4168671/)",
+     "tg_file_id": "BQACAgUAAxkDAAITjWsW09JX0Yr8ypzdi3JFF7MJ0A4LAAIHIQACsCG5VM3fA0f8gBpMPQQ",
+     "url": "https://pixabay.com/get/g24061faef56b55269cef5c717aa2e6e263124a950deb5b7b16afdd3776d92e8858a17c9d74abaf77b10d56a044c14cccddf39bf63194e872712d13ca5894aada_1280.jpg",
+     "tile": 7
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "लोंगेवाला की वह काली रात मेजर कुलदीप सिंह चांदपुरी के पास पंजाब रेजिमेंट की 23वीं बटालियन की सिर्फ एक कंपनी थी।",
+   "start": 30.85,
+   "end": 35.7,
+   "items": [
+    {
+     "type": "image",
+     "src": "pixabay photo ✓",
+     "credit": "Pixabay – 29458918 (https://pixabay.com/photos/army-war-military-soldier-7406033/)",
+     "tg_file_id": "BQACAgUAAxkDAAITjmsW09J1Su9J2LhHsYhbhdMDnT_ZAAIIIQACsCG5VGpgIpqHkeR4PQQ",
+     "url": "https://pixabay.com/get/gb33d3d0b01ef63b8a2d17e487fca3beac0b5e1580b5b4f6435ed78c494667c4954716b83685e556d70babbfaacd4a58f19de71c1ce527162d6903631cc8130d9_1280.jpg",
+     "tile": 8
+    },
+    {
+     "type": "image",
+     "src": "pixabay photo (beat)",
+     "credit": "Pixabay – RichardMc (https://pixabay.com/photos/golden-temple-amritsar-punjab-sikh-3141099/)",
+     "tg_file_id": "BQACAgUAAxkDAAITj2sW09ODneO8Jk9f9sirfV2ABuHqAAIJIQACsCG5VKPZuX-DXQVgPQQ",
+     "url": "https://pixabay.com/get/gd0c5494cbe482c985e463ad505daf0f3aecaea1833cd8dbadbb4b7410d956084bac4e5f3be0dde8aa1ee5ce2a9700862dac5e885a7317690c33eb5e62bc67c4f_1280.jpg",
+     "tile": 9
+    }
+   ],
+   "move": "",
+   "auto_move": "focus_push",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "उनके पास न तो भारी टैंक थे और न ही रात में उड़ने वाले लड़ाकू विमान।",
+   "start": 35.7,
+   "end": 39.84,
+   "items": [],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "इलाके की रेकी कर रहे लेफ्टिनेंट धरमवीर भान ने सबसे पहले पाकिस्तानी टैंकों की गड़गड़ाहट सुनी।",
+   "start": 39.84,
+   "end": 45.48,
+   "items": [
+    {
+     "type": "video",
+     "src": "topic B-roll: pixabay video ✓",
+     "credit": "Pixabay – DespiertaYa (https://pixabay.com/videos/id-273921/)",
+     "tg_file_id": "BQACAgUAAxkDAAITkGsW09MzR_Y7c1vNhq-C_Dtp5i2GAAIKIQACsCG5VJFfqhk-Nm7IPQQ",
+     "url": "https://cdn.pixabay.com/video/2025/04/23/273921_large.mp4",
+     "tile": 10
+    }
+   ],
+   "move": "",
+   "auto_move": "freeze_frame",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "रेडियो पर तुरंत संदेश भेजा गया कि दुश्मन की एक पूरी ब्रिगेड लोंगेवाला की तरफ बढ़ रही है।",
+   "start": 45.48,
+   "end": 50.33,
+   "items": [
+    {
+     "type": "video",
+     "src": "ai explainer",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAITk2sW09UE_oXkDzOrDh_pjts1bMoSAAINIQACsCG5VKTYmzaHZRxLPQQ",
+     "tile": 11
+    },
+    {
+     "type": "image",
+     "src": "real photo (wiki/pinterest)",
+     "credit": "Wikipedia – Longewala (https://en.wikipedia.org/wiki/Longewala)",
+     "tg_file_id": "BQACAgUAAxkDAAITkWsW09TaJFhx5a3EOsVSnXIFq-dyAAILIQACsCG5VPUD9XuJmVV3PQQ",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Longewala_Post.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+     "tile": 12
+    },
+    {
+     "type": "image",
+     "src": "real photo (wiki/pinterest)",
+     "credit": "Wikimedia Commons – The Prime Minister, Shri Narendra Modi signing the visitors’ book, at ",
+     "tg_file_id": "BQACAgUAAxkDAAITkmsW09TBRcyqt9Tkb64593rj1lpHAAIMIQACsCG5VNUblmC-5TSrPQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/The_Prime_Minister%2C_Shri_Narendra_Modi_signing_the_visitors%E2%80%99_book%2C_at_Longewala_in_Jaisalmer%2C_Rajasthan_on_November_14%2C_2020.jpg/1280px-The_Prime_Minister%2C_Shri_Narendra_Modi_signing_the_visitors%E2%80%99_book%2C_at_Longewala_in_Jaisalmer%2C_Rajasthan_on_November_14%2C_2020.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 13
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "मुख्यालय से दो विकल्प मिले या तो पीछे हट जाएं या फिर आखिरी सांस तक पोस्ट बचाएं।",
+   "start": 50.33,
+   "end": 55.64,
+   "items": [
+    {
+     "type": "video",
+     "src": "topic B-roll: pixabay video ✓",
+     "credit": "Pixabay – oybekostanov (https://pixabay.com/videos/id-87592/)",
+     "tg_file_id": "BQACAgUAAxkDAAITlGsW09VJfzCn98yMBc9NVVoiruE4AAIOIQACsCG5VCnf6AABKFXUXj0E",
+     "url": "https://cdn.pixabay.com/video/2021/09/05/87592-602317646_large.mp4",
+     "tile": 14
+    }
+   ],
+   "move": "",
+   "auto_move": "mark",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "मेजर कुलदीप सिंह चांदपुरी ने पीछे हटने से साफ इनकार कर दिया और मोर्चे पर डटे रहे।",
+   "start": 55.64,
+   "end": 61.14,
+   "items": [
+    {
+     "type": "video",
+     "src": "topic B-roll: pixabay video ✓",
+     "credit": "Pixabay – olenchic (https://pixabay.com/videos/id-208082/)",
+     "tg_file_id": "BQACAgUAAxkDAAITnGsW09iwdToSnYUiST26RVPf4BDFAAIWIQACsCG5VI8wGGVKtJJMPQQ",
+     "url": "https://cdn.pixabay.com/video/2024/04/15/208082_large.mp4",
+     "tile": 15
+    }
+   ],
+   "move": "",
+   "auto_move": "speed_ramp",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "JAISALMER",
+   "auto_year": "",
+   "text": "रेत में बिछी मौत की चाल पाकिस्तानी कमांडर को पूरा भरोसा था कि वह सुबह का नाश्ता लोंगेवाला में और दोपहर का खाना जैसलमेर में करेगा।",
+   "start": 61.14,
+   "end": 69.36,
+   "items": [
+    {
+     "type": "image",
+     "src": "pixabay photo (beat)",
+     "credit": "Pixabay – mahigkworld (https://pixabay.com/photos/rajasthan-jaisalmer-fort-tourism-7861018/)",
+     "tg_file_id": "BQACAgUAAxkDAAITlWsW09Z1fOzcmXcHtDCocFDO4waeAAIPIQACsCG5VPljNbHqHm8DPQQ",
+     "url": "https://pixabay.com/get/g31e95fc2d97acbc2a6484dceee0e153ae3866362d2832086f564dd52e42313705d91dd3cf1442ed1dde96ecacc75127b3ff49387b24df1c26a537f366cb46434_1280.jpg",
+     "tile": 16
+    }
+   ],
+   "move": "",
+   "auto_move": "mark",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "लेकिन भारतीय जवानों ने पोस्ट के चारों तरफ एंटी-टैंक माइंस बिछाकर एक नकली तारबंदी कर दी थी।",
+   "start": 69.36,
+   "end": 75.67,
+   "items": [
+    {
+     "type": "image",
+     "src": "pixabay photo (beat)",
+     "credit": "Pixabay – Wolfgang_Hasselmann (https://pixabay.com/photos/desert-sand-dunes-sand-patterns-10407209/)",
+     "tg_file_id": "BQACAgUAAxkDAAITlmsW09bKTyVG980on2VRASZi_2yrAAIQIQACsCG5VAFO1C0S5TuxPQQ",
+     "url": "https://pixabay.com/get/g5460a15e1a3748c6566004aa6c4ef73721ca69a22942c9962a91661e5d23510bce3ec4f3a7d34013d10f2fc9423e420ec1bed9b40e2328fc4fd4c5f5f5b317fb_1280.jpg",
+     "tile": 17
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "रात करीब 12:30 बजे पाकिस्तानी टैंक पूरी रफ्तार से आगे बढ़े लेकिन एक टैंक बारूदी सुरंग से टकरा गया।",
+   "start": 75.67,
+   "end": 82.16,
+   "items": [
+    {
+     "type": "image",
+     "src": "pixabay photo (beat)",
+     "credit": "Pixabay – Ri_Lens (https://pixabay.com/photos/fireworks-night-celebration-festive-10444646/)",
+     "tg_file_id": "BQACAgUAAxkDAAITl2sW09dV4OFug45fa0VOdkJZ4Ni5AAIRIQACsCG5VA0tc7I-BbV2PQQ",
+     "url": "https://pixabay.com/get/gaca0e492dca3cd04fa9fb6230a348c751275af8dd17ab553f1e85ca54bce5d76803fb3f379dc21da0771e0e54d47b0c3168129e819ebb7c272344564ddff4c70_1280.jpg",
+     "tile": 18
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "पाकिस्तानी फौज को लगा कि पूरे इलाके में माइंस बिछी हैं और उनके टैंक घंटों तक वहीं थम गए।",
+   "start": 82.16,
+   "end": 86.42,
+   "items": [
+    {
+     "type": "image",
+     "src": "pixabay photo ✓",
+     "credit": "Pixabay – mokhaladmusavi (https://pixabay.com/photos/desert-nature-golden-landscape-6885229/)",
+     "tg_file_id": "BQACAgUAAxkDAAITmGsW09e7qNI59712np-gP2OPGtuWAAISIQACsCG5VPvoZOxDS0etPQQ",
+     "url": "https://pixabay.com/get/g449661c89838ff7276e4bc005903bca8a2b210d955281826607de3194191b093664493980effacdd26f49684ec68c7796be431ca6d63ef96cb1381065363363a_1280.jpg",
+     "tile": 19
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "इसी देरी का फायदा उठाकर भारतीय जवानों ने अपनी जीप पर लगी रिकॉइललेस गन से सटीक निशाना साधा।",
+   "start": 86.42,
+   "end": 91.5,
+   "items": [
+    {
+     "type": "image",
+     "src": "pixabay photo ✓",
+     "credit": "Pixabay – morviduk (https://pixabay.com/photos/reenactment-military-vehicles-2132186/)",
+     "tg_file_id": "BQACAgUAAxkDAAITmWsW09cF0hqwuPk7UvzSy5D020IiAAITIQACsCG5VLFsYZBc1XfePQQ",
+     "url": "https://pixabay.com/get/g98d73f64a8791b5643a18b2d4794a6c49e969f0aa9374b5e738b54b197d8c88eb444f93e9c335c1600e9190c5b235334782f7046fc663c8b6e37e981dedd6049_1280.jpg",
+     "tile": 20
+    },
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAITmmsW09jFrJMXymk6DZzr_IYkyQFLAAIUIQACsCG5VCxVAyk-UAVcPQQ",
+     "tile": 21
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "अंधेरी रात में भारतीय जवानों की सटीक फायरिंग ने दुश्मन के 12 टैंकों को वहीं नेस्तनाबूद कर दिया।",
+   "start": 91.5,
+   "end": 95.33,
+   "items": [
+    {
+     "type": "image",
+     "src": "pixabay photo ✓",
+     "credit": "Pixabay – Pexels (https://pixabay.com/photos/bonfire-burning-dark-fire-flames-1850646/)",
+     "tg_file_id": "BQACAgUAAxkDAAITm2sW09iw-AR60CDdyqjjq5J1haHrAAIVIQACsCG5VE-feU8jdr0TPQQ",
+     "url": "https://pixabay.com/get/g26759211df842f1871a168582c02c466ae112b4037a0cba381d90aed3bcda50ca3d7291ad645b15c73fbf5d1c0551e5c887dae53866809656fbae45b4e491712_1280.jpg",
+     "tile": 22
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "[AI: photorealistic silhouette of few soldiers defending bunker against approaching tanks night] पाकिस्तानी सैनिकों को यह अंदाजा ही नहीं था कि सामने सिर्फ 120 जवान ही मुकाबला कर रहे हैं।",
+   "start": 95.33,
+   "end": 100.94,
+   "items": [
+    {
+     "type": "image",
+     "src": "pixabay photo (beat)",
+     "credit": "Pixabay – simisi1 (https://pixabay.com/photos/a-woman-robot-3124083/)",
+     "tg_file_id": "BQACAgUAAxkDAAITnWsW09jQX302h8_XxJz24H-60x0lAAIXIQACsCG5VPLmuhyeoGx1PQQ",
+     "url": "https://pixabay.com/get/g2fb927610c0e51e783e92590d52e96b2a90fc9ac90be787efab9ff7f5c9031b58c942be0658899c35b45e7e663a896493ef5aba87f799e7119f6e4e723b13a3d_1280.jpg",
+     "tile": 23
+    },
+    {
+     "type": "image",
+     "src": "pixabay photo ✓",
+     "credit": "Pixabay – Penderra (https://pixabay.com/photos/remembrance-day-ww1-remembrance-war-2910439/)",
+     "tg_file_id": "BQACAgUAAxkDAAITnmsW09mqBg960lIbCvNZbJ1feAEuAAIYIQACsCG5VJugKdYfadZ7PQQ",
+     "url": "https://pixabay.com/get/ga99a84f2a07e1b2e067477d06b1a56a611860c6bc959cb493705d59bc104d29f78440e213136effc0e9e47e625f71ae1b3ef1ffec6c27a680502c2e17055952a_1280.jpg",
+     "tile": 24
+    }
+   ],
+   "move": "",
+   "auto_move": "spotlight",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "1971",
+   "text": "सुबह की पहली किरण और आसमान से कहर रात भर चले इस घमासान के बाद जैसे ही 5 दिसंबर की सुबह हुई भारतीय वायुसेना मैदान में उतरी।",
+   "start": 100.94,
+   "end": 107.88,
+   "items": [
+    {
+     "type": "image",
+     "src": "entity (brand)",
+     "credit": "Roundel of India.svg – Nichalp (Public domain), via Wikimedia Commons",
+     "tg_file_id": "BQACAgUAAxkDAAITn2sW09k7VX9B3AWJwmxvyLHVAhJiAAIZIQACsCG5VM4dAwLkpqaKPQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Roundel_of_India.svg/1920px-Roundel_of_India.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 25
+    },
+    {
+     "type": "image",
+     "src": "wikimedia ✓",
+     "credit": "Wikimedia Commons – Biswarup Ganguly – CC BY 3.0 (https://commons.wikimedia.org/wiki/File:Hawker_Hunter_Mk_56_-_Fighter_Aircraft_-_IAF_BA335_-_Hijli_Detention_C",
+     "tg_file_id": "BQACAgUAAxkDAAIToWsW09pkiuIlRiRSDBmdjf4YzcZZAAIbIQACsCG5VCfX-ttI7A38PQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Hawker_Hunter_Mk_56_-_Fighter_Aircraft_-_IAF_BA335_-_Hijli_Detention_Camp_Converted_Hijli_Shaheed_Bhavan_Premises_-_IIT_Kharagpur_-_West_Midnapore_2015-09-28_4650.JPG/1920px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 26
+    }
+   ],
+   "move": "",
+   "auto_move": "print",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "जैसलमेर एयरबेस से उड़ान भरने वाले हंटर विमानों ने पाकिस्तानी टैंकों पर आसमान से आग बरसानी शुरू की।",
+   "start": 107.88,
+   "end": 112.42,
+   "items": [
+    {
+     "type": "image",
+     "src": "pixabay photo ✓",
+     "credit": "Pixabay – toddwmac (https://pixabay.com/photos/reno-airshow-airplanes-air-show-175521/)",
+     "tg_file_id": "BQACAgUAAxkDAAIToGsW09p5iKg8ro5NWg04AwKetQ5HAAIaIQACsCG5VEeLEG2TLNEcPQQ",
+     "url": "https://pixabay.com/get/g18100522937acc5d7a1124b69f06a23f27326ef98c9d713c4acbc8abe80aa95936c150d13e5213fd4ac73359cb9a4d8b0cdecde886fe20052351c0ea0ee9543f_1280.jpg",
+     "tile": 27
+    },
+    {
+     "type": "image",
+     "src": "pixabay photo ✓",
+     "credit": "Pixabay – WikiImages (https://pixabay.com/photos/rocket-launch-space-shuttle-atlantis-60544/)",
+     "tg_file_id": "BQACAgUAAxkDAAITomsW09rBNrU8lW_2W2U3Z5uzLGrgAAIcIQACsCG5VOorqxvNVTRHPQQ",
+     "url": "https://pixabay.com/get/g415a6d7a8622453bef0af81b44fa5a1fb15fcb3856752df367981e36a897334c3f0d92f96f6adda2cc0d81ea913a297f_1280.jpg",
+     "tile": 28
+    }
+   ],
+   "move": "",
+   "auto_move": "mark",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "रेगिस्तान की खुली रेत में छिपने की कोई जगह न होने के कारण पाकिस्तानी टैंक आसान शिकार बन गए।",
+   "start": 112.42,
+   "end": 117.4,
+   "items": [],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "हंटर विमानों की लगातार बमबारी ने दुश्मन की कमर तोड़ दी और पाकिस्तानी सैनिक जान बचाकर भागने लगे।",
+   "start": 117.4,
+   "end": 123.34,
+   "items": [
+    {
+     "type": "image",
+     "src": "pixabay photo ✓",
+     "credit": "Pixabay – Riverbum (https://pixabay.com/photos/red-baron-squadron-smoke-air-show-9569430/)",
+     "tg_file_id": "BQACAgUAAxkDAAITo2sW09oRDobsm1HN_NJYAAEMCr6uGwACHSEAArAhuVSfDewm20FdeD0E",
+     "url": "https://pixabay.com/get/gac23fef39b3edd32e44eda7d179bcaba2fccaa717a0d81a1ae1c20a0160dd17710ba8dd57b908aa766a22adf59f6c886f533cfa448f4d2c039df2cb61b0e225b_1280.jpg",
+     "tile": 29
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "इस निर्णायक लड़ाई में पाकिस्तान के 34 टैंक तबाह हुए और करीब 200 सैनिक मारे गए।",
+   "start": 123.34,
+   "end": 128.91,
+   "items": [
+    {
+     "type": "image",
+     "src": "openverse",
+     "credit": "Openverse/flickr – Mohit S92 – CC BY 2.0 (https://www.flickr.com/photos/73162879@N06/31267507480)",
+     "tg_file_id": "BQACAgUAAxkDAAITpGsW09sdL2WKPjhwukoWe-l4U24_AAIeIQACsCG5VM_dP_bD07OKPQQ",
+     "url": "https://live.staticflickr.com/579/31267507480_5f000f2231_b.jpg",
+     "tile": 30
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "हैरानी की बात यह है कि इतनी बड़ी जंग में भारत के सिर्फ 2 जवान ही शहीद हुए थे।",
+   "start": 128.91,
+   "end": 133.9,
+   "items": [],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "मेजर कुलदीप सिंह चांदपुरी को इस अदम्य साहस के लिए देश के दूसरे सबसे बड़े वीरता पुरस्कार महावीर चक्र से सम्मानित किया गया।",
+   "start": 133.9,
+   "end": 141.49,
+   "items": [
+    {
+     "type": "image",
+     "src": "entity (place)",
+     "credit": "India-locator-map-blank.svg – Wikimedia Commons (CC BY-SA 3.0), via Wikimedia Commons",
+     "tg_file_id": "BQACAgUAAxkDAAITpWsW09vbcZj_j0_0RekB81CrmegcAAIfIQACsCG5VDHMSwK2E71BPQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/India-locator-map-blank.svg/1920px-India-locator-map-blank.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 32
+    },
+    {
+     "type": "image",
+     "src": "entity (place)",
+     "credit": "നക്ഷത്രമുല്ല (Ipomoea quamoclit).jpg – George Muttathil Pulikurumba (CC BY-SA 4.0), via Wikimedia Commons",
+     "tg_file_id": "BQACAgUAAxkDAAITp2sW09zHBFQG5fSwnnEL2whrZdm9AAIhIQACsCG5VJBtlY7oJQo3PQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/%E0%B4%A8%E0%B4%95%E0%B5%8D%E0%B4%B7%E0%B4%A4%E0%B5%8D%E0%B4%B0%E0%B4%AE%E0%B5%81%E0%B4%B2%E0%B5%8D%E0%B4%B2_%28Ipomoea_quamoclit%29.jpg/1920px-%E0%B4%A8%E0%B4%95%E0%B5%8D%E0%B4%B7%E0%B4%A4%E0%B5%8D%E0%B4%B0%E0%B4%AE%E0%B5%81%E0%B4%B2%E0%B5%8D%E0%B4%B2_%28Ipomoea_quamoclit%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 33
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "यह युद्ध साबित करता है कि जंग हथियारों के ढेर से नहीं बल्कि फौजी के अटल हौसले से जीती जाती है।",
+   "start": 141.49,
+   "end": 147.88,
+   "items": [
+    {
+     "type": "image",
+     "src": "library (pixabay photo ✓)",
+     "credit": "Pixabay – 7144605 (https://pixabay.com/photos/people-weapon-gun-military-group-3372602/)",
+     "tg_file_id": "BQACAgUAAxkDAAITpmsW09zc5j_iTdUJhmGIRGUsY4azAAIgIQACsCG5VNFGDw4yKY65PQQ",
+     "url": "https://pixabay.com/get/g2c128d2a9bf1f2639faffdd3d672c631ba1a054851fc4a7e226af5c6314c2ae528067110344925c222abffd7115aa975834c4b5655c973aee09ec3ffad622e5c_1280.jpg",
+     "tile": 34
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "लोंगेवाला की इस ऐतिहासिक जीत पर आपकी क्या राय है कमेंट में बताएं और ऐसे ही सच्चे किस्सों के लिए चैनल को सब्सक्राइब करें।",
+   "start": 147.88,
+   "end": 154.88,
+   "items": [
+    {
+     "type": "image",
+     "src": "pixabay photo (beat)",
+     "credit": "Pixabay – GraphicGearsCom (https://pixabay.com/photos/independence-day-india-indian-man-7395657/)",
+     "tg_file_id": "BQACAgUAAxkDAAITqGsW09w_wezR9YI8Y0pOii7ulmqCAAIiIQACsCG5VB_z7bGHaqz8PQQ",
+     "url": "https://pixabay.com/get/ged8f8947b127bcbbdd982c5738a7339bc67b2c2bc28f0dc4fd0a01d85916843933a37d46ba90207c143f37d36f2881bb53f21a3e9a8a38e58e9ded997083b653_1280.jpg",
+     "tile": 35
+    },
+    {
+     "type": "video",
+     "src": "pixabay video ✓",
+     "credit": "Pixabay – motionstock (https://pixabay.com/videos/id-56730/)",
+     "tg_file_id": "BQACAgUAAxkDAAITqWsW091jZm7k-0gwJU0exKGPQS5fAAIjIQACsCG5VGSmRtYAARs_WD0E",
+     "url": "https://cdn.pixabay.com/video/2020/11/18/56730-484330947_large.mp4",
+     "tile": 36
+    },
+    {
+     "type": "video",
+     "src": "pixabay video ✓",
+     "credit": "Pixabay – ClickingLoop (https://pixabay.com/videos/id-128741/)",
+     "tg_file_id": "BQACAgUAAxkDAAITqmsW092AhUrV8lWT2p35cyU0_NXnAAIkIQACsCG5VMxtqg6oux4MPQQ",
+     "url": "https://cdn.pixabay.com/video/2022/08/22/128741-742053578_large.mp4",
+     "tile": 37
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  }
+ ],
+ "sfx_auto": [
+  {
+   "t": 2.35,
+   "cat": "riser",
+   "gain": 0.378
+  },
+  {
+   "t": 2.37,
+   "cat": "boom",
+   "gain": 0.405
+  },
+  {
+   "t": 50.39,
+   "cat": "heartbeat",
+   "gain": 0.55
+  },
+  {
+   "t": 4.29,
+   "cat": "pop",
+   "gain": 0.272
+  },
+  {
+   "t": 8.22,
+   "cat": "typing",
+   "gain": 0.289
+  },
+  {
+   "t": 41.1,
+   "cat": "click",
+   "gain": 0.306
+  },
+  {
+   "t": 50.33,
+   "cat": "click",
+   "gain": 0.255
+  },
+  {
+   "t": 67.72,
+   "cat": "pop",
+   "gain": 0.272
+  },
+  {
+   "t": 110.53,
+   "cat": "click",
+   "gain": 0.255
+  },
+  {
+   "t": 0.08,
+   "cat": "boom",
+   "gain": 0.357
+  },
+  {
+   "t": 147.88,
+   "cat": "whoosh",
+   "gain": 0.35
+  },
+  {
+   "t": 148.68,
+   "cat": "click",
+   "gain": 0.5
+  },
+  {
+   "t": 8.29,
+   "cat": "boom",
+   "gain": 0.44
+  },
+  {
+   "t": 14.24,
+   "cat": "ding",
+   "gain": 0.36
+  },
+  {
+   "t": 30.89,
+   "cat": "ding",
+   "gain": 0.36
+  },
+  {
+   "t": 61.2,
+   "cat": "boom",
+   "gain": 0.44
+  },
+  {
+   "t": 0.04,
+   "cat": "ding",
+   "gain": 0.34
+  },
+  {
+   "t": 100.98,
+   "cat": "ding",
+   "gain": 0.34
+  }
+ ],
+ "sfx_edit": null,
+ "audio_add": [],
+ "music_volume": "22",
+ "voice_replace_fid": "",
+ "pid": "ve2612071542rcgw"
+}
