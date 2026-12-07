@@ -1,0 +1,308 @@
+{
+ "v": 1,
+ "ts": 1796627370,
+ "mode": "SHORT",
+ "title": "1971 में कराची बंदरगाह पर भारत का सनसनीखेज हमला",
+ "category": "general",
+ "voice_fid": "BQACAgUAAxkDAAITQWsWW55k3pa-M2yrqxph-ziZRQT7AALuIAACsCGxVLs0pnNl_IsGPQQ",
+ "duration": 39.95,
+ "look": {
+  "world": "dark",
+  "tint": "#1b1714",
+  "palette": "cream_maroon",
+  "tag_style": "clean",
+  "tag_font": "Anton-Regular.ttf",
+  "big_font": "Anton-Regular.ttf",
+  "mark": "marker",
+  "grade": "teal_orange",
+  "entry": "glitch_in",
+  "grain": 6,
+  "vignette": 0.25,
+  "tilt": 2.9714086080402726,
+  "cap_font": "Khand",
+  "cap_color": "neela",
+  "seed": 35227547,
+  "sig": "dark|cream_maroon|clean|marker|teal_orange|glitch_in"
+ },
+ "caption": {
+  "font": "Khand",
+  "color": "neela",
+  "anim": ""
+ },
+ "sprite_fid": "BQACAgUAAxkDAAITUWsWW6lrlzq7Zli2X2Ui4W0u0RTOAAL-IAACsCGxVEvLH6GTIUb2PQQ",
+ "sprite": {
+  "cols": 10,
+  "tw": 144,
+  "th": 256,
+  "n": 15
+ },
+ "score": 86,
+ "weak_lines": [],
+ "lines": [
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "1971",
+   "text": "4 दिसंबर 1971 की रात भारतीय नौसेना ने पाकिस्तान के सबसे बड़े कराची बंदरगाह पर चुपचाप हमला बोल दिया।",
+   "start": 0,
+   "end": 7.12,
+   "items": [
+    {
+     "type": "image",
+     "src": "pixabay photo ✓",
+     "credit": "Pixabay – 12019 (https://pixabay.com/photos/ship-aircraft-carrier-planes-85582/)",
+     "tg_file_id": "BQACAgUAAxkDAAITQ2sWW6HNmXMIAfA3cq50h4zVe6qYAALwIAACsCGxVCz0-7QrN2VjPQQ",
+     "url": "https://pixabay.com/get/gae613a4e0d190422fed8016ef49024f9b7d91a5412be182dc6839ad627e507e614877ade858b5b33f5150c1fcaa6a66d_1280.jpg",
+     "tile": 0
+    },
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAITRWsWW6IZcfRcR6NgnPt82NYaK3_PAALyIAACsCGxVGmVsdsc6BlqPQQ",
+     "tile": 1
+    }
+   ],
+   "move": "",
+   "auto_move": "print",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "सैटेलाइट और रडार से बचने के लिए भारत की छोटी मिसाइल बोट्स ने रशियन भाषा में कोड मैसेज भेजे।",
+   "start": 7.12,
+   "end": 13.16,
+   "items": [
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAITQmsWW6GbblIDRLut1iMqlf6b_ZQrAALvIAACsCGxVCdwOuwjlAsJPQQ",
+     "tile": 2
+    },
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAITRGsWW6ENee9znEFiKUTaAAGKlB1s7wAC8SAAArAhsVTfeI64fM7kWj0E",
+     "tile": 3
+    },
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAITRmsWW6MVXJc5K8TysVN38yxQCASIAALzIAACsCGxVFpLFFivCoXkPQQ",
+     "tile": 4
+    }
+   ],
+   "move": "",
+   "auto_move": "spotlight",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "समुद्र के बीचों-बीच भारतीय युद्धपोतों ने एक के बाद एक चार खतरनाक मिसाइलें दाग दीं।",
+   "start": 13.16,
+   "end": 18.27,
+   "items": [
+    {
+     "type": "image",
+     "src": "wikimedia ✓",
+     "credit": "Wikimedia Commons – Mass Communication Specialist 2nd Class Raymond D. Diaz III/U.S. Navy – Public domain (https://commons.wikimedia.org/wiki/File:USS_Bonhomme_",
+     "tg_file_id": "BQACAgUAAxkDAAITSGsWW6OoF8L1sHzWZXagTRpKzIEDAAL1IAACsCGxVMgWz0ylGdGxPQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/USS_Bonhomme_Richard_fires_a_Sea_Sparrow_missile_during_a_missile_exercise._%2829709872691%29.jpg/1920px-USS_Bonhomme_Richard_fires_a_Sea_Sparrow_missile_during_a_missile_exercise._%2829709872691%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 5
+    },
+    {
+     "type": "image",
+     "src": "wikimedia ✓",
+     "credit": "Wikimedia Commons – U.S. Navy photo by Intelligence Specialist 1st Class Matthew C. Ruble. – Public domain (https://commons.wikimedia.org/wiki/File:Standard_mis",
+     "tg_file_id": "BQACAgUAAxkDAAITR2sWW6NYNffHzvfnsU0vYuqQ752YAAL0IAACsCGxVCpzj_87IE9CPQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Standard_missile_launch_from_FFG_48.jpg/1920px-Standard_missile_launch_from_FFG_48.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 6
+    }
+   ],
+   "move": "",
+   "auto_move": "focus_push",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "इस सटीक हमले से कराची बंदरगाह के बड़े तेल के टैंक धधक उठे और सात दिन तक आग जलती रही।",
+   "start": 18.27,
+   "end": 24.1,
+   "items": [
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAITSWsWW6R3hEW65ITx71yr4X4YpaLxAAL2IAACsCGxVAmnLmMoSNoTPQQ",
+     "tile": 7
+    },
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAITSmsWW6QgL9GFv1prxJoPiSsO_faIAAL3IAACsCGxVIQoPEqm0HHrPQQ",
+     "tile": 8
+    },
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAITS2sWW6WBGevlQXcp0C8mUKqktwdgAAL4IAACsCGxVNW6MllYict2PQQ",
+     "tile": 9
+    }
+   ],
+   "move": "",
+   "auto_move": "spotlight",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "पाकिस्तान की नौसेना को समझ ही नहीं आया कि यह हमला हवा से हुआ या समुद्र के रास्ते।",
+   "start": 24.1,
+   "end": 29.16,
+   "items": [
+    {
+     "type": "video",
+     "src": "map",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAITTGsWW6Vc6FDSkWFuW3Ps8pRgwjrDAAL5IAACsCGxVMepHG5xxmxuPQQ",
+     "tile": 10
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "इस ऐतिहासिक जीत के पीछे फील्ड मार्शल सैम मानेकशॉ और नौसेना की सटीक रणनीति थी।",
+   "start": 29.16,
+   "end": 34.2,
+   "items": [
+    {
+     "type": "image",
+     "src": "wikipedia real photo ✓",
+     "credit": "Wikimedia Commons – Sam Manekshaw 2008 stamp of India.jpg",
+     "tg_file_id": "BQACAgUAAxkDAAITTWsWW6aTgcu4OlFQXiJog08VJ3vcAAL6IAACsCGxVLI46Bid7-vJPQQ",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/f/f8/Sam_Manekshaw_2008_stamp_of_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "tile": 11
+    },
+    {
+     "type": "image",
+     "src": "wikipedia real photo ✓",
+     "credit": "Wikipedia – India–Pakistan war of 1971 (https://en.wikipedia.org/wiki/India–Pakistan_war_of_1971)",
+     "tg_file_id": "BQACAgUAAxkDAAITTmsWW6b0m-7aHv9a8va0uSCoRNs3AAL7IAACsCGxVIuI0uPm2-DoPQQ",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/1/16/1971_Instrument_of_Surrender.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+     "tile": 12
+    }
+   ],
+   "move": "",
+   "auto_move": "freeze_frame",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "इसी दिन की याद में भारत हर साल 4 दिसंबर को इंडियन नेवी डे बड़े गर्व से मनाता है।",
+   "start": 34.2,
+   "end": 39.95,
+   "items": [
+    {
+     "type": "image",
+     "src": "pixabay photo ✓",
+     "credit": "Pixabay – 7144605 (https://pixabay.com/photos/people-weapon-gun-military-group-3372602/)",
+     "tg_file_id": "BQACAgUAAxkDAAITT2sWW6YgM8EEwKU6DgWHE94viCW6AAL8IAACsCGxVGpuxm8zUtuIPQQ",
+     "url": "https://pixabay.com/get/g2c128d2a9bf1f2639faffdd3d672c631ba1a054851fc4a7e226af5c6314c2ae528067110344925c222abffd7115aa975834c4b5655c973aee09ec3ffad622e5c_1280.jpg",
+     "tile": 13
+    },
+    {
+     "type": "video",
+     "src": "pixabay video (beat)",
+     "credit": "Pixabay – Drmondal (https://pixabay.com/videos/id-371804/)",
+     "tg_file_id": "BQACAgUAAxkDAAITUGsWW6jRV8VQl6WX2GjQVbpgZ7NyAAL9IAACsCGxVALjLOvpudndPQQ",
+     "url": "https://cdn.pixabay.com/video/2026/08/21/371804_large.mp4",
+     "tile": 14
+    }
+   ],
+   "move": "",
+   "auto_move": "mark",
+   "changed": false
+  }
+ ],
+ "sfx_auto": [
+  {
+   "t": 2.35,
+   "cat": "riser",
+   "gain": 0.378
+  },
+  {
+   "t": 2.37,
+   "cat": "boom",
+   "gain": 0.405
+  },
+  {
+   "t": 7.15,
+   "cat": "whoosh",
+   "gain": 0.891
+  },
+  {
+   "t": 24.12,
+   "cat": "whoosh",
+   "gain": 0.891
+  },
+  {
+   "t": 31.74,
+   "cat": "click",
+   "gain": 0.306
+  },
+  {
+   "t": 34.09,
+   "cat": "whoosh",
+   "gain": 0.891
+  },
+  {
+   "t": 0.08,
+   "cat": "whoosh",
+   "gain": 0.357
+  },
+  {
+   "t": 0.05,
+   "cat": "whoosh",
+   "gain": 0.95
+  },
+  {
+   "t": 13.21,
+   "cat": "boom",
+   "gain": 0.95
+  },
+  {
+   "t": 24.16,
+   "cat": "boom",
+   "gain": 0.44
+  },
+  {
+   "t": 0.04,
+   "cat": "ding",
+   "gain": 0.34
+  }
+ ],
+ "sfx_edit": null,
+ "audio_add": [],
+ "music_volume": "22",
+ "voice_replace_fid": "",
+ "pid": "ve2612070709mt6a"
+}
