@@ -85,7 +85,14 @@ def hint_ladder(hint):
     if not h: return []
     core = re.sub(r"\s+", " ", STYLE_WORDS.sub(" ", h)).strip()
     ws = core.split()
-    out = [h, core, " ".join(ws[:4]), " ".join(ws[-3:]) if len(ws) > 4 else ""]
+    try:                                             # v9.2: peeche se chhota karti seedhi (aakhri-3-shabd wala kachra nahi)
+        import director as _dl
+        lad = []
+        for part in [x.strip() for x in re.split(r"\s*/\s*|\s*;\s*", core) if x.strip()]:
+            lad += _dl._ladder(part)
+        out = [h, core] + lad
+    except Exception:
+        out = [h, core, " ".join(ws[:4])]
     return [q for q in dict.fromkeys(out) if q and len(q) > 2]
 
 

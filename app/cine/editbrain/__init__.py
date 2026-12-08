@@ -361,10 +361,9 @@ class Session:
             # v9.1: editing SIRF zaroorat par. Saal / ank / pehli baar naam / tulna / saboot ho tabhi effect;
             # warna saaf shot (sirf halka zoom). Purani / archive / black-white photo par kabhi effect nahi.
             _lp0 = self.lplan[li] if 0 <= li < len(self.lplan) else {}
-            _need = bool(_lp0.get("year") or _lp0.get("number") or _lp0.get("label")
-                         or _lp0.get("type") in ("compare", "proof", "impact"))
-            _k0 = (self.line_shots.get(li, [n]) or [n])
-            if not _need or n != _k0[0] or (kind == "image" and _old_photo(path, src)):
+            _need = bool(_lp0.get("year") or _lp0.get("number") or _lp0.get("label") or _lp0.get("impact")
+                         or _lp0.get("type") in ("compare", "proof", "impact", "person_intro", "time_jump", "number"))
+            if not _need or (kind == "image" and _old_photo(path, src)):
                 self.plain_run += 1; self.eb_run = 0
                 return it
         if _user_mv == "plain":

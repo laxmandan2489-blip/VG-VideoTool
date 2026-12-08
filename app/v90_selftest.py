@@ -110,5 +110,21 @@ try:
 except Exception as e:
     check("22 REAL hint", False, str(e)[:100])
 
+# ---------------- v9.2
+import director as _d92, web_sources as _ws92, subprocess as _sp92, tempfile as _tf92
+check("23 khoj ki seedhi: longewala war memorial -> longewala", _d92._ladder("longewala war memorial")[-1] == "longewala",
+      _d92._ladder("longewala war memorial"))
+check("24 insaan ka naam kat-ta nahi", _d92._ladder("kuldip singh chandpuri") == ["kuldip singh chandpuri"])
+check("25 'List of people from Punjab' = Chandpuri nahi", not _ws92._title_matches("List of people from Punjab, India",
+                                                                                   "kuldip singh chandpuri"))
+check("26 Kuldeep = Kuldip chalega", _ws92._title_matches("Kuldeep Singh Chandpuri", "kuldip singh chandpuri"))
+_tmp = _tf92.mkdtemp()
+_lv = f"{_tmp}/low.mp4"
+_sp92.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "testsrc=d=1:s=640x360:r=10", _lv])
+check("27 360p video = low quality reject", bool(_d92._low_res({"kind": "video", "path": _lv, "src": "pixabay"})))
+_hv = f"{_tmp}/hi.mp4"
+_sp92.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "testsrc=d=1:s=1280x720:r=10", _hv])
+check("28 720p video = theek", not _d92._low_res({"kind": "video", "path": _hv, "src": "youtube"}))
+
 print(f"\n{sum(OK)}/{len(OK)} PASS")
 sys.exit(0 if all(OK) else 1)

@@ -106,6 +106,9 @@ def subject_footage(i, found, sents, keys, main, style=None):
             "desc": ((ent or {}).get("desc") or "")[:46], "crop_v": nuse + 1, "_real_subject": True}
 
 
+NO_BROLL = set()   # v9.2: hint wali lines (make_video bharta hai)
+
+
 def fill(found, sents, spans, scenes, style, keys, work, W, H, fps=30, keyw=None, last_follow_skip=True, main=None):
     keyw = keyw or {}
     nl = len(sents); src = {}
@@ -205,7 +208,13 @@ def fill(found, sents, spans, scenes, style, keys, work, W, H, fps=30, keyw=None
                             "whole": True, "ss": 0.0}
             except Exception as e:
                 log(f"   (Blender line {i+1} skip: {e})", show=False)
-        if item is None and yes(style.get("topic_broll", "haan")):
+        if item is None and i in NO_BROLL:
+            # v9.2: '|| AI:' / '|| REAL:' line – topic ka bekaar B-roll (Congo ki kasrat, angrezon ki painting) KABHI nahi.
+            # Paas wali line ka (sahi) shot ka alag hissa chalega.
+            item = _neighbour(found, i, images=True)
+            if item:
+                log(f"   line {i+1}: hint line – kachra B-roll ki jagah paas wali sahi footage", show=False)
+        if item is None and i not in NO_BROLL and yes(style.get("topic_broll", "haan")):
             # v3.9 / v6.3.7: TEXT CARD SE PEHLE topic ka B-roll – duplicate file avoid karke
             # v6.6 FIX: `found` LIST hai (dict nahi) – pehle `.values()` pe poora fallback chupchaap crash hota tha
             # aur khaali line pe pichhli clip dobara lag jaati thi (repeat video ki ek badi wajah).
@@ -292,11 +301,13 @@ def topic_broll(i, sents, keys, style, scenes=None, avoid_paths=None):
         return None
 
 
-def _neighbour(found, i):
-    for d in (1, -1, 2, -2, 3, -3):
+def _neighbour(found, i, images=False):
+    for d in (-1, 1, -2, 2, -3, 3):
         j = i + d
         if 0 <= j < len(found) and found[j] and found[j][0]:
-            vids = [x for x in found[j][0] if x.get("kind") == "video" and "kinetic" not in str(x.get("src", ""))]
+            vids = [x for x in found[j][0] if isinstance(x, dict) and x.get("path")
+                    and (x.get("kind") == "video" or (images and x.get("kind") == "image"))
+                    and not re.search(r"kinetic|map|card|topic b-roll|pending", str(x.get("src", "")), re.I)]
             if vids:
                 return dict(vids[0], ss=None, src=f"{vids[0].get('src', '')} (paas wali line)")
     return None

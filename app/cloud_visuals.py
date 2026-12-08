@@ -194,17 +194,19 @@ def _try_cloudflare_direct(prompt, out_path, cf_token, cf_account, W=1080, H=192
     seed_int = int(seed) % 2147483647 if seed is not None else (abs(hash(prompt)) % 2147483647)
 
     # Order: FLUX.2 [klein] 4B (multipart, fixed 4 steps — NEVER pass steps!) -> FLUX.2 [dev] (multipart) -> FLUX.1-schnell (JSON)
+    # v9.2: FLUX.2 [dev] hataya – 20 step = ek photo me poori din ki free seema kha jaata tha. klein (achhi quality,
+    # ~60/din free) khatam -> schnell (~100/din free). Seema HAR ACCOUNT ki alag (pehle account 1 ki seema khatam hote hi
+    # model "dead" ho kar account 2/3 kabhi try hi nahi hote the).
     models = [
         ("@cf/black-forest-labs/flux-2-klein-4b", "multipart",
          {"prompt": prompt[:1800], "width": str(gw), "height": str(gh), "seed": str(seed_int)}),
-        ("@cf/black-forest-labs/flux-2-dev", "multipart",
-         {"prompt": prompt[:1800], "width": str(gw), "height": str(gh), "steps": "20", "seed": str(seed_int)}),
         ("@cf/black-forest-labs/flux-1-schnell", "json",
-         {"prompt": prompt[:1800], "steps": 8, "seed": seed_int}),
+         {"prompt": prompt[:1800], "steps": 6, "seed": seed_int}),
     ]
     last_err = ""
     for mdl, mode, payload in models:
-        if mdl in _DEAD:
+        _dk = f"{acc}:{mdl}"
+        if _dk in _DEAD or mdl in _DEAD:
             continue
         url = f"https://api.cloudflare.com/client/v4/accounts/{acc}/ai/run/{mdl}"
         for attempt in range(3):
@@ -231,8 +233,14 @@ def _try_cloudflare_direct(prompt, out_path, cf_token, cf_account, W=1080, H=192
                 last_err = f"{mdl} HTTP {r.status_code}: {r.text[:110]}"
                 ERRS["Cloudflare " + mdl.split("/")[-1]] = _why(r.status_code, r.text)
                 # Genuine daily neuron limit (4006 / daily free allocation) or auth/gone -> mark dead
-                if "4006" in txt_low or "daily free allocation" in txt_low or r.status_code in (401, 403, 404, 410):
-                    _DEAD.add(mdl)
+                if "4006" in txt_low or "daily free allocation" in txt_low or "neuron" in txt_low:
+                    if "4006" in txt_low or "daily free allocation" in txt_low:
+                        _DEAD.update({f"{acc}:{m_}" for m_, _mo, _p in models})   # is account ki din ki seema poori
+                    else:
+                        _DEAD.add(_dk)
+                    break
+                if r.status_code in (401, 403, 404, 410):
+                    _DEAD.add(_dk)
                     break
                 # Temporary busy / rate-limit 429 or 5xx -> wait & retry up to 3x (v5.4 fix!)
                 if r.status_code in (429, 500, 502, 503, 504) and attempt < 2:
@@ -342,6 +350,70 @@ def _try_pollinations(prompt, out_path, W=1080, H=1920, api_key="", timeout=45):
     if last_err:
         raise RuntimeError(f"Pollinations failed ({last_err})")
     return None
+
+
+def _try_together(prompt, out_path, key, W=1080, H=1920, timeout=60):
+    """v9.2: Together AI ka MUFT FLUX.1-schnell-Free endpoint (ek baar ki free key: TOGETHER_API_KEY)."""
+    import requests, time as _time
+    gw, gh = (1344, 768) if W > H else (768, 1344)
+    last = ""
+    for attempt in range(3):
+        r = requests.post("https://api.together.xyz/v1/images/generations",
+                          headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
+                          json={"model": "black-forest-labs/FLUX.1-schnell-Free", "prompt": prompt[:1800],
+                                "width": gw, "height": gh, "steps": 4, "n": 1, "response_format": "b64_json"},
+                          timeout=timeout)
+        if r.status_code == 200:
+            d = (r.json().get("data") or [{}])[0]
+            if d.get("b64_json"):
+                return _save_resized(base64.b64decode(d["b64_json"]), out_path, W, H)
+            if d.get("url"):
+                return _save_resized(requests.get(d["url"], timeout=60).content, out_path, W, H)
+            raise RuntimeError("Together empty")
+        last = f"HTTP {r.status_code}: {r.text[:100]}"
+        if r.status_code == 429 and attempt < 2:          # free endpoint: dheere-dheere
+            _time.sleep(8 * (attempt + 1))
+            continue
+        break
+    raise RuntimeError(f"Together {last}")
+
+
+def _try_horde(prompt, out_path, key="", W=1080, H=1920, timeout=240):
+    """v9.2: AI Horde – volunteers ke computer, HAMESHA muft, bina key bhi ('0000000000'). Dheema; aakhri sahara.
+    Sirf photo jaise (realistic) models maange jaate hain."""
+    import requests, time as _time
+    hk = (key or "0000000000").strip()
+    gw, gh = (1024, 576) if W > H else (576, 1024)
+    body = {"prompt": prompt[:1000] + " ### cartoon, anime, illustration, painting, drawing, text, watermark, blurry, "
+                                      "deformed, extra fingers, low quality",
+            "params": {"width": gw, "height": gh, "steps": 28, "cfg_scale": 6.5, "sampler_name": "k_dpmpp_2m",
+                       "karras": True, "n": 1},
+            "models": ["Juggernaut XL", "AlbedoBase XL (SDXL)", "ICBINP XL", "Realistic Vision", "RealVisXL"],
+            "nsfw": False, "censor_nsfw": True, "r2": True, "trusted_workers": False}
+    h = {"apikey": hk, "Client-Agent": "VG-VideoTool:9.2:anon", "Content-Type": "application/json"}
+    r = requests.post("https://aihorde.net/api/v2/generate/async", json=body, headers=h, timeout=40)
+    if r.status_code not in (200, 202):
+        raise RuntimeError(f"Horde HTTP {r.status_code}: {r.text[:100]}")
+    jid = r.json().get("id")
+    t0 = _time.time()
+    while _time.time() - t0 < timeout:
+        _time.sleep(6)
+        st = requests.get(f"https://aihorde.net/api/v2/generate/check/{jid}", timeout=30).json()
+        if st.get("done"):
+            res = requests.get(f"https://aihorde.net/api/v2/generate/status/{jid}", timeout=30).json()
+            gens = res.get("generations") or []
+            if gens and gens[0].get("img"):
+                img = gens[0]["img"]
+                raw = requests.get(img, timeout=60).content if img.startswith("http") else base64.b64decode(img)
+                return _save_resized(raw, out_path, W, H)
+            raise RuntimeError("Horde empty")
+        if st.get("faulted") or st.get("is_possible") is False:
+            break
+    try:
+        requests.delete(f"https://aihorde.net/api/v2/generate/status/{jid}", timeout=15)
+    except Exception:
+        pass
+    raise RuntimeError("Horde timeout/faulted")
 
 
 def _try_huggingface(prompt, out_path, hf_token, W=1080, H=1920, timeout=60):
@@ -586,9 +658,10 @@ def _generate_scene_image(scene_desc, out_dir, topic="", W=1080, H=1920, keys=No
                 return res
         except Exception as e:
             errors.append(f"CF-Direct#{_ci+1}: {str(e)[:80]}")
-            if all(m in _DEAD for m in ("@cf/black-forest-labs/flux-2-klein-4b", "@cf/black-forest-labs/flux-2-dev",
-                                        "@cf/black-forest-labs/flux-1-schnell")):
+            if all(f"{cf_acc.strip()}:{m}" in _DEAD for m in ("@cf/black-forest-labs/flux-2-klein-4b",
+                                                             "@cf/black-forest-labs/flux-1-schnell")):
                 _DEAD.add(_nm)
+                log(f"   ⏭ Cloudflare account #{_ci+1} ki aaj ki free seema poori – agla rasta", show=True)
             else:
                 _svc_fail(_nm, e)
 
@@ -605,6 +678,25 @@ def _generate_scene_image(scene_desc, out_dir, topic="", W=1080, H=1920, keys=No
         except Exception as e:
             errors.append(f"CF-Worker: {str(e)[:90]}")
             _svc_fail("cf-worker", e)
+
+    # 1c. v9.2 Together AI MUFT FLUX schnell (ek baar ki free key)
+    for _ti, tg_key in enumerate(_key_pool(keys.get("TOGETHER_API_KEY") or os.environ.get("TOGETHER_API_KEY"),
+                                           "TOGETHER_API_KEY_2")):
+        _nm = f"together#{_ti+1}"
+        if _nm in _DEAD:
+            continue
+        try:
+            res = _try_together(prompt, out_path, tg_key, W=W, H=H)
+            if res:
+                _svc_ok(_nm)
+                log(f"   🎨 Together FLUX (free) visual ready ✓ ({out_path.name})", show=False)
+                return res
+        except Exception as e:
+            errors.append(f"Together#{_ti+1}: {str(e)[:70]}")
+            if any(c in str(e) for c in ("401", "402", "403", "404")):
+                _DEAD.add(_nm)
+            else:
+                _svc_fail(_nm, e)
 
     # 2. Optional ComfyUI
     comfy_url = (keys.get("COMFYUI_URL") or os.environ.get("COMFYUI_URL") or "").strip()
@@ -677,6 +769,18 @@ def _generate_scene_image(scene_desc, out_dir, topic="", W=1080, H=1920, keys=No
             errors.append(f"Fal#{_fi+1}: {str(e)[:65]}")
             _svc_fail(_nm, e)
 
+    # 7. v9.2 AI Horde – hamesha muft (bina key bhi). Dheema, isliye sabse aakhir me.
+    if "horde" not in _DEAD and os.environ.get("AI_HORDE_OFF", "") != "1":
+        try:
+            res = _try_horde(prompt, out_path, keys.get("AI_HORDE_KEY") or os.environ.get("AI_HORDE_KEY") or "", W=W, H=H)
+            if res:
+                _svc_ok("horde")
+                log(f"   🎨 AI Horde (free) visual ready ✓ ({out_path.name})", show=False)
+                return res
+        except Exception as e:
+            errors.append(f"Horde: {str(e)[:70]}")
+            _svc_fail("horde", e)
+
     # v8.3: koi bhi online service nahi chali -> GitHub ke apne CPU par chhota AI model (bina API)
     try:
         _lres = _try_local_ai(prompt, out_path, W=W, H=H)
@@ -688,7 +792,7 @@ def _generate_scene_image(scene_desc, out_dir, topic="", W=1080, H=1920, keys=No
     # v8.1: sab service band ho gayi -> is video me aage AI photo ki koshish hi nahi (atakna band)
     _live = [n for n in list(_FAILS) if not n.startswith("_") and n not in _DEAD]
     if errors and not _live and len(_DEAD) >= 1 and all(
-            any(e.startswith(px) for px in ("CF-", "ComfyUI", "HF#", "NVIDIA#", "Fal#", "Pollinations")) for e in errors):
+            any(e.startswith(px) for px in ("CF-", "ComfyUI", "HF#", "NVIDIA#", "Fal#", "Pollinations", "Together", "Horde")) for e in errors):
         _cnt = sum(1 for n in _FAILS if not n.startswith("_"))
         if _cnt and all(n in _DEAD for n in _FAILS if not n.startswith("_")):
             _FAILS["_all_dead_logged"] = 1

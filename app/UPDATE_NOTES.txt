@@ -1,3 +1,19 @@
+v9.2: MUFT AI CHAIN + KACHRA BAND + KHOJ KI SEEDHI + SAHI NAKSHA + LOW QUALITY BAND (Claude, 8 Dec)
+Longewala test video (v9.1) ki galtiyan aur ilaaj:
+- AI ek bhi nahi bani: Cloudflare ki seema khatam -> account 2/3 kabhi try hi nahi hote the (model "dead" sab accounts ke
+  liye). Ab seema har account ki alag. FLUX.2 [dev] (20 step = din ki seema ek photo me) hataya: klein -> schnell.
+  Naye MUFT raaste: Together AI FLUX.1-schnell-Free (TOGETHER_API_KEY) aur AI Horde (bina key, dheema, aakhri).
+  Nayi key ke liye .yml badalna nahi: purane CF_API_TOKEN secret me "token1@accountid1, token2@accountid2,
+  TOGETHER_API_KEY=xxx, POLLINATIONS_API_KEY=yyy" likh do (cloud_run.split_multi_keys).
+- AI / REAL hint line par "topic B-roll" (Russian SSG, angrezon ki painting, Congo kasrat) BAND – paas wali sahi footage.
+- Wikipedia: "List of people from Punjab" jaise page ki photo nahi; title me wahi naam ho (Kuldip = Kuldeep chalega).
+- Khoj ki seedhi: "longewala war memorial" -> "longewala war" -> "longewala"; insaan ka poora naam kabhi nahi kat-ta.
+- [map: Rajasthan, India] = Rajasthan chamke (pehle Rajasthan->India raasta ban kar sirf India dikhta tha).
+- Low quality band: video < 720p, photo < 900px (map/AI/card chhod kar). switch: low_quality_block
+- Editing: saal / ank / naam / tulna wali line par label wapas (v9.1 me 0 edit ho gaye the).
+- Trend se bani script (worker) bhi ab REAL / AI hint likhti hai.
+Test: python app/v90_selftest.py (32/32), python app/v89_selftest.py (32/32)
+
 v9.1: BINA API SAHI VISUAL – REAL/AI HINT, PAKSH WALI FAUJ, PREMIUM AI DRISHYA, NAKSHA SIRF TAG PAR, ASLI AKHBAAR (Claude, 8 Dec)
 - Telegram /prompt + /longprompt (cloudflare_worker.js): ChatGPT har line ko "|| REAL: ..." (asli insaan / logo / product /
   jagah) ya "|| AI: <poori line ka drishya>" deta hai. [map: Desh | Neta] = naksha + neta ki asli photo popup.

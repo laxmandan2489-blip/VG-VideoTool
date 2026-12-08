@@ -223,6 +223,35 @@ def _wiki_headers():
     return {"User-Agent": _WIKI_UA, "Accept": "application/json"}
 
 
+_WT_GENERIC = {"indian", "india", "army", "war", "the", "of", "and", "photo", "portrait", "logo", "speech", "official",
+               "brand", "major", "general", "captain", "colonel", "lieutenant", "brigadier", "singh", "kumar", "mr", "dr",
+               "sir", "shri", "battle", "memorial", "air", "force", "pakistan", "china", "history", "archive"}
+
+
+def _tok_norm(w):
+    w = re.sub(r"[^a-z0-9]", "", w.lower())
+    for a_, b_ in (("ee", "i"), ("oo", "u"), ("aa", "a"), ("ph", "f"), ("w", "v"), ("dh", "d"), ("th", "t")):
+        w = w.replace(a_, b_)
+    return w
+
+
+def _title_matches(title, q):
+    """v9.2: Wikipedia page ka title khoj ke KHAAS shabd se mile (Kuldip = Kuldeep chalega). List/Category pages nahi."""
+    import difflib
+    tl = str(title or "")
+    if re.match(r"^(list|lists|category|index|outline|timeline|glossary|portal|template|bibliography)\b", tl, re.I):
+        return False
+    qs = [_tok_norm(w) for w in re.findall(r"[A-Za-z][A-Za-z0-9'-]+", str(q or ""))
+          if w.lower() not in _WT_GENERIC and len(w) >= 4 and not w.isdigit()]
+    if not qs:
+        return True
+    ts = [_tok_norm(w) for w in re.findall(r"[A-Za-z][A-Za-z0-9'-]+", tl)]
+    hit = sum(1 for a_ in qs if any(a_ == b_ or difflib.SequenceMatcher(None, a_, b_).ratio() >= 0.8 for b_ in ts))
+    _name_like = len(str(q).split()) <= 4 and all(w.isalpha() for w in str(q).split())
+    need = min(2, len(qs)) if _name_like else (1 if len(qs) <= 2 else 2)
+    return hit >= need
+
+
 def wikipedia_images(q, n=5):
     """v6.31: Real person / fort / monument / org HD photos directly from English Wikipedia (zero API key)."""
     q = (q or "").strip()
@@ -256,10 +285,13 @@ def wikipedia_images(q, n=5):
                 continue
             w = int((p.get("original") or p.get("thumbnail") or {}).get("width") or 0)
             h = int((p.get("original") or p.get("thumbnail") or {}).get("height") or 0)
-            if w and h and max(w, h) < 420:
+            if w and h and max(w, h) < 700:            # v9.2: chhoti / dhundhli photo nahi
+                continue
+            title = str(p.get("title") or q)
+            if not _title_matches(title, q):            # v9.2: "List of people from Punjab" jaisa galat page nahi
+                log(f"   ✋ Wikipedia page '{title[:50]}' '{q[:30]}' ka nahi – chhoda", show=False)
                 continue
             seen.add(u)
-            title = str(p.get("title") or q)
             out.append({
                 "kind": "image", "url": u, "thumb": th or u,
                 "tags": f"{title} {q}"[:200], "title": title,

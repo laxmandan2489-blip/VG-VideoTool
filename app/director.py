@@ -249,6 +249,69 @@ SCRIPT:
 """
 
 
+_RES_CACHE = {}
+
+
+def _low_res(it):
+    """v9.2: video ka chhota hissa < 720p (ya 720 se kam lambi photo) = low quality -> None/kaaran."""
+    try:
+        p = str(it.get("path") or "")
+        src = str(it.get("src") or "").lower()
+        if not p or it.get("whole") or re.search(r"map|card|cloud|flux|ai |kinetic|blender|logo|entity \(brand|chart", src):
+            return None
+        if p in _RES_CACHE:
+            return _RES_CACHE[p]
+        w = h = 0
+        if it.get("kind") == "video":
+            r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+                                "stream=width,height", "-of", "csv=p=0", p], capture_output=True, text=True, timeout=20)
+            wh = [int(x) for x in re.findall(r"\d+", r.stdout)[:2]]
+            if len(wh) == 2:
+                w, h = wh
+            bad = bool(w and h and min(w, h) < int(_LOWQ["video"]))
+        else:
+            from PIL import Image
+            with Image.open(p) as im:
+                w, h = im.size
+            bad = bool(w and h and max(w, h) < int(_LOWQ["image"]))
+        res = f"low quality ({w}x{h})" if bad else None
+        _RES_CACHE[p] = res
+        return res
+    except Exception:
+        return None
+
+
+_LOWQ = {"video": 720, "image": 900}
+_LAD_NOISE = re.compile(r"\b(archive|archival|photo|photos|photograph|footage|image|images|picture|pictures|hd|4k|"
+                        r"real|old|vintage|rare|clip|video|stock|b-?roll)\b", re.I)
+_LAD_GENERIC = {"indian", "india", "the", "a", "an", "army", "war", "pakistan", "pakistani", "chinese", "china", "us",
+                "new", "old", "big", "first", "world", "national", "battle", "air", "force", "navy"}
+
+
+def _ladder(q):
+    """v9.2: lambi query ko peeche se chhota karte jao (shor-shabd hata kar). Insaan ka poora naam kabhi nahi kat-ta;
+    aam shabd (indian / air / army) par khatam hone wala tukda nahi; akela shabd sirf jab bahut khaas (longewala)."""
+    q = re.sub(r"\s+", " ", _LAD_NOISE.sub(" ", str(q or ""))).strip()
+    ws = q.split()
+    if not ws:
+        return []
+    if len(ws) <= 3 and all(w.isalpha() and w.lower() not in _LAD_GENERIC for w in ws):
+        return [q]                                   # naam jaisa (kuldip singh chandpuri) – poora hi
+    out = [q]
+    for n in range(len(ws) - 1, 0, -1):
+        part = ws[:n]
+        last = part[-1].lower()
+        if n == 1:
+            if last in _LAD_GENERIC or len(last) < 8 or last.isdigit():
+                break
+        elif last in _LAD_GENERIC and n < len(ws) - 0 and not any(w.isdigit() for w in part) and n > 2:
+            continue
+        elif last in ("air", "indian", "the", "of", "and", "new"):
+            continue
+        out.append(" ".join(part))
+    return list(dict.fromkeys(out))
+
+
 def _guess_word(sent, subject):
     """v7.6: subject (English) kis Hindi shabd pe bola gaya – bina AI (naam / English shabd ke liye translit milaan)."""
     import difflib
@@ -409,11 +472,15 @@ def plan(sents, eng, spans, keys, main="", long_mode=False, chunk=8):
                     _alts_l = (STATE.get("multi_alts") or {}).get(_mi) or []
                     _alt_q = [_clean_q(_s(a_, 60)) or _s(a_, 60) for a_ in (_alts_l[_bi] if _bi < len(_alts_l) else [])]
                     _head = ""          # v8.4.1: 'aakhri 2 shabd' wali query hatayi ("Singh portrait" jaisa kachra)
-                    _extra_q = [q_ for q_ in (_alt_q + _extra_q + ([_head] if _head else [])) if q_]
+                    # v9.2 KHOJ KI SEEDHI: "longewala war memorial" na mile -> "longewala war" -> "longewala"
+                    _lad = []
+                    for _lq in [_sqc] + _alt_q:
+                        _lad += _ladder(_lq)
+                    _extra_q = [q_ for q_ in (_alt_q + _lad + _extra_q + ([_head] if _head else [])) if q_]
                     _ph_ = (_sw.get(_mi) or {}).get(_sq.strip().lower()) or _guess_word(sents[_mi], _sqc)
                     _aligned.append({
                         "show": _sqc,
-                        "q": list(dict.fromkeys([_sqc] + _extra_q + _old_qs))[:5],
+                        "q": list(dict.fromkeys([_sqc] + _extra_q + _old_qs))[:7],
                         "ai": (_base_b.get("ai") if len(_msubs) >= 2 and _bi < len(_ex_bs) else "") or _sqc,
                         "phrase": _ph_ or "",
                         "real": True,
@@ -1268,6 +1335,10 @@ def judge_and_fill(found, sents, eng, keys, work, W, H, topic="", skip_lines=(),
                 except Exception:
                     pass
             _src_q = str(_it_q.get("src") or "").lower()
+            if not _mrej and _on("low_quality_block"):
+                _lr = _low_res(_it_q)                  # v9.2: dhundhli / chhoti footage kahin se bhi nahi
+                if _lr:
+                    _mrej = _lr
             if (not _mrej and cmap[_cid][0] in STATE.get("real_only", set())
                     and re.search(r"pixabay|pexels|openverse|library|stock|topic b-roll|coverr|mixkit|videvo", _src_q)):
                 _mrej = "REAL hint: stock nahi (sirf asli)"      # v9.1: '|| REAL:' line pe Pixabay/stock kabhi nahi

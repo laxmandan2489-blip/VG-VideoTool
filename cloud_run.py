@@ -203,8 +203,36 @@ def _veditor_pack(data, tg_token, tg_chat, video_mode, title, score, weak):
 def split_multi_keys():
     """v7.11: GitHub secret me comma se kai keys (key1,key2,key3) -> KEY, KEY_2, KEY_3 ...
     Taaki har module ko ek saaf key mile aur quota khatam hone par agli key lage."""
+    # v9.2: kisi bhi secret me "NAAM=key" (jaise CF_API_TOKEN = "cftoken, TOGETHER_API_KEY=abc") -> alag key.
+    # Isse nayi key ke liye workflow (.yml) badalna nahi padta – bas purane secret me jod do.
     for name in ("GEMINI_KEY", "NVIDIA_API_KEY", "HF_TOKEN", "FAL_KEY", "CF_API_TOKEN", "GROQ_KEY",
                  "PEXELS_KEY", "PIXABAY_KEY", "OPENROUTER_KEY", "POLLINATIONS_API_KEY"):
+        raw = (os.environ.get(name) or "").strip()
+        if "=" not in raw:
+            continue
+        keep = []
+        for part in re.split(r"[,|\n]+", raw):
+            part = part.strip()
+            m = re.match(r"^([A-Z][A-Z0-9_]{2,40})\s*=\s*(\S+)$", part)
+            if m:
+                if not (os.environ.get(m.group(1)) or "").strip():
+                    os.environ[m.group(1)] = m.group(2)
+                    print(f"🔑 {m.group(1)} mili ({name} secret ke andar se)")
+            elif part:
+                keep.append(part)
+        os.environ[name] = ",".join(keep)
+    # v9.2: Cloudflare token ke saath account id: "token@accountid" (doosre account ke liye zaroori)
+    _cfp = [x.strip() for x in (os.environ.get("CF_API_TOKEN") or "").split(",") if x.strip()]
+    if any("@" in x for x in _cfp):
+        toks = []
+        for i, x in enumerate(_cfp, start=1):
+            tok, _, acc = x.partition("@")
+            toks.append(tok.strip())
+            if acc.strip():
+                os.environ["CF_ACCOUNT_ID" if i == 1 else f"CF_ACCOUNT_ID_{i}"] = acc.strip()
+        os.environ["CF_API_TOKEN"] = ",".join(toks)
+    for name in ("GEMINI_KEY", "NVIDIA_API_KEY", "HF_TOKEN", "FAL_KEY", "CF_API_TOKEN", "GROQ_KEY",
+                 "PEXELS_KEY", "PIXABAY_KEY", "OPENROUTER_KEY", "POLLINATIONS_API_KEY", "TOGETHER_API_KEY"):
         raw = (os.environ.get(name) or "").strip()
         if "," not in raw:
             continue

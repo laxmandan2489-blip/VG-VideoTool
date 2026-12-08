@@ -1531,6 +1531,18 @@ def main():
                 try:                                   # v8.9: line me subject (UPI / 4G / Data / Modi / ISRO) -> map ke upar icon popup
                     import v89_guard as _v89m
                     _p_parts = [x_.strip() for x_ in place.split(",") if x_.strip()]
+                    # v9.2: "Rajasthan, India" = EK jagah (desh ke andar), 2 desh ka raasta nahi. Pehle ye India par
+                    # khatam hone wala raasta ban jaata tha – Rajasthan tak zoom hi nahi hota tha.
+                    if len(_p_parts) >= 2:
+                        try:
+                            from cine import places as _plh
+                            _r0 = _plh.resolve(_p_parts[0]) or {}
+                            _last_c = places_resolve_country(_p_parts[-1])
+                            if (_r0.get("country") and _last_c and str(_r0.get("country")).lower() == str(_last_c).lower()
+                                    and _p_parts[0].lower() != str(_last_c).lower()):
+                                _p_parts = [_p_parts[0]]
+                        except Exception:
+                            pass
                     _real_cut_p = None
                     _real_q, _real_lab = _v89m.map_real_subject(_m_line_hi + " " + (eng[i] if i < len(eng) else ""))
                     # v9.1: [map: United States | Donald Trump] -> desh ka naksha, phir wahin se Trump ki ASLI photo nikle
@@ -1588,6 +1600,16 @@ def main():
                 except Exception as _v89me:
                     log(f"   (v8.9 map popup skip: {str(_v89me)[:60]})", show=False)
                     _mok = False
+                if not _mok and yes(style.get("fly_to_map", "haan")):
+                    try:                               # v9.2: bharat ka rajya/shehar -> apna offline naksha, wahi jagah chamke
+                        from cine import places as _plq, map_fly as _mfq
+                        _p0 = place.split(",")[0].strip()
+                        _rq = _plq.resolve(_p0) or {}
+                        if str(_rq.get("country") or "") == "India" and _rq.get("kind") in ("state", "city"):
+                            _mok = bool(_mfq.render_fly_to([{"name": _p0, "label": (lab.strip() or _p0).upper()}],
+                                                           dur, out, W, H, style, fps=render.FPS, india_mode=True))
+                    except Exception as _mqe:
+                        log(f"   (india map skip: {str(_mqe)[:60]})", show=False)
                 if not _mok:
                     _mok = fx.map_clip(place.strip(), lab.strip() or place.split(",")[0].strip(), dur, out, W, H, style, work)
                 if not _mok and yes(style.get("fly_to_map", "haan")):           # v8.9: Fly-To Map + Cutout Popup support
@@ -1825,6 +1847,7 @@ def main():
     FALLBACK_SRC = {}
     try:
         import fallback_visuals
+        fallback_visuals.NO_BROLL = set(USER_AI_HINT) | set(USER_REAL)   # v9.2
         FALLBACK_SRC = fallback_visuals.fill(found, sents, spans, SCENES, style, keys, work, W, H, render.FPS,
                                              sources.KEYW, last_follow_skip=True)
     except Exception as e:
@@ -3219,6 +3242,7 @@ def main():
                 log(f"   (visual gate skip: {e})", show=False)
         try:                                   # v3.1: dobara bhi khali -> Blender / kinetic (static card nahi)
             import fallback_visuals
+            fallback_visuals.NO_BROLL = set(USER_AI_HINT) | set(USER_REAL)   # v9.2
             FALLBACK_SRC.update(fallback_visuals.fill(found, sents, spans, SCENES, style, keys, work, W, H, render.FPS,
                                                       sources.KEYW))
         except Exception as e:
