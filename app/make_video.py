@@ -2324,6 +2324,23 @@ def main():
                                                                _dur_b, _bc, W, H, style, _pal_b, fps=render.FPS)
                             _doc_forced = {"kind": "video", "path": _bc, "credit": "", "src": "kinetic card", "ss": 0.0}
                             _DOC_BEATS["parallax"] += 1; _DOC_BEATS["last_line"] = i
+                        # Beat N (v9.4 Phase-2 Auto-Wiring — switch: nitish_auto_wire = haan):
+                        # Auto-trigger Nitish Long Route/Timeline/Flowchart OR Viral Shorts Stamp Counter
+                        elif yes(style.get("nitish_auto_wire", "haan")):
+                            _bc_n = work / "shots" / f"doc_v94_{i:02d}.mp4"
+                            _m_route = re.search(r"([A-Za-zऀ-ॿ]{3,16})\s*(?:से|to)\s*([A-Za-zऀ-ॿ]{3,16}).*?(\d+[\d,\.]*\s*(?:km|किमी|किलोमीटर))", _ltxt, re.I)
+                            _m_stmp = re.search(r"(दिवालिया|स्कैम|घोटाला|इनवैलिड|बैन|इतिहास|रिकॉर्ड|scam|invalid|banned|record|crisis)", _ltxt, re.I)
+                            _m_num = re.search(r"(\d[\d,\.]*)\s*(करोड़|लाख|टन|बिलियन|मिलियन|%|x|गुना|crore|million|billion)", _ltxt, re.I)
+                            if _m_route and not _bc_n.exists():
+                                _dc.render_dark_route_zoom(_m_route.group(1), _m_route.group(2), _m_route.group(3), _dur_b, _bc_n, W, H, style, _pal_b, fps=render.FPS)
+                            elif (not LONG) and _m_stmp and _m_num and not _bc_n.exists():
+                                _nv = float(_m_num.group(1).replace(",", ""))
+                                _dc.render_shorts_stamp_counter(_safe_trim(_clean_title(title, "FACT"), 32), 0, _nv, " " + _m_num.group(2), _m_stmp.group(1), _dur_b, _bc_n, W, H, style, _pal_b, fps=render.FPS)
+                            elif LONG and _yr_m and not _bc_n.exists():
+                                _dc.render_scrolling_timeline_bar(_yr_m.group(1), _safe_trim(_ltxt, 78), _dur_b, _bc_n, W, H, style, _pal_b, bg_path=_pick_topic_bg(found, work), fps=render.FPS)
+                            if _bc_n.exists() and _bc_n.stat().st_size > 8000:
+                                _doc_forced = {"kind": "video", "path": _bc_n, "credit": "", "src": "kinetic card", "ss": 0.0, "beat_sfx": "whoosh"}
+                                _DOC_BEATS["last_line"] = i
                     except Exception as _dbe:
                         log(f"   (doc beat skip: {_dbe})", show=False)
                 if _doc_forced is not None:

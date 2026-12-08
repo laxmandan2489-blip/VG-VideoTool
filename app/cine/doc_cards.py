@@ -1662,3 +1662,343 @@ def render_fullform_card(acronym, full_form, context, dur, out, W, H, style, pal
         return Image.alpha_composite(base, ov).convert("RGB")
 
     return fx._pipe_frames(_frame, n, W, H, out, style, fps)
+
+
+# ==================== v9.3 NITISH LONG & VIRAL SHORTS PACK (ADD-ONLY) ====================
+def render_nitish_flowchart(title, options, dur, out, W, H, style, pal, fps=30):
+    """v9.3 (switch: nitish_long_pack): Nitish Rajput Option 1/2/3 branching flowchart with yellow dashed arrows."""
+    if str(style.get("nitish_long_pack", "haan")).strip().lower() in ("nahi", "no", "false", "0", "off"):
+        return None
+    opts = list(options or [])[:3]
+    if not opts:
+        return None
+    n = max(1, int(round(dur * fps)))
+    bg = _grunge_bg(W, H, pal, seed=931, grid=True)
+    f_title = _dc_font("bold", int(H * 0.044))
+    f_opt_h = _dc_font("bold", int(H * 0.028))
+    f_opt_b = _dc_font("hi_bold", int(H * 0.028))
+    f_opt_en = _dc_font("bold", int(H * 0.026))
+
+    def _frame(i):
+        t = i / float(fps)
+        base = bg.copy().convert("RGBA")
+        ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        d = ImageDraw.Draw(ov)
+        ep0 = _ease_out(min(1.0, t / 0.45))
+
+        # Top main box
+        tw_box = int(W * 0.46)
+        th_box = int(H * 0.16)
+        tx0 = (W - tw_box) // 2
+        ty0 = int(H * 0.10 - (1.0 - ep0) * 30)
+        d.rounded_rectangle([tx0, ty0, tx0 + tw_box, ty0 + th_box], radius=16,
+                            fill=(15, 22, 36, int(235 * ep0)), outline=(245, 184, 46, int(235 * ep0)), width=3)
+        t_clean = str(title or "OPTIONS")[:34]
+        tw = d.textlength(t_clean, font=f_title)
+        _draw_mixed_text(d, (int((W - tw) // 2), ty0 + (th_box - f_title.size) // 2), t_clean,
+                         f_title, f_title, fill=(248, 250, 252, int(255 * ep0)))
+
+        # Branching cards
+        k = len(opts)
+        gap = int(W * 0.03)
+        cw = int((W * 0.88 - gap * (k - 1)) / k)
+        ch = int(H * 0.34)
+        cy0 = int(H * 0.46)
+        start_x = int(W * 0.06)
+        for oi, otxt in enumerate(opts):
+            delay = 0.35 + oi * 0.38
+            ep = _ease_back(min(1.0, max(0.0, (t - delay) / 0.45)))
+            if ep <= 0.02:
+                continue
+            cx0 = start_x + oi * (cw + gap)
+            cx_mid = cx0 + cw // 2
+            # Yellow dashed connector from top box bottom to option top
+            sy = ty0 + th_box + 8
+            ey = cy0 - 12
+            steps = 10
+            for si in range(steps):
+                if si % 2 == 0:
+                    p0 = si / float(steps)
+                    p1 = min(1.0, (si + 0.65) / float(steps))
+                    ax0 = int((W // 2) + (cx_mid - W // 2) * p0)
+                    ay0 = int(sy + (ey - sy) * p0)
+                    ax1 = int((W // 2) + (cx_mid - W // 2) * p1)
+                    ay1 = int(sy + (ey - sy) * p1)
+                    d.line([(ax0, ay0), (ax1, ay1)], fill=(250, 204, 21, int(235 * ep)), width=4)
+            # Option box
+            y_shift = int((1.0 - ep) * 40)
+            d.rounded_rectangle([cx0, cy0 + y_shift, cx0 + cw, cy0 + ch + y_shift], radius=14,
+                                fill=(18, 25, 38, int(230 * ep)), outline=(245, 184, 46, int(210 * ep)), width=2)
+            hdr = f"OPTION NO. {oi + 1}"
+            d.text((cx0 + 18, cy0 + y_shift + 16), hdr, font=f_opt_h, fill=(245, 184, 46, int(255 * ep)))
+            lines = _wrap_mixed(str(otxt), f_opt_b, f_opt_en, cw - 36)[:4]
+            for li, ln in enumerate(lines):
+                _draw_mixed_text(d, (cx0 + 18, cy0 + y_shift + 62 + li * int(f_opt_b.size * 1.4)),
+                                 ln, f_opt_b, f_opt_en, fill=(241, 245, 249, int(245 * ep)))
+        return Image.alpha_composite(base, ov).convert("RGB")
+
+    return fx._pipe_frames(_frame, n, W, H, out, style, fps)
+
+
+def render_entity_chain(nodes, dur, out, W, H, style, pal, fps=30):
+    """v9.3 (switch: nitish_long_pack): Connected documentary entity nodes (e.g. COURT -> GOVT -> PERSON)."""
+    if str(style.get("nitish_long_pack", "haan")).strip().lower() in ("nahi", "no", "false", "0", "off"):
+        return None
+    items = [str(x).strip() for x in (nodes or []) if str(x).strip()][:4]
+    if len(items) < 2:
+        return None
+    n = max(1, int(round(dur * fps)))
+    bg = _grunge_bg(W, H, pal, seed=932, grid=True)
+    f_node = _dc_font("bold", int(H * 0.032))
+    f_hi = _dc_font("hi_bold", int(H * 0.032))
+
+    def _frame(i):
+        t = i / float(fps)
+        base = bg.copy().convert("RGBA")
+        ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        d = ImageDraw.Draw(ov)
+        k = len(items)
+        cy = H // 2
+        margin = int(W * 0.14)
+        xs = [int(margin + idx * (W - 2 * margin) / max(1, k - 1)) for idx in range(k)]
+        rad = int(min(W, H) * 0.105)
+        for idx, name in enumerate(items):
+            ep = _ease_back(min(1.0, max(0.0, (t - idx * 0.35) / 0.45)))
+            if ep <= 0.02:
+                continue
+            cx = xs[idx]
+            if idx > 0:
+                px = xs[idx - 1]
+                for step in range(8):
+                    if step % 2 == 0:
+                        x0 = int(px + rad + 10 + (cx - px - 2 * rad - 20) * (step / 8.0))
+                        x1 = int(px + rad + 10 + (cx - px - 2 * rad - 20) * ((step + 0.6) / 8.0))
+                        d.line([(x0, cy), (x1, cy)], fill=(245, 184, 46, int(235 * ep)), width=4)
+            r_cur = max(10, int(rad * ep))
+            d.ellipse([cx - r_cur, cy - r_cur, cx + r_cur, cy + r_cur],
+                      fill=(16, 24, 38, int(240 * ep)), outline=(245, 184, 46, int(245 * ep)), width=4)
+            nw = d.textlength(name[:22], font=f_node)
+            _draw_mixed_text(d, (int(cx - nw / 2), cy + r_cur + 18), name[:22],
+                             f_hi, f_node, fill=(248, 250, 252, int(255 * ep)))
+        return Image.alpha_composite(base, ov).convert("RGB")
+
+    return fx._pipe_frames(_frame, n, W, H, out, style, fps)
+
+
+def render_before_after_circle(title, left_date, left_val, right_date, right_val, dur, out, W, H, style, pal, fps=30):
+    """v9.3 (switch: nitish_long_pack): Before/After metric comparison with animated hand-drawn red oval circle."""
+    if str(style.get("nitish_long_pack", "haan")).strip().lower() in ("nahi", "no", "false", "0", "off"):
+        return None
+    n = max(1, int(round(dur * fps)))
+    bg = _grunge_bg(W, H, pal, seed=933, grid=True)
+    f_t = _dc_font("bold", int(H * 0.042))
+    f_dt = _dc_font("bold", int(H * 0.032))
+    f_val = _dc_font("bold", int(H * 0.072))
+
+    def _frame(i):
+        t = i / float(fps)
+        base = bg.copy().convert("RGBA")
+        ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        d = ImageDraw.Draw(ov)
+        tw = d.textlength(str(title)[:34], font=f_t)
+        d.rounded_rectangle([(W - tw) // 2 - 22, int(H * 0.11), (W + tw) // 2 + 22, int(H * 0.11) + f_t.size + 22],
+                            radius=10, fill=(245, 184, 46, 240))
+        d.text(((W - tw) // 2, int(H * 0.11) + 10), str(title)[:34], font=f_t, fill=(11, 15, 23, 255))
+
+        ep_l = _ease_out(min(1.0, t / 0.45))
+        ep_r = _ease_out(min(1.0, max(0.0, (t - 0.55) / 0.45)))
+        lx, rx, cy = int(W * 0.28), int(W * 0.72), int(H * 0.50)
+
+        d.text((lx - int(d.textlength(str(left_date), font=f_dt) / 2), cy - 90), str(left_date), font=f_dt, fill=(203, 213, 225, int(255 * ep_l)))
+        d.text((lx - int(d.textlength(str(left_val), font=f_val) / 2), cy - 20), str(left_val), font=f_val, fill=(74, 222, 128, int(255 * ep_l)))
+
+        if ep_r > 0.02:
+            d.text((rx - int(d.textlength(str(right_date), font=f_dt) / 2), cy - 90), str(right_date), font=f_dt, fill=(203, 213, 225, int(255 * ep_r)))
+            rv_w = int(d.textlength(str(right_val), font=f_val))
+            d.text((rx - rv_w // 2, cy - 20), str(right_val), font=f_val, fill=(248, 250, 252, int(255 * ep_r)))
+            circ_p = min(1.0, max(0.0, (t - 1.05) / 0.55))
+            if circ_p > 0.02:
+                _draw_hand_red_circle(d, [rx - rv_w // 2 - 28, cy - 36, rx + rv_w // 2 + 28, cy + f_val.size + 18], circ_p)
+
+        return Image.alpha_composite(base, ov).convert("RGB")
+
+    return fx._pipe_frames(_frame, n, W, H, out, style, fps)
+
+
+def render_shorts_stamp_counter(headline, start_val, end_val, unit, stamp_text, dur, out, W, H, style, pal, fps=30):
+    """v9.3 (switch: viral_shorts_pack): Viral Shorts rolling number counter + red rubber stamp slam."""
+    if str(style.get("viral_shorts_pack", "haan")).strip().lower() in ("nahi", "no", "false", "0", "off"):
+        return None
+    n = max(1, int(round(dur * fps)))
+    bg = _grunge_bg(W, H, pal, seed=934, grid=True)
+    f_h = _dc_font("hi_bold", int(min(W, H) * 0.055))
+    f_he = _dc_font("bold", int(min(W, H) * 0.055))
+    f_num = _dc_font("bold", int(min(W, H) * 0.145))
+    f_st = _dc_font("bold", int(min(W, H) * 0.075))
+
+    def _frame(i):
+        t = i / float(fps)
+        base = bg.copy().convert("RGBA")
+        ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        d = ImageDraw.Draw(ov)
+
+        # Headline
+        hl_lines = _wrap_mixed(str(headline), f_h, f_he, int(W * 0.86))[:2]
+        for li, ln in enumerate(hl_lines):
+            lw = d.textlength(ln, font=f_h)
+            _draw_mixed_text(d, (int((W - lw) // 2), int(H * 0.18) + li * int(f_h.size * 1.35)),
+                             ln, f_h, f_he, fill=(241, 245, 249, 255))
+
+        # Rolling number
+        cp = _ease_out(min(1.0, t / 0.95))
+        cur = start_val + (end_val - start_val) * cp
+        num_str = f"{int(round(cur))}{unit}" if float(end_val).is_integer() else f"{cur:.1f}{unit}"
+        nw = d.textlength(num_str, font=f_num)
+        d.text((int((W - nw) // 2), int(H * 0.42)), num_str, font=f_num, fill=(245, 184, 46, 255))
+
+        # Red rubber stamp slam
+        if stamp_text and t >= 0.85:
+            sp = _ease_back(min(1.0, (t - 0.85) / 0.35))
+            st_lbl = str(stamp_text).upper()[:16]
+            sw = int(d.textlength(st_lbl, font=f_st)) + 54
+            sh = f_st.size + 34
+            st_img = Image.new("RGBA", (sw + 20, sh + 20), (0, 0, 0, 0))
+            sd = ImageDraw.Draw(st_img)
+            sd.rounded_rectangle([10, 10, sw + 10, sh + 10], radius=10, fill=(220, 38, 38, 35), outline=(220, 38, 38, 240), width=6)
+            sd.text((36, 22), st_lbl, font=f_st, fill=(220, 38, 38, 245))
+            rot = st_img.rotate(12, expand=True, resample=Image.Resampling.BICUBIC)
+            sc = 1.35 - 0.35 * sp
+            rw, rh = max(10, int(rot.width * sc)), max(10, int(rot.height * sc))
+            rot = rot.resize((rw, rh), Image.Resampling.BILINEAR)
+            ov.alpha_composite(rot, ((W - rw) // 2, int(H * 0.64)))
+
+        return Image.alpha_composite(base, ov).convert("RGB")
+
+    return fx._pipe_frames(_frame, n, W, H, out, style, fps)
+
+
+# ==================== v9.4 PHASE-2 NITISH TIMELINE & DARK ROUTE MAP (ADD-ONLY) ====================
+def render_scrolling_timeline_bar(active_year, subtitle, dur, out, W, H, style, pal, bg_path=None, fps=30):
+    """v9.4 (switch: nitish_long_pack): Nitish Rajput scrolling bottom date timeline bar over dark editorial frame."""
+    if str(style.get("nitish_long_pack", "haan")).strip().lower() in ("nahi", "no", "false", "0", "off"):
+        return None
+    try:
+        yr_num = int(re.findall(r"\d{4}", str(active_year))[0])
+    except Exception:
+        yr_num = 2024
+    n = max(1, int(round(dur * fps)))
+    bg = _grunge_bg(W, H, pal, seed=941, grid=True)
+    if bg_path and Path(str(bg_path)).exists():
+        try:
+            im = Image.open(bg_path).convert("RGB").resize((W, H), Image.Resampling.LANCZOS)
+            bg = Image.blend(im, bg.convert("RGB"), 0.58)
+        except Exception:
+            pass
+    f_yr = _dc_font("bold", int(H * 0.046))
+    f_tk = _dc_font("bold", int(H * 0.024))
+    f_sub = _dc_font("hi_bold", int(H * 0.042))
+    f_sub_en = _dc_font("bold", int(H * 0.038))
+
+    def _frame(i):
+        t = i / float(fps)
+        p = min(1.0, t / max(0.2, dur))
+        base = bg.copy().convert("RGBA")
+        ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        d = ImageDraw.Draw(ov)
+
+        # Headline/subtitle in center-top
+        if subtitle:
+            lines = _wrap_mixed(str(subtitle)[:90], f_sub, f_sub_en, int(W * 0.82))[:2]
+            for li, ln in enumerate(lines):
+                lw = d.textlength(ln, font=f_sub)
+                _draw_mixed_text(d, (int((W - lw) // 2), int(H * 0.34) + li * int(f_sub.size * 1.4)),
+                                 ln, f_sub, f_sub_en, fill=(248, 250, 252, 250))
+
+        # Nitish Rajput bottom scrolling timeline strip
+        bar_y = int(H * 0.82)
+        d.rectangle([0, bar_y - 44, W, H], fill=(8, 12, 20, 210))
+        d.line([(0, bar_y), (W, bar_y)], fill=(148, 163, 184, 200), width=3)
+
+        # Smooth scroll offset
+        scroll_px = int((1.0 - _ease_out(min(1.0, p * 1.6))) * 220)
+        spacing = int(W * 0.22)
+        cx = W // 2
+        for delta in range(-3, 4):
+            tx = cx + delta * spacing + scroll_px
+            if -80 <= tx <= W + 80:
+                d.line([(tx, bar_y - 12), (tx, bar_y + 12)], fill=(203, 213, 225, 220), width=3)
+                yl = str(yr_num + delta)
+                yw = d.textlength(yl, font=f_tk)
+                d.text((int(tx - yw / 2), bar_y + 18), yl, font=f_tk, fill=(203, 213, 225, 220))
+
+        # Active glowing marker + crimson date pill
+        d.ellipse([cx - 11, bar_y - 11, cx + 11, bar_y + 11], fill=(248, 250, 252, 255), outline=(220, 38, 38, 255), width=4)
+        lbl = str(active_year)[:14]
+        lw = int(d.textlength(lbl, font=f_yr))
+        d.rounded_rectangle([cx - lw // 2 - 24, bar_y - 98, cx + lw // 2 + 24, bar_y - 26],
+                            radius=10, fill=(185, 28, 28, 245), outline=(248, 250, 252, 200), width=2)
+        d.text((cx - lw // 2, bar_y - 88), lbl, font=f_yr, fill=(255, 255, 255, 255))
+        return Image.alpha_composite(base, ov).convert("RGB")
+
+    return fx._pipe_frames(_frame, n, W, H, out, style, fps)
+
+
+def render_dark_route_zoom(origin, dest, dist_label, dur, out, W, H, style, pal, fps=30):
+    """v9.4 (switch: nitish_long_pack): Dark satellite-style route map with animated red dashed route + radar pins."""
+    if str(style.get("nitish_long_pack", "haan")).strip().lower() in ("nahi", "no", "false", "0", "off"):
+        return None
+    n = max(1, int(round(dur * fps)))
+    bg = _grunge_bg(W, H, pal, seed=942, grid=True)
+    f_pin = _dc_font("bold", int(H * 0.032))
+    f_dist = _dc_font("bold", int(H * 0.044))
+
+    def _frame(i):
+        t = i / float(fps)
+        p = min(1.0, t / max(0.3, dur * 0.72))
+        base = bg.copy().convert("RGBA")
+        ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        d = ImageDraw.Draw(ov)
+
+        # Subtle dark satellite grid & contour rings
+        for r in range(120, max(W, H), 140):
+            d.ellipse([W // 2 - r, H // 2 - r // 2, W // 2 + r, H // 2 + r // 2], outline=(45, 58, 78, 70), width=2)
+
+        x0, y0 = int(W * 0.22), int(H * 0.62)
+        x1, y1 = int(W * 0.78), int(H * 0.34)
+
+        # Animated red dashed route line
+        prog = _ease_out(p)
+        steps = 22
+        for s in range(int(steps * prog)):
+            if s % 2 == 0:
+                a0, a1 = s / float(steps), min(1.0, (s + 0.65) / float(steps))
+                px0, py0 = int(x0 + (x1 - x0) * a0), int(y0 + (y1 - y0) * a0)
+                px1, py1 = int(x0 + (x1 - x0) * a1), int(y0 + (y1 - y0) * a1)
+                d.line([(px0, py0), (px1, py1)], fill=(239, 68, 68, 245), width=6)
+
+        # Origin & Destination glowing radar pins
+        pulse = 1.0 + 0.25 * math.sin(t * 7.0)
+        for px, py, name, show_p in [(x0, y0, str(origin)[:20], 1.0), (x1, y1, str(dest)[:20], max(0.0, (prog - 0.75) / 0.25))]:
+            if show_p <= 0.02:
+                continue
+            pr = int(28 * pulse)
+            d.ellipse([px - pr, py - pr, px + pr, py + pr], outline=(239, 68, 68, int(140 * show_p)), width=3)
+            d.ellipse([px - 11, py - 11, px + 11, py + 11], fill=(239, 68, 68, int(255 * show_p)), outline=(255, 255, 255, 255), width=3)
+            nw = int(d.textlength(name, font=f_pin))
+            d.rounded_rectangle([px - nw // 2 - 16, py - 62, px + nw // 2 + 16, py - 20],
+                                radius=8, fill=(11, 15, 23, int(230 * show_p)), outline=(245, 184, 46, int(220 * show_p)), width=2)
+            d.text((px - nw // 2, py - 54), name, font=f_pin, fill=(248, 250, 252, int(255 * show_p)))
+
+        # Center distance callout
+        if dist_label and prog > 0.45:
+            dp = _ease_out((prog - 0.45) / 0.35)
+            mx, my = (x0 + x1) // 2, (y0 + y1) // 2 - 36
+            dl = str(dist_label)[:18]
+            dw = int(d.textlength(dl, font=f_dist))
+            d.rounded_rectangle([mx - dw // 2 - 20, my - 12, mx + dw // 2 + 20, my + f_dist.size + 14],
+                                radius=10, fill=(245, 184, 46, int(245 * dp)))
+            d.text((mx - dw // 2, my - 4), dl, font=f_dist, fill=(11, 15, 23, int(255 * dp)))
+
+        return Image.alpha_composite(base, ov).convert("RGB")
+
+    return fx._pipe_frames(_frame, n, W, H, out, style, fps)

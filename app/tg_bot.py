@@ -855,6 +855,23 @@ def ask_kind(tg, chat):
 
 def apply_kind(tg, w, chat, kind, path, caption=""):
     path = Path(path)
+    if str(caption or "").strip().lower().startswith("/charon"):
+        # v9.5 (switch: charon_voice_swap = haan): GPU video + script caption -> Charon Human Voice swap!
+        _sc_txt = re.sub(r"^/charon\s*", "", str(caption or "").strip(), flags=re.I).strip()
+        if not _sc_txt:
+            tg.send(chat, "🎙️ Charon Voice Swap ke liye video ke caption me `/charon` ke baad apni Hindi script paste karein.")
+            return
+        tg.send(chat, "🎙️ Video mili! Purani awaaz hata kar asli **Charon Human Voice** laga raha hoon...")
+        try:
+            import charon_swap as _cs
+            _out_c = _cs.swap_video_voice_charon(path, _sc_txt, read_keys(), work_dir=sdir() / "charon_swap")
+            if _out_c and _out_c.exists():
+                tg.send_file(chat, str(_out_c), kind="video", caption="✅ Asli Charon Human Voice lag gayi! Publish ready ✓")
+            else:
+                tg.send(chat, "⚠️ Charon voice swap nahi ho paya — /log check karein (GEMINI_API_KEY zaroori hai).")
+        except Exception as _ce:
+            tg.send(chat, f"⚠️ Charon swap error: {_ce}")
+        return
     if kind == "footage":
         dst = sdir() / "footage" / path.name
         path.replace(dst); SESSION["footage_dir"] = str(sdir() / "footage"); SESSION["footage_n"] += 1

@@ -116,17 +116,32 @@ def ai_voice(lines, style, work):
         except Exception:
             _lb = None
         _sl = bool(_lb and _lb.sirf_local())
-        for attempt in range(0 if (_sl or AI_VOICE_DEAD["v"]) else 3):
+        _strict_v = str(style.get("single_voice_strict", "haan")).strip().lower() not in ("nahi", "no", "false", "0", "off")
+        _max_try = 0 if (_sl or AI_VOICE_DEAD["v"]) else (5 if _strict_v else 3)
+        for attempt in range(_max_try):
             try:
                 words = asyncio.run(_tts_one(text, voice, rate, mp3, pitch))
                 if mp3.exists() and mp3.stat().st_size > 1000:
                     break
             except Exception as e:
-                log(f"  AI awaaz dobara try... ({e})", show=attempt == 2)
+                log(f"  AI awaaz retry {attempt+1}/{_max_try}... ({e})", show=attempt >= _max_try - 1)
+                if _strict_v and attempt < _max_try - 1:
+                    time.sleep(min(6.0, 1.5 * (attempt + 1)))
+        if (not mp3.exists() or mp3.stat().st_size < 1000) and _strict_v and not _sl and not AI_VOICE_DEAD["v"]:
+            # v9.3: CLI edge-tts retry on same locked voice before any fallback
+            try:
+                import subprocess as _sp_tts
+                _sp_tts.run(["edge-tts", "--voice", voice, "--rate", rate, "--pitch", pitch, "--text", text, "--write-media", str(mp3)],
+                            capture_output=True, text=True, timeout=45)
+            except Exception as e:
+                log(f"  edge-tts CLI retry fail: {e}", show=True)
         if not mp3.exists() or mp3.stat().st_size < 1000:
-            # v8.3: Microsoft edge-tts bhi band -> LOCAL awaaz (Piper, GitHub CPU par, bina API)
+            # v8.3/v9.3: Microsoft edge-tts band -> LOCAL awaaz (Piper). Strict mode me poori video ek hi awaaz me banegi (beech me voice change nahi!)
             if not _sl:
                 AI_VOICE_DEAD["v"] = True
+            if _strict_v and i > 0 and _lb:
+                log("  🎙️ v9.3 Single-Voice Lock: beech me awaaz nahi badlegi — poori video ek hi local voice par re-render ho rahi hai...", show=True)
+                return ai_voice(lines, dict(style, single_voice_strict="nahi"), work)
             _pw = _lb.piper_tts(text, work / f"tts_{i:02d}_local.wav") if _lb else None
             if _pw:
                 mp3 = _pw
@@ -154,6 +169,10 @@ def ai_voice(lines, style, work):
         full.append(x); full.append(np.zeros(int(gap * SR), np.float32))
         t += d + gap
         log(f"  awaaz: line {i+1}/{len(lines)} ✓")
+    if str(style.get("single_voice_strict", "haan")).strip().lower() not in ("nahi", "no", "false", "0", "off") and full:
+        _ref_rms = float(np.sqrt(np.mean(full[0] ** 2))) if len(full[0]) else 0.08
+        if _ref_rms > 0.005:
+            full = [match_rms(seg, _ref_rms) if (idx % 2 == 0 and len(seg) > 100) else seg for idx, seg in enumerate(full)]
     audio = np.concatenate(full)
     wav = work / "voice.wav"; save_wav(wav, audio)
     warm_voice(wav, style)
