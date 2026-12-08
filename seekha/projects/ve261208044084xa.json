@@ -1,0 +1,475 @@
+{
+ "v": 1,
+ "ts": 1796704809,
+ "mode": "SHORT",
+ "title": "1971 War: Sam Manekshaw's Last Minute Order",
+ "category": "general",
+ "voice_fid": "BQACAgUAAxkDAAIT6GsXihjo_SSAFvmk0akEq70lqzhQAAJ7IgACsCG5VBO9wttoiCwJPQQ",
+ "duration": 46.25,
+ "look": {
+  "world": "desk",
+  "tint": "#7a5234",
+  "palette": "yellow_red",
+  "tag_style": "clean",
+  "tag_font": "BebasNeue-Regular.ttf",
+  "big_font": "RussoOne-Regular.ttf",
+  "mark": "marker",
+  "grade": "warm_doc",
+  "entry": "slide",
+  "grain": 4,
+  "vignette": 0.35,
+  "tilt": 1.3044336685508604,
+  "cap_font": "Sarpanch Black",
+  "cap_color": "peela",
+  "seed": 79096260,
+  "sig": "desk|yellow_red|clean|marker|warm_doc|slide"
+ },
+ "caption": {
+  "font": "Sarpanch Black",
+  "color": "peela",
+  "anim": ""
+ },
+ "sprite_fid": "BQACAgUAAxkDAAIUAmsXiihdjVtVVKSLr1neymVXb_wYAAKVIgACsCG5VKGlTiX72dqGPQQ",
+ "sprite": {
+  "cols": 10,
+  "tw": 144,
+  "th": 256,
+  "n": 26
+ },
+ "score": 80,
+ "weak_lines": [
+  6,
+  7
+ ],
+ "lines": [
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "1971",
+   "text": "1971, 16 दिसंबर। पूर्वी पाकिस्तान के सैनिकों ने हथियार डाल दिए।",
+   "start": 0,
+   "end": 8.89,
+   "items": [
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIT62sXih34kh0T3wLPk_Ycp-ogv-xoAAJ-IgACsCG5VPbfOOg5N7eNPQQ",
+     "tile": 1
+    }
+   ],
+   "move": "",
+   "auto_move": "print",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "यह तब हुआ जब फील्ड मार्शल सम मनेकशॉ ने ऑर्डर दिया।",
+   "start": 8.89,
+   "end": 9.62,
+   "items": [
+    {
+     "type": "image",
+     "src": "wikimedia",
+     "credit": "Wikimedia Commons – Ishan Kaul – Public domain (https://commons.wikimedia.org/wiki/File:Field_Marshal_Manekshaw,_MC.jpg)",
+     "tg_file_id": "BQACAgUAAxkDAAIT6msXih3ek64tGl55Da7u_6g8dt6HAAJ9IgACsCG5VG1Sa4PRU-kcPQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Field_Marshal_Manekshaw%2C_MC.jpg/1920px-Field_Marshal_Manekshaw%2C_MC.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 2
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "उन्होंने पाकिस्तानी सैनिकों को आत्मसमर्पण करने का अंतिम मौका दिया।",
+   "start": 9.62,
+   "end": 11.44,
+   "items": [
+    {
+     "type": "image",
+     "src": "wikimedia photo (beat)",
+     "credit": "Wikimedia Commons – E. A. Tandy / Survey of India – Public domain (https://commons.wikimedia.org/wiki/File:Survey_of_India,_79_A_SE,_Bengal_(1924).jpg)",
+     "tg_file_id": "BQACAgUAAxkDAAIT7GsXih2y5xJPxaQ3AyWNgfEyvFdKAAJ_IgACsCG5VAABV6bl0amAGT0E",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Survey_of_India%2C_79_A_SE%2C_Bengal_%281924%29.jpg/1920px-Survey_of_India%2C_79_A_SE%2C_Bengal_%281924%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 3
+    },
+    {
+     "type": "image",
+     "src": "pixabay photo (beat)",
+     "credit": "Pixabay – PilotBrent (https://pixabay.com/photos/uss-intrepid-aircraft-carrier-ship-4607230/)",
+     "tg_file_id": "BQACAgUAAxkDAAIT6WsXih3ond-ig-kSbyXyaBmIZLSDAAJ8IgACsCG5VP0Dqhnt_TiyPQQ",
+     "url": "https://pixabay.com/get/g8e6f93eb861b794af2b14aa168dcd9f49cf63ef6dc58cd63010822d08c24c2e10faae9c5de530d3ee874173575995819fccb20166e9f64afd816bcf3fc2294e8_1280.jpg",
+     "tile": 4
+    },
+    {
+     "type": "image",
+     "src": "pixabay photo (beat)",
+     "credit": "Pixabay – bayarts7 (https://pixabay.com/photos/girl-indonesian-flag-two-tone-10405442/)",
+     "tg_file_id": "BQACAgUAAxkDAAIT7WsXih5iOTgZr9Ko4oy-Oox3GD5YAAKAIgACsCG5VLmEIFyK_mRbPQQ",
+     "url": "https://pixabay.com/get/gb04889a645fc7407ae3529f62f298258f54ffad42895d75df59b8517d175c9f85efb11a8adf2b49ad2ece69b35a8081391af013ad1b545cb3e77f33ca4ff2786_1280.jpg",
+     "tile": 5
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "पाकिस्तान के पास 1.2 लाख सेना थी, जिन्हें घेरने में 36 घंटे लगे।",
+   "start": 11.44,
+   "end": 15.56,
+   "items": [
+    {
+     "type": "image",
+     "src": "wikimedia ✓",
+     "credit": "Wikimedia Commons – Pakistan Army – Public domain (https://commons.wikimedia.org/wiki/File:Pakistani_troops_on_a_knocked_out_Indian_M4A4_Sherman.jpg)",
+     "tg_file_id": "BQACAgUAAxkDAAIT7msXih7FUs1pRfIcJwhBI-xtycw-AAKBIgACsCG5VO-Bg0VoM_q9PQQ",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/a/ac/Pakistani_troops_on_a_knocked_out_Indian_M4A4_Sherman.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "tile": 6
+    },
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIT72sXih60S-pSE9LgWJCYzqU2p2rfAAKCIgACsCG5VCdJcc_wIUDZPQQ",
+     "tile": 7
+    },
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIT8GsXih8CxsGJnVIlvVuNepVrW2FVAAKDIgACsCG5VIU5-PksXP9zPQQ",
+     "tile": 8
+    }
+   ],
+   "move": "",
+   "auto_move": "focus_push",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "भारत ने नाफलीं तोड़ीं, लेकिन नेतृत्व में बहादुरी दिखाई।",
+   "start": 15.56,
+   "end": 19.16,
+   "items": [
+    {
+     "type": "image",
+     "src": "pixabay photo (beat)",
+     "credit": "Pixabay – 29458918 (https://pixabay.com/photos/uniform-army-war-republic-day-7406028/)",
+     "tg_file_id": "BQACAgUAAxkDAAIT8WsXih-6SSfaG32F1ZxlNOkC6Us5AAKEIgACsCG5VHaex_tM-3TAPQQ",
+     "url": "https://pixabay.com/get/g1aad8c76bf45afc7c766f417420f0901d89a17a3a18500db8cb3f7515841b92a3471f6c67d98dbe0d97ced5553d612fd3e373ac51c487daaae4bd58565a74333_1280.jpg",
+     "tile": 9
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "मनेकशॉ का विश्वास था कि पराजित सैनिकों को मानवता बरतनी चाहिए।",
+   "start": 19.16,
+   "end": 22.36,
+   "items": [
+    {
+     "type": "image",
+     "src": "wikimedia photo (beat)",
+     "credit": "Wikimedia Commons – Airman 1st Class Kenny Holston, U.S. Air Force – Public domain (https://commons.wikimedia.org/wiki/File:Humanitarian_supplies_for_Georgia.jp",
+     "tg_file_id": "BQACAgUAAxkDAAIT8msXiiA96Q3EguU97sk0mREuZFUkAAKFIgACsCG5VI2TQK5QSKhfPQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Humanitarian_supplies_for_Georgia.jpg/1920px-Humanitarian_supplies_for_Georgia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 10
+    },
+    {
+     "type": "image",
+     "src": "wikimedia photo (beat)",
+     "credit": "Wikimedia Commons – U.S. Army – Public domain (https://commons.wikimedia.org/wiki/File:Red_Cross_worker_with_injured_soldiers_at_Haneda_Air_Force_Base_in_Tokyo,",
+     "tg_file_id": "BQACAgUAAxkDAAIT82sXiiCQ0-ubexsbHq_1zs6II4jdAAKGIgACsCG5VCdhzxmH4uakPQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Red_Cross_worker_with_injured_soldiers_at_Haneda_Air_Force_Base_in_Tokyo%2C_ca._1947-1953_-_DPLA_-_5a6aefc4ac9dd230410d3757007f3174.jpg/1920px-Red_Cross_worker_with_injured_soldiers_at_Haneda_Air_Force_Base_in_Tokyo%2C_ca._1947-1953_-_DPLA_-_5a6aefc4ac9dd230410d3757007f3174.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 11
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "यह एकदम संयोग नहीं था कि दुश्मन इतनी जल्दी हार गए।",
+   "start": 22.36,
+   "end": 25.28,
+   "items": [
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIT9GsXiiAgwUie-Ni8DTABH297vIF8AAKHIgACsCG5VO-OgX5rQLs0PQQ",
+     "tile": 12
+    },
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIT9WsXiiAK3XjZOiaeFm9gJtjwy6onAAKIIgACsCG5VCREjQqW6tNBPQQ",
+     "tile": 13
+    },
+    {
+     "type": "image",
+     "src": "pixabay photo (beat)",
+     "credit": "Pixabay – anaterate (https://pixabay.com/photos/chess-chess-game-chess-player-2712503/)",
+     "tg_file_id": "BQACAgUAAxkDAAIT9msXiiEHrNbMYJNCnjlyt0eLF1x_AAKJIgACsCG5VDdC7Cq18OaWPQQ",
+     "url": "https://pixabay.com/get/g826c4bb9b19207ce8ebe81ecbb333482a8dd487058693885409b7a3f99bc4378e8f02d2653c388ed2a82d3e145b02b111faac73598159dde5fc4930a8ad6fa33_1280.jpg",
+     "tile": 14
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "भारतीय सेना की तेज गति और प्लानिंग ने रास्ते काट दिए थे।",
+   "start": 25.28,
+   "end": 28.44,
+   "items": [
+    {
+     "type": "image",
+     "src": "pixabay photo (beat)",
+     "credit": "Pixabay – Cristhian_Adame_Photo (https://pixabay.com/photos/jeep-urban-streets-day-sunset-7853620/)",
+     "tg_file_id": "BQACAgUAAxkDAAIT92sXiiHYvc2hoyrhN0SHsOdMU5yhAAKKIgACsCG5VCN6BQjC3WjjPQQ",
+     "url": "https://pixabay.com/get/g453202f0efb24e26e21ad639ac80f74672e32556fe9be3d31667e5080a3395488b2ec22c12eda9e5bddb1dcc4670e7fc414d3e947a9c99d4a4a3a464fa5e4070_1280.jpg",
+     "tile": 15
+    },
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIT-GsXiiGZxeyPus5y8rIuqmCkXoFsAAKLIgACsCG5VG73ylwBASsBPQQ",
+     "tile": 16
+    }
+   ],
+   "move": "",
+   "auto_move": "spotlight",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "पाकिस्तानी नाविकों की गलती से जहाजों पर भारी नुकसान हुआ।",
+   "start": 28.44,
+   "end": 31.36,
+   "items": [
+    {
+     "type": "video",
+     "src": "pixabay video (beat)",
+     "credit": "Pixabay – doktorkleinmusic (https://pixabay.com/videos/id-305362/)",
+     "tg_file_id": "BQACAgUAAxkDAAIT-2sXiiPi6sTWKjKDkcDcHqeMjFDcAAKOIgACsCG5VMlzWeUy5UdXPQQ",
+     "url": "https://cdn.pixabay.com/video/2025/09/20/305362_large.mp4",
+     "tile": 17
+    },
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIT-msXiiPveUVW_BXlQtf80-RrzVPlAAKNIgACsCG5VNbjVZo3UjhlPQQ",
+     "tile": 18
+    },
+    {
+     "type": "image",
+     "src": "pixabay photo (beat)",
+     "credit": "Pixabay – Felix-Mittermeier (https://pixabay.com/photos/gorch-fock-ship-sailing-vessel-port-3681409/)",
+     "tg_file_id": "BQACAgUAAxkDAAIT-WsXiiP6KR-ChiB2BvJmx3EsjbISAAKMIgACsCG5VJI66eZ-Z_hcPQQ",
+     "url": "https://pixabay.com/get/g4a35ed9a1ecf5a29fe74b84235f883b1a85e73fc13eaa5b291390d482f48fcc440edbd0ab5a87ca8bfd6e41797d4794ad1a34f695810832d7141771983107834_1280.jpg",
+     "tile": 19
+    }
+   ],
+   "move": "",
+   "auto_move": "speed_ramp",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "डाका पर पकड़े गए 93,000 पाकिस्तानी सैनिक अब कैदी थे।",
+   "start": 31.36,
+   "end": 34.56,
+   "items": [
+    {
+     "type": "video",
+     "src": "topic B-roll: pixabay video ✓",
+     "credit": "Pixabay – JoshuaWoroniecki (https://pixabay.com/videos/id-252871/)",
+     "tg_file_id": "BQACAgUAAxkDAAIT_GsXiiU8DUKLJ8HRaaJXhHzZ2uIjAAKPIgACsCG5VNwagR5A0r1BPQQ",
+     "url": "https://cdn.pixabay.com/video/2025/01/16/252871_large.mp4",
+     "tile": 20
+    }
+   ],
+   "move": "",
+   "auto_move": "counter",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "सम मनेकशॉ को 'सेना के सिर' की उपाधि मिली।",
+   "start": 34.56,
+   "end": 37.77,
+   "items": [
+    {
+     "type": "image",
+     "src": "subject: Sam Manekshaw",
+     "credit": "Wikimedia Commons – Sam Manekshaw 2008 stamp of India.jpg",
+     "tg_file_id": "BQACAgUAAxkDAAIT_WsXiiYrRRRnKcPSa_5cV2_k-UgaAAKQIgACsCG5VOmvgtvAy1auPQQ",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/f/f8/Sam_Manekshaw_2008_stamp_of_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "tile": 21
+    }
+   ],
+   "move": "",
+   "auto_move": "focus_push",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "उन्होंने युद्ध के दौरान अपनी सेना की भूख नहीं सुनी।",
+   "start": 37.77,
+   "end": 40.49,
+   "items": [
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIT_msXiibRcjBj8upYgINlTwLcq0vdAAKRIgACsCG5VBZ0u9xvFTb6PQQ",
+     "tile": 22
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "यह सिद्ध करता है कि सैन्य कौशल और मानवता साथ चल सकते हैं।",
+   "start": 40.49,
+   "end": 43.86,
+   "items": [
+    {
+     "type": "image",
+     "src": "pixabay photo ✓",
+     "credit": "Pixabay – Sanaxyz (https://pixabay.com/photos/city-traffic-urban-buildings-9095038/)",
+     "tg_file_id": "BQACAgUAAxkDAAIT_2sXiibmoiNBeUpQKYGPWvRdX5GaAAKSIgACsCG5VF7R952AsAvKPQQ",
+     "url": "https://pixabay.com/get/gf15cc958612af4ed2dd51ca4f9fe0282132d38a2828e5c30ef3d8900796005d4190ec0227707c85d2feb8f1b2c7440f91dc1b35cafba4ce192f78ac1540a7a43_1280.png",
+     "tile": 23
+    },
+    {
+     "type": "image",
+     "src": "pixabay photo ✓",
+     "credit": "Pixabay – beginmag (https://pixabay.com/photos/rickshaw-transport-taxi-320581/)",
+     "tg_file_id": "BQACAgUAAxkDAAIUAAFrF4onz1PhRq28creSM-47bYgY7wACkyIAArAhuVR72WwD3t9TJz0E",
+     "url": "https://pixabay.com/get/ga5f5dcb56bdc71cb1958a8463b6c6061df2705eb2b1500f3ee2dc2c702b51d0cfb42263c1e285d2fe96768c7e1beca4737c181f1a035fbc2c29785095071dbe6_1280.jpg",
+     "tile": 24
+    },
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIUAWsXiidrd2J-IKPo3Acr-ZbFZ8R_AAKUIgACsCG5VJ8cTTHRnpbCPQQ",
+     "tile": 25
+    }
+   ],
+   "move": "",
+   "auto_move": "print",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "ऐसी ही सच्ची कहानियों के लिए फॉलो कीजिए।",
+   "start": 43.86,
+   "end": 46.25,
+   "items": [],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  }
+ ],
+ "sfx_auto": [
+  {
+   "t": 2.35,
+   "cat": "riser",
+   "gain": 0.378
+  },
+  {
+   "t": 2.37,
+   "cat": "boom",
+   "gain": 0.405
+  },
+  {
+   "t": 8.95,
+   "cat": "heartbeat",
+   "gain": 0.55
+  },
+  {
+   "t": 15.45,
+   "cat": "whoosh",
+   "gain": 0.891
+  },
+  {
+   "t": 28.32,
+   "cat": "whoosh",
+   "gain": 0.323
+  },
+  {
+   "t": 32.32,
+   "cat": "typing",
+   "gain": 0.289
+  },
+  {
+   "t": 43.86,
+   "cat": "whoosh",
+   "gain": 0.35
+  },
+  {
+   "t": 44.66,
+   "cat": "click",
+   "gain": 0.5
+  },
+  {
+   "t": 11.48,
+   "cat": "ding",
+   "gain": 0.36
+  },
+  {
+   "t": 31.4,
+   "cat": "ding",
+   "gain": 0.36
+  }
+ ],
+ "sfx_edit": null,
+ "audio_add": [],
+ "music_volume": "22",
+ "voice_replace_fid": "",
+ "pid": "ve261208044084xa"
+}
