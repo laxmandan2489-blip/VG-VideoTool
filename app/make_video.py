@@ -2332,7 +2332,15 @@ def main():
                             _m_stmp = re.search(r"(दिवालिया|स्कैम|घोटाला|इनवैलिड|बैन|इतिहास|रिकॉर्ड|scam|invalid|banned|record|crisis)", _ltxt, re.I)
                             _m_num = re.search(r"(\d[\d,\.]*)\s*(करोड़|लाख|टन|बिलियन|मिलियन|%|x|गुना|crore|million|billion)", _ltxt, re.I)
                             if _m_route and not _bc_n.exists():
-                                _dc.render_dark_route_zoom(_m_route.group(1), _m_route.group(2), _m_route.group(3), _dur_b, _bc_n, W, H, style, _pal_b, fps=render.FPS)
+                                _c3d_ok = None
+                                if yes(style.get("chromium_3d_cards", "haan")):
+                                    try:
+                                        from cine import chromium_3d as _c3d
+                                        _c3d_ok = _c3d.render_3d_card("route_map", {"origin": _m_route.group(1), "dest": _m_route.group(2), "dist": _m_route.group(3)}, _dur_b, _bc_n, W, H, style, fps=render.FPS)
+                                    except Exception as _ce3:
+                                        log(f"  chromium_3d route fallback: {_ce3}", show=True)
+                                if not _c3d_ok:
+                                    _dc.render_dark_route_zoom(_m_route.group(1), _m_route.group(2), _m_route.group(3), _dur_b, _bc_n, W, H, style, _pal_b, fps=render.FPS)
                             elif (not LONG) and _m_stmp and _m_num and not _bc_n.exists():
                                 _nv = float(_m_num.group(1).replace(",", ""))
                                 _dc.render_shorts_stamp_counter(_safe_trim(_clean_title(title, "FACT"), 32), 0, _nv, " " + _m_num.group(2), _m_stmp.group(1), _dur_b, _bc_n, W, H, style, _pal_b, fps=render.FPS)

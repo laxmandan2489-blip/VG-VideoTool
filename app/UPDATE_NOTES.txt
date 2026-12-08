@@ -1,3 +1,15 @@
+v9.7: SELECTIVE CHROMIUM 3D ENGINE (SAFE MARGIN) + WEEKLY GPU FACTORY + /charon SWAP (8 Dec)
+- app/cine/chromium_3d.py (NEW, switch: chromium_3d_cards = haan): Headless Chromium 3D Perspective Camera cards (route_map, flowchart, newspaper) strictly locked inside 84% Safe Margin (zero edge clipping). Selective 20-25% rule: sirf zaroorat wali lines par, 75-80% clean full-screen 35mm visuals.
+- app/make_video.py: Selective Chromium 3D auto-wiring with safe fallback to doc_cards.
+- Includes all v9.3–v9.6 upgrades: Single-Voice Lock (app/voice.py), 6 Nitish/Shorts cards (app/cine/doc_cards.py), Telegram /charon Voice Swap (app/charon_swap.py + app/tg_bot.py), aur Weekly GPU Factory /weekbatch (app/weekly_factory.py + cloudflare_worker.js).
+- Locked files / workflows / locked worker functions: NAHI CHHUA.
+
+v9.6: WEEKLY GPU BATCH FACTORY (/weekbatch) + TELEGRAM /charon SWAP + NITISH/SHORTS PACK (8 Dec)
+- app/weekly_factory.py (NEW, switch: weekly_factory = haan): Kaggle T4 GPU par ek category ke 30 Shorts + 7/14 Longs ka 100% Review-Only batch manager.
+- cloudflare_worker.js (Add-Only): Kaggle Ready message par auto Category Picker + /weekbatch command + wb: callback (locked functions NAHI CHHUA).
+- Includes all v9.3 + v9.4 + v9.5 upgrades (Single-Voice Lock, 6 Nitish/Shorts documentary engines, Beat-N auto-wiring, Telegram /charon Voice Swap).
+- Locked files / workflows / locked worker functions: NAHI CHHUA.
+
 v9.5: TELEGRAM /charon VOICE SWAP + v9.4 NITISH/SHORTS PACK + SINGLE-VOICE LOCK (8 Dec)
 - app/charon_swap.py (NEW, switch: charon_voice_swap = haan): Kisi bhi GPU video ki purani awaaz hata kar 100% Locked Gemini Charon Human Voice lagata hai (script ke saath auto-sync).
 - app/tg_bot.py: Video ke caption me `/charon <script>` bhejte hi Telegram bot turant Charon Human Voice laga kar video wapas bhej deta hai.

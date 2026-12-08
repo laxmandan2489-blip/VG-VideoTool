@@ -7,7 +7,8 @@ import re
 import subprocess
 from pathlib import Path
 
-from common import log, read_style, ROOT
+from common import log, read_style
+ROOT = Path(__file__).resolve().parent.parent
 import voice as _voice
 
 
@@ -25,7 +26,7 @@ def _probe_dur(path):
 
 def swap_video_voice_charon(video_path, script_text, keys, work_dir=None, style=None):
     """Replace video audio track with locked Gemini Charon human voice generated from script_text."""
-    style = style or read_style()
+    style = style or (read_style(ROOT / 'style.txt') if (ROOT / 'style.txt').exists() else {})
     if str(style.get("charon_voice_swap", "haan")).strip().lower() in ("nahi", "no", "false", "0", "off"):
         log("charon_voice_swap = nahi (skipped)", show=True)
         return None

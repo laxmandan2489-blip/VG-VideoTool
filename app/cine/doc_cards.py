@@ -1737,7 +1737,8 @@ def render_nitish_flowchart(title, options, dur, out, W, H, style, pal, fps=30):
                                  ln, f_opt_b, f_opt_en, fill=(241, 245, 249, int(245 * ep)))
         return Image.alpha_composite(base, ov).convert("RGB")
 
-    return fx._pipe_frames(_frame, n, W, H, out, style, fps)
+    import fx as _fx_v96
+    return _fx_v96._pipe_frames(_frame, n, W, H, out, style, fps)
 
 
 def render_entity_chain(nodes, dur, out, W, H, style, pal, fps=30):
@@ -1782,7 +1783,8 @@ def render_entity_chain(nodes, dur, out, W, H, style, pal, fps=30):
                              f_hi, f_node, fill=(248, 250, 252, int(255 * ep)))
         return Image.alpha_composite(base, ov).convert("RGB")
 
-    return fx._pipe_frames(_frame, n, W, H, out, style, fps)
+    import fx as _fx_v96
+    return _fx_v96._pipe_frames(_frame, n, W, H, out, style, fps)
 
 
 def render_before_after_circle(title, left_date, left_val, right_date, right_val, dur, out, W, H, style, pal, fps=30):
@@ -1822,7 +1824,8 @@ def render_before_after_circle(title, left_date, left_val, right_date, right_val
 
         return Image.alpha_composite(base, ov).convert("RGB")
 
-    return fx._pipe_frames(_frame, n, W, H, out, style, fps)
+    import fx as _fx_v96
+    return _fx_v96._pipe_frames(_frame, n, W, H, out, style, fps)
 
 
 def render_shorts_stamp_counter(headline, start_val, end_val, unit, stamp_text, dur, out, W, H, style, pal, fps=30):
@@ -1874,7 +1877,8 @@ def render_shorts_stamp_counter(headline, start_val, end_val, unit, stamp_text, 
 
         return Image.alpha_composite(base, ov).convert("RGB")
 
-    return fx._pipe_frames(_frame, n, W, H, out, style, fps)
+    import fx as _fx_v96
+    return _fx_v96._pipe_frames(_frame, n, W, H, out, style, fps)
 
 
 # ==================== v9.4 PHASE-2 NITISH TIMELINE & DARK ROUTE MAP (ADD-ONLY) ====================
@@ -1940,7 +1944,8 @@ def render_scrolling_timeline_bar(active_year, subtitle, dur, out, W, H, style, 
         d.text((cx - lw // 2, bar_y - 88), lbl, font=f_yr, fill=(255, 255, 255, 255))
         return Image.alpha_composite(base, ov).convert("RGB")
 
-    return fx._pipe_frames(_frame, n, W, H, out, style, fps)
+    import fx as _fx_v96
+    return _fx_v96._pipe_frames(_frame, n, W, H, out, style, fps)
 
 
 def render_dark_route_zoom(origin, dest, dist_label, dur, out, W, H, style, pal, fps=30):
@@ -2001,4 +2006,5 @@ def render_dark_route_zoom(origin, dest, dist_label, dur, out, W, H, style, pal,
 
         return Image.alpha_composite(base, ov).convert("RGB")
 
-    return fx._pipe_frames(_frame, n, W, H, out, style, fps)
+    import fx as _fx_v96
+    return _fx_v96._pipe_frames(_frame, n, W, H, out, style, fps)

@@ -39,6 +39,7 @@ const BOT_COMMANDS = [
   { command: "vmode", description: "🎬 Visual Mode: AI Cinematic vs Stock Search" },
   { command: "vfilter", description: "🎨 Visual Quality Filter ON / OFF" },
   { command: "jaanch", description: "🩺 Pura system & saari API keys test karein" },
+  { command: "weekbatch", description: "🏭 Weekly Factory: Kaggle GPU 30 Shorts + 7/14 Longs (Review Mode)" },
   { command: "status", description: "📊 Live cloud render progress" },
   { command: "rok", description: "🛑 Chal rahi video turant rokein" },
   { command: "competitors", description: "👥 Tracked competitor channels badlein" },
@@ -245,6 +246,7 @@ export default {
               `✅ *${gpu} Ready hai!*\n🔗 ComfyUI link apne aap save ho gaya hai:\n${u}\n\nAb aap seedha Telegram par video bana sakte ho!\n_(Kaam khatam hone par Kaggle par *Cancel Run* dabana mat bhoolna)_`,
               true
             );
+            await sendWeekBatchMenu(env, env.ALLOWED_CHAT_ID, "🏭 *Kaggle GPU Ready!* Weekly Batch shuru karne ke liye Category chunein (100% Review Mode):");
           }
           return new Response(JSON.stringify({ ok: true, url: u }), {
             status: 200, headers: { "Content-Type": "application/json" },
@@ -330,6 +332,9 @@ export default {
         if (ctx && ctx.waitUntil) ctx.waitUntil(p); else await p;
       } else if (cdata.startsWith("nb:")) {
         const p = handleNightBatchCallback(env, update.callback_query);
+        if (ctx && ctx.waitUntil) ctx.waitUntil(p); else await p;
+      } else if (cdata.startsWith("wb:")) {
+        const p = handleWeekBatchCallback(env, update.callback_query);
         if (ctx && ctx.waitUntil) ctx.waitUntil(p); else await p;
       } else if (cdata.startsWith("rb:")) {
         await handleRollbackConfirm(env, update.callback_query);
@@ -437,6 +442,10 @@ export default {
       await tgApi(env, "setMyCommands", { commands: BOT_COMMANDS });
       await tgReply(env.TG_TOKEN, chatId,
         "☁️ VideoTool Cloud v8.3 (V-Editor /veditor + Draft + Test Mode) LIVE hai!\n✅ Short/Long alag Trends, Influencer category, Full-Screen Shorts aur Realistic Newspaper sab active hain:", true);
+      return new Response("ok", { status: 200 });
+    }
+    if (tl === "/weekbatch" || tl.startsWith("/weekbatch ")) {
+      await sendWeekBatchMenu(env, chatId, "🏭 *Weekly Video Factory (Kaggle GPU)*\nCategory chunein — saare videos *Review-Only* aayenge (jo aap bolenge wahi publish hoga):");
       return new Response("ok", { status: 200 });
     }
     if (tl === "/comfy" || tl.startsWith("/comfy ") || text.includes("/comfy")) {
@@ -6751,5 +6760,63 @@ async function sendFacebookManualKit(env, chatId, item, igOk) {
     if (allTags.length) await tgReply(env.TG_TOKEN, chatId, `🏷️ HASHTAGS (copy karo):\n\n${allTags.join(" ")}`, false);
   } catch (e) {
     console.log("FB kit err:", e);
+  }
+}
+
+
+// ==================== v9.6 WEEKLY FACTORY (ADD-ONLY) ====================
+async function sendWeekBatchMenu(env, chatId, headerText) {
+  const kb = {
+    inline_keyboard: [
+      [{ text: "🏆 Legends", callback_data: "wb:cat:legends" }, { text: "📜 History", callback_data: "wb:cat:history" }],
+      [{ text: "💼 Business", callback_data: "wb:cat:business" }, { text: "🚀 Science", callback_data: "wb:cat:science" }],
+      [{ text: "💰 Economy", callback_data: "wb:cat:economy" }, { text: "🕵️ Mystery", callback_data: "wb:cat:mystery" }],
+    ],
+  };
+  await tgApi(env, "sendMessage", {
+    chat_id: chatId,
+    text: headerText,
+    parse_mode: "Markdown",
+    reply_markup: kb,
+  });
+}
+
+async function handleWeekBatchCallback(env, cq) {
+  const chatId = cq.message && cq.message.chat && cq.message.chat.id;
+  const data = String(cq.data || "");
+  await tgApi(env, "answerCallbackQuery", { callback_query_id: cq.id });
+  if (!chatId) return;
+  const parts = data.split(":");
+  if (parts[1] === "cat" && parts[2]) {
+    const cat = parts[2];
+    const kb = {
+      inline_keyboard: [
+        [{ text: "📦 30 Shorts + 7 Longs (Review Mode)", callback_data: `wb:run:${cat}:30:7` }],
+        [{ text: "🔥 30 Shorts + 14 Longs (Review Mode)", callback_data: `wb:run:${cat}:30:14` }],
+      ],
+    };
+    await tgApi(env, "sendMessage", {
+      chat_id: chatId,
+      text: `✅ Category *${cat.toUpperCase()}* chuni gayi!\nAb batch size chunein (saare videos pehle review ke liye aayenge, bina aapki marzi ke koi publish nahi hoga):`,
+      parse_mode: "Markdown",
+      reply_markup: kb,
+    });
+    return;
+  }
+  if (parts[1] === "run" && parts[2]) {
+    const cat = parts[2];
+    const sN = parseInt(parts[3] || "30", 10) || 30;
+    const lN = parseInt(parts[4] || "7", 10) || 7;
+    await tgReply(
+      env.TG_TOKEN,
+      chatId,
+      `🏭 *Weekly Batch Shuru!* (${cat.toUpperCase()}: ${sN} Shorts + ${lN} Longs)\n• Mode: *100% Review-Only* (Publish button har video ke saath aayega)\n• Pehla Short + Long queue me lag raha hai — aap Telegram par check karte rahein!`,
+      true
+    );
+    await enqueueOrStart(env, chatId, {
+      script: `WEEKLY_BATCH: ${cat} | SHORTS=${sN} | LONGS=${lN} | REVIEW_ONLY`,
+      mode: "SHORT",
+      title: `Weekly Batch ${cat.toUpperCase()}`,
+    });
   }
 }
