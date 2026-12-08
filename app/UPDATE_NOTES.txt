@@ -1,3 +1,11 @@
+v9.8: MULTI-API FAILOVER POOL + SKIA 2.5D CAMERA + GHOST SHORTS PRESETS (8 Dec)
+- app/free_llm_pool.py (NEW, switch: free_llm_pool = haan): Zero single-API dependency router — Kaggle GPU Ollama (if ON) -> Mistral -> NVIDIA NIM (Vision+Text) -> Groq -> OpenRouter :free -> Gemini -> HuggingFace/Pollinations Cloud Flux images.
+- app/vision_judge.py (Add-only, switch: multi_api_vision_gate = haan): Agar Groq/Gemini Vision fail ya limit hit ho to automatically free_llm_pool Vision (Ollama GPU / NVIDIA NIM VL / OpenRouter :free VL) par failover.
+- app/cine/skia_camera.py (NEW, switch: skia_camera_engine = haan): 2.5D documentary camera-glide evidence board (newspaper + yellow highlighter + red rubber stamp inside 84% safe margin).
+- app/cine/shorts_presets.py (NEW, switch: ghost_shorts_presets = haan): Ghost Editor & Square Explainer presets (square_explainer, kinetic_sub, caption_news, paper_cut).
+- app/make_video.py: Selective Skia documentary board wiring inside nitish_auto_wire.
+- Locked files / workflows / locked worker functions: NAHI CHHUA.
+
 v9.7: SELECTIVE CHROMIUM 3D ENGINE (SAFE MARGIN) + WEEKLY GPU FACTORY + /charon SWAP (8 Dec)
 - app/cine/chromium_3d.py (NEW, switch: chromium_3d_cards = haan): Headless Chromium 3D Perspective Camera cards (route_map, flowchart, newspaper) strictly locked inside 84% Safe Margin (zero edge clipping). Selective 20-25% rule: sirf zaroorat wali lines par, 75-80% clean full-screen 35mm visuals.
 - app/make_video.py: Selective Chromium 3D auto-wiring with safe fallback to doc_cards.

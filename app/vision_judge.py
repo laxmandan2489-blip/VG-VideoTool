@@ -145,7 +145,8 @@ def judge(cands, thumb_fn, line_hi, must_show, avoid=(), emotion="neutral", keys
     keys = keys or {}
     gkey = keys.get("GROQ") or ""
     gem = keys.get("GEMINI") or ""
-    if not (gkey or gem):
+    multi_gate = str((style or {}).get("multi_api_vision_gate", "haan")).strip().lower() not in ("nahi", "no", "false", "0", "off")
+    if not (gkey or gem or multi_gate):
         return cands
     with _LOCK:
         if STATE["calls"] >= STATE["max_calls"]:
@@ -182,6 +183,12 @@ def judge(cands, thumb_fn, line_hi, must_show, avoid=(), emotion="neutral", keys
             res = _ask_gemini_vision(_mk, prompt, raws)
             if res is not None:
                 break
+    if res is None and multi_gate:
+        try:
+            import free_llm_pool
+            res = free_llm_pool.ask_vision_pool(prompt, raws, keys=keys, style=style)
+        except Exception as _ve:
+            log(f"   vision_judge multi_api_vision_gate fallback: {str(_ve)[:70]}", show=True)
     if not isinstance(res, dict):
         return cands
 

@@ -2346,6 +2346,21 @@ def main():
                                 _dc.render_shorts_stamp_counter(_safe_trim(_clean_title(title, "FACT"), 32), 0, _nv, " " + _m_num.group(2), _m_stmp.group(1), _dur_b, _bc_n, W, H, style, _pal_b, fps=render.FPS)
                             elif LONG and _yr_m and not _bc_n.exists():
                                 _dc.render_scrolling_timeline_bar(_yr_m.group(1), _safe_trim(_ltxt, 78), _dur_b, _bc_n, W, H, style, _pal_b, bg_path=_pick_topic_bg(found, work), fps=render.FPS)
+                            elif yes(style.get("skia_camera_engine", "haan")) and _m_stmp and not _bc_n.exists():
+                                try:
+                                    from cine import skia_camera as _skc
+                                    _skc.render_skia_board(
+                                        str(_bc_n),
+                                        title=_safe_trim(_clean_title(title, "EVIDENCE"), 44),
+                                        highlight_text=_safe_trim(_ltxt, 76),
+                                        stamp_text=_m_stmp.group(1),
+                                        image_path=str(_pick_topic_bg(found, work) or ""),
+                                        duration=_dur_b,
+                                        aspect="16:9" if LONG else "9:16",
+                                        style=style,
+                                    )
+                                except Exception as _ske:
+                                    log(f"  skia_camera fallback: {_ske}", show=True)
                             if _bc_n.exists() and _bc_n.stat().st_size > 8000:
                                 _doc_forced = {"kind": "video", "path": _bc_n, "credit": "", "src": "kinetic card", "ss": 0.0, "beat_sfx": "whoosh"}
                                 _DOC_BEATS["last_line"] = i
