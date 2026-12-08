@@ -2327,6 +2327,12 @@ def main():
                         # Beat N (v9.4 Phase-2 Auto-Wiring — switch: nitish_auto_wire = haan):
                         # Auto-trigger Nitish Long Route/Timeline/Flowchart OR Viral Shorts Stamp Counter
                         elif yes(style.get("nitish_auto_wire", "haan")):
+                            if yes(style.get("hermes_director", "haan")):
+                                try:
+                                    import hermes_director as _hd
+                                    _hd_plan = _hd.refine_scene_beat(_ltxt, is_long=LONG, keys=keys, style=style)
+                                except Exception as _hde:
+                                    log(f"  hermes_director skip: {_hde}", show=True)
                             _bc_n = work / "shots" / f"doc_v94_{i:02d}.mp4"
                             _m_route = re.search(r"([A-Za-zऀ-ॿ]{3,16})\s*(?:से|to)\s*([A-Za-zऀ-ॿ]{3,16}).*?(\d+[\d,\.]*\s*(?:km|किमी|किलोमीटर))", _ltxt, re.I)
                             _m_stmp = re.search(r"(दिवालिया|स्कैम|घोटाला|इनवैलिड|बैन|इतिहास|रिकॉर्ड|scam|invalid|banned|record|crisis)", _ltxt, re.I)

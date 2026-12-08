@@ -128,7 +128,7 @@ def ask_vision_pool(prompt, raw_imgs, keys=None, style=None, timeout=30):
                 log(f"  free_llm_pool nvidia vision skip: {str(e)[:60]}", show=True)
 
     # 3. OpenRouter :free Vision
-    for okey in _split_keys(keys.get("OPENROUTER_API_KEY") or os.environ.get("OPENROUTER_API_KEY")):
+    for okey in _split_keys(keys.get("OPENROUTER") or keys.get("OPENROUTER_API_KEY") or os.environ.get("OPENROUTER_KEY") or os.environ.get("OPENROUTER_API_KEY")):
         for model in ("google/gemma-3-27b-it:free", "qwen/qwen2.5-vl-32b-instruct:free"):
             try:
                 txt, err = _openai_chat(
@@ -177,9 +177,9 @@ def ask_text_pool(prompt, keys=None, style=None, timeout=25, max_tokens=512):
             log(f"  free_llm_pool ollama text fallback: {str(e)[:70]}", show=True)
 
     providers = [
-        ("https://api.mistral.ai/v1", keys.get("MISTRAL_API_KEY") or os.environ.get("MISTRAL_API_KEY"), "mistral-small-latest"),
-        ("https://api.groq.com/openai/v1", keys.get("GROQ") or keys.get("GROQ_API_KEY") or os.environ.get("GROQ_API_KEY"), "llama-3.3-70b-versatile"),
-        ("https://openrouter.ai/api/v1", keys.get("OPENROUTER_API_KEY") or os.environ.get("OPENROUTER_API_KEY"), "meta-llama/llama-3.3-70b-instruct:free"),
+        ("https://api.mistral.ai/v1", keys.get("MISTRAL_API_KEY") or os.environ.get("MISTRAL_API_KEY") or os.environ.get("MISTRAL_KEY"), "mistral-small-latest"),
+        ("https://api.groq.com/openai/v1", keys.get("GROQ") or keys.get("GROQ_API_KEY") or os.environ.get("GROQ_KEY") or os.environ.get("GROQ_API_KEY"), "llama-3.3-70b-versatile"),
+        ("https://openrouter.ai/api/v1", keys.get("OPENROUTER") or keys.get("OPENROUTER_API_KEY") or os.environ.get("OPENROUTER_KEY") or os.environ.get("OPENROUTER_API_KEY"), "meta-llama/llama-3.3-70b-instruct:free"),
     ]
     for base, kstr, model in providers:
         for k in _split_keys(kstr):

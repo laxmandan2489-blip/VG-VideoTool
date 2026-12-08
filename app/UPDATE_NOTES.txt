@@ -1,3 +1,9 @@
+v9.9: HERMES SCENE DIRECTOR INSIDE VG-VIDEOTOOL + v9.3-v9.8 COMPLETE PACK (9 Dec)
+- app/hermes_director.py (NEW, switch: hermes_director = haan): Native Hermes + OpenMontage style scene director inside VG-VideoTool (GitHub Actions / Kaggle / Local) using free_llm_pool multi-API failover — zero Lightning AI dependency.
+- app/make_video.py: Minimal add-only wiring for hermes_director inside nitish_auto_wire.
+- Includes all v9.3–v9.8 upgrades: Single-Voice Lock, 6 Nitish/Shorts cards, /charon swap, /weekbatch, Chromium 3D Safe Margin, Multi-API Failover Pool, Vision Gate, Skia 2.5D Camera, aur Ghost Shorts Presets.
+- Locked files / workflows / locked worker functions: NAHI CHHUA.
+
 v9.8: MULTI-API FAILOVER POOL + SKIA 2.5D CAMERA + GHOST SHORTS PRESETS (8 Dec)
 - app/free_llm_pool.py (NEW, switch: free_llm_pool = haan): Zero single-API dependency router — Kaggle GPU Ollama (if ON) -> Mistral -> NVIDIA NIM (Vision+Text) -> Groq -> OpenRouter :free -> Gemini -> HuggingFace/Pollinations Cloud Flux images.
 - app/vision_judge.py (Add-only, switch: multi_api_vision_gate = haan): Agar Groq/Gemini Vision fail ya limit hit ho to automatically free_llm_pool Vision (Ollama GPU / NVIDIA NIM VL / OpenRouter :free VL) par failover.

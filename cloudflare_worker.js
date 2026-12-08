@@ -13,7 +13,7 @@ const KEYBOARD = {
     [{ text: "📂 /republish" }, { text: "📜 /log" }, { text: "📊 /status" }],
     [{ text: "🎬 /vmode" }, { text: "🎨 /vfilter" }, { text: "🛑 /rok" }],
     [{ text: "✏️ /veditor" }, { text: "🤖 /autopilot" }, { text: "📅 /schedule" }],
-    [{ text: "🧪 /test" }, { text: "🖥️ /comfy" }, { text: "🩺 /jaanch" }],
+    [{ text: "🧪 /test" }, { text: "🖥️ /comfy" }, { text: "🚀 /startgpu" }],
     [{ text: "📖 /guide" }, { text: "▶️ Short Prompt" }, { text: "🎬 Long Prompt" }],
   ],
   resize_keyboard: true,
@@ -40,6 +40,7 @@ const BOT_COMMANDS = [
   { command: "vfilter", description: "🎨 Visual Quality Filter ON / OFF" },
   { command: "jaanch", description: "🩺 Pura system & saari API keys test karein" },
   { command: "weekbatch", description: "🏭 Weekly Factory: Kaggle GPU 30 Shorts + 7/14 Longs (Review Mode)" },
+  { command: "startgpu", description: "🚀 Kaggle Dual-GPU bina website khole start karein" },
   { command: "status", description: "📊 Live cloud render progress" },
   { command: "rok", description: "🛑 Chal rahi video turant rokein" },
   { command: "competitors", description: "👥 Tracked competitor channels badlein" },
@@ -446,6 +447,55 @@ export default {
     }
     if (tl === "/weekbatch" || tl.startsWith("/weekbatch ")) {
       await sendWeekBatchMenu(env, chatId, "🏭 *Weekly Video Factory (Kaggle GPU)*\nCategory chunein — saare videos *Review-Only* aayenge (jo aap bolenge wahi publish hoga):");
+      return new Response("ok", { status: 200 });
+    }
+    if (tl === "/startgpu" || tl.startsWith("/startgpu ")) {
+      const ku = (env.KAGGLE_USERNAME || "").trim();
+      const kk = (env.KAGGLE_KEY || "").trim();
+      const kslug = (env.KAGGLE_KERNEL || "").trim();
+      if (!ku || !kk || !kslug) {
+        await tgReply(env.TG_TOKEN, chatId, "❌ Cloudflare Worker mein KAGGLE_USERNAME, KAGGLE_KEY, ya KAGGLE_KERNEL missing hai.", true);
+        return new Response("ok", { status: 200 });
+      }
+      const parts = kslug.split("/");
+      const kUser = parts.length > 1 ? parts[0] : ku;
+      const kName = parts.length > 1 ? parts[1] : kslug;
+      const auth = "Basic " + btoa(`${ku}:${kk}`);
+      try {
+        const pullRes = await fetch(`https://www.kaggle.com/api/v1/kernels/pull?userName=${encodeURIComponent(kUser)}&kernelSlug=${encodeURIComponent(kName)}`, {
+          headers: { Authorization: auth },
+        });
+        if (!pullRes.ok) {
+          await tgReply(env.TG_TOKEN, chatId, `❌ Kaggle pull error (${pullRes.status}). Check KAGGLE_KEY/KAGGLE_KERNEL.`, true);
+          return new Response("ok", { status: 200 });
+        }
+        const pullData = await pullRes.json();
+        const meta = pullData.metadata || {};
+        const pushBody = {
+          slug: `${kUser}/${kName}`,
+          newTitle: meta.title || kName,
+          text: pullData.blob?.source || "",
+          language: meta.language || "python",
+          kernelType: meta.kernelType || "notebook",
+          isPrivate: meta.isPrivate !== undefined ? meta.isPrivate : true,
+          enableGpu: true,
+          enableInternet: true,
+          accelerator: "NvidiaTeslaT4x2",
+        };
+        const pushRes = await fetch("https://www.kaggle.com/api/v1/kernels/push", {
+          method: "POST",
+          headers: { Authorization: auth, "Content-Type": "application/json" },
+          body: JSON.stringify(pushBody),
+        });
+        if (pushRes.ok) {
+          await tgReply(env.TG_TOKEN, chatId, `🚀 *Kaggle Dual-GPU Start Ho Gaya!*\nKernel: \`${kUser}/${kName}\`\n3–5 minute mein *Ready* message yahan aa jayega.`, true);
+        } else {
+          const errTxt = (await pushRes.text()).slice(0, 180);
+          await tgReply(env.TG_TOKEN, chatId, `❌ Kaggle start fail (${pushRes.status}): ${errTxt}`, true);
+        }
+      } catch (e) {
+        await tgReply(env.TG_TOKEN, chatId, `❌ Kaggle /startgpu error: ${String(e).slice(0, 140)}`, true);
+      }
       return new Response("ok", { status: 200 });
     }
     if (tl === "/comfy" || tl.startsWith("/comfy ") || text.includes("/comfy")) {
