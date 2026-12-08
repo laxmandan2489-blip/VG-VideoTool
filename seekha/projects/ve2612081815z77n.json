@@ -1,0 +1,370 @@
+{
+ "v": 1,
+ "ts": 1796753707,
+ "mode": "SHORT",
+ "title": "615 करोड़ में चांद पर उतरे: ISRO ने दुनिया को दी सबक",
+ "category": "general",
+ "voice_fid": "BQACAgUAAxkDAAIUFGsYSRnhgvVEtr_WBs1AL-b8OU-dAALWJgACCPrAVIwlWprP7a4dPQQ",
+ "duration": 51.22,
+ "look": {
+  "world": "studio",
+  "tint": "#c2410c",
+  "palette": "yellow_red",
+  "tag_style": "clean",
+  "tag_font": "PermanentMarker-Regular.ttf",
+  "big_font": "AlfaSlabOne-Regular.ttf",
+  "mark": "marker",
+  "grade": "punchy",
+  "entry": "blur_in",
+  "grain": 10,
+  "vignette": 0.25,
+  "tilt": 3.3268619343296333,
+  "cap_font": "Yatra One",
+  "cap_color": "orange",
+  "seed": 91208202,
+  "sig": "studio|yellow_red|clean|marker|punchy|blur_in"
+ },
+ "caption": {
+  "font": "Yatra One",
+  "color": "orange",
+  "anim": ""
+ },
+ "sprite_fid": "BQACAgUAAxkDAAIUKmsYSSqKe0W0XJx8ekM5r2XvckP7AALsJgACCPrAVAp2Xl-G0mZ4PQQ",
+ "sprite": {
+  "cols": 10,
+  "tw": 144,
+  "th": 256,
+  "n": 22
+ },
+ "score": 86,
+ "weak_lines": [],
+ "lines": [
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "दुनिया के सबसे महंगे स्पेस मिशन के मुकाबले भारत ने सिर्फ 615 करोड़ रुपये में इतिहास रच दिया।",
+   "start": 0,
+   "end": 6.22,
+   "items": [
+    {
+     "type": "image",
+     "src": "wikipedia real photo ✓",
+     "credit": "Wikipedia – Satish Dhawan Space Centre (https://en.wikipedia.org/wiki/Satish_Dhawan_Space_Centre)",
+     "tg_file_id": "BQACAgUAAxkDAAIUF2sYSR0w6tQR5cMKPSgJo42KM2zuAALZJgACCPrAVGz8eJEi5ZrKPQQ",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/9/90/LVM3_M3%2C_OneWeb_India-2_campaign_30.webp?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+     "tile": 0
+    },
+    {
+     "type": "video",
+     "src": "pixabay video (beat)",
+     "credit": "Pixabay – NASA-Imagery (https://pixabay.com/videos/id-223/)",
+     "tg_file_id": "BQACAgUAAxkDAAIUGGsYSR6svmLrk76IRdlcY_r8Ra3zAALaJgACCPrAVMDaQJmSgct7PQQ",
+     "url": "https://cdn.pixabay.com/video/2015/08/10/223-135859205_large.mp4",
+     "tile": 1
+    },
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIUFWsYSR3txKoKNq3GOs2em7adYv7nAALXJgACCPrAVLkhIRWmkMkBPQQ",
+     "tile": 2
+    }
+   ],
+   "move": "",
+   "auto_move": "focus_push",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "नासा और दूसरी बड़ी स्पेस एजेंसियां जहां एक मून मिशन पर हजारों करोड़ खर्च करती हैं, वहीं इसरो ने एक हॉलीवुड फिल्म से भी कम बजट में कमाल कर दिया।",
+   "start": 6.22,
+   "end": 14.28,
+   "items": [
+    {
+     "type": "image",
+     "src": "wikimedia ✓",
+     "credit": "Wikimedia Commons – NASA Johnson Space Center – Public domain (https://commons.wikimedia.org/wiki/File:Double_Exposure_-_Size_Difference_Between_Skylab_(SL)-1_a",
+     "tg_file_id": "BQACAgUAAxkDAAIUFmsYSR3KEGoe82cegSxWkmL4uU8PAALYJgACCPrAVGcvCK73g_9gPQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Double_Exposure_-_Size_Difference_Between_Skylab_%28SL%29-1_and_SL-2_-_KSC_%28S73-25654%29.jpg/1920px-Double_Exposure_-_Size_Difference_Between_Skylab_%28SL%29-1_and_SL-2_-_KSC_%28S73-25654%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 3
+    },
+    {
+     "type": "image",
+     "src": "nasa photo ✓",
+     "credit": "NASA – NASA's SLS Rocket and Orion Spacecraft Rollout to Launch Pad 39B",
+     "tg_file_id": "BQACAgUAAxkDAAIUGWsYSR8nFlMFThvFWq3cCPdW-q0CAALbJgACCPrAVD2m_7sxqOlGPQQ",
+     "url": "https://images-assets.nasa.gov/image/SLS_KSC_Artemis II Rollout 1172026_26/SLS_KSC_Artemis II Rollout 1172026_26~large.jpg",
+     "tile": 4
+    },
+    {
+     "type": "image",
+     "src": "pixabay photo (beat)",
+     "credit": "Pixabay – WikiImages (https://pixabay.com/photos/rocket-launch-rocket-space-shuttle-67649/)",
+     "tg_file_id": "BQACAgUAAxkDAAIUGmsYSR9zeSqKeasIT9dEtQJrRJFIAALcJgACCPrAVHbPMwKltSZEPQQ",
+     "url": "https://pixabay.com/get/gbe7c0437612055ebf18709571279fcebe9aa92cbcef07ba9506921bd1b5f58049d963a8cbc0f28de5fe81a932c3b41ce_1280.jpg",
+     "tile": 5
+    }
+   ],
+   "move": "",
+   "auto_move": "compare",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "2019",
+   "auto_year": "",
+   "text": "साल 2019 में चंद्रयान-2 के आखिरी पलों में संपर्क टूटने के बाद पूरी दुनिया में भारत के मिशन पर सवाल उठाए गए थे।",
+   "start": 14.28,
+   "end": 21.08,
+   "items": [
+    {
+     "type": "image",
+     "src": "real photo (wiki/pinterest)",
+     "credit": "Wikimedia Commons – ISRO Headquarters.jpg",
+     "tg_file_id": "BQACAgUAAxkDAAIUIWsYSSPRzh-aMaOydsWmsliVXL-bAALjJgACCPrAVO3xJzITec3APQQ",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/b/bb/ISRO_Headquarters.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "tile": 6
+    },
+    {
+     "type": "image",
+     "src": "wikipedia real photo ✓",
+     "credit": "Wikimedia Commons – NISAR Team Deploys Radar Antenna Reflector (PIA26612).jpg",
+     "tg_file_id": "BQACAgUAAxkDAAIUG2sYSSCrVan2J_aFjQJU2sy0Y3mTAALdJgACCPrAVK6m903Rb4QVPQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/NISAR_Team_Deploys_Radar_Antenna_Reflector_%28PIA26612%29.jpg/1280px-NISAR_Team_Deploys_Radar_Antenna_Reflector_%28PIA26612%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 7
+    },
+    {
+     "type": "image",
+     "src": "real photo (wiki/pinterest)",
+     "credit": "Wikimedia Commons – Isro headquarters.jpg",
+     "tg_file_id": "BQACAgUAAxkDAAIUHGsYSSC22DHLw_47UzWLGc7QZnP1AALeJgACCPrAVEQlS9asNW_fPQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Isro_headquarters.jpg/1280px-Isro_headquarters.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 8
+    }
+   ],
+   "move": "",
+   "auto_move": "print",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "लेकिन भारतीय वैज्ञानिकों ने हार मानने के बजाय चार साल तक दिन-रात मेहनत करके हर एक गलती को सुधारा।",
+   "start": 21.08,
+   "end": 28.12,
+   "items": [
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIUHWsYSSGvHvzK62sB1X9KTkkcMUN5AALfJgACCPrAVM6cTthhM_s2PQQ",
+     "tile": 9
+    },
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIUHmsYSSIMbCaOnAu2qAPO1jGrXnl2AALgJgACCPrAVMUNxUKagtWTPQQ",
+     "tile": 10
+    },
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIUH2sYSSKPcqvyqbvKMzcknaTzVzxEAALhJgACCPrAVAjG1uOp2rc7PQQ",
+     "tile": 11
+    }
+   ],
+   "move": "",
+   "auto_move": "mark",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "पृथ्वी से चांद तक 384000 किमी का कठिन सफर तय करके विक्रम लैंडर ने चांद की सतह को छुआ।",
+   "start": 28.12,
+   "end": 34.07,
+   "items": [
+    {
+     "type": "video",
+     "src": "pixabay video (beat)",
+     "credit": "Pixabay – UniverseUnique (https://pixabay.com/videos/id-188509/)",
+     "tg_file_id": "BQACAgUAAxkDAAIUIGsYSSO2tfqJm0htpH15gGBxIfJKAALiJgACCPrAVL1WaAuI9r7fPQQ",
+     "url": "https://cdn.pixabay.com/video/2023/11/09/188509-883040761_large.mp4",
+     "tile": 12
+    },
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIUImsYSSSY1MUpGYgzI4JUy0JIoJXWAALkJgACCPrAVM9oyUw18Y72PQQ",
+     "tile": 13
+    },
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIUI2sYSSRdSY2XRAAB5cwpmFFAr0vXIQAC5SYAAgj6wFRC2g5EUmuTTT0E",
+     "tile": 14
+    }
+   ],
+   "move": "",
+   "auto_move": "counter",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "FIRST COUNTRY",
+   "auto_year": "",
+   "text": "और इसी के साथ भारत चांद के साउथ पोल पर उतरने वाला दुनिया का पहला देश बन गया।",
+   "start": 34.07,
+   "end": 39.44,
+   "items": [
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIUJGsYSSV3ytURyQ2pejfPu_zAOGUeAALmJgACCPrAVNNRrGrmLt5TPQQ",
+     "tile": 15
+    },
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIUJWsYSSUTtpD7uXR2CQAB2SA9aMVslwAC5yYAAgj6wFTZ8zCpIdQboD0E",
+     "tile": 16
+    },
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIUJmsYSSY-ag2_T_zeWfjAIbhafH8VAALoJgACCPrAVPM3M3b99Dj-PQQ",
+     "tile": 17
+    }
+   ],
+   "move": "",
+   "auto_move": "spotlight",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "चांद के इस हिस्से में आज भी बर्फ के रूप में पानी होने की उम्मीद है, जहां पहले कोई नहीं पहुंच पाया था।",
+   "start": 39.44,
+   "end": 45.21,
+   "items": [
+    {
+     "type": "image",
+     "src": "real photo (wiki/pinterest)",
+     "credit": "Wikipedia – Lunar craters (https://en.wikipedia.org/wiki/Lunar_craters)",
+     "tg_file_id": "BQACAgUAAxkDAAIUJ2sYSSbZPIxaOU5k1tB7LzUVUJz3AALpJgACCPrAVMgAAQZ7dp6R6z0E",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/1/16/Webb_crater.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+     "tile": 18
+    },
+    {
+     "type": "video",
+     "src": "pixabay video (beat)",
+     "credit": "Pixabay – Denevphys (https://pixabay.com/videos/id-32023/)",
+     "tg_file_id": "BQACAgUAAxkDAAIUKGsYSSg-hE9BD0Ak-_UGlOnEmPWFAALqJgACCPrAVH8wihDNWH7iPQQ",
+     "url": "https://cdn.pixabay.com/video/2020/02/06/32023-390497697_large.mp4",
+     "tile": 19
+    },
+    {
+     "type": "video",
+     "src": "pixabay video (beat)",
+     "credit": "Pixabay – 19168820 (https://pixabay.com/videos/id-264448/)",
+     "url": "https://cdn.pixabay.com/video/2025/03/13/264448_large.mp4",
+     "tile": 20
+    }
+   ],
+   "move": "",
+   "auto_move": "mark",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "जिस मिशन का कभी मजाक उड़ाया गया था, आज वही 615 करोड़ का रिकॉर्ड पूरी दुनिया के लिए एक मिसाल बन चुका है।",
+   "start": 45.21,
+   "end": 51.22,
+   "items": [
+    {
+     "type": "video",
+     "src": "topic B-roll: pixabay video ✓",
+     "credit": "Pixabay – olenchic (https://pixabay.com/videos/id-215695/)",
+     "tg_file_id": "BQACAgUAAxkDAAIUKWsYSSjVrWZ5-HGcrneLehUs5niJAALrJgACCPrAVIpKaYjCvCWlPQQ",
+     "url": "https://cdn.pixabay.com/video/2024/06/07/215695_large.mp4",
+     "tile": 21
+    }
+   ],
+   "move": "",
+   "auto_move": "speed_ramp",
+   "changed": false
+  }
+ ],
+ "sfx_auto": [
+  {
+   "t": 2.35,
+   "cat": "riser",
+   "gain": 0.378
+  },
+  {
+   "t": 2.37,
+   "cat": "boom",
+   "gain": 0.405
+  },
+  {
+   "t": 14.34,
+   "cat": "heartbeat",
+   "gain": 0.55
+  },
+  {
+   "t": 21.09,
+   "cat": "whoosh",
+   "gain": 0.891
+  },
+  {
+   "t": 24.71,
+   "cat": "click",
+   "gain": 0.255
+  },
+  {
+   "t": 36.04,
+   "cat": "pop",
+   "gain": 0.272
+  },
+  {
+   "t": 0.08,
+   "cat": "whoosh",
+   "gain": 0.357
+  },
+  {
+   "t": 6.26,
+   "cat": "ding",
+   "gain": 0.36
+  },
+  {
+   "t": 14.32,
+   "cat": "ding",
+   "gain": 0.36
+  },
+  {
+   "t": 14.32,
+   "cat": "ding",
+   "gain": 0.34
+  }
+ ],
+ "sfx_edit": null,
+ "audio_add": [],
+ "music_volume": "22",
+ "voice_replace_fid": "",
+ "pid": "ve2612081815z77n"
+}
