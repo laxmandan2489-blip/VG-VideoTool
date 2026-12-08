@@ -1,3 +1,8 @@
+v9.10: ZERO-WAIT AUTO-BATCH ON GPU READY + /hermes WAKE LINK + /startgpu (9 Dec)
+- cloudflare_worker.js: /vg-comfy GPU Ready hote hi bina button click ke wait kiye Auto-Batch (30 Shorts + 7 Longs, Review-Only) best category rotation par turant start; /hermes command (direct Lightning AI Studio wake-up button); aur /startgpu (1-tap Kaggle kernel trigger).
+- Includes all v9.3–v9.9 upgrades (Hermes Director, Multi-API Failover Pool, Vision Gate, Skia 2.5D Camera, Chromium 3D Safe Margin, Ghost Shorts Presets, Single-Voice Lock, /charon swap).
+- Locked files / workflows / locked worker functions: NAHI CHHUA.
+
 v9.9: HERMES SCENE DIRECTOR INSIDE VG-VIDEOTOOL + v9.3-v9.8 COMPLETE PACK (9 Dec)
 - app/hermes_director.py (NEW, switch: hermes_director = haan): Native Hermes + OpenMontage style scene director inside VG-VideoTool (GitHub Actions / Kaggle / Local) using free_llm_pool multi-API failover — zero Lightning AI dependency.
 - app/make_video.py: Minimal add-only wiring for hermes_director inside nitish_auto_wire.

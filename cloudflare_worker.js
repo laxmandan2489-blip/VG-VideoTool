@@ -14,7 +14,7 @@ const KEYBOARD = {
     [{ text: "🎬 /vmode" }, { text: "🎨 /vfilter" }, { text: "🛑 /rok" }],
     [{ text: "✏️ /veditor" }, { text: "🤖 /autopilot" }, { text: "📅 /schedule" }],
     [{ text: "🧪 /test" }, { text: "🖥️ /comfy" }, { text: "🚀 /startgpu" }],
-    [{ text: "📖 /guide" }, { text: "▶️ Short Prompt" }, { text: "🎬 Long Prompt" }],
+    [{ text: "⚡ /hermes" }, { text: "▶️ Short Prompt" }, { text: "🎬 Long Prompt" }],
   ],
   resize_keyboard: true,
   is_persistent: true,
@@ -41,6 +41,7 @@ const BOT_COMMANDS = [
   { command: "jaanch", description: "🩺 Pura system & saari API keys test karein" },
   { command: "weekbatch", description: "🏭 Weekly Factory: Kaggle GPU 30 Shorts + 7/14 Longs (Review Mode)" },
   { command: "startgpu", description: "🚀 Kaggle Dual-GPU bina website khole start karein" },
+  { command: "hermes", description: "⚡ Hermes Lightning AI Studio direct wake-up link" },
   { command: "status", description: "📊 Live cloud render progress" },
   { command: "rok", description: "🛑 Chal rahi video turant rokein" },
   { command: "competitors", description: "👥 Tracked competitor channels badlein" },
@@ -247,7 +248,18 @@ export default {
               `✅ *${gpu} Ready hai!*\n🔗 ComfyUI link apne aap save ho gaya hai:\n${u}\n\nAb aap seedha Telegram par video bana sakte ho!\n_(Kaam khatam hone par Kaggle par *Cancel Run* dabana mat bhoolna)_`,
               true
             );
-            await sendWeekBatchMenu(env, env.ALLOWED_CHAT_ID, "🏭 *Kaggle GPU Ready!* Weekly Batch shuru karne ke liye Category chunein (100% Review Mode):");
+            if (String(env.AUTO_WEEK_BATCH || "haan").toLowerCase() !== "nahi") {
+              const _cats = ["legends", "business", "science", "history"];
+              const _cat = _cats[Math.floor(Date.now() / (8 * 3600 * 1000)) % _cats.length];
+              await tgReply(env.TG_TOKEN, env.ALLOWED_CHAT_ID, `🤖 *Auto-Batch Shuru!* (${_cat.toUpperCase()}: 30 Shorts + 7 Longs • Review-Only)\nBina click ke queue lag gaya hai — subah tak Telegram par review cards aate rahenge!`, true);
+              await enqueueOrStart(env, env.ALLOWED_CHAT_ID, {
+                script: `WEEKLY_BATCH: ${_cat} | SHORTS=30 | LONGS=7 | REVIEW_ONLY`,
+                mode: "SHORT",
+                title: `Auto Weekly ${_cat.toUpperCase()}`,
+              });
+            } else {
+              await sendWeekBatchMenu(env, env.ALLOWED_CHAT_ID, "🏭 *Kaggle GPU Ready!* Weekly Batch shuru karne ke liye Category chunein (100% Review Mode):");
+            }
           }
           return new Response(JSON.stringify({ ok: true, url: u }), {
             status: 200, headers: { "Content-Type": "application/json" },
@@ -447,6 +459,17 @@ export default {
     }
     if (tl === "/weekbatch" || tl.startsWith("/weekbatch ")) {
       await sendWeekBatchMenu(env, chatId, "🏭 *Weekly Video Factory (Kaggle GPU)*\nCategory chunein — saare videos *Review-Only* aayenge (jo aap bolenge wahi publish hoga):");
+      return new Response("ok", { status: 200 });
+    }
+    if (tl === "/hermes" || tl.startsWith("/hermes ")) {
+      await tgApi(env, "sendMessage", {
+        chat_id: chatId,
+        text: "⚡ *Hermes AI Studio (Lightning AI)*\nNeeche button par tap karke seedha Studio *Start* karein — Bot #2 15 second mein auto-chalu ho jayega:",
+        parse_mode: "Markdown",
+        reply_markup: {
+          inline_keyboard: [[{ text: "⚡ Wake Hermes Studio (Lightning AI)", url: "https://platform.lightning.ai/laxmandan2489-org/my-studios" }]]
+        }
+      });
       return new Response("ok", { status: 200 });
     }
     if (tl === "/startgpu" || tl.startsWith("/startgpu ")) {
