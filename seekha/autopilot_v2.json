@@ -85,10 +85,10 @@
  "plan": {},
  "stock": [],
  "stats": {
-  "day": "2026-12-05",
+  "day": "2026-12-09",
   "made": 0,
-  "rejected": 3,
-  "failed": 7,
+  "rejected": 0,
+  "failed": 0,
   "missed": 0
  },
  "job": {
@@ -102,5 +102,6 @@
  },
  "v711_legends": true,
  "next_try_ms": 0,
- "slot_fails": {}
+ "slot_fails": {},
+ "v83_legends30": true
 }
