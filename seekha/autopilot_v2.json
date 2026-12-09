@@ -97,25 +97,18 @@
   "day": "2026-12-09",
   "made": 0,
   "rejected": 3,
-  "failed": 2,
+  "failed": 3,
   "missed": 0
  },
- "job": {
-  "id": "mxgchi53",
-  "started_ms": 1796833858071,
-  "kind": "fact",
-  "mode": "SHORT",
-  "label": "9:45 PM IST",
-  "key": "20261209_2145",
-  "dispatched": true
- },
+ "job": null,
  "v711_legends": true,
  "next_try_ms": 1796819297278,
  "slot_fails": {
   "20261209_1430": 1,
   "20261209_1630": 1,
   "20261209_1830": 2,
-  "20261209_2015": 1
+  "20261209_2015": 1,
+  "20261209_2145": 1
  },
  "v83_legends30": true,
  "pause_note_day": "2026-12-09",
