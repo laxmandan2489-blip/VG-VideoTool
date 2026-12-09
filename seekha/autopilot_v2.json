@@ -87,23 +87,16 @@
  "stats": {
   "day": "2026-12-09",
   "made": 0,
-  "rejected": 0,
+  "rejected": 1,
   "failed": 1,
   "missed": 0
  },
- "job": {
-  "id": "mxg05u42",
-  "started_ms": 1796813158322,
-  "kind": "fact",
-  "mode": "SHORT",
-  "label": "4:30 PM IST",
-  "key": "20261209_1630",
-  "dispatched": true
- },
+ "job": null,
  "v711_legends": true,
  "next_try_ms": 0,
  "slot_fails": {
-  "20261209_1430": 1
+  "20261209_1430": 1,
+  "20261209_1630": 1
  },
  "v83_legends30": true
 }
