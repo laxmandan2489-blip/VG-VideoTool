@@ -1,0 +1,448 @@
+{
+ "v": 1,
+ "ts": 1796816557,
+ "mode": "SHORT",
+ "title": "विराट कोहली की 14 शतक वापसी: 2018 में फिटनेस बदलने का रहस्य",
+ "category": "general",
+ "voice_fid": "BQACAgUAAxkDAAIUl2sZPoxFpY5Ch4S5s2sQh1e2Gp0fAAJ_IAACqRLIVAMCjjqebLy4PQQ",
+ "duration": 45.12,
+ "look": {
+  "world": "chalk",
+  "tint": "#1f2a2e",
+  "palette": "black_yellow",
+  "tag_style": "clean",
+  "tag_font": "Anton-Regular.ttf",
+  "big_font": "BebasNeue-Regular.ttf",
+  "mark": "marker",
+  "grade": "cold_doc",
+  "entry": "spin",
+  "grain": 4,
+  "vignette": 0.55,
+  "tilt": 3.3703366612101107,
+  "cap_font": "Yatra One",
+  "cap_color": "peela",
+  "seed": 22214793,
+  "sig": "chalk|black_yellow|clean|marker|cold_doc|spin"
+ },
+ "caption": {
+  "font": "Yatra One",
+  "color": "peela",
+  "anim": ""
+ },
+ "sprite_fid": "",
+ "sprite": {
+  "cols": 10,
+  "tw": 144,
+  "th": 256,
+  "n": 17
+ },
+ "score": 69,
+ "weak_lines": [
+  9,
+  11,
+  13,
+  15
+ ],
+ "lines": [
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "28 जून 2016, ब्रिस्बेन।",
+   "start": 0,
+   "end": 2.42,
+   "items": [
+    {
+     "type": "image",
+     "src": "youtube screenshot (copyright-safe)",
+     "credit": "YouTube: \"Virat Kohli Makes The Australian Cricket Team Pay | The Test | Prime V\" – Prime Video India (https://www.youtube.com/watch?v=Ft4SYtajZO8&t=41)",
+     "tg_file_id": "BQACAgUAAxkDAAIUmGsZPo7XjhHdj984Xf7rZW6nAwVYAAKAIAACqRLIVB1lMqXljtgEPQQ",
+     "url": "https://www.youtube.com/watch?v=Ft4SYtajZO8&t=41",
+     "tile": 0
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "विराट कोहली ने 59 रन बनाए थे।",
+   "start": 2.42,
+   "end": 5.5,
+   "items": [
+    {
+     "type": "image",
+     "src": "youtube screenshot (copyright-safe) (paa",
+     "credit": "YouTube: \"Virat Kohli Makes The Australian Cricket Team Pay | The Test | Prime V\" – Prime Video India (https://www.youtube.com/watch?v=Ft4SYtajZO8&t=41)",
+     "tg_file_id": "BQACAgUAAxkDAAIUm2sZPpCzf_BjSYi53yiyZzQRkaktAAKDIAACqRLIVLuYtEbd4F2KPQQ",
+     "url": "https://www.youtube.com/watch?v=Ft4SYtajZO8&t=41",
+     "tile": 1
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "लेकिन टीम इंडिया हार गई थी।",
+   "start": 5.5,
+   "end": 7.62,
+   "items": [
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIUmWsZPo_aRVvTb0kU5dqv_u6Cb03tAAKBIAACqRLIVPG8s5fmptgHPQQ",
+     "tile": 2
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "ये वही लड़का था जिसने 2011 में कपड़ा जीता था।",
+   "start": 7.62,
+   "end": 11.18,
+   "items": [
+    {
+     "type": "image",
+     "src": "cloud flux (director) (paas wali line)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIUmmsZPo8D0kPf16uQO-YSCHAFeJduAAKCIAACqRLIVNmphc5ovceZPQQ",
+     "tile": 3
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "उस समय पूरा देश उसके इंतजार में था।",
+   "start": 11.18,
+   "end": 13.6,
+   "items": [
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIUnGsZPpA85Xj2YuUyrqLiXKnHiHQeAAKEIAACqRLIVAzK_ZCYScTkPQQ",
+     "tile": 4
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "लेकिन उस रात उसे अकेलापन महसूस हुआ।",
+   "start": 13.6,
+   "end": 15.62,
+   "items": [
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIUnWsZPpQSQcDlN7It0H9NRWawhFXsAAKGIAACqRLIVK0dn_nHtXBxPQQ",
+     "tile": 5
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "उसकी चोटें और मानसिक दबाव दोनों बढ़ गए थे।",
+   "start": 15.62,
+   "end": 19.23,
+   "items": [
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIUnmsZPpQLA695MqJOsi8l-Tbx05McAAKHIAACqRLIVBj_Bsbm-GDnPQQ",
+     "tile": 6
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "2017 में उसने अपना पहला टी20 सीरीज खो दी।",
+   "start": 19.23,
+   "end": 22.47,
+   "items": [
+    {
+     "type": "image",
+     "src": "cloud flux (director) (paas wali line)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIUn2sZPpTkP0y3GpnmUt4XXCwb5-JEAAKIIAACqRLIVNUnL_ig2PpRPQQ",
+     "tile": 7
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "अखबारों में सवाल उठने लगे, क्या मोमेंटम तोड़ गया?",
+   "start": 22.47,
+   "end": 26.42,
+   "items": [
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIUoGsZPpSclRF8LwIg6jNmbfqxD2nmAAKJIAACqRLIVOvY5mQW_QH3PQQ",
+     "tile": 8
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "लेकिन तब उसने एक कठोर निर्णय लिया।",
+   "start": 26.42,
+   "end": 28.12,
+   "items": [
+    {
+     "type": "image",
+     "src": "cloud flux (director) (paas wali line)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIUpGsZPpnSHWs6pfNq7XZBX4ldlc3dAAKOIAACqRLIVOzJmi01zBHCPQQ",
+     "tile": 9
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "उसने 2018 में फिटनेस रूटीन पूरी तरह बदला।",
+   "start": 28.12,
+   "end": 31.82,
+   "items": [
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIUomsZPplAhAfkl2vczW4LjASk8c7GAAKMIAACqRLIVLjwCmhW7XiPPQQ",
+     "tile": 10
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "LIFESTYLE",
+   "auto_year": "",
+   "text": "उसने डाइट और नींद की नींव फिर से गढ़ी।",
+   "start": 31.82,
+   "end": 34.63,
+   "items": [
+    {
+     "type": "image",
+     "src": "youtube screenshot (copyright-safe)",
+     "credit": "YouTube: \"IPL 2023 | Virat Kohli disclosed His Diet | Stars on Star\" – Star Sports (https://www.youtube.com/watch?v=x9c2HRRqKv4&t=42)",
+     "tg_file_id": "BQACAgUAAxkDAAIUoWsZPpZc9wXsiTrxYWb8AqcI9Mk3AAKKIAACqRLIVLiv9lsgpRaoPQQ",
+     "url": "https://www.youtube.com/watch?v=x9c2HRRqKv4&t=42",
+     "tile": 11
+    }
+   ],
+   "move": "",
+   "auto_move": "print",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "2018 में उसने 14 शतक जड़े।",
+   "start": 34.63,
+   "end": 37.2,
+   "items": [
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIUo2sZPplC83ZXuhkh20pOf9kDcV9_AAKNIAACqRLIVM_fQ3UqQY4zPQQ",
+     "tile": 12
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "ये न केवल रन थे, ये उसका वापसी का संदेश था।",
+   "start": 37.2,
+   "end": 40.56,
+   "items": [
+    {
+     "type": "image",
+     "src": "youtube screenshot (copyright-safe)",
+     "credit": "YouTube: \"MOMENT! The Long-Awaited Crown: Virat Kohli Lifts the IPL Trophy\" . #v\" – VibeWithU (https://www.youtube.com/watch?v=wqsOWzwpGok&t=4)",
+     "tg_file_id": "BQACAgUAAxkDAAIUpWsZPpmjVgAB2McbpsDtAzVOHEUZSwACjyAAAqkSyFR3l9Kp0evWHj0E",
+     "url": "https://www.youtube.com/watch?v=wqsOWzwpGok&t=4",
+     "tile": 13
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "आज वो दुनिया के सबसे महान ऑलराउंडर में से एक हैं।",
+   "start": 40.56,
+   "end": 43.4,
+   "items": [
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIUpmsZPpoNLf5P6P3YrIoNMy7fohgwAAKQIAACqRLIVDpr93Ao3NvlPQQ",
+     "tile": 14
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "क्या मेहनत कभी बेकार जाती है?",
+   "start": 43.4,
+   "end": 45.12,
+   "items": [
+    {
+     "type": "image",
+     "src": "wikimedia photo (beat)",
+     "credit": "Wikimedia Commons – lensbug.chandru – CC BY 2.0 (https://commons.wikimedia.org/wiki/File:Virat_Kohli_Batting.jpg)",
+     "tg_file_id": "BQACAgUAAxkDAAIUqGsZPp4gcgtrpS2NP_EDDBPRsv_hAAKSIAACqRLIVHFdfoXIfXtJPQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Virat_Kohli_Batting.jpg/1920px-Virat_Kohli_Batting.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 15
+    },
+    {
+     "type": "image",
+     "src": "pixabay photo ✓",
+     "credit": "Pixabay – yogendras31 (https://pixabay.com/photos/cricket-sports-player-cricketer-5348883/)",
+     "tg_file_id": "BQACAgUAAxkDAAIUp2sZPp69Pn1oh6HA1YgRXbWqAAGBqgACkSAAAqkSyFQ7HawT3eLlYT0E",
+     "url": "https://pixabay.com/get/gf06d6da95ea8f8d6a57b2fc79e686ee025f64792b72777f301d0e7578a21d4867e48020aaa05c74ac13b4e11b13db09b85d2098989d1217372e0ed4225732aa6_1280.jpg",
+     "tile": 16
+    }
+   ],
+   "move": "",
+   "auto_move": "spotlight",
+   "changed": false
+  }
+ ],
+ "sfx_auto": [
+  {
+   "t": 2.32,
+   "cat": "riser",
+   "gain": 0.378
+  },
+  {
+   "t": 2.34,
+   "cat": "boom",
+   "gain": 0.405
+  },
+  {
+   "t": 24.45,
+   "cat": "drone",
+   "gain": 0.22
+  },
+  {
+   "t": 40.62,
+   "cat": "heartbeat",
+   "gain": 0.55
+  },
+  {
+   "t": 33.53,
+   "cat": "pop",
+   "gain": 0.272
+  },
+  {
+   "t": 0.08,
+   "cat": "whoosh",
+   "gain": 0.357
+  },
+  {
+   "t": 7.66,
+   "cat": "ding",
+   "gain": 0.36
+  },
+  {
+   "t": 19.27,
+   "cat": "ding",
+   "gain": 0.36
+  },
+  {
+   "t": 0.04,
+   "cat": "ding",
+   "gain": 0.34
+  },
+  {
+   "t": 7.66,
+   "cat": "ding",
+   "gain": 0.34
+  },
+  {
+   "t": 19.27,
+   "cat": "ding",
+   "gain": 0.34
+  },
+  {
+   "t": 34.67,
+   "cat": "ding",
+   "gain": 0.34
+  }
+ ],
+ "sfx_edit": null,
+ "audio_add": [],
+ "music_volume": "22",
+ "voice_replace_fid": "",
+ "pid": "ve2612091142kc6o"
+}
