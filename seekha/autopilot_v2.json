@@ -91,7 +91,15 @@
   "failed": 1,
   "missed": 0
  },
- "job": null,
+ "job": {
+  "id": "mxg3wu85",
+  "started_ms": 1796819457029,
+  "kind": "fact",
+  "mode": "LONG",
+  "label": "6:30 PM IST",
+  "key": "20261209_1830",
+  "dispatched": false
+ },
  "v711_legends": true,
  "next_try_ms": 1796819297278,
  "slot_fails": {
