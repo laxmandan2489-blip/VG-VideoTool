@@ -1,5 +1,5 @@
 """Gemini helper (free key): text / JSON / photo dekhna. Sab jagah yahi use hota hai."""
-import json, re, time, base64
+import json, os, re, time, base64
 import requests
 from common import log
 

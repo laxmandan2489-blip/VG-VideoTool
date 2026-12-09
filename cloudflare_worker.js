@@ -880,6 +880,8 @@ Review card video bante hi yahin aayega.`, true);
       return new Response("ok", { status: 200 });
     }
 
+    if (/@vg_hermes_ai_bot\b/i.test(text)) return new Response("ok", { status: 200 });
+
     if (text.length < 15) {
       await tgReply(env.TG_TOKEN, chatId, "⚠️ Script bahut chhoti hai. Poori script bhejo ya neeche ka button dabao!", true);
       return new Response("ok", { status: 200 });
