@@ -88,18 +88,19 @@
   "day": "2026-12-05",
   "made": 0,
   "rejected": 3,
-  "failed": 6,
+  "failed": 7,
   "missed": 0
  },
  "job": {
-  "id": "mx9q1dbh",
-  "started_ms": 1796433356717,
+  "id": "mxfykd0j",
+  "started_ms": 1796810476771,
   "kind": "fact",
-  "mode": "LONG",
-  "label": "8:30 AM IST",
-  "key": "20261205_0830",
-  "dispatched": true
+  "mode": "SHORT",
+  "label": "2:30 PM IST",
+  "key": "20261209_1430",
+  "dispatched": false
  },
  "v711_legends": true,
- "next_try_ms": 0
+ "next_try_ms": 0,
+ "slot_fails": {}
 }
