@@ -90,6 +90,14 @@
    "kind": "fact",
    "mode": "LONG",
    "reason": "long_fail"
+  },
+  "20261210_0830": {
+   "status": "skipped",
+   "ms": 1796846828156,
+   "label": "8:30 AM IST",
+   "kind": "fact",
+   "mode": "LONG",
+   "reason": "long_fail"
   }
  },
  "stock": [],
@@ -97,18 +105,10 @@
   "day": "2026-12-10",
   "made": 0,
   "rejected": 1,
-  "failed": 0,
+  "failed": 1,
   "missed": 0
  },
- "job": {
-  "id": "mxghb3vd",
-  "started_ms": 1796841957721,
-  "kind": "fact",
-  "mode": "LONG",
-  "label": "8:30 AM IST",
-  "key": "20261210_0830",
-  "dispatched": true
- },
+ "job": null,
  "v711_legends": true,
  "next_try_ms": 1796819297278,
  "slot_fails": {
@@ -117,7 +117,7 @@
   "20261209_1830": 2,
   "20261209_2015": 1,
   "20261209_2145": 2,
-  "20261210_0830": 1
+  "20261210_0830": 2
  },
  "v83_legends30": true,
  "pause_note_day": "2026-12-09",
