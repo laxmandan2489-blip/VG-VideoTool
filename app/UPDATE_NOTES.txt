@@ -1,4 +1,9 @@
 
+=== v9.12 (Exact Zero-Drift A/V Sync + Clean Template Cap — No Over-Templating) ===
+- app/make_video.py: Added exact cumulative frame-boundary sync (`exact_av_sync = haan`) so voice lines and visuals never drift out of sync across long videos.
+- app/make_video.py: Added global template cap (`clean_template_cap = haan`: max 2 templates in Short, max 4 in Long, min 4-line gap) so 80-90%+ stays clean real footage/photos without befaltu over-templating.
+- Includes all v9.11 fixes: 30-day permanent catbox/0x0.st links, 6-slot daily scheduler (4 Fact Reels + 2 Morning/Evening Long), >20MB IG guard, and fast visual pacing (Short 2.0s / Long 3.5s).
+
 === v9.11 (30-Day Permanent Scheduling + Fast Nitish/Short Visual Pacing) ===
 - cloud_run.py: Permanent catbox.moe (200MB) + 0x0.st (30+ days) moved BEFORE 72h litterbox so 30-day scheduled videos never expire or hit TG 20MB limit.
 - cloudflare_worker.js: Mode-aware 6-slot daily schedule (2 Long Morning/Evening 8:30 AM & 6:30 PM + 4 Fact Reels 10:30 AM, 1:30 PM, 4:30 PM, 9:00 PM IST, all 15-min cron aligned) + >20MB IG Reel pre-check before Meta 2207076.

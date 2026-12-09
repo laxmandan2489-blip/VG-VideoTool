@@ -2212,8 +2212,12 @@ def main():
                 if _vf_m and _doc_forced is not None:
                     _vf_used += 1
                     _vf_block = _vf_used >= _vf_cap
-                if (_doc_forced is None and not _vf_block and yes(style.get("documentary_mode", "haan")) and not _has_whole_tag and j == 0
-                        and not yes(style.get("nitish_doc_mode", "haan")) and 1 <= i <= len(sents) - 2 and (i - _DOC_BEATS["last_line"]) >= _min_beat_gap):
+                _tpl_used = int(_DOC_BEATS.get("stat", 0)) + int(_DOC_BEATS.get("year", 0)) + int(_DOC_BEATS.get("news", 0)) + int(_DOC_BEATS.get("parallax", 0)) + int(_DOC_BEATS.get("fullform", 0)) + int(_DOC_BEATS.get("v94", 0))
+                _tpl_cap_max = int(num(style, "max_templates_long" if LONG else "max_templates_short", 0, 12)) if style.get("max_templates_long" if LONG else "max_templates_short") else (4 if LONG else 2)
+                _tpl_gap = max(_min_beat_gap, 4) if yes(style.get("clean_template_cap", "haan")) else _min_beat_gap
+                _tpl_ok = (not yes(style.get("clean_template_cap", "haan"))) or (_tpl_used < _tpl_cap_max)
+                if (_doc_forced is None and _tpl_ok and not _vf_block and yes(style.get("documentary_mode", "haan")) and not _has_whole_tag and j == 0
+                        and not yes(style.get("nitish_doc_mode", "haan")) and 1 <= i <= len(sents) - 2 and (i - _DOC_BEATS["last_line"]) >= _tpl_gap):
                     _ltxt = str(s.get("script") or s["text"] or "")
                     _kw_i = str(sources.KEYW.get(i) or "")
                     _dur_b = max(1.6, pts[j + 1] - pts[j] + 0.15)
@@ -2369,6 +2373,7 @@ def main():
                                     log(f"  skia_camera fallback: {_ske}", show=True)
                             if _bc_n.exists() and _bc_n.stat().st_size > 8000:
                                 _doc_forced = {"kind": "video", "path": _bc_n, "credit": "", "src": "kinetic card", "ss": 0.0, "beat_sfx": "whoosh"}
+                                _DOC_BEATS["v94"] = int(_DOC_BEATS.get("v94", 0)) + 1
                                 _DOC_BEATS["last_line"] = i
                     except Exception as _dbe:
                         log(f"   (doc beat skip: {_dbe})", show=False)
@@ -2967,9 +2972,11 @@ def main():
                 render.render_shot({"kind": "image", "path": card}, d_, out_, style, n_)
                 log(f"   ⚠️ shot {n_+1} nahi bana – fallback card laga (QC me likha jayega)")
                 SHOT_FAIL.append(n_)
-            try:                                       # v3.1 SHOT GUARD: exact frames/size/fps – atka frame nahi
+            try:                                       # v9.12 EXACT CUMULATIVE FRAME SYNC: zero audio-visual drift
                 import shotfix
-                ok_, _ = shotfix.ensure(out_, max(2, int(round(d_ * render.FPS))), W, H, render.enc_args(style), log)
+                _a_t, _b_t, _ = plan[n_]
+                _exact_f = max(2, int(round(_b_t * render.FPS)) - int(round(_a_t * render.FPS))) if yes(style.get("exact_av_sync", "haan")) else max(2, int(round(d_ * render.FPS)))
+                ok_, _ = shotfix.ensure(out_, _exact_f, W, H, render.enc_args(style), log)
                 if not ok_: SHOT_FAIL.append(n_)
             except Exception as _se:
                 log(f"   (shot guard skip: {_se})", show=False)
