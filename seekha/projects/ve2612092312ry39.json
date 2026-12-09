@@ -1,0 +1,426 @@
+{
+ "v": 1,
+ "ts": 1796857958,
+ "mode": "SHORT",
+ "title": "MS Dhoni: Ticket Collector to World Cup Captain",
+ "category": "general",
+ "voice_fid": "BQACAgUAAxkDAAIVWmsZ4E90jBDN-AGyzDyHe2bX2qqzAAL_HgACqRLQVOjMcL7fVIvHPQQ",
+ "duration": 41.09,
+ "look": {
+  "world": "studio",
+  "tint": "#3730a3",
+  "palette": "yellow_red",
+  "tag_style": "clean",
+  "tag_font": "Poppins-Black.ttf",
+  "big_font": "Poppins-Black.ttf",
+  "mark": "marker",
+  "grade": "punchy",
+  "entry": "push_left",
+  "grain": 4,
+  "vignette": 0.35,
+  "tilt": 1.6612181324966295,
+  "cap_font": "Yatra One",
+  "cap_color": "laal",
+  "seed": 69703866,
+  "sig": "studio|yellow_red|clean|marker|punchy|push_left"
+ },
+ "caption": {
+  "font": "Yatra One",
+  "color": "laal",
+  "anim": ""
+ },
+ "sprite_fid": "BQACAgUAAxkDAAIVa2sZ4GVu2piG_FVjSXXybhHCj7SuAAIQHwACqRLQVHvDQnXcdLKePQQ",
+ "sprite": {
+  "cols": 10,
+  "tw": 144,
+  "th": 256,
+  "n": 16
+ },
+ "score": 77,
+ "weak_lines": [
+  4,
+  5
+ ],
+ "lines": [
+  {
+   "shot": {},
+   "auto_label": "ENGLAND 2007",
+   "auto_year": "",
+   "text": "2007, इंग्लैंड। धोनी ने टीम इंडिया की कप्तानी के लिए हाथ उठाया।",
+   "start": 0,
+   "end": 5.06,
+   "items": [
+    {
+     "type": "video",
+     "src": "pixabay video (beat)",
+     "credit": "Pixabay – ClickingLoop (https://pixabay.com/videos/id-140353/)",
+     "tg_file_id": "BQACAgUAAxkDAAIVXGsZ4FKtRjglDfAKrN0hMfo8Z411AAIBHwACqRLQVDElsLhfvHkyPQQ",
+     "url": "https://cdn.pixabay.com/video/2022/11/24/140353-774824287_large.mp4",
+     "tile": 0
+    },
+    {
+     "type": "image",
+     "src": "pixabay photo (beat)",
+     "credit": "Pixabay – atkimages01 (https://pixabay.com/photos/buildings-towers-skycrapers-sunset-6623975/)",
+     "tg_file_id": "BQACAgUAAxkDAAIVW2sZ4FI2rPoppXI8tjXqpELq5XRqAAMfAAKpEtBU-QdlgyF1Y-49BA",
+     "url": "https://pixabay.com/get/g84f114aff8a02f40b168cc33d1c3b50a399aeeb4fb658ad70858b53a39adf3bbd0e807b1a3d98704a801aa93ef5e42fa1fcf98a1730fd489382af01840af03bb_1280.jpg",
+     "tile": 1
+    },
+    {
+     "type": "video",
+     "src": "pixabay video (beat)",
+     "credit": "Pixabay – Radds (https://pixabay.com/videos/id-189845/)",
+     "tg_file_id": "BQACAgUAAxkDAAIVXmsZ4FRBZGFCT4AyaCi1O6YSjpMKAAIDHwACqRLQVAUJ_q1t8KeDPQQ",
+     "url": "https://cdn.pixabay.com/video/2023/11/19/189845-886596453_large.mp4",
+     "tile": 2
+    }
+   ],
+   "move": "",
+   "auto_move": "print",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "इससे पहले वो रेलवे स्टेशन पर टिकट कलेक्टर की नौकरी कर रहे थे।",
+   "start": 5.06,
+   "end": 8.44,
+   "items": [
+    {
+     "type": "video",
+     "src": "pixabay video (beat)",
+     "credit": "Pixabay – Coverr-Free-Footage (https://pixabay.com/videos/id-3178/)",
+     "tg_file_id": "BQACAgUAAxkDAAIVXWsZ4FNTiVdNSnPVP9B-Ij1s0VqBAAICHwACqRLQVDAby6DHyrT4PQQ",
+     "url": "https://cdn.pixabay.com/video/2016/05/12/3178-166339003_large.mp4",
+     "tile": 3
+    }
+   ],
+   "move": "",
+   "auto_move": "mark",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "पैसा कम था, लेकिन क्रिकेट में लगन पूरी होती थी।",
+   "start": 8.44,
+   "end": 10.81,
+   "items": [
+    {
+     "type": "video",
+     "src": "archive video ✓",
+     "credit": "Internet Archive – MSD - 1 Over 23 Runs (http://creativecommons.org/publicdomain/zero/1.0/) https://archive.org/details/20220305-1080p",
+     "tg_file_id": "BQACAgUAAxkDAAIVX2sZ4FWxWWE7UUlwN2X9AhJQ9ys4AAIEHwACqRLQVOR4ubci1M9hPQQ",
+     "url": "https://archive.org/download/20220305-1080p/20220305_1080p.mp4",
+     "tile": 4
+    },
+    {
+     "type": "image",
+     "src": "pixabay photo (beat)",
+     "credit": "Pixabay – yogendras31 (https://pixabay.com/photos/cricket-sports-player-cricketer-5348883/)",
+     "tg_file_id": "BQACAgUAAxkDAAIVYGsZ4FZg1CYOYTFXmUKI5pciT1p8AAIFHwACqRLQVPfvKwhkekawPQQ",
+     "url": "https://pixabay.com/get/g870f5bcfc86fcd0ecf550d1c98ea7188442248171addc8a4cba609c58acc40e54a27a2ada2ff7e8176ba1b436b06ca46d35fda1326a1478b1ba28aa1794b8b3b_1280.jpg",
+     "tile": 5
+    }
+   ],
+   "move": "",
+   "auto_move": "focus_push",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "2005 में क्रिकेट को छोड़कर रेलवे में पदोन्नति का मौका मिला।",
+   "start": 10.81,
+   "end": 14.96,
+   "items": [
+    {
+     "type": "image",
+     "src": "pixabay photo (beat)",
+     "credit": "Pixabay – va703b (https://pixabay.com/photos/envelope-letter-gift-4943161/)",
+     "tg_file_id": "BQACAgUAAxkDAAIVYWsZ4FnH5BSzvzvTYTyoPQnzU64rAAIGHwACqRLQVPDoGnOzC3hHPQQ",
+     "url": "https://pixabay.com/get/ga63c4287d2a238def75d76bb20e9bc3f96b40f8c73c56384bf56b81e9f6f999cda43e1dad64b82adc8a86c1e44b0407f964fa4b6536a5600677469deecc1dcaa_1280.jpg",
+     "tile": 6
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "लेकिन उसने रेलवे का ऑफर अस्वीकार कर दिया।",
+   "start": 14.96,
+   "end": 17.72,
+   "items": [
+    {
+     "type": "image",
+     "src": "wikipedia real photo ✓",
+     "credit": "Wikimedia Commons – The President, Shri Ram Nath Kovind presenting the Padma Bhushan Award",
+     "tg_file_id": "BQACAgUAAxkDAAIVYmsZ4Fm_bQy54RSNXPzHpbrtXn7NAAIHHwACqRLQVHlO62NzzecNPQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/The_President%2C_Shri_Ram_Nath_Kovind_presenting_the_Padma_Bhushan_Award_to_Shri_M.S._Dhoni%2C_at_the_Civil_Investiture_Ceremony-II%2C_at_Rashtrapati_Bhavan%2C_in_New_Delhi_on_April_02%2C_2018.jpg/1280px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 7
+    },
+    {
+     "type": "video",
+     "src": "pixabay video (beat)",
+     "credit": "Pixabay – MonitorFantasma (https://pixabay.com/videos/id-170043/)",
+     "tg_file_id": "BQACAgUAAxkDAAIVZGsZ4FmmjFvcmFt2yAEQAAF8ST1SkgACCR8AAqkS0FRPr9DBSNB8pD0E",
+     "url": "https://cdn.pixabay.com/video/2023/07/04/170043-842720124_large.mp4",
+     "tile": 8
+    },
+    {
+     "type": "image",
+     "src": "pixabay photo (beat)",
+     "credit": "Pixabay – sweetlouise (https://pixabay.com/photos/thumbs-down-disapprove-gesture-6744094/)",
+     "tg_file_id": "BQACAgUAAxkDAAIVY2sZ4FnVYxw0-EtAWdqCH3RaRAWLAAIIHwACqRLQVGyKF3h1727DPQQ",
+     "url": "https://pixabay.com/get/g7ec8225af81c0b5e17ea29e7b097307a3c9c27b4b88027993980657c4914f9070479fd03d54b7eeb9c5bf3bea8fe47da908e51866716478dcc9ad2d92e8f048d_1280.jpg",
+     "tile": 9
+    }
+   ],
+   "move": "",
+   "auto_move": "spotlight",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "THE DREAM",
+   "auto_year": "",
+   "text": "क्योंकि उसका सपना विकेटकीपर और कप्तान बनने का था।",
+   "start": 17.72,
+   "end": 20.04,
+   "items": [
+    {
+     "type": "image",
+     "src": "pixabay photo (beat)",
+     "credit": "Pixabay – KELLEPICS (https://pixabay.com/photos/book-cover-holy-spiritual-light-4393603/)",
+     "tg_file_id": "BQACAgUAAxkDAAIVZWsZ4Fpw2mw8-GEpaNl5owsyU7m5AAIKHwACqRLQVNYDDsY-apcmPQQ",
+     "url": "https://pixabay.com/get/g93f040029e5d77848878e0f01ad6d7f23be8fc886b273b9f3d9a656fc19191a6d25d82852cf4cca98913046b03991d1a5195528d39234727ce6883b8c1ffe170_1280.jpg",
+     "tile": 10
+    }
+   ],
+   "move": "",
+   "auto_move": "mark",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "2007",
+   "text": "2007 में टी-20 वर्ल्ड कप जीतने से पहले ही यह फैसला हो चुका था।",
+   "start": 20.04,
+   "end": 24.76,
+   "items": [
+    {
+     "type": "image",
+     "src": "pixabay photo ✓",
+     "credit": "Pixabay – KeithJJ (https://pixabay.com/photos/champions-award-trophy-cup-victory-1411861/)",
+     "tg_file_id": "BQACAgUAAxkDAAIVZmsZ4F4g14N8itjW481EyhapgIgFAAILHwACqRLQVKQuq1eEGCSlPQQ",
+     "url": "https://pixabay.com/get/g1d57b43c9bd33053ce7f1dff3a814aaf004be5f26bf05a43c35a108337594c8870c867a7b229983702ecf292daf38070554de77319c11c39dac366546c46f326_1280.jpg",
+     "tile": 11
+    }
+   ],
+   "move": "",
+   "auto_move": "print",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "CRITICISM",
+   "auto_year": "",
+   "text": "बेइज़्ती और मज़ाक का सामना करना पड़ा, लेकिन धैर्य नहीं छोड़ा।",
+   "start": 24.76,
+   "end": 28.46,
+   "items": [
+    {
+     "type": "video",
+     "src": "topic B-roll: pixabay video ✓",
+     "credit": "Pixabay – MuneerKhan92 (https://pixabay.com/videos/id-138691/)",
+     "tg_file_id": "BQACAgUAAxkDAAIVZ2sZ4F6H5pljNHqb-lGevAsOpfVZAAIMHwACqRLQVF1CRmRmwaPWPQQ",
+     "url": "https://cdn.pixabay.com/video/2022/11/12/138691-770322596_large.mp4",
+     "tile": 12
+    }
+   ],
+   "move": "",
+   "auto_move": "speed_ramp",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "2011 में उसने वर्ल्ड कप जीतकर सबको चुप करा दिया।",
+   "start": 28.46,
+   "end": 31.78,
+   "items": [
+    {
+     "type": "image",
+     "src": "pixabay photo (beat)",
+     "credit": "Pixabay – ykaiavu (https://pixabay.com/photos/champagne-champagne-bottle-water-jet-7556287/)",
+     "tg_file_id": "BQACAgUAAxkDAAIVaGsZ4F_ymCk0BN5xyT6uuDprvxXCAAINHwACqRLQVEyfAAFCUtd7nD0E",
+     "url": "https://pixabay.com/get/g64ca1627918a6c0c28fb459cddb640a7f4ff13483ccf41fea8682377a94c867e02f8175ebb678f0fa7af38f22664ed86af170668cc918b19354f703a70401185_1280.jpg",
+     "tile": 13
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "जो टिकट कलेक्टर थे, वो अब दुनिया के सबसे बड़े कप्तान बन गए।",
+   "start": 31.78,
+   "end": 35.61,
+   "items": [
+    {
+     "type": "image",
+     "src": "pixabay photo (beat)",
+     "credit": "Pixabay – Lenaeriksson (https://pixabay.com/photos/camp-nou-pulp-audience-football-1070413/)",
+     "tg_file_id": "BQACAgUAAxkDAAIVaWsZ4F_2n-9fS4m5PQmMMOOCwcxeAAIOHwACqRLQVJvihyuvNEH4PQQ",
+     "url": "https://pixabay.com/get/gf68fba99dd8d9b349faf6da02f52f60e6da08b207d7fa4b8451243de2e571e96b1828fa67ea3709b998f568fce37fcfb0365a818a52f3aa2c9aed8680a43e0e2_1280.jpg",
+     "tile": 14
+    }
+   ],
+   "move": "",
+   "auto_move": "mark",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "असली ताकत पैसों में नहीं, अपने फैसले पर टिके रहने में है।",
+   "start": 35.61,
+   "end": 39.2,
+   "items": [
+    {
+     "type": "video",
+     "src": "pixabay video (beat)",
+     "credit": "Pixabay – WhiteHatDesigner (https://pixabay.com/videos/id-290117/)",
+     "tg_file_id": "BQACAgUAAxkDAAIVamsZ4GBOvcajUOTuuPAUkvmFk3mRAAIPHwACqRLQVKyW6Bm0b82fPQQ",
+     "url": "https://cdn.pixabay.com/video/2025/07/08/290117_large.mp4",
+     "tile": 15
+    }
+   ],
+   "move": "",
+   "auto_move": "focus_push",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "ऐसी ही सच्ची कहानियों के लिए फॉलो कीजिए।",
+   "start": 39.2,
+   "end": 41.09,
+   "items": [],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  }
+ ],
+ "sfx_auto": [
+  {
+   "t": 2.35,
+   "cat": "riser",
+   "gain": 0.378
+  },
+  {
+   "t": 2.37,
+   "cat": "boom",
+   "gain": 0.405
+  },
+  {
+   "t": 3.74,
+   "cat": "pop",
+   "gain": 0.272
+  },
+  {
+   "t": 8.45,
+   "cat": "whoosh",
+   "gain": 0.891
+  },
+  {
+   "t": 19,
+   "cat": "pop",
+   "gain": 0.272
+  },
+  {
+   "t": 20.05,
+   "cat": "whoosh",
+   "gain": 0.891
+  },
+  {
+   "t": 24.76,
+   "cat": "boom",
+   "gain": 0.425
+  },
+  {
+   "t": 28.35,
+   "cat": "whoosh",
+   "gain": 0.891
+  },
+  {
+   "t": 34.18,
+   "cat": "click",
+   "gain": 0.255
+  },
+  {
+   "t": 0.08,
+   "cat": "whoosh",
+   "gain": 0.357
+  },
+  {
+   "t": 39.2,
+   "cat": "whoosh",
+   "gain": 0.35
+  },
+  {
+   "t": 40,
+   "cat": "click",
+   "gain": 0.5
+  },
+  {
+   "t": 10.85,
+   "cat": "ding",
+   "gain": 0.36
+  },
+  {
+   "t": 20.08,
+   "cat": "ding",
+   "gain": 0.36
+  },
+  {
+   "t": 0.04,
+   "cat": "ding",
+   "gain": 0.34
+  },
+  {
+   "t": 10.85,
+   "cat": "ding",
+   "gain": 0.34
+  },
+  {
+   "t": 20.08,
+   "cat": "ding",
+   "gain": 0.34
+  },
+  {
+   "t": 28.5,
+   "cat": "ding",
+   "gain": 0.34
+  }
+ ],
+ "sfx_edit": null,
+ "audio_add": [],
+ "music_volume": "22",
+ "voice_replace_fid": "",
+ "pid": "ve2612092312ry39"
+}
