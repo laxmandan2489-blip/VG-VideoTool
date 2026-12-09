@@ -1,0 +1,540 @@
+{
+ "v": 1,
+ "ts": 1796853632,
+ "mode": "SHORT",
+ "title": "कैमल का पहला इंटरव्यू: मिसाइल मैन बनने का असली रास्ता",
+ "category": "general",
+ "voice_fid": "BQACAgUAAxkDAAIVQWsZz1K_8GVugyQPIgLuyRiEobHEAALoHgACqRLQVKEldzeuGIJZPQQ",
+ "duration": 57.72,
+ "look": {
+  "world": "chalk",
+  "tint": "#23302a",
+  "palette": "yellow_red",
+  "tag_style": "clean",
+  "tag_font": "SpecialElite-Regular.ttf",
+  "big_font": "AbrilFatface-Regular.ttf",
+  "mark": "marker",
+  "grade": "faded_film",
+  "entry": "zoom_punch",
+  "grain": 10,
+  "vignette": 0.35,
+  "tilt": 2.93474239655776,
+  "cap_font": "Khand",
+  "cap_color": "peela",
+  "seed": 80020262,
+  "sig": "chalk|yellow_red|clean|marker|faded_film|zoom_punch"
+ },
+ "caption": {
+  "font": "Khand",
+  "color": "peela",
+  "anim": ""
+ },
+ "sprite_fid": "BQACAgUAAxkDAAIVVWsZz38bDerV9pXHeIaYWRaZiCarAAL8HgACqRLQVJCXc_e0zS5sPQQ",
+ "sprite": {
+  "cols": 10,
+  "tw": 144,
+  "th": 256,
+  "n": 22
+ },
+ "score": 72,
+ "weak_lines": [
+  3,
+  7,
+  8
+ ],
+ "lines": [
+  {
+   "shot": {},
+   "auto_label": "PATNA 1956",
+   "auto_year": "",
+   "text": "1956, पटना। 19 साल के एपीजे अब्दुल कलाम का पहला हवाई इंटरव्यू।",
+   "start": 0,
+   "end": 4.5,
+   "items": [
+    {
+     "type": "video",
+     "src": "topic B-roll: pixabay video ✓",
+     "credit": "Pixabay – olenchic (https://pixabay.com/videos/id-215695/)",
+     "url": "https://cdn.pixabay.com/video/2024/06/07/215695_large.mp4",
+     "tile": 0
+    }
+   ],
+   "move": "",
+   "auto_move": "print",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "REJECTED",
+   "auto_year": "",
+   "text": "इंटरव्यू बोर्ड ने उन्हें तुरंत रिजेक्ट कर दिया।",
+   "start": 4.5,
+   "end": 6.76,
+   "items": [
+    {
+     "type": "video",
+     "src": "topic B-roll: pixabay video ✓",
+     "credit": "Pixabay – AndreyС (https://pixabay.com/videos/id-216851/)",
+     "url": "https://cdn.pixabay.com/video/2024/06/15/216851_large.mp4",
+     "tile": 1
+    }
+   ],
+   "move": "",
+   "auto_move": "spotlight",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "कारण था, उनका नाम मुस्लिम था और वो कमजोर दिखे।",
+   "start": 6.76,
+   "end": 10.86,
+   "items": [
+    {
+     "type": "image",
+     "src": "real photo (wiki/pinterest)",
+     "credit": "Wikimedia Commons – The President, Dr. A.P.J. Abdul Kalam visited the famous Buddhist land",
+     "tg_file_id": "BQACAgUAAxkDAAIVQmsZz1Wu73w2N9GAlR9FnuicUEzIAALpHgACqRLQVPTPIMwsx361PQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/The_President%2C_Dr._A.P.J._Abdul_Kalam_visited_the_famous_Buddhist_landmark_of_Yangon_Shwe_Dagon_Pagoda%2C_Myanmar_on_March_9%2C_2006.jpg/1280px-The_President%2C_Dr._A.P.J._Abdul_Kalam_visited_the_famous_Buddhist_landmark_of_Yangon_Shwe_Dagon_Pagoda%2C_Myanmar_on_March_9%2C_2006.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 2
+    },
+    {
+     "type": "image",
+     "src": "real photo (wiki/pinterest)",
+     "credit": "Wikipedia – A. P. J. Abdul Kalam (https://en.wikipedia.org/wiki/A._P._J._Abdul_Kalam)",
+     "tg_file_id": "BQACAgUAAxkDAAIVRWsZz1aKtZwcrF7mVcgQocYaEvt6AALsHgACqRLQVAaRCJKjqxvEPQQ",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/6/6e/A._P._J._Abdul_Kalam.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+     "tile": 3
+    },
+    {
+     "type": "image",
+     "src": "wikipedia real photo ✓",
+     "credit": "Wikimedia Commons – A. P. J. Abdul Kalam in 2008.jpg",
+     "tg_file_id": "BQACAgUAAxkDAAIVQ2sZz1UgIgxh33ViCzj3XgGc_IuUAALqHgACqRLQVP9gCjcoGY8BPQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/A._P._J._Abdul_Kalam_in_2008.jpg/1280px-A._P._J._Abdul_Kalam_in_2008.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 4
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "लेकिन कलाम ने उसी दिन दूसरा रास्ता चुना।",
+   "start": 10.86,
+   "end": 13.52,
+   "items": [
+    {
+     "type": "video",
+     "src": "topic B-roll: nasa video ✓",
+     "credit": "NASA – Evolution of Galaxies",
+     "tg_file_id": "BQACAgUAAxkDAAIVRGsZz1ZP52Op8CxiGmBg4bTqY3ltAALrHgACqRLQVOozoao_Yju_PQQ",
+     "url": "https://images-assets.nasa.gov/video/Evolution_of_Galaxies_H264/Evolution_of_Galaxies_H264~medium.mp4",
+     "tile": 5
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "उन्होंने आईआईटी खड़गपुर में एयरोस्पेस इंजीनियरिंग की पढ़ाई शुरू की।",
+   "start": 13.52,
+   "end": 17.56,
+   "items": [
+    {
+     "type": "video",
+     "src": "map",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIVRmsZz1a4w6LVPiSPP6GNXDBvXjncAALtHgACqRLQVJ8_8h0l29_oPQQ",
+     "tile": 6
+    },
+    {
+     "type": "image",
+     "src": "wikimedia ✓",
+     "credit": "Wikimedia Commons – Biswarup Ganguly – CC BY 3.0 (https://commons.wikimedia.org/wiki/File:Students_Cycling_-_IIT_Kharagpur_Campus_-_West_Midnapore_2015-09-28_45",
+     "tg_file_id": "BQACAgUAAxkDAAIVR2sZz13gSgjQCGheO5YWmYiuV9l4AALuHgACqRLQVGfX7GiFkufdPQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Students_Cycling_-_IIT_Kharagpur_Campus_-_West_Midnapore_2015-09-28_4537.JPG/1920px-Students_Cycling_-_IIT_Kharagpur_Campus_-_West_Midnapore_2015-09-28_4537.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 7
+    },
+    {
+     "type": "image",
+     "src": "real photo (wiki/pinterest)",
+     "credit": "Wikimedia Commons – INDIAN INSTITUTE OF TECHNOLOGY, Kharagpur.JPG",
+     "tg_file_id": "BQACAgUAAxkDAAIVSGsZz12VrqhWVleINTPuii0v17MvAALvHgACqRLQVBRXnlkqIV4ePQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/INDIAN_INSTITUTE_OF_TECHNOLOGY%2C_Kharagpur.JPG/1280px-INDIAN_INSTITUTE_OF_TECHNOLOGY%2C_Kharagpur.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 8
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "1958 में ग्रेजुएशन के बाद वो डीआरडीओ में जॉइन हुए।",
+   "start": 17.56,
+   "end": 20.36,
+   "items": [
+    {
+     "type": "image",
+     "src": "wikimedia photo (beat)",
+     "credit": "Wikimedia Commons – Kavali Chandrakanth KCK – CC0 (https://commons.wikimedia.org/wiki/File:Mahabubnagar_District_Old_DRDO_Office.jpg)",
+     "tg_file_id": "BQACAgUAAxkDAAIVSWsZz12tZCISJ3h-9VPbhhI5zDsgAALwHgACqRLQVKDwWhMIk0OYPQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Mahabubnagar_District_Old_DRDO_Office.jpg/1920px-Mahabubnagar_District_Old_DRDO_Office.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 9
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "वो रॉकेट इंजन की डिजाइन पर काम करने लगे।",
+   "start": 20.36,
+   "end": 23.17,
+   "items": [
+    {
+     "type": "video",
+     "src": "pixabay video (beat)",
+     "credit": "Pixabay – tommyvideo (https://pixabay.com/videos/id-5365/)",
+     "tg_file_id": "BQACAgUAAxkDAAIVSmsZz13mPbNr5N6iYQ3talMtmx7SAALxHgACqRLQVLbmoQABMyqU9D0E",
+     "url": "https://cdn.pixabay.com/video/2016/09/21/5365-183788430_medium.mp4",
+     "tile": 10
+    },
+    {
+     "type": "image",
+     "src": "pixabay photo (beat)",
+     "credit": "Pixabay – Justinite (https://pixabay.com/photos/nasa-rocket-saturn-v-third-stage-4723841/)",
+     "tg_file_id": "BQACAgUAAxkDAAIVS2sZz16Jl537Hausvxe-HlIc3ql9AALyHgACqRLQVMEkwle-CAABNT0E",
+     "url": "https://pixabay.com/get/gf87d1034c1332f9962864d349f14b628375facaf0fa96efd1b4a25aa5ecf527c8efd26c553f7f679a26ad87db92d2a1771fe4c9f46a876a4a5915539c2ecc121_1280.jpg",
+     "tile": 11
+    }
+   ],
+   "move": "",
+   "auto_move": "speed_ramp",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "1965 में भारत का पहला बैलिसटिक मिसाइल परियोजना शुरू हुई।",
+   "start": 23.17,
+   "end": 27.48,
+   "items": [
+    {
+     "type": "image",
+     "src": "pixabay photo ✓",
+     "credit": "Pixabay – imkimc (https://pixabay.com/photos/scud-launcher-military-soviet-3755371/)",
+     "tg_file_id": "BQACAgUAAxkDAAIVTGsZz2OcoWiN8T--ZM9gOZQ9Cxw_AALzHgACqRLQVHF33P4pmtllPQQ",
+     "url": "https://pixabay.com/get/g2ea4ed1dca8ec6b70d8dcc694041b9fbbd35ded21fce00d07e1399b8bc572f1209f711eac15bef4864e41f0604b72cd6d0a4196b41d00477203a245fd9dc7d03_1280.jpg",
+     "tile": 12
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "कलाम ने इस परियोजना में हरदम मुख्य भूमिका निभाई।",
+   "start": 27.48,
+   "end": 30.25,
+   "items": [
+    {
+     "type": "video",
+     "src": "topic B-roll: pixabay video ✓",
+     "credit": "Pixabay – JohannesW (https://pixabay.com/videos/id-6797/)",
+     "tg_file_id": "BQACAgUAAxkDAAIVTmsZz2MxhMghY_4QDne7o8142-TbAAL1HgACqRLQVFBySSDtVdb2PQQ",
+     "url": "https://cdn.pixabay.com/video/2016/12/16/6797-196071980_large.mp4",
+     "tile": 13
+    }
+   ],
+   "move": "",
+   "auto_move": "freeze_frame",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "1971 में भारत ने पाकिस्तान को हराया, पर नाक में दम था।",
+   "start": 30.25,
+   "end": 35.05,
+   "items": [
+    {
+     "type": "video",
+     "src": "map",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIVT2sZz2TYs26MzdhZPbsWvFW_PbDKAAL2HgACqRLQVIRDjWYOORGuPQQ",
+     "tile": 14
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "THE REALIZATION",
+   "auto_year": "",
+   "text": "कलाम को समझ आ गया कि रक्षक बनना जरूरी है।",
+   "start": 35.05,
+   "end": 37.05,
+   "items": [
+    {
+     "type": "video",
+     "src": "topic B-roll: nasa video ✓",
+     "credit": "NASA – Marshall Night Stars",
+     "tg_file_id": "BQACAgUAAxkDAAIVTWsZz2MHiFGo0jaLQ553ZrVxkiziAAL0HgACqRLQVNwW6IwcWqZVPQQ",
+     "url": "https://images-assets.nasa.gov/video/Marshall Night Stars/Marshall Night Stars~medium.mp4",
+     "tile": 15
+    }
+   ],
+   "move": "",
+   "auto_move": "mark",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "उन्होंने अग्नि और प्रत्युष मिसाइलों के विकास में अहम हिस्सा लिया।",
+   "start": 37.05,
+   "end": 41.39,
+   "items": [
+    {
+     "type": "image",
+     "src": "pixabay photo ✓",
+     "credit": "Pixabay – 12019 (https://pixabay.com/photos/rocket-ship-to-air-blast-off-fire-79468/)",
+     "tg_file_id": "BQACAgUAAxkDAAIVUGsZz2RB1EY-X5Lgn4Bd7ybrYcFoAAL3HgACqRLQVHNlyMzeq8RKPQQ",
+     "url": "https://pixabay.com/get/g0d0e54fb7f4101b9faa0fca3ccfcce704c2da1af0bb9818d710aac565b8eab8ba4255c7690fc5e1d995e4c2bea711d9b_1280.jpg",
+     "tile": 16
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "2003 में कलाम को पद्म विभूषण पुरस्कार से सम्मानित किया गया।",
+   "start": 41.39,
+   "end": 45.66,
+   "items": [
+    {
+     "type": "image",
+     "src": "wikimedia ✓",
+     "credit": "Wikimedia Commons – RaquelMoore – CC0 (https://commons.wikimedia.org/wiki/File:Ketan_Patel_receiving_award_from_Dr._APJ_Abdul_Kalam_in_2011.jpg)",
+     "tg_file_id": "BQACAgUAAxkDAAIVUWsZz2jT-FTya_1CYQJCu-uB-M5yAAL4HgACqRLQVE0Lm25_DDQ7PQQ",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/6/68/Ketan_Patel_receiving_award_from_Dr._APJ_Abdul_Kalam_in_2011.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "tile": 17
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "2014",
+   "text": "2014 में उनका नेतृत्व में भारत का पहला अंतरिक्ष स्टेशन बना।",
+   "start": 45.66,
+   "end": 50.01,
+   "items": [
+    {
+     "type": "video",
+     "src": "topic B-roll: pixabay video ✓",
+     "credit": "Pixabay – UniverseUnique (https://pixabay.com/videos/id-210886/)",
+     "tg_file_id": "BQACAgUAAxkDAAIVU2sZz3uAza9SFSQvT-FlB-WurZR6AAL6HgACqRLQVO4HVoVy1tpdPQQ",
+     "url": "https://cdn.pixabay.com/video/2024/05/06/210886_large.mp4",
+     "tile": 18
+    }
+   ],
+   "move": "",
+   "auto_move": "year",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "हार से मुड़कर वो भारत के मिसाइल मैन बने।",
+   "start": 50.01,
+   "end": 52.54,
+   "items": [
+    {
+     "type": "image",
+     "src": "photo: A.P.J. Abdul Kalam",
+     "credit": "Wikimedia Commons – Tulane Public Relations – CC BY 2.0 (https://commons.wikimedia.org/wiki/File:Dr._A.P.J_Abdul_Kalam_(4048070416).jpg)",
+     "tg_file_id": "BQACAgUAAxkDAAIVUmsZz3vxzaYj1Hmf-a9vY6CeIA3FAAL5HgACqRLQVEUnMq5W6G_JPQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Dr._A.P.J_Abdul_Kalam_%284048070416%29.jpg/1920px-Dr._A.P.J_Abdul_Kalam_%284048070416%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 19
+    },
+    {
+     "type": "image",
+     "src": "photo: A.P.J. Abdul Kalam",
+     "credit": "Wikimedia Commons – Tulane Public Relations – CC BY 2.0 (https://commons.wikimedia.org/wiki/File:Dr._A.P.J_Abdul_Kalam_(4048066082).jpg)",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Dr._A.P.J_Abdul_Kalam_%284048066082%29.jpg/1920px-Dr._A.P.J_Abdul_Kalam_%284048066082%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 20
+    }
+   ],
+   "move": "",
+   "auto_move": "compare",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "सच्ची ताकत विजय में नहीं, हार के बाद उठने में है।",
+   "start": 52.54,
+   "end": 55.87,
+   "items": [
+    {
+     "type": "image",
+     "src": "wikimedia",
+     "credit": "Wikimedia Commons – Pushkarv – CC BY 3.0 (https://commons.wikimedia.org/wiki/File:A.P.J_Abdul_Kalam.jpg)",
+     "tg_file_id": "BQACAgUAAxkDAAIVVGsZz3zg9j5aUsUhZXaBdCGie-MUAAL7HgACqRLQVDn8-HRFDV_yPQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/A.P.J_Abdul_Kalam.jpg/1920px-A.P.J_Abdul_Kalam.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 21
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "ऐसी ही सच्ची कहानियों के लिए फॉलो कीजिए।",
+   "start": 55.87,
+   "end": 57.72,
+   "items": [],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  }
+ ],
+ "sfx_auto": [
+  {
+   "t": 2.35,
+   "cat": "riser",
+   "gain": 0.378
+  },
+  {
+   "t": 2.37,
+   "cat": "boom",
+   "gain": 0.405
+  },
+  {
+   "t": 1.92,
+   "cat": "pop",
+   "gain": 0.272
+  },
+  {
+   "t": 6.14,
+   "cat": "pop",
+   "gain": 0.272
+  },
+  {
+   "t": 13.55,
+   "cat": "whoosh",
+   "gain": 0.891
+  },
+  {
+   "t": 23.05,
+   "cat": "whoosh",
+   "gain": 0.891
+  },
+  {
+   "t": 27.48,
+   "cat": "click",
+   "gain": 0.306
+  },
+  {
+   "t": 35.05,
+   "cat": "pop",
+   "gain": 0.272
+  },
+  {
+   "t": 36.92,
+   "cat": "whoosh",
+   "gain": 0.891
+  },
+  {
+   "t": 52.55,
+   "cat": "whoosh",
+   "gain": 0.891
+  },
+  {
+   "t": 0.08,
+   "cat": "whoosh",
+   "gain": 0.357
+  },
+  {
+   "t": 55.87,
+   "cat": "whoosh",
+   "gain": 0.35
+  },
+  {
+   "t": 56.67,
+   "cat": "click",
+   "gain": 0.5
+  },
+  {
+   "t": 10.9,
+   "cat": "ding",
+   "gain": 0.36
+  },
+  {
+   "t": 23.21,
+   "cat": "ding",
+   "gain": 0.36
+  },
+  {
+   "t": 0.04,
+   "cat": "ding",
+   "gain": 0.34
+  },
+  {
+   "t": 17.6,
+   "cat": "ding",
+   "gain": 0.34
+  },
+  {
+   "t": 23.21,
+   "cat": "ding",
+   "gain": 0.34
+  },
+  {
+   "t": 41.43,
+   "cat": "ding",
+   "gain": 0.34
+  }
+ ],
+ "sfx_edit": null,
+ "audio_add": [],
+ "music_volume": "22",
+ "voice_replace_fid": "",
+ "pid": "ve2612092200s296"
+}
