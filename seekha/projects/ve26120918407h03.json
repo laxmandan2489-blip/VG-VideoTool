@@ -1,0 +1,656 @@
+{
+ "v": 1,
+ "ts": 1796841633,
+ "mode": "LONG",
+ "title": "1945 में राख बना जापान 10% GDP ग्रोथ से कैसे जीता?",
+ "category": "general",
+ "voice_fid": "BQACAgUAAxkDAAIVEWsZoGHTZmXXwXs6PWXU8pW9I6QcAAJ-IgACqRLIVPDMmiNtWiK1PQQ",
+ "duration": 109.28,
+ "look": {
+  "world": "desk",
+  "tint": "#5a3a24",
+  "palette": "black_yellow",
+  "tag_style": "clean",
+  "tag_font": "Bangers-Regular.ttf",
+  "big_font": "AbrilFatface-Regular.ttf",
+  "mark": "marker",
+  "grade": "faded_film",
+  "entry": "iris",
+  "grain": 6,
+  "vignette": 0.25,
+  "tilt": 3.107618609616596,
+  "cap_font": "Sarpanch Black",
+  "cap_color": "hara",
+  "seed": 70509678,
+  "sig": "desk|black_yellow|clean|marker|faded_film|iris"
+ },
+ "caption": {
+  "font": "Sarpanch Black",
+  "color": "hara",
+  "anim": ""
+ },
+ "sprite_fid": "BQACAgUAAxkDAAIVMmsZoKBw0TK_TAkag1D2XeAQ1G5YAAKfIgACqRLIVP7egzA4kw12PQQ",
+ "sprite": {
+  "cols": 10,
+  "tw": 144,
+  "th": 80,
+  "n": 33
+ },
+ "score": 78,
+ "weak_lines": [
+  4,
+  7,
+  14,
+  15
+ ],
+ "lines": [
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "15 अगस्त 1945 को जापान ने बिना शर्त आत्मसमर्पण किया और देश पूरी तरह तबाह हो चुका था।",
+   "start": 0,
+   "end": 8.04,
+   "items": [
+    {
+     "type": "image",
+     "src": "thing: Japanese economic miracle",
+     "credit": "Skyscrapers of Shinjuku 2009 January.jpg – Morio (CC BY-SA 3.0), via Wikimedia Commons",
+     "tg_file_id": "BQACAgUAAxkDAAIVFGsZoGcnfWmipgZNRi_p5o3RtxrAAAKBIgACqRLIVGaKELw1NqtXPQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Skyscrapers_of_Shinjuku_2009_January.jpg/1920px-Skyscrapers_of_Shinjuku_2009_January.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 0
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "देश के प्रमुख शहर जैसे हिरोशिमा और नागासाकी पूरी तरह राख में बदल गए थे।",
+   "start": 8.04,
+   "end": 13.7,
+   "items": [
+    {
+     "type": "image",
+     "src": "wikipedia real photo ✓",
+     "credit": "Wikipedia – Atomic bombings of Hiroshima and Nagasaki (https://en.wikipedia.org/wiki/Atomic_bombings_of_Hiroshima_and_Nagasaki)",
+     "tg_file_id": "BQACAgUAAxkDAAIVFWsZoGicrx1LZohOM_S1X6OOaWvUAAKCIgACqRLIVO0pvPDUeGRgPQQ",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/5/54/Atomic_bombing_of_Japan.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+     "tile": 1
+    },
+    {
+     "type": "image",
+     "src": "pixabay photo (beat)",
+     "credit": "Pixabay – ChiemSeherin (https://pixabay.com/photos/hiroshima-atomic-bomb-dome-9486839/)",
+     "tg_file_id": "BQACAgUAAxkDAAIVEmsZoGe13QJXsRYivZluBqz0QXXgAAJ_IgACqRLIVEiHpThok3VBPQQ",
+     "url": "https://pixabay.com/get/g17359aa1e7ddec9573f27476a5e1fa39991b14e4e716f3d34163bf749c0c1f676196f738731640735329ac641be20561ac31976ff35f05752738355be0ba50c1_1280.jpg",
+     "tile": 2
+    },
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIVE2sZoGdmwfWg0GkOYvT0-CCzRBAoAAKAIgACqRLIVFv5y6xLJJNXPQQ",
+     "tile": 3
+    }
+   ],
+   "move": "",
+   "auto_move": "mark",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "करीब 30 लाख से ज्यादा जापानी नागरिक इस युद्ध में मारे गए थे।",
+   "start": 13.7,
+   "end": 18.14,
+   "items": [
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIVFmsZoGn2PsXvHIDoXzTTbSqoC2t6AAKDIgACqRLIVJQlF2v8DPgsPQQ",
+     "tile": 4
+    },
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIVF2sZoGzUsxkW8rUdNrwRbn-oGKKjAAKEIgACqRLIVA-0UyvbKLVOPQQ",
+     "tile": 5
+    }
+   ],
+   "move": "",
+   "auto_move": "focus_push",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "लेकिन यहीं से शुरू होती है दुनिया की सबसे बड़ी इकोनॉमिक रिकवरी की कहानी।",
+   "start": 18.14,
+   "end": 22.81,
+   "items": [
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIVGGsZoGxGtKWkad49u4In1bnXPDdFAAKFIgACqRLIVOxA4TEOkj39PQQ",
+     "tile": 6
+    },
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIVGWsZoGzoRRlooEYSATISif8GVPT8AAKGIgACqRLIVHR6gWI_xuLbPQQ",
+     "tile": 7
+    }
+   ],
+   "move": "",
+   "auto_move": "spotlight",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "1950 तक जापान ने अपनी पूरी ऊर्जा शिक्षा और तकनीकी विकास पर लगा दी थी।",
+   "start": 22.81,
+   "end": 27.82,
+   "items": [
+    {
+     "type": "image",
+     "src": "thing: Japanese economic miracle",
+     "credit": "Skyscrapers of Shinjuku 2009 January.jpg – Morio (CC BY-SA 3.0), via Wikimedia Commons",
+     "tg_file_id": "BQACAgUAAxkDAAIVGmsZoGyuCEPFWFq_E0fFAY3H5pQVAAKHIgACqRLIVMDwcnA8DDQbPQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Skyscrapers_of_Shinjuku_2009_January.jpg/1920px-Skyscrapers_of_Shinjuku_2009_January.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 8
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "इसी दौरान अमेरिका ने मार्शल प्लान की तर्ज पर जापान को भारी आर्थिक मदद दी।",
+   "start": 27.82,
+   "end": 31.9,
+   "items": [
+    {
+     "type": "video",
+     "src": "map",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIVHWsZoHK6LQHaL90ECB39J9zunBaNAAKKIgACqRLIVEatuT6rP5xVPQQ",
+     "tile": 9
+    },
+    {
+     "type": "video",
+     "src": "pixabay video ✓",
+     "credit": "Pixabay – Ceos_Stock (https://pixabay.com/videos/id-31577/)",
+     "tg_file_id": "BQACAgUAAxkDAAIVH2sZoHKS9XWBZJRACqb287Ijn0d4AAKMIgACqRLIVOiMcfCD77_NPQQ",
+     "url": "https://cdn.pixabay.com/video/2020/01/25/31577-387675234_large.mp4",
+     "tile": 10
+    }
+   ],
+   "move": "",
+   "auto_move": "mark",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "जापान की जीडीपी 1950 से 1970 के बीच औसतन 10 प्रतिशत सालाना की दर से बढ़ी।",
+   "start": 31.9,
+   "end": 38.49,
+   "items": [
+    {
+     "type": "image",
+     "src": "real photo (wiki/pinterest)",
+     "credit": "Wikimedia Commons – Mount Fuji at sunset, March 2025.jpg",
+     "tg_file_id": "BQACAgUAAxkDAAIVG2sZoG6JjmxpsL9zfdEa0FOBWrapAAKIIgACqRLIVAqMhqE4TQ07PQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Mount_Fuji_at_sunset%2C_March_2025.jpg/1280px-Mount_Fuji_at_sunset%2C_March_2025.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 11
+    },
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIVHGsZoHE6ULJD6BFpn27V1abQ2UR-AAKJIgACqRLIVECncfUcDAsZPQQ",
+     "tile": 12
+    }
+   ],
+   "move": "",
+   "auto_move": "focus_push",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "यह दुनिया के इतिहास में किसी भी देश की सबसे तेज औद्योगिक प्रगति मानी जाती है।",
+   "start": 38.49,
+   "end": 43.66,
+   "items": [
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIVHmsZoHJA3pgBualsnEtnJ7sCkl4NAAKLIgACqRLIVOTwOZJbhqEgPQQ",
+     "tile": 13
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Par asli khel toh ab shuru hota hai jab जापान ने एक्सपोर्ट को अपनी अर्थव्यवस्था की धुरी बना लिया।",
+   "start": 43.66,
+   "end": 48.38,
+   "items": [
+    {
+     "type": "video",
+     "src": "pixabay video (beat)",
+     "credit": "Pixabay – bellergy (https://pixabay.com/videos/id-23215/)",
+     "tg_file_id": "BQACAgUAAxkDAAIVIWsZoHf1Vvg4SyJmdhrpT4i8KjK0AAKOIgACqRLIVPunlGnkfvgZPQQ",
+     "url": "https://cdn.pixabay.com/video/2019/05/01/23215-334239340_large.mp4",
+     "tile": 14
+    },
+    {
+     "type": "image",
+     "src": "real photo (wiki/pinterest)",
+     "credit": "Wikimedia Commons – At a harbor in Tokyo 1940s.jpg",
+     "tg_file_id": "BQACAgUAAxkDAAIVIGsZoHRcippGFItGkkGG7kt24XrLAAKNIgACqRLIVKAmR7WNdBQrPQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/At_a_harbor_in_Tokyo_1940s.jpg/1280px-At_a_harbor_in_Tokyo_1940s.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 15
+    }
+   ],
+   "move": "",
+   "auto_move": "mark",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "1964 में टोक्यो ओलंपिक्स के साथ ही जापान ने दुनिया को अपनी आधुनिकता की झलक दिखाई।",
+   "start": 48.38,
+   "end": 54.27,
+   "items": [
+    {
+     "type": "video",
+     "src": "topic B-roll: pixabay video",
+     "credit": "Pixabay – FotLot (https://pixabay.com/videos/id-146944/)",
+     "tg_file_id": "BQACAgUAAxkDAAIVImsZoHlN8in-jU8vH9TLTHN2KlIiAAKPIgACqRLIVL2Ew26sAxsKPQQ",
+     "url": "https://cdn.pixabay.com/video/2023/01/17/146944-790648611_large.mp4",
+     "tile": 16
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "इसी साल दुनिया की पहली हाई-स्पीड ट्रेन शिनकानसेन ने अपनी सर्विस शुरू की।",
+   "start": 54.27,
+   "end": 58.58,
+   "items": [
+    {
+     "type": "image",
+     "src": "wikimedia ✓",
+     "credit": "Wikimedia Commons – foundin_a_attic – CC BY 2.0 (https://commons.wikimedia.org/wiki/File:Japan_bullet_train_apr_1970_j.n.r_(31792065634).jpg)",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Japan_bullet_train_apr_1970_j.n.r_%2831792065634%29.jpg/1920px-Japan_bullet_train_apr_1970_j.n.r_%2831792065634%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 17
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "जापान ने अपनी रणनीति बदली और लो-क्वालिटी वाले सामान के बजाय क्वालिटी कंट्रोल पर जोर दिया।",
+   "start": 58.58,
+   "end": 64.58,
+   "items": [
+    {
+     "type": "video",
+     "src": "map",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIVJGsZoI8aMKKRaD3AvWLL-eVrI4QDAAKRIgACqRLIVMtHDbKDOjiPPQQ",
+     "tile": 18
+    },
+    {
+     "type": "video",
+     "src": "pixabay video ✓",
+     "credit": "Pixabay – Roque_dg (https://pixabay.com/videos/id-197483/)",
+     "tg_file_id": "BQACAgUAAxkDAAIVJWsZoJAGM_QHkrp_QgABk_TVcKvbvgACkiIAAqkSyFTvV9CAVv0qYD0E",
+     "url": "https://cdn.pixabay.com/video/2024/01/20/197483-905015011_large.mp4",
+     "tile": 19
+    }
+   ],
+   "move": "",
+   "auto_move": "focus_push",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "कायेन यानी निरंतर सुधार की संस्कृति ने जापान को मैन्युफैक्चरिंग हब बना दिया।",
+   "start": 64.58,
+   "end": 69.66,
+   "items": [
+    {
+     "type": "image",
+     "src": "topic B-roll: openverse",
+     "credit": "Openverse/flickr – James Webb Space Telescope – CC BY 2.0 (https://www.flickr.com/photos/50785054@N03/51767114594)",
+     "tg_file_id": "BQACAgUAAxkDAAIVI2sZoI5jRjoMiV1pj8jfPwABFN8kdQACkCIAAqkSyFTG0u8J8lWDrj0E",
+     "url": "https://live.staticflickr.com/65535/51767114594_8a8281ba7d_b.jpg",
+     "tile": 20
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "1980 के दशक तक जापान की टोयोटा और सोनी जैसे ब्रांड दुनिया भर में छा गए थे।",
+   "start": 69.66,
+   "end": 74.44,
+   "items": [
+    {
+     "type": "image",
+     "src": "real photo (wiki/pinterest)",
+     "credit": "Wikimedia Commons – 2018 GAC Toyota C-HR 2020-02-25 P1.jpg",
+     "tg_file_id": "BQACAgUAAxkDAAIVJmsZoJFye5staJkYSKsk1BuJF6eNAAKTIgACqRLIVHk3CYyTlLVHPQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/2018_GAC_Toyota_C-HR_2020-02-25_P1.jpg/1280px-2018_GAC_Toyota_C-HR_2020-02-25_P1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 21
+    },
+    {
+     "type": "image",
+     "src": "real photo (wiki/pinterest)",
+     "credit": "Wikimedia Commons – Yokohama Landmark Tower from Cosmo World.JPG",
+     "tg_file_id": "BQACAgUAAxkDAAIVJ2sZoJEh_HfNOnwyzaebHKxiNxq2AAKUIgACqRLIVIMNkmUGvz8TPQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Yokohama_Landmark_Tower_from_Cosmo_World.JPG/1280px-Yokohama_Landmark_Tower_from_Cosmo_World.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 22
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "लेकिन 1990 के दशक की शुरुआत में जापान एक बड़े आर्थिक बुलबुले का शिकार हो गया।",
+   "start": 74.44,
+   "end": 80.8,
+   "items": [
+    {
+     "type": "video",
+     "src": "pixabay video ✓",
+     "credit": "Pixabay – Dimitri_K (https://pixabay.com/videos/id-166289/)",
+     "tg_file_id": "BQACAgUAAxkDAAIVKGsZoJSXj7lu8JhrY49nydZyXsbQAAKVIgACqRLIVJX2A7ccjHugPQQ",
+     "url": "https://cdn.pixabay.com/video/2023/06/08/166289-834580739_large.mp4",
+     "tile": 23
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "रियल एस्टेट की कीमतें इतनी बढ़ गई थीं कि टोक्यो का राजमहल पूरे कैलिफोर्निया राज्य से महंगा था।",
+   "start": 80.8,
+   "end": 86.16,
+   "items": [
+    {
+     "type": "image",
+     "src": "wikimedia ✓",
+     "credit": "Wikimedia Commons – wilford peloquin – CC BY 2.0 (https://commons.wikimedia.org/wiki/File:847a_Imperial_Palace_Tokyo_(51421454143).jpg)",
+     "tg_file_id": "BQACAgUAAxkDAAIVKWsZoJQ8C-EFc7c2tuxSYnjIlExdAAKWIgACqRLIVJa8jgc6ZfVDPQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/847a_Imperial_Palace_Tokyo_%2851421454143%29.jpg/1920px-847a_Imperial_Palace_Tokyo_%2851421454143%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 24
+    },
+    {
+     "type": "image",
+     "src": "pixabay photo ✓",
+     "credit": "Pixabay – pierre9x6 (https://pixabay.com/photos/palace-lake-sunset-water-5718893/)",
+     "tg_file_id": "BQACAgUAAxkDAAIVLWsZoJqA9vYYz6vBYmF1UC2pq5roAAKaIgACqRLIVHQMDbI_LpB7PQQ",
+     "url": "https://pixabay.com/get/g15ebe31b2fc375135768ecfc97f69887d9775d413b780677d5bb8acafe8ae8410cec4fa00421bcc660c07c5a4a5aeab85fef09d7cc38f509e98c3349940166c9_1280.jpg",
+     "tile": 25
+    }
+   ],
+   "move": "",
+   "auto_move": "compare",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "जैसे ही यह बुलबुला फूटा, जापान एक लंबी मंदी यानी लॉस्ट डिकेड में चला गया।",
+   "start": 86.16,
+   "end": 92.19,
+   "items": [
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIVKmsZoJRzjhIMt5GyHwxMNIoRMn-cAAKXIgACqRLIVLJPT0cKA904PQQ",
+     "tile": 26
+    },
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIVK2sZoJY4jB6CQ3XrZ2tRZt8zsiiqAAKYIgACqRLIVIP8MQ0sVKsrPQQ",
+     "tile": 27
+    }
+   ],
+   "move": "",
+   "auto_move": "spotlight",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "लेकिन इस मंदी के बावजूद जापान ने अपनी आरएंडडी और शिक्षा पर निवेश कम नहीं किया।",
+   "start": 92.19,
+   "end": 97.54,
+   "items": [
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIVLGsZoJaNZVktnPPT5_29unr5DYB4AAKZIgACqRLIVGmyZl8faDuePQQ",
+     "tile": 28
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "आज जापान रोबोटिक्स और ऑटोमेशन में दुनिया का नेतृत्व कर रहा है।",
+   "start": 97.54,
+   "end": 101.16,
+   "items": [
+    {
+     "type": "video",
+     "src": "pixabay video ✓",
+     "credit": "Pixabay – Digital_Expert (https://pixabay.com/videos/id-88223/)",
+     "tg_file_id": "BQACAgUAAxkDAAIVLmsZoJq18wqZuA6ns2ZHBSGJj1S-AAKbIgACqRLIVK4EfijH2qVwPQQ",
+     "url": "https://cdn.pixabay.com/video/2021/09/11/88223-606079076_large.mp4",
+     "tile": 29
+    },
+    {
+     "type": "image",
+     "src": "wikimedia ✓",
+     "credit": "Wikimedia Commons – Photojunkie – Public domain (https://commons.wikimedia.org/wiki/File:Hoops_Basketball_Robotic_Arm.JPG)",
+     "tg_file_id": "BQACAgUAAxkDAAIVMGsZoJudkNIL1NVt8lesttqeBpq0AAKdIgACqRLIVG4llllGQFSPPQQ",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/4/43/Hoops_Basketball_Robotic_Arm.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "tile": 30
+    }
+   ],
+   "move": "",
+   "auto_move": "mark",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "क्या आपको लगता है कि जापान का मॉडल आज के विकासशील देशों के लिए प्रेरणा है? कमेंट में अपनी राय जरूर बताएं और ऐसे ही रिसर्च वीडियो के लिए सब्सक्राइब करें।",
+   "start": 101.16,
+   "end": 109.28,
+   "items": [
+    {
+     "type": "image",
+     "src": "real photo (wiki/pinterest)",
+     "credit": "Wikimedia Commons – Tokyo Tower, Minato City.jpg",
+     "tg_file_id": "BQACAgUAAxkDAAIVL2sZoJvGlFoeHE22Sxg9MECh8NcvAAKcIgACqRLIVOxZCF5HC-QgPQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Tokyo_Tower%2C_Minato_City.jpg/1280px-Tokyo_Tower%2C_Minato_City.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 31
+    },
+    {
+     "type": "image",
+     "src": "real photo (wiki/pinterest)",
+     "credit": "Wikimedia Commons – Minato City, Tokyo, Japan.jpg",
+     "tg_file_id": "BQACAgUAAxkDAAIVMWsZoJsaBlRC1DPKc9MKvozE-KEGAAKeIgACqRLIVJKt4cKMaElmPQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Minato_City%2C_Tokyo%2C_Japan.jpg/1280px-Minato_City%2C_Tokyo%2C_Japan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 32
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  }
+ ],
+ "sfx_auto": [
+  {
+   "t": 2.35,
+   "cat": "riser",
+   "gain": 0.378
+  },
+  {
+   "t": 2.37,
+   "cat": "boom",
+   "gain": 0.405
+  },
+  {
+   "t": 12.36,
+   "cat": "click",
+   "gain": 0.255
+  },
+  {
+   "t": 31.04,
+   "cat": "click",
+   "gain": 0.255
+  },
+  {
+   "t": 45.48,
+   "cat": "click",
+   "gain": 0.255
+  },
+  {
+   "t": 97.72,
+   "cat": "click",
+   "gain": 0.255
+  },
+  {
+   "t": 0.08,
+   "cat": "boom",
+   "gain": 0.357
+  },
+  {
+   "t": 27.87,
+   "cat": "impact",
+   "gain": 0.95
+  },
+  {
+   "t": 101.16,
+   "cat": "whoosh",
+   "gain": 0.35
+  },
+  {
+   "t": 101.96,
+   "cat": "click",
+   "gain": 0.5
+  },
+  {
+   "t": 13.76,
+   "cat": "boom",
+   "gain": 0.44
+  },
+  {
+   "t": 22.85,
+   "cat": "ding",
+   "gain": 0.36
+  },
+  {
+   "t": 31.94,
+   "cat": "ding",
+   "gain": 0.36
+  },
+  {
+   "t": 38.54,
+   "cat": "paper",
+   "gain": 0.4
+  },
+  {
+   "t": 0.04,
+   "cat": "ding",
+   "gain": 0.34
+  },
+  {
+   "t": 22.85,
+   "cat": "ding",
+   "gain": 0.34
+  },
+  {
+   "t": 48.42,
+   "cat": "ding",
+   "gain": 0.34
+  },
+  {
+   "t": 69.7,
+   "cat": "ding",
+   "gain": 0.34
+  }
+ ],
+ "sfx_edit": null,
+ "audio_add": [],
+ "music_volume": "22",
+ "voice_replace_fid": "",
+ "pid": "ve26120918407h03"
+}
