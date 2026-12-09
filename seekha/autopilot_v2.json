@@ -100,7 +100,15 @@
   "failed": 1,
   "missed": 0
  },
- "job": null,
+ "job": {
+  "id": "mxgacc42",
+  "started_ms": 1796830257746,
+  "kind": "fact",
+  "mode": "SHORT",
+  "label": "8:15 PM IST",
+  "key": "20261209_2015",
+  "dispatched": false
+ },
  "v711_legends": true,
  "next_try_ms": 1796819297278,
  "slot_fails": {
