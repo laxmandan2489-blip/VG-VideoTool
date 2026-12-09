@@ -107,7 +107,7 @@
   "mode": "SHORT",
   "label": "9:45 PM IST",
   "key": "20261209_2145",
-  "dispatched": false
+  "dispatched": true
  },
  "v711_legends": true,
  "next_try_ms": 1796819297278,
