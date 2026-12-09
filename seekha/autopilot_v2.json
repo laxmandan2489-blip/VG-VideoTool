@@ -100,7 +100,15 @@
   "failed": 2,
   "missed": 0
  },
- "job": null,
+ "job": {
+  "id": "mxgchi53",
+  "started_ms": 1796833858071,
+  "kind": "fact",
+  "mode": "SHORT",
+  "label": "9:45 PM IST",
+  "key": "20261209_2145",
+  "dispatched": false
+ },
  "v711_legends": true,
  "next_try_ms": 1796819297278,
  "slot_fails": {
