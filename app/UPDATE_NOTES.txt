@@ -1,4 +1,19 @@
 
+=== v9.15 (Hotfix: /chatid msg.text ReferenceError fixed + Full Multi-Chat Group Support) ===
+- cloudflare_worker.js: Fixed ReferenceError on line 413 ('text' -> '(msg.text || "").trim()') so Bot #1 responds instantly to all commands + /chatid works in both personal chat and Private Group.
+
+=== v9.14 (Single-Chat Private Group Support + /chatid + 1-Tap Hermes Fix Button) ===
+- cloudflare_worker.js: Added comma-separated ALLOWED_CHAT_ID support (`isAllowedChat` + `primaryChatId`) so Bot #1 works seamlessly in both personal chat and a shared Private Group with Hermes (Bot #2).
+- cloudflare_worker.js: Added `/chatid` command to instantly fetch any Telegram group/chat ID.
+- cloudflare_worker.js: Added 1-tap `🔧 Hermes Studio / Fix` button on Publish Cards.
+- Includes ALL v9.11 + v9.12 + v9.13 features: 30-day permanent catbox/0x0.st hosting, 6-slot daily scheduler (4 Fact Reels + 2 Morning/Evening Long), exact cumulative A/V sync, clean template cap, fast pacing (Short 2.0s / Long 3.5s), CPU Auto-Pilot <-> Kaggle GPU Auto-Switch, and /vg-hermes-push direct bridge.
+
+=== v9.13 (Full Auto-Pilot <-> Kaggle GPU Auto-Switch + Hermes Direct Queue Bridge) ===
+- cloudflare_worker.js: When Kaggle GPU connects (/vg-comfy POST), CPU Auto-Pilot automatically pauses (zero wasted CPU minutes) and launches GPU Auto-Batch (30 Shorts + 7 Longs Review-Only).
+- cloudflare_worker.js: When Kaggle GPU is off (>3h) and scheduled queue drops below 18 videos (<3 days stock), CPU Auto-Pilot automatically resumes so the channel never stops.
+- cloudflare_worker.js: Added /vg-hermes-push webhook so Hermes (Bot #2) can directly push deep-researched trending scripts into Bot #1 render queue.
+- Includes all v9.11 + v9.12 fixes (exact A/V sync, clean template cap, 30-day permanent catbox/0x0.st links, 6 daily slots).
+
 === v9.12 (Exact Zero-Drift A/V Sync + Clean Template Cap — No Over-Templating) ===
 - app/make_video.py: Added exact cumulative frame-boundary sync (`exact_av_sync = haan`) so voice lines and visuals never drift out of sync across long videos.
 - app/make_video.py: Added global template cap (`clean_template_cap = haan`: max 2 templates in Short, max 4 in Long, min 4-line gap) so 80-90%+ stays clean real footage/photos without befaltu over-templating.
