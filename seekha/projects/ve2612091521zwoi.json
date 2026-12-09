@@ -1,0 +1,987 @@
+{
+ "v": 1,
+ "ts": 1796829686,
+ "mode": "LONG",
+ "title": "ध्रुव राठी की कहानी: 153A केस से 20M सब्सक्राइबर्स का सच!",
+ "category": "general",
+ "voice_fid": "BQACAgUAAxkDAAIU1GsZcYZsfhCNx5pxWmg3-HfZGIvlAAITIgACqRLIVLl_gobwCp2SPQQ",
+ "duration": 210.23,
+ "look": {
+  "world": "blueprint",
+  "tint": "#173a63",
+  "palette": "orange_dark",
+  "tag_style": "clean",
+  "tag_font": "SpecialElite-Regular.ttf",
+  "big_font": "BebasNeue-Regular.ttf",
+  "mark": "marker",
+  "grade": "teal_orange",
+  "entry": "whip",
+  "grain": 4,
+  "vignette": 0.35,
+  "tilt": 3.5400420518434226,
+  "cap_font": "Yatra One",
+  "cap_color": "hara",
+  "seed": 41182651,
+  "sig": "blueprint|orange_dark|clean|marker|teal_orange|whip"
+ },
+ "caption": {
+  "font": "Yatra One",
+  "color": "hara",
+  "anim": ""
+ },
+ "sprite_fid": "BQACAgUAAxkDAAIU_2sZcfU5brrKRuri1qOx_NefpGxSAAI-IgACqRLIVG3mvhZIN4xqPQQ",
+ "sprite": {
+  "cols": 10,
+  "tw": 144,
+  "th": 80,
+  "n": 48
+ },
+ "score": 74,
+ "weak_lines": [
+  1,
+  5,
+  6,
+  18,
+  20,
+  22,
+  23,
+  24,
+  29
+ ],
+ "lines": [
+  {
+   "shot": {},
+   "auto_label": "DELHI 2017",
+   "auto_year": "",
+   "text": "2017 की वो शाम जब एक 25 साल के लड़के ने दिल्ली के एक छोटे से होटल में एक ऐसी घोषणा की जो इंडियन क्रिकेट और जर्नलीज्म के इतिहास को हमेशा के लिए बदल देगी थी।",
+   "start": 0,
+   "end": 10.06,
+   "items": [
+    {
+     "type": "image",
+     "src": "wikimedia ✓",
+     "credit": "Wikimedia Commons – Kenneth C. Zirkel – CC BY 4.0 (https://commons.wikimedia.org/wiki/File:Lobby_of_The_Clyde_Hotel,_Albuquerque.jpg)",
+     "tg_file_id": "BQACAgUAAxkDAAIU12sZcY1haIjdkqpjKR0qcSnfdUOnAAIWIgACqRLIVAEzp5VzoFldPQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Lobby_of_The_Clyde_Hotel%2C_Albuquerque.jpg/1920px-Lobby_of_The_Clyde_Hotel%2C_Albuquerque.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 0
+    }
+   ],
+   "move": "",
+   "auto_move": "print",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "उस दिन ध्रुव रथी ने अपना पहला प्रेस कॉन्फ्रेंस किया, जहां उन्होंने खुलकर नरेंद्र मोदी और भारतीय क्रिकेट बोर्ड के खिलाफ चुनौती दी।",
+   "start": 10.06,
+   "end": 17.59,
+   "items": [
+    {
+     "type": "video",
+     "src": "archive video ✓",
+     "credit": "Internet Archive – Electoral Bonds The Biggest Scam In History Of India Explained By Dhru (https://creativecommons.org/publicdomain/mark/1.0/) https://archive.o",
+     "tg_file_id": "BQACAgUAAxkDAAIU2GsZcY7nxzczN0DqN9uyY4btlIQ6AAIXIgACqRLIVD9O5mZC69MdPQQ",
+     "url": "https://archive.org/download/electoral-bonds-the-biggest-scam-in-history-of-india-explained-by-dhruv-rathee/Electoral Bonds _ The Biggest Scam in History of India_ _ Explained by Dhruv Rathee.mp4",
+     "tile": 1
+    },
+    {
+     "type": "image",
+     "src": "real photo (wiki/pinterest)",
+     "credit": "Wikimedia Commons – 2025-08-05 – Philippines, India forge Strategic Partnership through la",
+     "tg_file_id": "BQACAgUAAxkDAAIU1WsZcY1DoR9lRR2zTZgTXT1FpMizAAIUIgACqRLIVDCWob2UK6iiPQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/2025-08-05_%E2%80%93_Philippines%2C_India_forge_Strategic_Partnership_through_landmark_agreements_%2804%29.jpg/1280px-2025-08-05_%E2%80%93_Philippines%2C_India_forge_Strategic_Partnership_through_landmark_agreements_%2804%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 2
+    },
+    {
+     "type": "image",
+     "src": "real photo (wiki/pinterest)",
+     "credit": "Wikimedia Commons – 2025-08-05 – Philippines, India forge Strategic Partnership through la",
+     "tg_file_id": "BQACAgUAAxkDAAIU1msZcY18SBZXDqygH7Ri_smkiWL9AAIVIgACqRLIVLI0R-f_o1f3PQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/2025-08-05_%E2%80%93_Philippines%2C_India_forge_Strategic_Partnership_through_landmark_agreements_%2802%29.jpg/1280px-2025-08-05_%E2%80%93_Philippines%2C_India_forge_Strategic_Partnership_through_landmark_agreements_%2802%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 3
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "THE SYSTEM",
+   "auto_year": "",
+   "text": "पर कहानी यहीं से शुरू नहीं होती, असली खेल तब शुरू होता है जब एक आम व्यक्ति को लगता है कि वह सिस्टम को हिला सकता है।",
+   "start": 17.59,
+   "end": 23.94,
+   "items": [
+    {
+     "type": "video",
+     "src": "topic B-roll: pixabay video ✓",
+     "credit": "Pixabay – Nasrullah_Khan (https://pixabay.com/videos/id-237597/)",
+     "tg_file_id": "BQACAgUAAxkDAAIU2WsZcY9MEenoqWqf-2WKlhkayS4mAAIYIgACqRLIVHMMCMNBsHeQPQQ",
+     "url": "https://cdn.pixabay.com/video/2024/10/22/237597_large.mp4",
+     "tile": 4
+    }
+   ],
+   "move": "",
+   "auto_move": "speed_ramp",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "2015",
+   "text": "ध्रुव का पहला वीडियो \"Who is Arun Jaitley?\" था, जिसने 2015 में ऑनलाइन दुनिया में तूफान खड़ा कर दिया।",
+   "start": 23.94,
+   "end": 30.06,
+   "items": [
+    {
+     "type": "image",
+     "src": "real photo (wiki/pinterest)",
+     "credit": "Wikipedia – Arun Jaitley (https://en.wikipedia.org/wiki/Arun_Jaitley)",
+     "tg_file_id": "BQACAgUAAxkDAAIU2msZcZMrmxN_LMrGa0yHkdmXLLF4AAIZIgACqRLIVMkiHFheDt5_PQQ",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/1/17/The_official_photograph_of_the_Defence_Minister%2C_Shri_Arun_Jaitley.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+     "tile": 5
+    }
+   ],
+   "move": "",
+   "auto_move": "spotlight",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "इस वीडियो ने दिखाया कि एक व्यक्ति, बिना किसी बड़े मीडिया हाउस के सहारे, सच बोल सकता है और लोग उसे सुनते हैं।",
+   "start": 30.06,
+   "end": 36.15,
+   "items": [
+    {
+     "type": "video",
+     "src": "pixabay video (beat)",
+     "credit": "Pixabay – ninosouza (https://pixabay.com/videos/id-26774/)",
+     "tg_file_id": "BQACAgUAAxkDAAIU3msZcZaI-rrE9Lp8o5xsIQbWL2OLAAIdIgACqRLIVNaerRSnLSO7PQQ",
+     "url": "https://cdn.pixabay.com/video/2019/09/11/26774-361091997_large.mp4",
+     "tile": 6
+    },
+    {
+     "type": "video",
+     "src": "pixabay video (beat)",
+     "credit": "Pixabay – ninosouza (https://pixabay.com/videos/id-26533/)",
+     "tg_file_id": "BQACAgUAAxkDAAIU22sZcZNGO9TvPYVE74b9yWyzBbTzAAIaIgACqRLIVP1kvw7k1yCAPQQ",
+     "url": "https://cdn.pixabay.com/video/2019/09/04/26533-357855242_large.mp4",
+     "tile": 7
+    }
+   ],
+   "move": "",
+   "auto_move": "speed_ramp",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "2017 में जब ध्रुव ने अपना चैनल शुरू किया, तो उनकी पहली वीडियो \"Is Modi a Myth?\" थी, जिसने पूरे देश में चर्चाओं का मुद्दा बना दिया।",
+   "start": 36.15,
+   "end": 43.88,
+   "items": [
+    {
+     "type": "video",
+     "src": "pixabay video ✓",
+     "credit": "Pixabay – Niteshkr0475 (https://pixabay.com/videos/id-149899/)",
+     "url": "https://cdn.pixabay.com/video/2023/02/09/149899-797491517_large.mp4",
+     "tile": 8
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "लेकिन ध्रुव का असली टर्निंग पॉइंट 2018 में आया, जब उन्होंने बीजेपी के एक बड़े नेता पर भ्रष्टाचार का आरोप लगाया।",
+   "start": 43.88,
+   "end": 50.24,
+   "items": [
+    {
+     "type": "image",
+     "src": "pixabay photo (beat)",
+     "credit": "Pixabay – ds_30 (https://pixabay.com/photos/administrate-administrative-4847730/)",
+     "tg_file_id": "BQACAgUAAxkDAAIU3GsZcZRUXpgeucr5dSXp3A4GHv1cAAIbIgACqRLIVEQJ2290sEzTPQQ",
+     "url": "https://pixabay.com/get/g78145430f1587aed2f0ed15a2aac015dbb2c14ff08d944997dff64c9eca5dfbc43858c351db2fe1d5ec5c0060574d14ea22cd01e054196e56036d13c235c8bf7_1280.jpg",
+     "tile": 9
+    }
+   ],
+   "move": "",
+   "auto_move": "print",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "उस वक्त ध्रुव के पास न तो पैसा था, न कोई बड़ा प्रोडक्शन टीम, बस उनका कैंची और एक वीडियो कैमरा।",
+   "start": 50.24,
+   "end": 56.22,
+   "items": [
+    {
+     "type": "video",
+     "src": "pixabay video ✓",
+     "credit": "Pixabay – Life-Of-Vids (https://pixabay.com/videos/id-2340/)",
+     "tg_file_id": "BQACAgUAAxkDAAIU3WsZcZXOpl933t1wGL2k3z_nrtjUAAIcIgACqRLIVJzuDb5j8-MiPQQ",
+     "url": "https://cdn.pixabay.com/video/2016/02/29/2340-157269921_large.mp4",
+     "tile": 10
+    },
+    {
+     "type": "video",
+     "src": "pixabay video ✓",
+     "credit": "Pixabay – ninosouza (https://pixabay.com/videos/id-24497/)",
+     "tg_file_id": "BQACAgUAAxkDAAIU32sZcZp2d4IadPn3FkU6EO30QLgUAAIeIgACqRLIVMOzcAMcGjzzPQQ",
+     "url": "https://cdn.pixabay.com/video/2019/06/17/24497-344562750_large.mp4",
+     "tile": 11
+    }
+   ],
+   "move": "",
+   "auto_move": "mark",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "पर ध्रुव ने जो किया, वह किसी बड़े न्यूज चैनल से कम नहीं था, उन्होंने हर दावे का प्रूफ अपने वीडियो में देखा।",
+   "start": 56.22,
+   "end": 62.34,
+   "items": [
+    {
+     "type": "video",
+     "src": "pixabay video ✓",
+     "credit": "Pixabay – tommyvideo (https://pixabay.com/videos/id-5393/)",
+     "tg_file_id": "BQACAgUAAxkDAAIU4GsZcZpa1CADYDi_RDRfD550fIewAAIfIgACqRLIVOkRcKdaNebhPQQ",
+     "url": "https://cdn.pixabay.com/video/2016/09/21/5393-183629118_medium.mp4",
+     "tile": 12
+    },
+    {
+     "type": "image",
+     "src": "pixabay photo (beat)",
+     "credit": "Pixabay – monika1607 (https://pixabay.com/photos/a-book-duden-magnifying-glass-3045205/)",
+     "tg_file_id": "BQACAgUAAxkDAAIU4WsZcZvPl_JlM8sLutvuuAXOvbSaAAIgIgACqRLIVAOOoMBUuhyqPQQ",
+     "url": "https://pixabay.com/get/g78f9cd46dd268c0bcff5a8f5bffd0d74f99042ca834ce0b29a65412af76fa9a069ff669912d0860e719b21c5336c745f48307470cb46cac1408b3c73d30fa5bf_1280.jpg",
+     "tile": 13
+    }
+   ],
+   "move": "",
+   "auto_move": "mark",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "2019 में ध्रुव रथी का चैनल 10 मिलियन सब्सक्राइबर का आंकड़ा पार कर गया, जो उस समय इंडियन यूट्यूब के इतिहास में सबसे तेज़ ग्रोथ थी।",
+   "start": 62.34,
+   "end": 70.24,
+   "items": [
+    {
+     "type": "image",
+     "src": "pixabay photo (beat)",
+     "credit": "Pixabay – imazite (https://pixabay.com/photos/cake-food-dessert-delicious-baking-3669245/)",
+     "tg_file_id": "BQACAgUAAxkDAAIU4msZcZvi-ajKpHMEBG03HHWpdt0iAAIhIgACqRLIVHW0q3j0q6tAPQQ",
+     "url": "https://pixabay.com/get/gc4fb3df6f20c8786daf7d848a100b0420542c128efb99b1c4199e2998207572319f6381727483397fdd2570f60094f0edaf069a5479e58c4ed651ecf399cc90c_1280.jpg",
+     "tile": 14
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "लेकिन इस सफलता के पीछे एक बहुत बड़ा खतरा भी था, क्योंकि सरकार ने ध्रुव के खिलाफ एक के बाद केस दर्ज किए।",
+   "start": 70.24,
+   "end": 75.92,
+   "items": [
+    {
+     "type": "image",
+     "src": "wikimedia ✓",
+     "credit": "Wikimedia Commons – ইমন – CC0 (https://commons.wikimedia.org/wiki/File:Gate_of_Bheramara_police_station.jpg)",
+     "tg_file_id": "BQACAgUAAxkDAAIU42sZcZzT1qQ3NH5YTMZNil1ELpW_AAIiIgACqRLIVDFKbUnj7BSzPQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Gate_of_Bheramara_police_station.jpg/1920px-Gate_of_Bheramara_police_station.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 15
+    },
+    {
+     "type": "video",
+     "src": "pixabay video ✓",
+     "credit": "Pixabay – vanna44 (https://pixabay.com/videos/id-1985/)",
+     "tg_file_id": "BQACAgUAAxkDAAIU5GsZcaC1owhn9_rYVi6R0AlvJcmWAAIjIgACqRLIVHyKxgqJT9C6PQQ",
+     "url": "https://cdn.pixabay.com/video/2016/01/27/1985-153608288_large.mp4",
+     "tile": 16
+    }
+   ],
+   "move": "",
+   "auto_move": "spotlight",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "SECTION 153A",
+   "auto_year": "",
+   "text": "2019 में ध्रुव के खिलाफ धारा 153A के तहत मामला दर्ज हुआ, जो देश विरोधी गतिविधियों से जुड़ा था।",
+   "start": 75.92,
+   "end": 83.12,
+   "items": [
+    {
+     "type": "video",
+     "src": "pixabay video (beat)",
+     "credit": "Pixabay – Mohamed_hassan (https://pixabay.com/videos/id-254922/)",
+     "tg_file_id": "BQACAgUAAxkDAAIU5WsZcbEHtfmqBfUJj1aZ9s6VOXPFAAIkIgACqRLIVA8OtGFHeXpxPQQ",
+     "url": "https://cdn.pixabay.com/video/2025/01/27/254922_large.mp4",
+     "tile": 17
+    },
+    {
+     "type": "video",
+     "src": "pixabay video (beat)",
+     "credit": "Pixabay – Roque_dg (https://pixabay.com/videos/id-198901/)",
+     "tg_file_id": "BQACAgUAAxkDAAIU5msZcbEvDyr_CvyWP6AwaJWiVH3FAAIlIgACqRLIVOWBwf7HdBLXPQQ",
+     "url": "https://cdn.pixabay.com/video/2024/02/02/198901-909564558_large.mp4",
+     "tile": 18
+    }
+   ],
+   "move": "",
+   "auto_move": "focus_push",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "NO SURRENDER",
+   "auto_year": "",
+   "text": "इसके बाद ध्रुव ने एक ऐसा फैसला लिया जो सभी ने अपेक्षित नहीं था, उन्होंने अपना चैनल न तो बंद किया, न तो चुपचाप मंजूर कर लिया।",
+   "start": 83.12,
+   "end": 91.13,
+   "items": [
+    {
+     "type": "video",
+     "src": "topic B-roll: pixabay video ✓",
+     "credit": "Pixabay – AnujaWijayalath (https://pixabay.com/videos/id-144530/)",
+     "tg_file_id": "BQACAgUAAxkDAAIU52sZcbJydz2Ji6cPjYhgq6VECt8tAAImIgACqRLIVGeseXDdTIhAPQQ",
+     "url": "https://cdn.pixabay.com/video/2022/12/28/144530-784867374_large.mp4",
+     "tile": 19
+    }
+   ],
+   "move": "",
+   "auto_move": "mark",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "उन्होंने अपने वीडियो में खुलकर कहा कि वे सच बोलना बंद नहीं करेंगे, चाहे परिणाम कुछ भी हो।",
+   "start": 91.13,
+   "end": 98.14,
+   "items": [
+    {
+     "type": "video",
+     "src": "topic B-roll: pixabay video ✓",
+     "credit": "Pixabay – blackmarketmusic (https://pixabay.com/videos/id-122737/)",
+     "tg_file_id": "BQACAgUAAxkDAAIU6GsZcbKaf71sObT52Y_MkbNMDrAnAAInIgACqRLIVPcN5dwRCERPPQQ",
+     "url": "https://cdn.pixabay.com/video/2022/07/01/122737-726192556_large.mp4",
+     "tile": 20
+    }
+   ],
+   "move": "",
+   "auto_move": "speed_ramp",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "2020 में ध्रुव ने \"Fake News\" के खिलाफ एक बड़ा मुकामा लड़ा, जहां उन्होंने सोशल मीडिया पर फैलने वाले झूठे दावों का फैक्ट चेक किया।",
+   "start": 98.14,
+   "end": 106.04,
+   "items": [
+    {
+     "type": "image",
+     "src": "real photo (wiki/pinterest)",
+     "credit": "Wikimedia Commons – Dhruv Rathee.jpg",
+     "tg_file_id": "BQACAgUAAxkDAAIU6WsZcbSXtjldbri6Ap-9RIh9MRtAAAIoIgACqRLIVA7a6-H090CIPQQ",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/e/ee/Dhruv_Rathee.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "tile": 22
+    },
+    {
+     "type": "image",
+     "src": "real photo (wiki/pinterest)",
+     "credit": "Wikipedia – Demographics of India (https://en.wikipedia.org/wiki/Demographics_of_India)",
+     "tg_file_id": "BQACAgUAAxkDAAIU6msZcbQ-X9yBPgNxOIyv8ZUihYx9AAIpIgACqRLIVF8Sfp2OHHmwPQQ",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/9/9b/India_population_pyramid_2026.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+     "tile": 23
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "इसके बाद ध्रुव ने अपना बिज़नेस मॉडल बदला, उन्होंने अपने वीडियो को एक प्रोफेशनल न्यूज़ एजेंसी के लेवल तक लाया।",
+   "start": 106.04,
+   "end": 112.14,
+   "items": [
+    {
+     "type": "image",
+     "src": "wikimedia ✓",
+     "credit": "Wikimedia Commons – Marco Raaphorst from The Hague, The Netherlands – CC BY 2.0 (https://commons.wikimedia.org/wiki/File:Gooi_%26_Vecht_Studio,_Audio_1_control_",
+     "tg_file_id": "BQACAgUAAxkDAAIU62sZcbS3-fDU559DG-pRHvY98CMQAAIqIgACqRLIVMUEj9FCJO63PQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Gooi_%26_Vecht_Studio%2C_Audio_1_control_room_with_Nuendo_6.5.jpg/1920px-Gooi_%26_Vecht_Studio%2C_Audio_1_control_room_with_Nuendo_6.5.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 24
+    },
+    {
+     "type": "video",
+     "src": "pixabay video (beat)",
+     "credit": "Pixabay – ilbellodelweb (https://pixabay.com/videos/id-33517/)",
+     "tg_file_id": "BQACAgUAAxkDAAIU7WsZcbmMSo4AATNJJCKvtGW49-BL7QACLCIAAqkSyFTQNVV3WEaNgj0E",
+     "url": "https://cdn.pixabay.com/video/2020/03/11/33517-397143847_large.mp4",
+     "tile": 25
+    }
+   ],
+   "move": "",
+   "auto_move": "mark",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "2021 में ध्रुव रथी ने \"Dhruv Rathee\" ब्रांड को एक फुल‑टाइम मीडिया हाउस की तरह चलाया, जिसमें उनके पास 50 से ज्यादा एम्प्लॉय थे।",
+   "start": 112.14,
+   "end": 120.82,
+   "items": [
+    {
+     "type": "video",
+     "src": "pixabay video (beat)",
+     "credit": "Pixabay – oybekostanov (https://pixabay.com/videos/id-87593/)",
+     "tg_file_id": "BQACAgUAAxkDAAIU7msZcbrFu-SamxSVpLrl1vEIpEtxAAItIgACqRLIVOdh0FNad05lPQQ",
+     "url": "https://cdn.pixabay.com/video/2021/09/05/87593-602317653_large.mp4",
+     "tile": 26
+    },
+    {
+     "type": "image",
+     "src": "nasa photo ✓",
+     "credit": "NASA – Advance Concept Office Space Transportation Team",
+     "tg_file_id": "BQACAgUAAxkDAAIU72sZcbuNEwkkEhUsGoYoXXlpiXTeAAIuIgACqRLIVFkIEK6-tO8KPQQ",
+     "url": "https://images-assets.nasa.gov/image/MSFC-1700469/MSFC-1700469~medium.jpg",
+     "tile": 27
+    },
+    {
+     "type": "image",
+     "src": "pixabay photo (beat)",
+     "credit": "Pixabay – geralt (https://pixabay.com/photos/business-meeting-office-teamwork-10234773/)",
+     "tg_file_id": "BQACAgUAAxkDAAIU7GsZcbaeNW4OBxNxEAR84JvbLXeyAAIrIgACqRLIVHc0OLMz3TDrPQQ",
+     "url": "https://pixabay.com/get/g2076f628f8d7c8ec0aac528378da72b1562ffcd16688d0121f09d8192a5eb4e2c5a10fffa2d5b39fdcfdc4bcb140209b93ee7cfcbe5f3d93e80b564c2b3c0c7d_1280.jpg",
+     "tile": 28
+    }
+   ],
+   "move": "",
+   "auto_move": "focus_push",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "2022",
+   "text": "लेकिन 2022 में एक ऐसा घटनाक्रम आया जो ध्रुव के करियर को हमेशा के लिए बदलने वाला था, जब उन्होंने एक बहुत बड़ा सच उजागर किया।",
+   "start": 120.82,
+   "end": 128.08,
+   "items": [
+    {
+     "type": "video",
+     "src": "pixabay video (beat)",
+     "credit": "Pixabay – HolgersFotografie (https://pixabay.com/videos/id-31392/)",
+     "tg_file_id": "BQACAgUAAxkDAAIU8GsZcbvV-ducaq-2Shozw5pcNDMGAAIvIgACqRLIVD9KVKDVJvyMPQQ",
+     "url": "https://cdn.pixabay.com/video/2020/01/19/31392-386603663_large.mp4",
+     "tile": 29
+    }
+   ],
+   "move": "",
+   "auto_move": "focus_push",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "BCCI",
+   "auto_year": "",
+   "text": "उन्होंने दिखाया कि कैसे कुछ बड़े खिलाड़ी अपने फाइनान्स को छुपा रहे हैं, और यह बात इंडियन क्रिकेट बोर्ड तक पहुंच गई।",
+   "start": 128.08,
+   "end": 133.76,
+   "items": [
+    {
+     "type": "video",
+     "src": "pixabay video (beat)",
+     "credit": "Pixabay – RainMeditateHub (https://pixabay.com/videos/id-293084/)",
+     "tg_file_id": "BQACAgUAAxkDAAIU8WsZcbxPxAT7jswSQZrS2B_ELZxvAAIwIgACqRLIVH2u_WVvuIOIPQQ",
+     "url": "https://cdn.pixabay.com/video/2025/07/23/293084_large.mp4",
+     "tile": 30
+    },
+    {
+     "type": "video",
+     "src": "pixabay video (beat)",
+     "credit": "Pixabay – tommyvideo (https://pixabay.com/videos/id-5441/)",
+     "tg_file_id": "BQACAgUAAxkDAAIU8msZcb698Fomj-9uvkKv8Q3jDRORAAIxIgACqRLIVBzGJT6NbTT4PQQ",
+     "url": "https://cdn.pixabay.com/video/2016/09/21/5441-184226793_medium.mp4",
+     "tile": 31
+    }
+   ],
+   "move": "",
+   "auto_move": "mark",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "2023 में ध्रुव ने एक ऐसा वीडियो रिलीज़ किया जिसमें उन्होंने अपने पुराने दावों को दोहराया और नए प्रूफ दिए।",
+   "start": 133.76,
+   "end": 138.76,
+   "items": [
+    {
+     "type": "video",
+     "src": "pixabay video (beat)",
+     "credit": "Pixabay – tolomedia43 (https://pixabay.com/videos/id-87146/)",
+     "tg_file_id": "BQACAgUAAxkDAAIU82sZcb-E_ZDzmTdyDElwbafe8TxBAAIyIgACqRLIVKLVtpoLbDDjPQQ",
+     "url": "https://cdn.pixabay.com/video/2021/09/01/87146-601076915_large.mp4",
+     "tile": 32
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "इसके बाद ध्रुव के खिलाफ एक और केस दर्ज हुआ, इस बार आपराधिक त्रुटि के आरोप में, जिसने उन्हें कोर्ट के दायरे में खींच लिया।",
+   "start": 138.76,
+   "end": 144.86,
+   "items": [
+    {
+     "type": "video",
+     "src": "news card",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIU9msZccFxSofR96A__ouQ6x56iKR-AAI1IgACqRLIVBwcrNBkqcihPQQ",
+     "tile": 33
+    },
+    {
+     "type": "video",
+     "src": "pixabay video ✓",
+     "credit": "Pixabay – Roque_dg (https://pixabay.com/videos/id-198890/)",
+     "tg_file_id": "BQACAgUAAxkDAAIU9GsZcb82WjWBnHdquykJmCkEh_ehAAIzIgACqRLIVLDQUTXvrD1ZPQQ",
+     "url": "https://cdn.pixabay.com/video/2024/02/02/198890-909564521_large.mp4",
+     "tile": 34
+    }
+   ],
+   "move": "",
+   "auto_move": "spotlight",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "2024 में ध्रुव ने एक बड़ा फैसला लिया, उन्होंने अपने चैनल का कंटेंट बदल दिया और अब वे सिर्फ पॉलिटिक्स नहीं, बल्कि साइंस और टेक्नोलॉजी पर भी बात करने लगे।",
+   "start": 144.86,
+   "end": 153.42,
+   "items": [
+    {
+     "type": "image",
+     "src": "pixabay photo ✓",
+     "credit": "Pixabay – PublicDomainPictures (https://pixabay.com/photos/biology-research-laboratory-science-220005/)",
+     "tg_file_id": "BQACAgUAAxkDAAIU9WsZccFI8XWi5wUoF8G9WFewfBVmAAI0IgACqRLIVCd4qlAx5YXzPQQ",
+     "url": "https://pixabay.com/get/gcba02fb714647ae9d0156c03aa6b3eb24be161b3d4f011ca4fa4b66206c1b2de70db8b676b9ffa30a4a05f7a83c665b4913bcb0fae2d36026e2c8f5538d59461_1280.jpg",
+     "tile": 35
+    },
+    {
+     "type": "image",
+     "src": "pixabay photo (beat)",
+     "credit": "Pixabay – PublicDomainPictures (https://pixabay.com/photos/biology-research-laboratory-316571/)",
+     "tg_file_id": "BQACAgUAAxkDAAIU92sZccQDykEDqgIk_W4sWbTV95m8AAI2IgACqRLIVMM1IRWJb9dkPQQ",
+     "url": "https://pixabay.com/get/g28ffcc774fd58dab52fc776bfc8ed66d7b27b1d4b8f4ff27677a8191bed2ba4529f0ee3b9589854d2c63ddcaaeb597c0f12ce49921f73b78811ac18a838c6aa4_1280.jpg",
+     "tile": 36
+    }
+   ],
+   "move": "",
+   "auto_move": "print",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "2025",
+   "text": "लेकिन ध्रुव का असली टर्निंग पॉइंट 2025 में आया, जब उन्होंने इंडियन क्रिकेट बोर्ड के खिलाफ अपना अगला कदम उठाया।",
+   "start": 153.42,
+   "end": 160.33,
+   "items": [
+    {
+     "type": "video",
+     "src": "pixabay video ✓",
+     "credit": "Pixabay – Radds (https://pixabay.com/videos/id-189845/)",
+     "url": "https://cdn.pixabay.com/video/2023/11/19/189845-886596453_large.mp4",
+     "tile": 37
+    }
+   ],
+   "move": "",
+   "auto_move": "focus_push",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "उन्होंने एक ऐसा वीडियो बनाया जिसमें उन्होंने दिखाया कि कैसे क्रिकेट के अंदर के कुछ लोग धन का दुरुपयोग कर रहे हैं।",
+   "start": 160.33,
+   "end": 166.08,
+   "items": [
+    {
+     "type": "image",
+     "src": "pixabay photo ✓",
+     "credit": "Pixabay – sweetlouise (https://pixabay.com/photos/calculator-calculation-mathematics-7574111/)",
+     "tg_file_id": "BQACAgUAAxkDAAIU-GsZccT8jyupcJdCRnZaDG_-8du9AAI3IgACqRLIVOBo7ylVOzxiPQQ",
+     "url": "https://pixabay.com/get/g9e08de7b5faaf0110f97f84de7dd45a394499008d9764bb0f8af9270c972f98dcbe43b2e9de07c117765282f164f70389311edc8ff8e4a17fda91c01b2244b22_1280.jpg",
+     "tile": 38
+    }
+   ],
+   "move": "",
+   "auto_move": "print",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "2026 में ध्रुव रथी का चैनल अब 20 मिलियन से ज्यादा सब्सक्राइबर के साथ एक बड़ा मीडिया हाउस बन चुका है, जो इंडिया के सबसे बड़े ऑनलाइन मीडिया प्लेटफॉर्म में से एक है।",
+   "start": 166.08,
+   "end": 174.7,
+   "items": [
+    {
+     "type": "video",
+     "src": "topic B-roll: pixabay video ✓",
+     "credit": "Pixabay – Tbabai (https://pixabay.com/videos/id-213096/)",
+     "url": "https://cdn.pixabay.com/video/2024/05/22/213096_large.mp4",
+     "tile": 39
+    }
+   ],
+   "move": "",
+   "auto_move": "focus_push",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "लेकिन ध्रुव की कहानी सिर्फ एक व्यक्ति की कहानी नहीं है, यह एक ऐसे युग की कहानी है जहां सच अब टीवी से नहीं, बल्कि आपके फोन की स्क्रीन से आता है।",
+   "start": 174.7,
+   "end": 182.11,
+   "items": [
+    {
+     "type": "video",
+     "src": "pixabay video (beat)",
+     "credit": "Pixabay – Natures_Embrace (https://pixabay.com/videos/id-202987/)",
+     "url": "https://cdn.pixabay.com/video/2024/03/04/202987-919379330_large.mp4",
+     "tile": 40
+    }
+   ],
+   "move": "",
+   "auto_move": "mark",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "आज ध्रुव रथी न सिर्फ एक यूट्यूबर हैं, बल्कि एक ऐसा वॉइस हैं जो सिस्टम को चुनौती देती है और लोगों को सच बताने के लिए प्रेरित करती है।",
+   "start": 182.11,
+   "end": 189.18,
+   "items": [
+    {
+     "type": "image",
+     "src": "topic B-roll: openverse",
+     "credit": "Openverse/flickr – USACE Europe District – CC BY 2.0 (https://www.flickr.com/photos/34728058@N08/4418813715)",
+     "url": "https://live.staticflickr.com/2746/4418813715_0be1242e21_b.jpg",
+     "tile": 41
+    }
+   ],
+   "move": "",
+   "auto_move": "spotlight",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "तो अगली बार जब आप कोई बड़ा दावा सुनें, तो याद रखें कि ध्रुव रथी जैसे लोगों ने ही इस तरह की जांच की शुरुआत की थी।",
+   "start": 189.18,
+   "end": 195.74,
+   "items": [
+    {
+     "type": "image",
+     "src": "topic B-roll: pixabay photo",
+     "credit": "Pixabay – StockSnap (https://pixabay.com/photos/girl-woman-office-work-coffee-2583442/)",
+     "tg_file_id": "BQACAgUAAxkDAAIU-WsZce2T0jioCnT2X_g6neJDpijrAAI4IgACqRLIVLvPe_dRDFTnPQQ",
+     "url": "https://pixabay.com/get/g77b81e30b59c2c1a499c76cf05becf44818046f28ac7673d729810d7a6722601b486468fb64c2ec21b45542168e1a73a8abf23cfe50732b94d6dc95802c2790d_1280.jpg",
+     "tile": 42
+    }
+   ],
+   "move": "",
+   "auto_move": "focus_push",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "ध्रुव की इस यात्रा से हमें एक बात ज़रूर सीखनी चाहिए, कि सच की ताकत कभी कम नहीं होती, चाहे वह कितना भी मुश्किल हो।",
+   "start": 195.74,
+   "end": 202.42,
+   "items": [
+    {
+     "type": "video",
+     "src": "pixabay video ✓",
+     "credit": "Pixabay – Coverr-Free-Footage (https://pixabay.com/videos/id-122/)",
+     "tg_file_id": "BQACAgUAAxkDAAIU-msZce16uyRYJug4BZCM0F7uowa6AAI5IgACqRLIVIkrae22o8s0PQQ",
+     "url": "https://cdn.pixabay.com/video/2015/08/08/122-135736555_large.mp4",
+     "tile": 43
+    },
+    {
+     "type": "image",
+     "src": "pixabay photo (beat)",
+     "credit": "Pixabay – congerdesign (https://pixabay.com/photos/book-read-book-pages-literature-3964050/)",
+     "tg_file_id": "BQACAgUAAxkDAAIU-2sZce7qmOHd-QKGFWIUsadpvw02AAI6IgACqRLIVD6LJm-YiDwqPQQ",
+     "url": "https://pixabay.com/get/g647641328645932c0569a90192f255b406808073ab73e727307027601e20838f955475883dd56e302f59f3ee4b4ed5ec0c9b9962d432b1d10e1bfbc3c6877d26_1280.jpg",
+     "tile": 44
+    },
+    {
+     "type": "video",
+     "src": "pixabay video (beat)",
+     "credit": "Pixabay – Josh_Malic (https://pixabay.com/videos/id-70216/)",
+     "tg_file_id": "BQACAgUAAxkDAAIU_GsZce6DeSRxohHtcz3GDGGcYH4kAAI7IgACqRLIVC2p1d80ghWuPQQ",
+     "url": "https://cdn.pixabay.com/video/2021/04/06/70216-533814725_large.mp4",
+     "tile": 45
+    }
+   ],
+   "move": "",
+   "auto_move": "speed_ramp",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "क्या आप मानते हैं कि सोशल मीडिया ने इंडिया की पॉलिटिक्स को बदल दिया है? [tweet: @politicswatcher | \"Social media reshapes Indian politics\"]",
+   "start": 202.42,
+   "end": 206.28,
+   "items": [
+    {
+     "type": "video",
+     "src": "pixabay video (beat)",
+     "credit": "Pixabay – Jemaver (https://pixabay.com/videos/id-182699/)",
+     "tg_file_id": "BQACAgUAAxkDAAIU_WsZce-TVtCTO7-FOFDYtUciNG8MAAI8IgACqRLIVLFCog-S21LePQQ",
+     "url": "https://cdn.pixabay.com/video/2023/09/28/182699-869766689_large.mp4",
+     "tile": 46
+    },
+    {
+     "type": "video",
+     "src": "pixabay video ✓",
+     "credit": "Pixabay – Activedia (https://pixabay.com/videos/id-1360/)",
+     "tg_file_id": "BQACAgUAAxkDAAIU_msZcfPB7Re9xySUlm5off34QeCrAAI9IgACqRLIVBXxCijQqzP2PQQ",
+     "url": "https://cdn.pixabay.com/video/2015/11/25/1360-147055409_large.mp4",
+     "tile": 47
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "अपनी राय कमेंट में ज़रूर बताएं और ऐसे ही रिसर्च वीडियो के लिए सब्सक्राइब करें।",
+   "start": 206.28,
+   "end": 210.23,
+   "items": [],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  }
+ ],
+ "sfx_auto": [
+  {
+   "t": 2.35,
+   "cat": "riser",
+   "gain": 0.378
+  },
+  {
+   "t": 2.37,
+   "cat": "boom",
+   "gain": 0.405
+  },
+  {
+   "t": 130.92,
+   "cat": "drone",
+   "gain": 0.22
+  },
+  {
+   "t": 6.11,
+   "cat": "pop",
+   "gain": 0.272
+  },
+  {
+   "t": 17.47,
+   "cat": "whoosh",
+   "gain": 0.323
+  },
+  {
+   "t": 51.86,
+   "cat": "click",
+   "gain": 0.255
+  },
+  {
+   "t": 56.1,
+   "cat": "whoosh",
+   "gain": 0.323
+  },
+  {
+   "t": 75.8,
+   "cat": "whoosh",
+   "gain": 0.323
+  },
+  {
+   "t": 83.56,
+   "cat": "pop",
+   "gain": 0.272
+  },
+  {
+   "t": 91.01,
+   "cat": "whoosh",
+   "gain": 0.323
+  },
+  {
+   "t": 110.19,
+   "cat": "click",
+   "gain": 0.255
+  },
+  {
+   "t": 131.77,
+   "cat": "pop",
+   "gain": 0.272
+  },
+  {
+   "t": 142.54,
+   "cat": "click",
+   "gain": 0.255
+  },
+  {
+   "t": 179.18,
+   "cat": "click",
+   "gain": 0.255
+  },
+  {
+   "t": 195.62,
+   "cat": "whoosh",
+   "gain": 0.323
+  },
+  {
+   "t": 0.08,
+   "cat": "boom",
+   "gain": 0.357
+  },
+  {
+   "t": 206.28,
+   "cat": "whoosh",
+   "gain": 0.35
+  },
+  {
+   "t": 207.08,
+   "cat": "click",
+   "gain": 0.5
+  },
+  {
+   "t": 10.1,
+   "cat": "ding",
+   "gain": 0.36
+  },
+  {
+   "t": 17.65,
+   "cat": "boom",
+   "gain": 0.44
+  },
+  {
+   "t": 23.98,
+   "cat": "ding",
+   "gain": 0.36
+  },
+  {
+   "t": 62.39,
+   "cat": "paper",
+   "gain": 0.4
+  },
+  {
+   "t": 98.19,
+   "cat": "paper",
+   "gain": 0.4
+  },
+  {
+   "t": 138.81,
+   "cat": "paper",
+   "gain": 0.4
+  },
+  {
+   "t": 0.04,
+   "cat": "ding",
+   "gain": 0.34
+  },
+  {
+   "t": 23.98,
+   "cat": "ding",
+   "gain": 0.34
+  },
+  {
+   "t": 36.19,
+   "cat": "ding",
+   "gain": 0.34
+  },
+  {
+   "t": 62.38,
+   "cat": "ding",
+   "gain": 0.34
+  },
+  {
+   "t": 98.18,
+   "cat": "ding",
+   "gain": 0.34
+  },
+  {
+   "t": 133.8,
+   "cat": "ding",
+   "gain": 0.34
+  },
+  {
+   "t": 166.12,
+   "cat": "ding",
+   "gain": 0.34
+  }
+ ],
+ "sfx_edit": null,
+ "audio_add": [],
+ "music_volume": "22",
+ "voice_replace_fid": "",
+ "pid": "ve2612091521zwoi"
+}
