@@ -96,19 +96,11 @@
  "stats": {
   "day": "2026-12-10",
   "made": 0,
-  "rejected": 0,
+  "rejected": 1,
   "failed": 0,
   "missed": 0
  },
- "job": {
-  "id": "mxgfp964",
-  "started_ms": 1796839258540,
-  "kind": "fact",
-  "mode": "LONG",
-  "label": "8:30 AM IST",
-  "key": "20261210_0830",
-  "dispatched": true
- },
+ "job": null,
  "v711_legends": true,
  "next_try_ms": 1796819297278,
  "slot_fails": {
@@ -116,7 +108,8 @@
   "20261209_1630": 1,
   "20261209_1830": 2,
   "20261209_2015": 1,
-  "20261209_2145": 2
+  "20261209_2145": 2,
+  "20261210_0830": 1
  },
  "v83_legends30": true,
  "pause_note_day": "2026-12-09",
