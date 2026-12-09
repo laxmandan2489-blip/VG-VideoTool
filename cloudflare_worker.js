@@ -3229,7 +3229,18 @@ async function publishInstagramReelAndStory(env, item) {
     }
   }
 
-  // 2) Create & Poll Instagram Reel via Cloudflare clean MP4 + Cover JPEG Media Bridge
+  // 2) v9.11: Guard >20MB TG-only video before Meta 2207076 timeout
+  if (!item.video_url && item.tg_file_id && env.TG_TOKEN) {
+    try {
+      const gfChk = await fetchWithTimeout(`https://api.telegram.org/bot${env.TG_TOKEN}/getFile?file_id=${encodeURIComponent(item.tg_file_id)}`, {}, 6000);
+      const gjChk = await gfChk.json();
+      if (!gfChk.ok && String((gjChk && gjChk.description) || "").toLowerCase().includes("too big")) {
+        notes.push("❌ IG Reel skip: Video >20MB hai aur direct link missing hai — phone se catbox.moe par upload karke /publish <link> | Title bhejo.");
+        return { ok: false, msg: notes.join("\n") };
+      }
+    } catch (e) {}
+  }
+  // Create & Poll Instagram Reel via Cloudflare clean MP4 + Cover JPEG Media Bridge
   const videoBridgeUrl = buildMetaMediaUrl(item.tg_file_id, item.video_url, "mp4") || item.video_url;
   const coverBridgeUrl = buildMetaMediaUrl(item.cover_tg_file_id, item.cover_url, "jpg");
 
@@ -3926,16 +3937,17 @@ async function runAutoPilotCron(env, cronExpr, overrideChatId = "") {
 // =========================================================================
 const SCHED_PUB_PATH = "seekha/publish_schedule.json";
 const IST_OFFSET_MS = 5.5 * 3600 * 1000;
+// v9.11: 6-Slot Daily Schedule (4 Fact Reels + 2 Morning/Evening Long Videos, all 15-min cron aligned!)
 let DAILY_SLOTS_IST = [
-  { h: 9,  m: 30, label: "9:30 AM IST",  kind: "fact",  cat: "facts" },
-  { h: 12, m: 0,  label: "12:00 PM IST", kind: "viral", cat: "crime" },
-  { h: 14, m: 30, label: "2:30 PM IST",  kind: "fact",  cat: "business" },
-  { h: 17, m: 0,  label: "5:00 PM IST",  kind: "viral", cat: "animals" },
-  { h: 19, m: 30, label: "7:30 PM IST",  kind: "fact",  cat: "tech" },
-  { h: 21, m: 30, label: "9:30 PM IST",  kind: "viral", cat: "science" },
+  { h: 8,  m: 30, label: "8:30 AM IST",  kind: "fact", mode: "LONG",  cat: "science" },
+  { h: 10, m: 30, label: "10:30 AM IST", kind: "fact", mode: "SHORT", cat: "facts" },
+  { h: 13, m: 30, label: "1:30 PM IST",  kind: "fact", mode: "SHORT", cat: "business" },
+  { h: 16, m: 30, label: "4:30 PM IST",  kind: "fact", mode: "SHORT", cat: "tech" },
+  { h: 18, m: 30, label: "6:30 PM IST",  kind: "fact", mode: "LONG",  cat: "history" },
+  { h: 21, m: 0,  label: "9:00 PM IST",  kind: "fact", mode: "SHORT", cat: "general" },
 ];
 
-function findNextFreeIstSlot(existingPending, nowMs = Date.now()) {
+function findNextFreeIstSlot(existingPending, nowMs = Date.now(), wantMode = "") {
   const taken = new Set(existingPending.map(x => Number(x.slot_utc_ms || 0)));
   const minAllowed = nowMs + 15 * 60 * 1000;
   const istNow = new Date(nowMs + IST_OFFSET_MS);
@@ -3947,6 +3959,7 @@ function findNextFreeIstSlot(existingPending, nowMs = Date.now()) {
 
   for (let dOff = 0; dOff < 45; dOff++) {
     for (const sl of DAILY_SLOTS_IST) {
+      if (wantMode && sl.mode && sl.mode !== wantMode) continue;
       const slotIstWallMs = Date.UTC(baseYear, baseMonth, baseDay + dOff, sl.h, sl.m, 0, 0);
       const slotUtcMs = slotIstWallMs - IST_OFFSET_MS;
       if (slotUtcMs < minAllowed) continue;
@@ -3980,11 +3993,8 @@ async function scheduleVideoAuto(env, chatId, msgId, id) {
     if (msgId) await tgApi(env, "editMessageText", { chat_id: chatId, message_id: msgId, text: `📅 Ye video pehle se scheduled hai!\n⏰ ${already.slot_ist}\n🎬 ${String(item.title || "").slice(0, 75)}` });
     return;
   }
-  try {                                          // v7.8: full 8 daytime slots from ap2TodaySlots
-    const a2 = (await ap2Read(env)).ap;
-    DAILY_SLOTS_IST = ap2TodaySlots(a2, ap2IstNow().today).map(x => ({ h: x.h, m: x.m, label: x.label }));
-  } catch (e) {}
-  const slot = findNextFreeIstSlot(pending, Date.now());
+  const wantMode = String(item.mode || "SHORT").toUpperCase();
+  const slot = findNextFreeIstSlot(pending, Date.now(), wantMode);
   const entry = {
     id: item.id,
     title: String(item.title || "The Viral Gyaan").slice(0, 100),
@@ -4013,7 +4023,7 @@ async function scheduleVideoAuto(env, chatId, msgId, id) {
     `🎬 ${entry.title}\n` +
     `⏰ Publish Time: ${slot.slot_ist}\n` +
     `📣 Platforms: ${plats}\n\n` +
-    `(Roz ke 3 slot /timing me dikhte hain — poora schedule: /schedule)`;
+    `(Roz: 4 Fact Reels + 2 Morning/Evening Long — poora 30-din schedule: /schedule)`;
   if (msgId) await tgApi(env, "editMessageText", { chat_id: chatId, message_id: msgId, text: txt });
   else await tgReply(env.TG_TOKEN, chatId, txt, true);
 }

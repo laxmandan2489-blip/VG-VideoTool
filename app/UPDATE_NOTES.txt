@@ -1,3 +1,8 @@
+
+=== v9.11 (30-Day Permanent Scheduling + Fast Nitish/Short Visual Pacing) ===
+- cloud_run.py: Permanent catbox.moe (200MB) + 0x0.st (30+ days) moved BEFORE 72h litterbox so 30-day scheduled videos never expire or hit TG 20MB limit.
+- cloudflare_worker.js: Mode-aware 6-slot daily schedule (2 Long Morning/Evening 8:30 AM & 6:30 PM + 4 Fact Reels 10:30 AM, 1:30 PM, 4:30 PM, 9:00 PM IST, all 15-min cron aligned) + >20MB IG Reel pre-check before Meta 2207076.
+- app/make_video.py + app/plan_guard.py: Short max shot 2.0s, Long max shot tightened from 6.0s to 3.5s (Nitish Rajput / Dhruv Rathee pacing, up to 4 distinct shots per sentence).
 v9.10: ZERO-WAIT AUTO-BATCH ON GPU READY + /hermes WAKE LINK + /startgpu (9 Dec)
 - cloudflare_worker.js: /vg-comfy GPU Ready hote hi bina button click ke wait kiye Auto-Batch (30 Shorts + 7 Longs, Review-Only) best category rotation par turant start; /hermes command (direct Lightning AI Studio wake-up button); aur /startgpu (1-tap Kaggle kernel trigger).
 - Includes all v9.3–v9.9 upgrades (Hermes Director, Multi-API Failover Pool, Vision Gate, Skia 2.5D Camera, Chromium 3D Safe Margin, Ghost Shorts Presets, Single-Voice Lock, /charon swap).

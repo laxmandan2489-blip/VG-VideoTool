@@ -1012,7 +1012,7 @@ def main():
     for i, s in enumerate(sents):
         st = s["start"] if i else 0.0
         en = sents[i + 1]["start"] if i + 1 < len(sents) else total
-        _eff_cut = min(float(cut or 2.0), 2.0) if not LONG else (2.4 if st < 15.0 else min(float(cut or 4.0), 4.0))
+        _eff_cut = min(float(cut or 2.0), 2.0) if not LONG else (2.4 if st < 15.0 else min(float(cut or 3.5), 3.5))
         k = max(1, int(-(-(en - st) // _eff_cut)))
         if i == 0 and en - st >= 2.0: k = max(k, 2)   # v4.31: hook + strict 2.0s Short pacing (BOTH AI & Stock!)
         _max_c = max(4, int(num(style, "line_max_clips", 1, 6))) if not LONG else int(num(style, "line_max_clips", 1, 6))
@@ -1356,8 +1356,8 @@ def main():
                             _scene_prompt = f"{_h_clean}, {_u_desc}"
                     _line_st = float(sents[i]["start"]) if i < len(sents) else 0.0
                     _line_dur = max(0.0, float(sents[i]["end"]) - _line_st) if i < len(sents) else 0.0
-                    _beat_step = 2.0 if not LONG else (2.4 if _line_st < 15.0 else 4.0)
-                    _need_beats = max(1, min(4 if not LONG else 2, int(-(-_line_dur // _beat_step)))) if _line_dur > 0 else 1
+                    _beat_step = 2.0 if not LONG else (2.4 if _line_st < 15.0 else 3.5)
+                    _need_beats = max(1, min(4, int(-(-_line_dur // _beat_step)))) if _line_dur > 0 else 1
                     _angles = [
                         f"wide candid documentary shot, {_scene_prompt}",
                         f"medium close-up focusing on real-life action and texture, {_scene_prompt}",

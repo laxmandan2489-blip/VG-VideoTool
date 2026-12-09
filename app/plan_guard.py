@@ -97,9 +97,9 @@ def guard(plan, line_start, sents, style, long_mode=False, pools=None, beat_prom
     if str(st.get("plan_guard", "haan")).strip().lower() in ("nahi", "no", "off", "0", "band"):
         return plan, line_start, {"off": True}
     try:
-        max_shot = float(st.get("short_max_shot", "2.0") if not long_mode else st.get("long_max_shot", "6.0"))
+        max_shot = float(st.get("short_max_shot", "2.0") if not long_mode else st.get("long_max_shot", "3.5"))
     except Exception:
-        max_shot = 2.0 if not long_mode else 6.0
+        max_shot = 2.0 if not long_mode else 3.5
     max_shot = max(1.2, max_shot)
     if max_ai is None:
         try:

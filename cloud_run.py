@@ -384,11 +384,14 @@ def public_link(video_path):
     _up_name = f"VG_media_{time.strftime('%Y%m%d_%H%M%S')}{_ext}"
     _ua = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/128.0.0.0 Safari/537.36"}
 
+    # v9.11: Permanent hosts FIRST (catbox 200MB permanent + 0x0.st 30-365d) so 30-day scheduled videos never expire!
     hosts = [
+        ("catbox", "https://catbox.moe/user/api.php",
+         {"reqtype": "fileupload"}, "fileToUpload", 200, 120, 2, "permanent CDN (30+ din safe)"),
+        ("0x0", "https://0x0.st",
+         {}, "file", 512, 90, 1, "30+ din CDN"),
         ("litterbox", "https://litterbox.catbox.moe/resources/internals/api.php",
          {"reqtype": "fileupload", "time": "72h"}, "fileToUpload", 1000, 90, 2, "72 ghante"),
-        ("catbox", "https://catbox.moe/user/api.php",
-         {"reqtype": "fileupload"}, "fileToUpload", 200, 90, 1, "permanent CDN"),
         ("uguu", "https://uguu.se/upload",
          {}, "files[]", 128, 60, 1, "24 ghante"),
         ("tmpfiles", "https://tmpfiles.org/api/v1/upload",
@@ -1067,7 +1070,12 @@ def main():
             tg_send_text(tg_token, tg_chat, f"⬇️ Direct Download Link ({dl_err} chalega):\n{dl_link}\n{first_line}")
         else:
             print("public link fail:", dl_err)
-            if not sent_vid:
+            if size_mb > 19.0:
+                time.sleep(3)
+                dl_link, dl_err = public_link(out_mp4)
+            if not dl_link and size_mb > 19.0:
+                tg_send_text(tg_token, tg_chat, f"⚠️ Direct link fail ({dl_err}) — {size_mb:.1f}MB video Telegram 20MB limit se auto-publish nahi hogi. Phone se catbox.moe link /publish me daalein.")
+            if not sent_vid and not dl_link:
                 tg_send_text(tg_token, tg_chat, cap + "\n(Telegram upload fail — upar GitHub Actions se download kar lo)")
 
         tg_edit_text(
