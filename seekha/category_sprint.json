@@ -1,7 +1,7 @@
 {
  "active_idx": 0,
  "active_cat": "legends",
- "target": 20,
+ "target": 30,
  "viral_active_idx": 0,
  "viral_active_cat": "crime",
  "viral_target": 15,
@@ -52,5 +52,6 @@
  "history": [],
  "viral_history": [],
  "last_subs": 0,
- "last_check_day": "2026-12-09"
+ "last_check_day": "2026-12-09",
+ "second_chance_cat": ""
 }
