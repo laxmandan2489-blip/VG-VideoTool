@@ -1,0 +1,741 @@
+{
+ "v": 1,
+ "ts": 1796824172,
+ "mode": "LONG",
+ "title": "Josh फिल्म के विलेन शरद कपूर कंगाल हुए, SRK ने बचाई जान!",
+ "category": "general",
+ "voice_fid": "BQACAgUAAxkDAAIUsGsZXChVoevSn8UGRlXEhNib3uPWAAK0IQACqRLIVFGhh6wNt8O2PQQ",
+ "duration": 125.86,
+ "look": {
+  "world": "news",
+  "tint": "#d6d2c8",
+  "palette": "black_yellow",
+  "tag_style": "clean",
+  "tag_font": "RussoOne-Regular.ttf",
+  "big_font": "RussoOne-Regular.ttf",
+  "mark": "marker",
+  "grade": "bw_accent",
+  "entry": "drop",
+  "grain": 6,
+  "vignette": 0.25,
+  "tilt": 2.4106376466904846,
+  "cap_font": "Mukta ExtraBold",
+  "cap_color": "orange",
+  "seed": 25191096,
+  "sig": "news|black_yellow|clean|marker|bw_accent|drop"
+ },
+ "caption": {
+  "font": "Mukta ExtraBold",
+  "color": "orange",
+  "anim": ""
+ },
+ "sprite_fid": "BQACAgUAAxkDAAIUz2sZXGswYMyXuhEgZMtRGgXS9AceAALVIQACqRLIVEvH6K_aNIG1PQQ",
+ "sprite": {
+  "cols": 10,
+  "tw": 144,
+  "th": 80,
+  "n": 34
+ },
+ "score": 78,
+ "weak_lines": [
+  4,
+  5,
+  7
+ ],
+ "lines": [
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "90 के दशक की सुपरहिट फिल्म 'जोश' का वो खतरनाक विलेन आपको याद होगा।",
+   "start": 0,
+   "end": 4.18,
+   "items": [
+    {
+     "type": "video",
+     "src": "topic B-roll: pixabay video ✓",
+     "credit": "Pixabay – ColorfulBackground (https://pixabay.com/videos/id-161887/)",
+     "tg_file_id": "BQACAgUAAxkDAAIUtGsZXDMRMuMmEHnqv6NH_5Cua8jzAAK4IQACqRLIVA23FoHIGNdOPQQ",
+     "url": "https://cdn.pixabay.com/video/2023/05/06/161887-824623422_large.mp4",
+     "tile": 0
+    }
+   ],
+   "move": "",
+   "auto_move": "freeze_frame",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "शाहरुख खान के साथ स्क्रीन शेयर करने वाले इस अभिनेता का आज पूरा जीवन बदल चुका है।",
+   "start": 4.18,
+   "end": 8.86,
+   "items": [
+    {
+     "type": "video",
+     "src": "topic B-roll: pixabay video ✓",
+     "credit": "Pixabay – SaigonJoe (https://pixabay.com/videos/id-12513/)",
+     "tg_file_id": "BQACAgUAAxkDAAIUsmsZXDAFoDQMO5FIoTdXjnlb-9oBAAK2IQACqRLIVJzJDwi51jjHPQQ",
+     "url": "https://cdn.pixabay.com/video/2017/10/19/12513-240358867_large.mp4",
+     "tile": 1
+    }
+   ],
+   "move": "",
+   "auto_move": "mark",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "साल 2026 में सामने आए एक इंटरव्यू ने बॉलीवुड की चमक-दमक के पीछे छुपे एक भयानक सच को उजागर कर दिया।",
+   "start": 8.86,
+   "end": 14.88,
+   "items": [
+    {
+     "type": "video",
+     "src": "kinetic card",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIUs2sZXDK8iq-C4cUp6av0od0Y3lrZAAK3IQACqRLIVAeZRfN2B4b5PQQ",
+     "tile": 2
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "यह कहानी किसी फिल्मी स्क्रिप्ट की तरह नहीं, बल्कि एक ऐसे इंसान की है जिसने शिखर से लेकर फर्श तक का सफर तय किया।",
+   "start": 14.88,
+   "end": 21.33,
+   "items": [
+    {
+     "type": "video",
+     "src": "pixabay video (beat)",
+     "credit": "Pixabay – andreamerten (https://pixabay.com/videos/id-40607/)",
+     "tg_file_id": "BQACAgUAAxkDAAIUsWsZXC_g1sTfcAzmXWY0gMWtEVjUAAK1IQACqRLIVJcecHH86RYEPQQ",
+     "url": "https://cdn.pixabay.com/video/2020/05/30/40607-427044632_large.mp4",
+     "tile": 3
+    },
+    {
+     "type": "image",
+     "src": "pixabay photo (beat)",
+     "credit": "Pixabay – icecube11 (https://pixabay.com/photos/street-alley-town-houses-pavement-7116489/)",
+     "tg_file_id": "BQACAgUAAxkDAAIUt2sZXDd5_CMhNFb3tSuGO0qIOez4AAK8IQACqRLIVJ6GXtUDLv71PQQ",
+     "url": "https://pixabay.com/get/ge3f77f66578e65eb0b2437111069a122216085ffd90208f0f33c5832fe208b0a2801cd1dbc94733f2eed4a63de5a221e1222a720a115ce4d6854f6ce420f96d1_1280.jpg",
+     "tile": 4
+    }
+   ],
+   "move": "",
+   "auto_move": "speed_ramp",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "शरद कपूर ने 90 के दशक में हिंदी सिनेमा में कदम रखा था और कई बड़ी फिल्मों में काम किया।",
+   "start": 21.33,
+   "end": 25.97,
+   "items": [
+    {
+     "type": "video",
+     "src": "pixabay video (beat)",
+     "credit": "Pixabay – Engin_Akyurt (https://pixabay.com/videos/id-29552/)",
+     "tg_file_id": "BQACAgUAAxkDAAIUtWsZXDMdAthRKi_9S1_JFHP-qXshAAK5IQACqRLIVIl9BPhk2F7VPQQ",
+     "url": "https://cdn.pixabay.com/video/2019/11/27/29552-376565643_large.mp4",
+     "tile": 5
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "उनकी अभिनय शैली और स्क्रीन प्रेजेंस को दर्शकों ने खूब सराहा था।",
+   "start": 25.97,
+   "end": 29.4,
+   "items": [
+    {
+     "type": "image",
+     "src": "wikimedia photo (beat)",
+     "credit": "Wikimedia Commons – Frettie – CC BY 3.0 (https://commons.wikimedia.org/wiki/File:Little_hall_of_Divadlo_Pas%C3%A1%C5%BE_in_T%C5%99eb%C3%AD%C4%8D,_T%C5%99eb%C3%A",
+     "tg_file_id": "BQACAgUAAxkDAAIUtmsZXDelkNZg7gUE9awVt6pq9u3dAAK7IQACqRLIVJWR3OSgh4urPQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Little_hall_of_Divadlo_Pas%C3%A1%C5%BE_in_T%C5%99eb%C3%AD%C4%8D%2C_T%C5%99eb%C3%AD%C4%8D_District.jpg/1920px-Little_hall_of_Divadlo_Pas%C3%A1%C5%BE_in_T%C5%99eb%C3%AD%C4%8D%2C_T%C5%99eb%C3%AD%C4%8D_District.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 6
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "लेकिन अचानक एक ऐसा मोड़ आया जब उनके पास काम मिलना बंद हो गया।",
+   "start": 29.4,
+   "end": 33.52,
+   "items": [
+    {
+     "type": "video",
+     "src": "pixabay video (beat)",
+     "credit": "Pixabay – Matthias_Groeneveld (https://pixabay.com/videos/id-20459/)",
+     "tg_file_id": "BQACAgUAAxkDAAIUuGsZXDeKlPpVwUZz9wTMCRQOAQw1AAK9IQACqRLIVLTCzIiwoSY8PQQ",
+     "url": "https://cdn.pixabay.com/video/2019/01/04/20459-309694545_large.mp4",
+     "tile": 7
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "EMERGENCY",
+   "auto_year": "",
+   "text": "पारिवारिक जिम्मेदारियां और मेडिकल इमरजेंसी एक साथ सिर पर आ खड़ी हुईं।",
+   "start": 33.52,
+   "end": 37.48,
+   "items": [
+    {
+     "type": "video",
+     "src": "pixabay video ✓",
+     "credit": "Pixabay – Hassas_Arts (https://pixabay.com/videos/id-49813/)",
+     "tg_file_id": "BQACAgUAAxkDAAIUuWsZXDmiQdecGF0msRXjBqjL4_cvAAK-IQACqRLIVBnMH_T4EcLqPQQ",
+     "url": "https://cdn.pixabay.com/video/2020/09/13/49813-458438871_large.mp4",
+     "tile": 8
+    },
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIUumsZXDpc9-7NOFqdB1DJ477MrR24AAK_IQACqRLIVAY68UetkScoPQQ",
+     "tile": 9
+    }
+   ],
+   "move": "",
+   "auto_move": "mark",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "SURGERY",
+   "auto_year": "",
+   "text": "स्वास्थ्य समस्याओं ने उनके शरीर को अंदर से तोड़ दिया और डॉक्टरों ने बड़े ऑपरेशन की सलाह दी।",
+   "start": 37.48,
+   "end": 41.62,
+   "items": [
+    {
+     "type": "video",
+     "src": "pixabay video (beat)",
+     "credit": "Pixabay – NeuroPixels (https://pixabay.com/videos/id-4122/)",
+     "tg_file_id": "BQACAgUAAxkDAAIUu2sZXD7PzgLq2uEiJ9dpj9gJIwyyAALAIQACqRLIVOUxiBnAsMquPQQ",
+     "url": "https://cdn.pixabay.com/video/2016/08/01/4122-177145595_large.mp4",
+     "tile": 10
+    },
+    {
+     "type": "video",
+     "src": "pixabay video (beat)",
+     "credit": "Pixabay – Hassas_Arts (https://pixabay.com/videos/id-49809/)",
+     "tg_file_id": "BQACAgUAAxkDAAIUvGsZXD7J6DfH1-4q78q_48Uo65R8AALBIQACqRLIVOvVsXhslRCsPQQ",
+     "url": "https://cdn.pixabay.com/video/2020/09/13/49809-458438857_large.mp4",
+     "tile": 11
+    }
+   ],
+   "move": "",
+   "auto_move": "mark",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "अस्पताल के भारी भरकम बिल भरने के लिए उनके पास एक भी फूटी कौड़ी नहीं बची थी।",
+   "start": 41.62,
+   "end": 47.3,
+   "items": [
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIUvWsZXD-XztUIEjg4MJxla7sD5KySAALCIQACqRLIVOmhyOtiNa0ePQQ",
+     "tile": 12
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "बैंक खाते का बैलेंस शून्य हो चुका था और दोस्तों ने भी धीरे-धीरे दूरी बना ली थी।",
+   "start": 47.3,
+   "end": 52.4,
+   "items": [
+    {
+     "type": "image",
+     "src": "wikimedia ✓",
+     "credit": "Wikimedia Commons – Paulo O from Halifax, Canada – CC BY 2.0 (https://commons.wikimedia.org/wiki/File:Mostly_Empty_Living_Room_(30977076047).jpg)",
+     "tg_file_id": "BQACAgUAAxkDAAIUvmsZXD8md_ME_P1SquJKH5BpT4ORAALDIQACqRLIVD-NDjiXUuH3PQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Mostly_Empty_Living_Room_%2830977076047%29.jpg/1920px-Mostly_Empty_Living_Room_%2830977076047%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 13
+    },
+    {
+     "type": "image",
+     "src": "pixabay photo (beat)",
+     "credit": "Pixabay – InteriorLens (https://pixabay.com/photos/chair-armchair-seat-leather-8352403/)",
+     "tg_file_id": "BQACAgUAAxkDAAIUv2sZXD-YZGJ5XREjR9V2FJD1MOYRAALEIQACqRLIVE5Zs7XkSZ7sPQQ",
+     "url": "https://pixabay.com/get/gd801b377a4d04fde5aeee96bff47f3b53fdacb1c71e6ed3e76d2ef2f197726700c1d7f2591b95af8bb3fd03df1a212e94eec66ecbab05394d02f865c175541e2_1280.jpg",
+     "tile": 14
+    }
+   ],
+   "move": "",
+   "auto_move": "spotlight",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "इस सबसे मुश्किल वक्त में उनके पास सिर्फ एक ही सहारा बचा था, उनकी पुरानी यादें।",
+   "start": 52.4,
+   "end": 57.76,
+   "items": [
+    {
+     "type": "image",
+     "src": "wikimedia ✓",
+     "credit": "Wikimedia Commons – Mats Landin – CC0 (https://commons.wikimedia.org/wiki/File:Ur_Photografiskt_Album_f%C3%B6r_%C3%A5r_1861_%C3%B6fver_f%C3%A5ngar_f%C3%B6rvarad",
+     "tg_file_id": "BQACAgUAAxkDAAIUwWsZXERH7b7ahbrx5TbQHOif_LL8AALGIQACqRLIVAhJcm5YbPVBPQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Ur_Photografiskt_Album_f%C3%B6r_%C3%A5r_1861_%C3%B6fver_f%C3%A5ngar_f%C3%B6rvarade_%C3%A5_Landskrona_f%C3%A4stning_-_NMA.0056768_%282%29.jpg/1920px-Ur_Photografiskt_Album_f%C3%B6r_%C3%A5r_1861_%C3%B6fver_f%C3%A5ngar_f%C3%B6rvarade_%C3%A5_Landskrona_f%C3%A4stning_-_NMA.0056768_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 15
+    },
+    {
+     "type": "image",
+     "src": "pixabay photo (beat)",
+     "credit": "Pixabay – ha11ok (https://pixabay.com/photos/family-anno-anno-family-19-year-1326417/)",
+     "tg_file_id": "BQACAgUAAxkDAAIUwGsZXEOPtPPZufBMgvlJ9T3Y_NdBAALFIQACqRLIVHe24xs9bPVGPQQ",
+     "url": "https://pixabay.com/get/gd3c9d532bb012e7b242b3ef7148aa80d432aabbbfff06d1b5a0cdac4925ed0f9602193ad6fec73dd3804ef8e0d582006122224f55a8e275230d48913f65fba97_1280.jpg",
+     "tile": 16
+    }
+   ],
+   "move": "",
+   "auto_move": "focus_push",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "KING KHAN",
+   "auto_year": "",
+   "text": "जब किसी ने भी उनकी सुध नहीं ली, तब बॉलीवुड के किंग खान यानी शाहरुख खान ने मदद का हाथ बढ़ाया।",
+   "start": 57.76,
+   "end": 63.24,
+   "items": [
+    {
+     "type": "image",
+     "src": "photo: Shah Rukh Khan",
+     "credit": "Wikimedia Commons – Steve Jurvetson – CC BY 2.0 (https://commons.wikimedia.org/wiki/File:Bollywood_star_Shah_Rukh_Khan_at_TED2017.jpg)",
+     "tg_file_id": "BQACAgUAAxkDAAIUwmsZXESKO45U3qxQs8ouzRjzYAqXAALIIQACqRLIVJ8t6jfm8IQiPQQ",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/7/7e/Bollywood_star_Shah_Rukh_Khan_at_TED2017.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "tile": 17
+    },
+    {
+     "type": "image",
+     "src": "photo: Shah Rukh Khan",
+     "credit": "Wikimedia Commons – Siebbi – CC BY 3.0 (https://commons.wikimedia.org/wiki/File:Shah_Rukh_Khan_(Berlin_Film_Festival_2008)_4.1.jpg)",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Shah_Rukh_Khan_%28Berlin_Film_Festival_2008%29_4.1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "tile": 18
+    }
+   ],
+   "move": "",
+   "auto_move": "focus_push",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "शाहरुख खान ने खुद शरद कपूर को फोन किया और उनका हालचाल जाना।",
+   "start": 63.24,
+   "end": 67.02,
+   "items": [
+    {
+     "type": "video",
+     "src": "topic B-roll: pixabay video ✓",
+     "credit": "Pixabay – Mabelle-Elise (https://pixabay.com/videos/id-174262/)",
+     "url": "https://cdn.pixabay.com/video/2023/08/02/174262-851138194_large.mp4",
+     "tile": 19
+    }
+   ],
+   "move": "",
+   "auto_move": "mark",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "इंडस्ट्री में कई लोग इसे सिर्फ एक औपचारिकता मानते हैं, लेकिन शाहरुख का यह फोन शरद के लिए एक संजीवनी साबित हुआ।",
+   "start": 67.02,
+   "end": 73.69,
+   "items": [
+    {
+     "type": "video",
+     "src": "topic B-roll: pixabay video ✓",
+     "credit": "Pixabay – videoplasty (https://pixabay.com/videos/id-63842/)",
+     "url": "https://cdn.pixabay.com/video/2021/02/02/63842-508272998_large.mp4",
+     "tile": 20
+    }
+   ],
+   "move": "",
+   "auto_move": "compare",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "शाहरुख ने बिना किसी दिखावे के आर्थिक मदद पहुंचाई और उनका हौसला बढ़ाया।",
+   "start": 73.69,
+   "end": 79.1,
+   "items": [
+    {
+     "type": "video",
+     "src": "pixabay video (beat)",
+     "credit": "Pixabay – 34168960 (https://pixabay.com/videos/id-153458/)",
+     "url": "https://cdn.pixabay.com/video/2023/03/06/153458-805688489_large.mp4",
+     "tile": 21
+    },
+    {
+     "type": "video",
+     "src": "pixabay video (beat)",
+     "credit": "Pixabay – huchideng0769 (https://pixabay.com/videos/id-46284/)",
+     "tg_file_id": "BQACAgUAAxkDAAIUw2sZXF81JqUwIXhiS5Q1RupnWjyAAALJIQACqRLIVGP4y3E43iYXPQQ",
+     "url": "https://cdn.pixabay.com/video/2020/08/03/46284-446732347_large.mp4",
+     "tile": 22
+    }
+   ],
+   "move": "",
+   "auto_move": "speed_ramp",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "INTERVIEW",
+   "auto_year": "",
+   "text": "इस इंटरव्यू में शरद कपूर ने नम आंखों से इस वाकये को याद किया।",
+   "start": 79.1,
+   "end": 83.18,
+   "items": [
+    {
+     "type": "video",
+     "src": "topic B-roll: pixabay video ✓",
+     "credit": "Pixabay – Whitechappel79 (https://pixabay.com/videos/id-202368/)",
+     "tg_file_id": "BQACAgUAAxkDAAIUxWsZXF_W5XGrOft13LE9aaI8aZmoAALLIQACqRLIVI94SgtnrOKRPQQ",
+     "url": "https://cdn.pixabay.com/video/2024/02/28/202368-918049003_large.mp4",
+     "tile": 23
+    }
+   ],
+   "move": "",
+   "auto_move": "mark",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "उन्होंने बताया कि कैसे बुरे वक्त में अपनों ने मुंह मोड़ लिया था लेकिन एक सुपरस्टार ने फरिश्ता बनकर मदद की।",
+   "start": 83.18,
+   "end": 90.33,
+   "items": [
+    {
+     "type": "image",
+     "src": "pixabay photo (beat)",
+     "credit": "Pixabay – analogicus (https://pixabay.com/photos/window-church-structure-abstract-8332729/)",
+     "tg_file_id": "BQACAgUAAxkDAAIUxGsZXF_4vb9Mz-2OsHY-BAawHRFYAALKIQACqRLIVFarBiJv7ImtPQQ",
+     "url": "https://pixabay.com/get/gf2b9fda31ba367e599057758abd9091c7f96cfe10876f1b9dc55e77109c53d9ba639f737fc1df0ebe69f276fc8be049daa8774b4f0817222dddcb8b16edb7f39_1280.jpg",
+     "tile": 24
+    }
+   ],
+   "move": "",
+   "auto_move": "compare",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "यह घटना हमें सिखाती है कि सफलता के समय हजारों लोग साथ होते हैं, लेकिन असली परीक्षा बुरे वक्त में होती है।",
+   "start": 90.33,
+   "end": 97.68,
+   "items": [
+    {
+     "type": "video",
+     "src": "pixabay video ✓",
+     "credit": "Pixabay – AldoRafa (https://pixabay.com/videos/id-15804/)",
+     "tg_file_id": "BQACAgUAAxkDAAIUxmsZXGGiH1VX1BdRGUR9ITF-fsGKAALMIQACqRLIVKZyBGHIti3hPQQ",
+     "url": "https://cdn.pixabay.com/video/2018/04/25/15804-266811407_large.mp4",
+     "tile": 25
+    },
+    {
+     "type": "video",
+     "src": "pixabay video (beat)",
+     "credit": "Pixabay – Matthias_Groeneveld (https://pixabay.com/videos/id-245583/)",
+     "tg_file_id": "BQACAgUAAxkDAAIUx2sZXGIs_NJG2mI0m2DlQdFppnuCAALNIQACqRLIVMFFTKapt_83PQQ",
+     "url": "https://cdn.pixabay.com/video/2024/12/08/245583_large.mp4",
+     "tile": 26
+    }
+   ],
+   "move": "",
+   "auto_move": "mark",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "MUMBAI",
+   "auto_year": "",
+   "text": "मुंबई की चकाचौंध भरी दुनिया जितनी बाहर से खूबसूरत दिखती है, अंदर से उतनी ही बेरहम हो सकती है।",
+   "start": 97.68,
+   "end": 103.43,
+   "items": [
+    {
+     "type": "video",
+     "src": "map",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIUyGsZXGO6sqmthNCYHJqdNuc7TV4sAALOIQACqRLIVA4tQ3kOYu-nPQQ",
+     "tile": 27
+    },
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIUyWsZXGSPDXHawS-UhzP465Dc9ZtyAALPIQACqRLIVBaPtMohn_1ePQQ",
+     "tile": 28
+    }
+   ],
+   "move": "",
+   "auto_move": "focus_push",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "कई कलाकार जो कभी परदे पर छाए रहते थे, आज गुमनामी की जिंदगी जीने को मजबूर हैं।",
+   "start": 103.43,
+   "end": 108.91,
+   "items": [
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIUymsZXGSyrHr_cEkITd6ZvaY_QM0qAALQIQACqRLIVD8cJ5r1lkLCPQQ",
+     "tile": 29
+    },
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIUy2sZXGdzVphhNcjuDQvwZdceSwAB4gAC0SEAAqkSyFTAqqpa3TF9jj0E",
+     "tile": 30
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "SHOWBIZ",
+   "auto_year": "",
+   "text": "शरद कपूर की यह कहानी किसी भी इंसान को यह सोचने पर मजबूर कर देगी कि शोबिज की दुनिया कितनी अनिश्चित है।",
+   "start": 108.91,
+   "end": 115.25,
+   "items": [
+    {
+     "type": "video",
+     "src": "pixabay video ✓",
+     "credit": "Pixabay – geralt (https://pixabay.com/videos/id-545/)",
+     "tg_file_id": "BQACAgUAAxkDAAIUzGsZXGidnbdy2Rfj4xILjSvKATuBAALSIQACqRLIVFvuE5HieAMdPQQ",
+     "url": "https://cdn.pixabay.com/video/2015/08/24/545-137110823_large.mp4",
+     "tile": 31
+    },
+    {
+     "type": "video",
+     "src": "pixabay video ✓",
+     "credit": "Pixabay – HazarMan (https://pixabay.com/videos/id-28243/)",
+     "tg_file_id": "BQACAgUAAxkDAAIUzWsZXGj3PQ_UNX2PtINXkHFd5V0HAALTIQACqRLIVMQXyURy3ctVPQQ",
+     "url": "https://cdn.pixabay.com/video/2019/10/24/28243-368753888_large.mp4",
+     "tile": 32
+    }
+   ],
+   "move": "",
+   "auto_move": "speed_ramp",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "आज भी वे अपनी इस लड़ाई को पूरी हिम्मत के साथ लड़ रहे हैं और एक नई शुरुआत की तलाश में हैं।",
+   "start": 115.25,
+   "end": 119.88,
+   "items": [
+    {
+     "type": "video",
+     "src": "topic B-roll: pixabay video ✓",
+     "credit": "Pixabay – DoniShala (https://pixabay.com/videos/id-216973/)",
+     "tg_file_id": "BQACAgUAAxkDAAIUzmsZXGldVC7TQFScYELAT66e3-KgAALUIQACqRLIVEKCqRdx23o1PQQ",
+     "url": "https://cdn.pixabay.com/video/2024/06/16/216973_large.mp4",
+     "tile": 33
+    }
+   ],
+   "move": "",
+   "auto_move": "freeze_frame",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "इस पूरे मामले पर आपकी क्या राय है? कमेंट में ज़रूर बताएं और ऐसे ही रिसर्च वीडियो के लिए सब्सक्राइब करें।",
+   "start": 119.88,
+   "end": 125.86,
+   "items": [],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  }
+ ],
+ "sfx_auto": [
+  {
+   "t": 2.35,
+   "cat": "riser",
+   "gain": 0.378
+  },
+  {
+   "t": 2.37,
+   "cat": "boom",
+   "gain": 0.405
+  },
+  {
+   "t": 86.75,
+   "cat": "drone",
+   "gain": 0.22
+  },
+  {
+   "t": 0.12,
+   "cat": "click",
+   "gain": 0.306
+  },
+  {
+   "t": 4.06,
+   "cat": "whoosh",
+   "gain": 0.323
+  },
+  {
+   "t": 8.91,
+   "cat": "boom",
+   "gain": 0.442
+  },
+  {
+   "t": 14.76,
+   "cat": "whoosh",
+   "gain": 0.323
+  },
+  {
+   "t": 33.52,
+   "cat": "pop",
+   "gain": 0.272
+  },
+  {
+   "t": 40.75,
+   "cat": "pop",
+   "gain": 0.272
+  },
+  {
+   "t": 50.48,
+   "cat": "click",
+   "gain": 0.255
+  },
+  {
+   "t": 61.07,
+   "cat": "pop",
+   "gain": 0.272
+  },
+  {
+   "t": 73.57,
+   "cat": "whoosh",
+   "gain": 0.323
+  },
+  {
+   "t": 79.88,
+   "cat": "pop",
+   "gain": 0.272
+  },
+  {
+   "t": 90.21,
+   "cat": "whoosh",
+   "gain": 0.323
+  },
+  {
+   "t": 95.6,
+   "cat": "click",
+   "gain": 0.255
+  },
+  {
+   "t": 101.21,
+   "cat": "pop",
+   "gain": 0.272
+  },
+  {
+   "t": 108.79,
+   "cat": "whoosh",
+   "gain": 0.323
+  },
+  {
+   "t": 116.14,
+   "cat": "click",
+   "gain": 0.306
+  },
+  {
+   "t": 33.57,
+   "cat": "impact",
+   "gain": 0.95
+  },
+  {
+   "t": 119.88,
+   "cat": "whoosh",
+   "gain": 0.35
+  },
+  {
+   "t": 120.68,
+   "cat": "click",
+   "gain": 0.5
+  },
+  {
+   "t": 8.9,
+   "cat": "ding",
+   "gain": 0.36
+  },
+  {
+   "t": 21.37,
+   "cat": "ding",
+   "gain": 0.36
+  }
+ ],
+ "sfx_edit": null,
+ "audio_add": [],
+ "music_volume": "22",
+ "voice_replace_fid": "",
+ "pid": "ve2612091349l6k6"
+}
