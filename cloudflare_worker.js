@@ -180,18 +180,6 @@ const GUIDE_TEXT = `📖 VIRAL GYAAN CLOUD BOT (24×7)
 • 📦 Update: Koi bhi nayi .zip file caption "update" ke saath bhejo -> cloud 30 sec me update!
 • ⏪ /purana: Pichhle version par wapas jaane ke liye.`;
 
-// v9.14: Multi-Chat / Private Group Support (comma-separated ALLOWED_CHAT_ID: personal + VG Control Room group)
-function isAllowedChat(env, chatId) {
-  const raw = String((env && env.ALLOWED_CHAT_ID) || "").trim();
-  if (!raw) return true;
-  const list = raw.split(",").map(x => x.trim()).filter(Boolean);
-  return list.includes(String(chatId || "").trim());
-}
-function primaryChatId(env) {
-  const raw = String((env && (env.ALLOWED_CHAT_ID || env.TG_CHAT_ID)) || "").trim();
-  return raw.split(",")[0].trim();
-}
-
 export default {
   async fetch(request, env, ctx) {
     // v8.3: V-Editor page + API (HMAC-signed, sirf owner) + cloud_run project register
@@ -253,19 +241,7 @@ export default {
             });
           }
           await saveComfyUrl(env, { url: u, gpu, updated_at: Date.now() });
-          // v9.13: Kaggle GPU active -> auto-pause CPU Auto-Pilot so zero duplicate renders or wasted CPU minutes
-          let _apPausedNow = false;
-          try {
-            const _pr = await apxMutate(env, (ap) => {
-              if (ap && ap.enabled) { ap.enabled = false; ap.paused_for_gpu = true; return true; }
-              return false;
-            }, "v9.13 auto-pause CPU autopilot for Kaggle GPU");
-            if (_pr) _apPausedNow = true;
-          } catch (e) {}
           if (env.ALLOWED_CHAT_ID) {
-            if (_apPausedNow) {
-              await tgReply(env.TG_TOKEN, env.ALLOWED_CHAT_ID, "⚡ *Kaggle GPU Active!* CPU Auto-Pilot apne aap PAUSE kar diya gaya hai — ab GPU se batch banega (stock <3 din hone par CPU Auto-Pilot khud wapas ON hoga).", true);
-            }
             await tgReply(
               env.TG_TOKEN,
               env.ALLOWED_CHAT_ID,
@@ -293,32 +269,6 @@ export default {
             status: 500, headers: { "Content-Type": "application/json" },
           });
         }
-      }
-    }
-    // v9.13: Hermes (Bot #2) -> VG-VideoTool Direct Queue Bridge (authenticated by TG_TOKEN)
-    if (new URL(request.url).pathname === "/vg-hermes-push" && request.method === "POST") {
-      const auth = (request.headers.get("X-VG-Auth") || "").trim();
-      if (!env.TG_TOKEN || auth !== String(env.TG_TOKEN).trim()) {
-        return new Response("unauthorized", { status: 401 });
-      }
-      try {
-        const body = await request.json();
-        const sc = String(body.script || "").trim();
-        const md = String(body.mode || "SHORT").toUpperCase() === "LONG" ? "LONG" : "SHORT";
-        const tt = String(body.title || sc.split("\n")[0] || "Hermes Viral Topic").trim().slice(0, 90);
-        if (!sc || sc.length < 15) {
-          return new Response(JSON.stringify({ error: "script too short" }), { status: 400, headers: { "Content-Type": "application/json" } });
-        }
-        const cid = primaryChatId(env);
-        if (cid) {
-          await tgReply(env.TG_TOKEN, cid, `🧠 *Hermes Deep-Research Script Queue Me Lagi!*
-🎬 ${tt} (${md})
-Review card video bante hi yahin aayega.`, true);
-          await enqueueOrStart(env, cid, { script: sc, mode: md, title: tt });
-        }
-        return new Response(JSON.stringify({ ok: true, mode: md, title: tt }), { status: 200, headers: { "Content-Type": "application/json" } });
-      } catch (e) {
-        return new Response(JSON.stringify({ error: String(e).slice(0, 120) }), { status: 500, headers: { "Content-Type": "application/json" } });
       }
     }
     if (request.method === "GET" || request.method === "HEAD") {
@@ -410,11 +360,7 @@ Review card video bante hi yahin aayega.`, true);
     if (!msg) return new Response("ok", { status: 200 });
 
     const chatId = String(msg.chat.id);
-    if (/^\/chatid(?:@\w+)?\b/i.test(text || "")) {
-      await tgReply(env.TG_TOKEN, chatId, `🆔 *Is Chat / Group Ka ID:* \`${chatId}\`\n\n_(Cloudflare secret ALLOWED_CHAT_ID me comma lagakar ye ID jod dein, jaise: puranaID,${chatId})_`, true);
-      return new Response("ok");
-    }
-    if (!isAllowedChat(env, chatId)) {
+    if (env.ALLOWED_CHAT_ID && chatId !== String(env.ALLOWED_CHAT_ID).trim()) {
       return new Response("ok", { status: 200 });
     }
 
@@ -927,7 +873,6 @@ Review card video bante hi yahin aayega.`, true);
       try { await runScheduledPublishes(env); } catch (e) {}   // v7.11: exact slot time publish sabse pehle
       try { await finishPendingIgReels(env); } catch (e) {}   // v6.27: atki IG Reels apne aap publish
       try { await drainRenderQueue(env); } catch (e) {}
-      try { await autoManageGpuAutopilot(env); } catch (e) {}   // v9.13: GPU idle + <3d stock -> auto-resume CPU Auto-Pilot
       try { await runAutoPilotV2(env); } catch (e) {}
       try { await sprintCheckViewsAndSwitch(env, false); } catch (e) {}   // v6.32: category sprint views/subs check
       // v7.0: nbTick (Night Batch) hata diya – sirf Auto-Pilot apne aap videos banata hai
@@ -982,7 +927,7 @@ function splitScripts(text) {
 async function handleChoice(env, cq) {
   const chatId = String(cq.message && cq.message.chat ? cq.message.chat.id : "");
   await tgApi(env, "answerCallbackQuery", { callback_query_id: cq.id });
-  if (!isAllowedChat(env, chatId)) return;
+  if (env.ALLOWED_CHAT_ID && chatId !== String(env.ALLOWED_CHAT_ID).trim()) return;
   const data = cq.data || "";
   const orig = (cq.message.reply_to_message && (cq.message.reply_to_message.text || "")) || "";
   const edit = (t) => tgApi(env, "editMessageText", { chat_id: chatId, message_id: cq.message.message_id, text: t });
@@ -2673,7 +2618,7 @@ async function handleTrendCallback(env, cq) {
   let statusMsg = null;
   try {
     await tgApi(env, "answerCallbackQuery", { callback_query_id: cq.id });
-    if (!isAllowedChat(env, chatId)) return;
+    if (env.ALLOWED_CHAT_ID && chatId !== String(env.ALLOWED_CHAT_ID).trim()) return;
     const data = cq.data || "";
 
     if (data === "tr:menu") { await showTrendCategoryMenu(env, chatId, msgId, "SHORT"); return; }
@@ -2801,7 +2746,7 @@ async function handleRollbackConfirm(env, cq) {
   const chatId = String(cq.message && cq.message.chat ? cq.message.chat.id : "");
   const msgId = cq.message ? cq.message.message_id : null;
   await tgApi(env, "answerCallbackQuery", { callback_query_id: cq.id });
-  if (!isAllowedChat(env, chatId)) return;
+  if (env.ALLOWED_CHAT_ID && chatId !== String(env.ALLOWED_CHAT_ID).trim()) return;
   if (cq.data === "rb:go") {
     const ok = await dispatchGH(env, "apply_update.yml", { action: "rollback", file_id: "" });
     const txt = ok ? "⏪ Pichhla version (/purana) cloud par restore kar raha hoon (~30 sec)..." : "❌ Rollback trigger fail ho gaya.";
@@ -3361,7 +3306,7 @@ async function handlePublishCallback(env, cq) {
   const msgId = cq.message ? cq.message.message_id : null;
   try {
     await tgApi(env, "answerCallbackQuery", { callback_query_id: cq.id });
-    if (!isAllowedChat(env, chatId)) return;
+    if (env.ALLOWED_CHAT_ID && chatId !== String(env.ALLOWED_CHAT_ID).trim()) return;
     const parts = (cq.data || "").split(":");
     const id = parts[1] || "";
     const action = parts[2] || "";
@@ -3618,7 +3563,7 @@ async function showVfilterMenu(env, chatId) {
 async function handleVfilterCallback(env, cq) {
   const chatId = String(cq.message && cq.message.chat ? cq.message.chat.id : "");
   await tgApi(env, "answerCallbackQuery", { callback_query_id: cq.id });
-  if (!isAllowedChat(env, chatId)) return;
+  if (env.ALLOWED_CHAT_ID && chatId !== String(env.ALLOWED_CHAT_ID).trim()) return;
   const enable = cq.data === "vf:on";
   await setVfilterState(env, chatId, enable);
 }
@@ -3660,7 +3605,7 @@ async function showVmodeMenu(env, chatId) {
 async function handleVmodeCallback(env, cq) {
   const chatId = String(cq.message && cq.message.chat ? cq.message.chat.id : "");
   await tgApi(env, "answerCallbackQuery", { callback_query_id: cq.id });
-  if (!isAllowedChat(env, chatId)) return;
+  if (env.ALLOWED_CHAT_ID && chatId !== String(env.ALLOWED_CHAT_ID).trim()) return;
   const enableAi = cq.data === "vm:ai";
   await setVmodeState(env, chatId, enableAi);
 }
@@ -3923,7 +3868,7 @@ async function handlePlannerCommand(env, chatId, rawText) {
 async function handlePlannerCallback(env, cq) {
   const chatId = String(cq.message && cq.message.chat ? cq.message.chat.id : "");
   await tgApi(env, "answerCallbackQuery", { callback_query_id: cq.id });
-  if (!isAllowedChat(env, chatId)) return;
+  if (env.ALLOWED_CHAT_ID && chatId !== String(env.ALLOWED_CHAT_ID).trim()) return;
   const parts = (cq.data || "").split(":");
   const act = parts[1] || "";
   if (act === "shorts") {
@@ -4110,7 +4055,7 @@ async function handleScheduleCancel(env, cq) {
   const chatId = String(cq.message && cq.message.chat ? cq.message.chat.id : "");
   const msgId = cq.message ? cq.message.message_id : null;
   await tgApi(env, "answerCallbackQuery", { callback_query_id: cq.id });
-  if (!isAllowedChat(env, chatId)) return;
+  if (env.ALLOWED_CHAT_ID && chatId !== String(env.ALLOWED_CHAT_ID).trim()) return;
   const targetId = String(cq.data || "").replace("scancel:", "").trim();
   const qCur = await readGhJson(env, SCHED_PUB_PATH, []);
   const queue = Array.isArray(qCur.data) ? qCur.data : [];
@@ -4901,7 +4846,7 @@ async function handleAp2Callback(env, cq) {
   const msgId = cq.message ? cq.message.message_id : null;
   try {
     await tgApi(env, "answerCallbackQuery", { callback_query_id: cq.id });
-    if (!isAllowedChat(env, chatId)) return;
+    if (env.ALLOWED_CHAT_ID && chatId !== String(env.ALLOWED_CHAT_ID).trim()) return;
     const [, act, id] = String(cq.data || "").split(":");
     const { ap, sha } = await ap2Read(env);
     const hit = await ap2FindByPub(ap, id);
@@ -5207,7 +5152,7 @@ async function veVerify(env, c, p, e, s) {
   if (!env.TG_TOKEN || !c || !p || !e || !s) return false;
   if (!/^[A-Za-z0-9_\-]{6,40}$/.test(String(p))) return false;
   if (Number(e) < Math.floor(Date.now() / 1000)) return false;
-  if (!isAllowedChat(env, c)) return false;
+  if (env.ALLOWED_CHAT_ID && String(c) !== String(env.ALLOWED_CHAT_ID).trim()) return false;
   const want = await veHmac(env, `veditor.${c}.${p}.${e}`);
   if (want.length !== String(s).length) return false;
   let d = 0;
@@ -6766,32 +6711,6 @@ function apxPreviewKb(key) {
   ]] };
 }
 
-// v9.13: Smart GPU <-> CPU Auto-Pilot Switch (pauses on Kaggle GPU, resumes when GPU off & <18 scheduled videos)
-async function autoManageGpuAutopilot(env) {
-  try {
-    const cu = await readComfyUrl(env);
-    const gpuFresh = cu && cu.updated_at && (Date.now() - Number(cu.updated_at)) < 3 * 3600 * 1000;
-    if (gpuFresh) return;
-    const qCur = await readGhJson(env, SCHED_PUB_PATH, []);
-    const pendingCount = (Array.isArray(qCur.data) ? qCur.data : []).filter(x => x && x.status === "pending").length;
-    if (pendingCount >= 18) return;
-    let resumed = false;
-    await apxMutate(env, (ap) => {
-      if (ap && !ap.enabled && ap.paused_for_gpu) {
-        ap.enabled = true;
-        ap.paused_for_gpu = false;
-        resumed = true;
-        return true;
-      }
-      return false;
-    }, "v9.13 auto-resume CPU autopilot (stock <3d)");
-    const cid = primaryChatId(env);
-    if (resumed && cid) {
-      await tgReply(env.TG_TOKEN, cid, `🤖 *CPU Auto-Pilot Wapas ON!* Schedule queue me sirf ${pendingCount} videos bachi hain (<3 din) aur Kaggle GPU off hai — channel rukne nahi denge!`, true);
-    }
-  } catch (e) {}
-}
-
 async function apxTick(env, chatId) {
   const nowMs = Date.now();
   const today = apxIstDate(nowMs);
@@ -6855,7 +6774,7 @@ async function handleApxCallback(env, cq) {
   const chatId = String(cq.message && cq.message.chat ? cq.message.chat.id : "");
   try {
     await tgApi(env, "answerCallbackQuery", { callback_query_id: cq.id });
-    if (!isAllowedChat(env, chatId)) return;
+    if (env.ALLOWED_CHAT_ID && chatId !== String(env.ALLOWED_CHAT_ID).trim()) return;
     const [, act, key] = String(cq.data || "").split(":");
     const { ap } = await ap2Read(env);
     apxEnsure(ap);
