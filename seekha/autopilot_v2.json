@@ -100,7 +100,15 @@
   "failed": 0,
   "missed": 0
  },
- "job": null,
+ "job": {
+  "id": "mxghb3vd",
+  "started_ms": 1796841957721,
+  "kind": "fact",
+  "mode": "LONG",
+  "label": "8:30 AM IST",
+  "key": "20261210_0830",
+  "dispatched": false
+ },
  "v711_legends": true,
  "next_try_ms": 1796819297278,
  "slot_fails": {
