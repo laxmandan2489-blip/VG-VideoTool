@@ -82,30 +82,31 @@
  ],
  "minutes_warn_day": "2026-12-04",
  "mix_viral": false,
- "plan": {},
+ "plan": {
+  "20261209_1830": {
+   "status": "skipped",
+   "ms": 1796829937713,
+   "label": "6:30 PM IST",
+   "kind": "fact",
+   "mode": "LONG",
+   "reason": "long_fail"
+  }
+ },
  "stock": [],
  "stats": {
   "day": "2026-12-09",
   "made": 0,
-  "rejected": 2,
+  "rejected": 3,
   "failed": 1,
   "missed": 0
  },
- "job": {
-  "id": "mxg74lqm",
-  "started_ms": 1796824858126,
-  "kind": "fact",
-  "mode": "LONG",
-  "label": "6:30 PM IST",
-  "key": "20261209_1830",
-  "dispatched": true
- },
+ "job": null,
  "v711_legends": true,
  "next_try_ms": 1796819297278,
  "slot_fails": {
   "20261209_1430": 1,
   "20261209_1630": 1,
-  "20261209_1830": 1
+  "20261209_1830": 2
  },
  "v83_legends30": true,
  "pause_note_day": "2026-12-09"
