@@ -1117,6 +1117,58 @@ _JUNK_MIL = ("library", "books", "fireworks", "firework", "flower", "flowers", "
              "woman-robot", "rocket-launch")
 
 
+_GLOBAL_JUNK_META = (
+    "girl-india", "woman-robot", "rickshaw", "city-traffic", "traffic-jam",
+    "doktorkleinmusic", "ipomoea", "list of people", "list of ",
+    "astrophotography", "astro-", "wedding", "fashion", "makeup",
+    "red-baron", "reno-airshow", "ireland-library", "golden-temple",
+)
+_FOREIGN_MIL_META = (
+    "u.s. air force", "us air force", "u.s. army", "us army", "airman 1st class",
+    "russian ministry", "russian army", "ukrainian", "pentagon", "uss-",
+)
+_FOREIGN_MIL_LINE = re.compile(r"(america|usa|u\.s\.|अमेरिका|russia|रूस|ukraine|यूक्रेन)", re.I)
+
+
+def subject_meta_reject(it, line_text, beats=None, style=None):
+    """v9.17: Har category me off-topic / wrong-subject metadata reject (add-only)."""
+    if not sw("strict_subject_meta", style, "haan") or not isinstance(it, dict):
+        return ""
+    meta = " ".join(str(it.get(k_) or "") for k_ in ("entity", "title", "tags", "credit", "url", "_q", "q", "label")).strip()
+    l = str(line_text or "")
+    if not meta or not l:
+        return ""
+    mr = meta_reject(meta, l, style)
+    if mr:
+        return mr
+    m = _low(meta)
+    ll = l.lower()
+    for w in _GLOBAL_JUNK_META:
+        if w in m and w.replace("-", " ") not in ll and w not in ll:
+            return f"offtopic_meta({w})"
+    if (CTX.get("domain") == "military" or _INDIA_CTX.search(l) or re.search(r"(पाकिस्तान|pakistan|सेना|सैनिक|टैंक|युद्ध|जंग|army|tank|war)", l, re.I)) and not _FOREIGN_MIL_LINE.search(l):
+        for w in _FOREIGN_MIL_META:
+            if w in m:
+                return f"foreign_mil({w})"
+    src = str(it.get("src") or "").lower()
+    if any(k in src for k in ("wikimedia", "wikipedia", "real photo", "entity")) and "cloud flux" not in src:
+        try:
+            m_ids = subject_of_text(meta)
+            l_ids = subject_of_text(l)
+            b_ids = set()
+            for b in (beats or []):
+                if isinstance(b, dict):
+                    if b.get("v89_subject"):
+                        b_ids.add(b["v89_subject"])
+                    b_ids |= subject_of_text(_beat_txt(b))
+            allowed = l_ids | b_ids
+            if m_ids and not (m_ids & allowed):
+                return "wrong_subject(" + ",".join(sorted(m_ids)[:2]) + ")"
+        except Exception:
+            pass
+    return ""
+
+
 def meta_reject(meta_text, line_text, style=None):
     """'' = theek; warna wajah. Candidate metadata (title/tags/url/credit) vs line (Hindi + English)."""
     if not sw("wrong_country_strict", style):

@@ -1323,6 +1323,8 @@ def judge_and_fill(found, sents, eng, keys, work, W, H, topic="", skip_lines=(),
             _it_q = cmap[_cid][1]
             _mrej = _v89q.meta_reject(" ".join(str(_it_q.get(k_) or "") for k_ in ("title", "tags", "credit", "url", "_q")),
                                       f"{_lt} {_et}")
+            if not _mrej and hasattr(_v89q, "subject_meta_reject"):
+                _mrej = _v89q.subject_meta_reject(_it_q, f"{_lt} {_et}", STATE["beats"].get(cmap[_cid][0]), _st)
             _th = (False, 0, "")
             if _v89q.sw("quote_photo_reject") and not str(_it_q.get("src") or "").lower().startswith(SKIP_SRC):
                 _th = _v89q.text_heavy(_r[4], _lt)
@@ -1506,7 +1508,8 @@ def judge_and_fill(found, sents, eng, keys, work, W, H, topic="", skip_lines=(),
                     eff += _V89.beat_affinity(c["it"], beats, j)
                 if eff > best_eff:
                     best, best_eff = c, eff
-            _clip_ok = V637_FIX and best is not None and "clip andaza" in str(best.get("why")) and best["s"] >= 5.0
+            _clip_min = 5.3 if _on("strict_clip_filter", "haan") else 5.0
+            _clip_ok = V637_FIX and best is not None and "clip andaza" in str(best.get("why")) and best["s"] >= _clip_min
             if user_ai.get(i) and _on("ai_hint_sirf_ai"):
                 need_ai.append((i, j, None))             # v9.1: '|| AI:' line = stock nahi, seedha AI drishya
                 continue
@@ -1649,7 +1652,8 @@ def judge_and_fill(found, sents, eng, keys, work, W, H, topic="", skip_lines=(),
             _ai_clip_only = bool(ai) and V637_FIX and "clip andaza" in str(ai[2] or "")
             ai_ok = bool(ai) and (not ai[3] or ai[0] >= (4.5 if _ai_clip_only else AI_OK))  # v6.3.7: CLIP cap 5.5 pe AI reject nahi
             real_ok = st is not None and st["s"] >= MIN_USE and "clip andaza" not in str(st.get("why"))
-            _st_clip_ok = V637_FIX and st is not None and "clip andaza" in str(st.get("why")) and st["s"] >= 5.0
+            _st_clip_min = 5.3 if _on("strict_clip_filter", "haan") else 5.0
+            _st_clip_ok = V637_FIX and st is not None and "clip andaza" in str(st.get("why")) and st["s"] >= _st_clip_min
             if ai_ok and (st is None or ai[0] >= st["s"] - 0.5) and not (REAL_FIRST and real_ok):
                 it = {"kind": "image", "path": Path(ai[1]), "credit": "", "src": "cloud flux (director)",
                       "fullbleed": True, "score": 0.36, "dir": True, "vscore": ai[0] if (AJ and ai[3]) else None,

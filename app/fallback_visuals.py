@@ -295,6 +295,24 @@ def topic_broll(i, sents, keys, style, scenes=None, avoid_paths=None):
             fresh = [x for x in its if str(x.get("path") or "") not in avoid_paths]
             if fresh:
                 its = fresh
+        if yes((style or {}).get("strict_topic_broll", "haan")):
+            try:
+                import v89_guard as _v89fb
+                _ltxt = (sents[i].get("script") or sents[i]["text"]) + " " + " ".join(qs[:2])
+                _clean = []
+                for _x in its:
+                    if not isinstance(_x, dict):
+                        continue
+                    _rej = _v89fb.subject_meta_reject(_x, _ltxt, None, style) if hasattr(_v89fb, "subject_meta_reject") else ""
+                    if not _rej:
+                        _meta_x = " ".join(str(_x.get(k_) or "") for k_ in ("title", "tags", "credit", "url", "_q")).lower()
+                        _q_toks = [w for w in re.findall(r"[a-z]{4,}", " ".join(qs[:2]).lower()) if w not in ("india", "indian", "video", "photo", "image")]
+                        if _q_toks and _meta_x and not any(w in _meta_x for w in _q_toks):
+                            continue
+                        _clean.append(_x)
+                its = _clean
+            except Exception as _fbe:
+                log(f"   (topic B-roll strict filter skip: {str(_fbe)[:60]})", show=False)
         return dict(its[0], src=f"topic B-roll: {its[0].get('src', '')}") if its else None
     except Exception as e:
         log(f"   (topic B-roll skip line {i+1}: {e})", show=False)

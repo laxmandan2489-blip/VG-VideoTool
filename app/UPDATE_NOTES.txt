@@ -1,3 +1,8 @@
+v9.17 (2026-12-10)
+- app/v89_guard.py (subject_meta_reject): Har category me off-topic stock/Wikimedia metadata (girl-india, rickshaw, city-traffic, List of..., foreign military) aur galat-subject photos block (switch: strict_subject_meta = haan).
+- app/director.py (judge_and_fill): CLIP fallback aur subject_meta_reject strict filter (switch: strict_clip_filter = haan).
+- app/fallback_visuals.py (topic_broll): Blind its[0] ki jagah subject + metadata relevance check (switch: strict_topic_broll = haan).
+
 
 === v9.15 (Hotfix: /chatid msg.text ReferenceError fixed + Full Multi-Chat Group Support) ===
 - cloudflare_worker.js: Fixed ReferenceError on line 413 ('text' -> '(msg.text || "").trim()') so Bot #1 responds instantly to all commands + /chatid works in both personal chat and Private Group.
