@@ -1,0 +1,201 @@
+{
+ "v": 1,
+ "ts": 1796882148,
+ "mode": "SHORT",
+ "title": "समुद्र में मिली 9000 साल पुरानी द्वारका: वैज्ञानिकों के उड़े होश",
+ "category": "general",
+ "voice_fid": "BQACAgUAAxkDAAIVzWsaPtigXOelN_XgTnMwp_4EillYAAISKAAC2zXYVCz8iTUl8Q1-PQQ",
+ "duration": 24.08,
+ "look": {
+  "world": "blueprint",
+  "tint": "#1b3f57",
+  "palette": "cyan_dark",
+  "tag_style": "clean",
+  "tag_font": "Anton-Regular.ttf",
+  "big_font": "RussoOne-Regular.ttf",
+  "mark": "marker",
+  "grade": "cold_doc",
+  "entry": "iris",
+  "grain": 10,
+  "vignette": 0.45,
+  "tilt": 4.338469143814049,
+  "cap_font": "Rozha One",
+  "cap_color": "laal",
+  "seed": 95857929,
+  "sig": "blueprint|cyan_dark|clean|marker|cold_doc|iris"
+ },
+ "caption": {
+  "font": "Rozha One",
+  "color": "laal",
+  "anim": ""
+ },
+ "sprite_fid": "BQACAgUAAxkDAAIV02saPuP-vAcUaZgCcL9Vg3HC5_4AAxgoAALbNdhUSaJi0lUiP_M9BA",
+ "sprite": {
+  "cols": 10,
+  "tw": 144,
+  "th": 256,
+  "n": 5
+ },
+ "score": 58,
+ "weak_lines": [
+  2,
+  4
+ ],
+ "lines": [
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Kya samundar ke andar aaj bhi ek poori aisi shahar maujud hai jo 9000 saal purani hai?",
+   "start": 0,
+   "end": 4.64,
+   "items": [
+    {
+     "type": "video",
+     "src": "twitter/x (yt-dlp)",
+     "credit": "Twitter/X: MY LUNCH BREAK (https://x.com/MYLUNCHBREAK_/status/2006468306748977655)",
+     "tg_file_id": "BQACAgUAAxkDAAIVzmsaPttqZJIj0iBAmmh-xNi8xb9LAAITKAAC2zXYVD5IoB034bpaPQQ",
+     "url": "https://x.com/MYLUNCHBREAK_/status/2006468306748977655",
+     "tile": 0
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Hum baat kar rahe hain Gujarat ke coast par samundar ki gahraai mein mile ancient Dwarka ke avasheshon ki.",
+   "start": 4.64,
+   "end": 10.04,
+   "items": [
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIVz2saPttM8CbxRKxCI8Nx3b-B_djNAAIUKAAC2zXYVNZOSQwvB_lzPQQ",
+     "tile": 1
+    },
+    {
+     "type": "video",
+     "src": "pixabay video ✓",
+     "credit": "Pixabay – Mario_Krimer (https://pixabay.com/videos/id-286278/)",
+     "tg_file_id": "BQACAgUAAxkDAAIV0WsaPtsu2IG9XVV4OlNuAbvxGwn8AAIWKAAC2zXYVNwBI_e7cKt9PQQ",
+     "url": "https://cdn.pixabay.com/video/2025/06/17/286278_large.mp4",
+     "tile": 2
+    }
+   ],
+   "move": "",
+   "auto_move": "mark",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Marine archaeologists ko yahan 100 feet neeche geometric buildings aur roads mili hain jo Mahabharata kaal se milti hain.",
+   "start": 10.04,
+   "end": 16.22,
+   "items": [
+    {
+     "type": "image",
+     "src": "place: Dwarka",
+     "credit": "Dwaraka and around - during Dwaraka DWARASPDB 2015 (229).jpg – Vinayaraj (CC BY-SA 4.0), via Wikimedia Commons",
+     "tg_file_id": "BQACAgUAAxkDAAIV0GsaPtsB9bUcLrxQJzBLsl1iAlBpAAIVKAAC2zXYVBcWN6B75BLNPQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Dwaraka_and_around_-_during_Dwaraka_DWARASPDB_2015_%28229%29.jpg/1920px-Dwaraka_and_around_-_during_Dwaraka_DWARASPDB_2015_%28229%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 3
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Sabse bada sawaal yeh hai ki itna bada nagar achanak samundar mein kaise doob gaya?",
+   "start": 16.22,
+   "end": 21.06,
+   "items": [
+    {
+     "type": "video",
+     "src": "pixabay video ✓",
+     "credit": "Pixabay – BlenderTimer (https://pixabay.com/videos/id-283533/)",
+     "tg_file_id": "BQACAgUAAxkDAAIV0msaPt6RDQvmcR6QMAcKf-PuMTVzAAIXKAAC2zXYVNn-a91WHoCcPQQ",
+     "url": "https://cdn.pixabay.com/video/2025/06/03/283533_large.mp4",
+     "tile": 4
+    }
+   ],
+   "move": "",
+   "auto_move": "speed_ramp",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Aise hi ansuljhe rahasyon ke liye The Viral Gyaan ko subscribe karein!",
+   "start": 21.06,
+   "end": 24.08,
+   "items": [],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  }
+ ],
+ "sfx_auto": [
+  {
+   "t": 2.35,
+   "cat": "riser",
+   "gain": 0.378
+  },
+  {
+   "t": 2.37,
+   "cat": "boom",
+   "gain": 0.405
+  },
+  {
+   "t": 4.7,
+   "cat": "heartbeat",
+   "gain": 0.55
+  },
+  {
+   "t": 6.63,
+   "cat": "click",
+   "gain": 0.255
+  },
+  {
+   "t": 16.22,
+   "cat": "boom",
+   "gain": 0.425
+  },
+  {
+   "t": 0.08,
+   "cat": "whoosh",
+   "gain": 0.357
+  },
+  {
+   "t": 21.06,
+   "cat": "whoosh",
+   "gain": 0.35
+  },
+  {
+   "t": 21.86,
+   "cat": "click",
+   "gain": 0.5
+  },
+  {
+   "t": 16.26,
+   "cat": "click",
+   "gain": 0.38
+  }
+ ],
+ "sfx_edit": null,
+ "audio_add": [],
+ "music_volume": "22",
+ "voice_replace_fid": "",
+ "pid": "ve2612100555zgfb"
+}
