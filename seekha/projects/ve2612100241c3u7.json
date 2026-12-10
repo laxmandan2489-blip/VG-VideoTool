@@ -1,0 +1,467 @@
+{
+ "v": 1,
+ "ts": 1796870516,
+ "mode": "SHORT",
+ "title": "Kunal Shah ka 5.5 Arb ka Faisla: CRED ki asli kahani",
+ "category": "general",
+ "voice_fid": "BQACAgUAAxkDAAIViWsaEUY9npbPK6JVha0S_wY-QyVaAAIOJwAC2zXQVNX_M9gmh7oyPQQ",
+ "duration": 49.97,
+ "look": {
+  "world": "news",
+  "tint": "#cfcac0",
+  "palette": "black_yellow",
+  "tag_style": "clean",
+  "tag_font": "BebasNeue-Regular.ttf",
+  "big_font": "BlackOpsOne-Regular.ttf",
+  "mark": "marker",
+  "grade": "bw_accent",
+  "entry": "tear",
+  "grain": 8,
+  "vignette": 0.55,
+  "tilt": 3.912646350393728,
+  "cap_font": "Hind",
+  "cap_color": "peela",
+  "seed": 65818962,
+  "sig": "news|black_yellow|clean|marker|bw_accent|tear"
+ },
+ "caption": {
+  "font": "Hind",
+  "color": "peela",
+  "anim": ""
+ },
+ "sprite_fid": "BQACAgUAAxkDAAIVm2saEXOC1AAB30sW7z3ckSvkLV2R_QACICcAAts10FTDwMVZnihAhT0E",
+ "sprite": {
+  "cols": 10,
+  "tw": 144,
+  "th": 256,
+  "n": 21
+ },
+ "score": 70,
+ "weak_lines": [
+  3,
+  4,
+  9,
+  10,
+  11,
+  12,
+  13
+ ],
+ "lines": [
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "2021, मुंबई। CRED के CEO कुणाल शाह ने पूरा बचत खाता खाली किया।",
+   "start": 0,
+   "end": 3.98,
+   "items": [
+    {
+     "type": "image",
+     "src": "entity (place)",
+     "credit": "Panoramic view of Taj Palace Hotel and Taj Tower with the iconic Gateway of India in the background (cropped).jpg – iMahesh (CC BY-SA 4.0), via Wikimedia Common",
+     "tg_file_id": "BQACAgUAAxkDAAIVi2saEUuW6M4l8NYe8FNg43jQ0lL0AAIQJwAC2zXQVMuMQxUn8YjKPQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Panoramic_view_of_Taj_Palace_Hotel_and_Taj_Tower_with_the_iconic_Gateway_of_India_in_the_background_%28cropped%29.jpg/1920px-Panoramic_view_of_Taj_Palace_Hotel_and_Taj_Tower_with_the_iconic_Gateway_of_India_in_the_background_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 0
+    },
+    {
+     "type": "image",
+     "src": "entity (person)",
+     "credit": "Kunal Shah in FreeCharge T-Shirt.jpg – Kaustubha Dahibhate (CC BY-SA 3.0), via Wikimedia Commons",
+     "tg_file_id": "BQACAgUAAxkDAAIVjGsaEUuvuBaTX5ZZHj8PHuAjqzdTAAIRJwAC2zXQVOTTbgfnEjAzPQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Kunal_Shah_in_FreeCharge_T-Shirt.jpg/1920px-Kunal_Shah_in_FreeCharge_T-Shirt.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 1
+    },
+    {
+     "type": "image",
+     "src": "pixabay photo (beat)",
+     "credit": "Pixabay – akashyadav26786 (https://pixabay.com/photos/mumbai-india-bombay-travel-city-7216381/)",
+     "tg_file_id": "BQACAgUAAxkDAAIVimsaEUsmS12ZTE-4DwwNg9alaDofAAIPJwAC2zXQVBMZ87ZpMWWXPQQ",
+     "url": "https://pixabay.com/get/ge9bc317dc5e3c37e9ffc6b116a1005b6bedd5432fc3829ddd71fc24efcebffc6202a6e775d8e13ba6df6e0f3874accce733ec43bc17819d012a8c33489864261_1280.jpg",
+     "tile": 2
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "5.5 ARAB",
+   "auto_year": "",
+   "text": "उसके पास करीब 5.5 अरब रुपये थे, जिनसे कंपनी चला रहा था।",
+   "start": 3.98,
+   "end": 7.62,
+   "items": [
+    {
+     "type": "image",
+     "src": "real photo (wiki/pinterest)",
+     "credit": "Wikipedia – Kunal Shah (https://en.wikipedia.org/wiki/Kunal_Shah)",
+     "tg_file_id": "BQACAgUAAxkDAAIVjWsaEUzXfhY2vzIWWGeNdbWVurs6AAISJwAC2zXQVHd59tSK0-S4PQQ",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/8/83/Kunal_Shah_in_FreeCharge_T-Shirt_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+     "tile": 3
+    }
+   ],
+   "move": "",
+   "auto_move": "focus_push",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "THE QUESTION",
+   "auto_year": "",
+   "text": "लेकिन उस रात उसे नींद नहीं आई, दिमाग में सिर्फ एक सवाल चला।",
+   "start": 7.62,
+   "end": 10.9,
+   "items": [
+    {
+     "type": "video",
+     "src": "pixabay video (beat)",
+     "credit": "Pixabay – PIRO4D (https://pixabay.com/videos/id-7549/)",
+     "tg_file_id": "BQACAgUAAxkDAAIVj2saEUykMJR2CJ6T32TLEEoDmBDGAAIUJwAC2zXQVMKlMbfF20pcPQQ",
+     "url": "https://cdn.pixabay.com/video/2017/01/27/7549-201442276_large.mp4",
+     "tile": 4
+    },
+    {
+     "type": "video",
+     "src": "pixabay video (beat)",
+     "credit": "Pixabay – Joe_hackney (https://pixabay.com/videos/id-130878/)",
+     "tg_file_id": "BQACAgUAAxkDAAIVkGsaEU2l6EVbRWSvBoXupjWKz5CfAAIVJwAC2zXQVEXytxeDUKXNPQQ",
+     "url": "https://cdn.pixabay.com/video/2022/09/11/130878-748595919_large.mp4",
+     "tile": 5
+    },
+    {
+     "type": "video",
+     "src": "pixabay video (beat)",
+     "credit": "Pixabay – asabovebelowloa (https://pixabay.com/videos/id-50803/)",
+     "tg_file_id": "BQACAgUAAxkDAAIVjmsaEUzN6IxZt2iemH9PDzpU2vHcAAITJwAC2zXQVLwfxj8KjA8sPQQ",
+     "url": "https://cdn.pixabay.com/video/2020/09/25/50803-461709594_large.mp4",
+     "tile": 6
+    }
+   ],
+   "move": "",
+   "auto_move": "mark",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "क्या मैंने सच में खुद के लिए ही इतना पैसा कमाया?",
+   "start": 10.9,
+   "end": 13.83,
+   "items": [
+    {
+     "type": "video",
+     "src": "pixabay video (beat)",
+     "credit": "Pixabay – geralt (https://pixabay.com/videos/id-545/)",
+     "tg_file_id": "BQACAgUAAxkDAAIVkWsaEU7Pt956Q43nv1rNtQuiApfRAAIWJwAC2zXQVJcUJsDsPvJqPQQ",
+     "url": "https://cdn.pixabay.com/video/2015/08/24/545-137110823_large.mp4",
+     "tile": 7
+    },
+    {
+     "type": "image",
+     "src": "pixabay photo (beat)",
+     "credit": "Pixabay – 4421146 (https://pixabay.com/photos/christmas-questionmark-desktop-3207344/)",
+     "tg_file_id": "BQACAgUAAxkDAAIVkmsaEVKfGLUo9cly1G61sekD3FueAAIXJwAC2zXQVDrGduKITId6PQQ",
+     "url": "https://pixabay.com/get/gc332ed3482d01656860ab9e5b1ef05b4feacc999615cb12d4ae74117a07b095b4af82b99b3353c49ccf2a743add79d04be0a8204f6e0fea9004a4d97cc889a62_1280.jpg",
+     "tile": 8
+    }
+   ],
+   "move": "",
+   "auto_move": "speed_ramp",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "अगले दिन उसने 3000 कर्मचारियों को छोड़ने का फैसला लिया।",
+   "start": 13.83,
+   "end": 16.84,
+   "items": [
+    {
+     "type": "image",
+     "src": "person: Kunal Shah",
+     "credit": "Kunal Shah in FreeCharge T-Shirt.jpg – Kaustubha Dahibhate (CC BY-SA 3.0), via Wikimedia Commons",
+     "tg_file_id": "BQACAgUAAxkDAAIVk2saEVI7INR2iyaQCr-GLri-KapSAAIYJwAC2zXQVIm2jXO6lZWhPQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Kunal_Shah_in_FreeCharge_T-Shirt.jpg/1920px-Kunal_Shah_in_FreeCharge_T-Shirt.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 9
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "यह कंपनी का सबसे कठत और सबसे बड़ा संकट था।",
+   "start": 16.84,
+   "end": 19.18,
+   "items": [
+    {
+     "type": "video",
+     "src": "topic B-roll: pixabay video ✓",
+     "credit": "Pixabay – isuruzampa (https://pixabay.com/videos/id-268230/)",
+     "tg_file_id": "BQACAgUAAxkDAAIVlGsaEVLSX1UHePWkagrNbHvphV2MAAIZJwAC2zXQVOz98tCLa4xgPQQ",
+     "url": "https://cdn.pixabay.com/video/2025/03/28/268230_large.mp4",
+     "tile": 10
+    }
+   ],
+   "move": "",
+   "auto_move": "mark",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "उसने टीम को बताया कि अब हम सिर्फ प्रोफिट नहीं, बल्कि मिशन पर चलेंगे।",
+   "start": 19.18,
+   "end": 23.02,
+   "items": [
+    {
+     "type": "video",
+     "src": "pixabay video (beat)",
+     "credit": "Pixabay – blackmarketmusic (https://pixabay.com/videos/id-136279/)",
+     "tg_file_id": "BQACAgUAAxkDAAIVlWsaEVO7kLv9fc8sOze_7KQXo0neAAIaJwAC2zXQVPPvtF8VFQxIPQQ",
+     "url": "https://cdn.pixabay.com/video/2022/10/24/136279-764387723_large.mp4",
+     "tile": 11
+    },
+    {
+     "type": "image",
+     "src": "pixabay photo (beat)",
+     "credit": "Pixabay – geralt (https://pixabay.com/photos/business-meeting-leadership-office-10209984/)",
+     "tg_file_id": "BQACAgUAAxkDAAIVlmsaEVPKHZArlatdzbeUBxAeI-PVAAIbJwAC2zXQVP0Ea3OgDZBBPQQ",
+     "url": "https://pixabay.com/get/g28a974722122faf40871ef823551ddb1eca9cae19897e5235e81ecbbe776b0add005fe3076c0afad3ef3f10062b1c89fe2bd1f47668a240d2b70f465717850e2_1280.jpg",
+     "tile": 12
+    }
+   ],
+   "move": "",
+   "auto_move": "focus_push",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "CRED ने क्रेडिट ऐप होने से हटकर फुल-स्टैक्ड फाइनेंस ब्रांड बनने का फैसला किया।",
+   "start": 23.02,
+   "end": 28.22,
+   "items": [
+    {
+     "type": "image",
+     "src": "wikipedia real photo ✓",
+     "credit": "Wikimedia Commons – Cred Office Bengaluru.jpg",
+     "tg_file_id": "BQACAgUAAxkDAAIVl2saEVcBbWw5xZ8htZoylp6MLUq6AAIcJwAC2zXQVOD_Ip6HTT-_PQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Cred_Office_Bengaluru.jpg/1280px-Cred_Office_Bengaluru.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 13
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "उसने लोन, इंश्योरेंस और इंवेस्टमेंट सर्विसेज जोड़ीं।",
+   "start": 28.22,
+   "end": 31.08,
+   "items": [
+    {
+     "type": "image",
+     "src": "entity (thing)",
+     "credit": "2. Front of first mag striped encoded plastic card.JPG – Arthahn (CC BY-SA 3.0), via Wikimedia Commons",
+     "tg_file_id": "BQACAgUAAxkDAAIVmGsaEVfyM6JgX_9z-bF5mItkjdWlAAIdJwAC2zXQVJ7rNfrgneQvPQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/2._Front_of_first_mag_striped_encoded_plastic_card.JPG/1920px-2._Front_of_first_mag_striped_encoded_plastic_card.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 14
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "मार्केट में तूफान आया, प्रतियोगी कंपनी CRED को नकली बता रहे थे।",
+   "start": 31.08,
+   "end": 35.33,
+   "items": [],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "लेकिन CRED ने 1 करोड़ से ज़्यादा यूज़र्स का भरोसा जीता।",
+   "start": 35.33,
+   "end": 38.4,
+   "items": [],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "आज CRED की वैल्यू 2 अरब डॉलर से ऊपर जा चुकी है।",
+   "start": 38.4,
+   "end": 41.25,
+   "items": [
+    {
+     "type": "image",
+     "src": "pixabay photo ✓",
+     "credit": "Pixabay – chartlogic (https://pixabay.com/photos/candlestick-chart-trading-forex-10560829/)",
+     "url": "https://pixabay.com/get/g607dee7a850210ce027bc1280d2004b255961f31670875003beabbf43a6f414a76368a2e7685085381bbbb41c726ea60f3e71f365b809440406c055f4d38d7e8_1280.jpg",
+     "tile": 17
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "सच यह है कि असली गिरावट पैसों की नहीं, दिखावे की होती है।",
+   "start": 41.25,
+   "end": 44.46,
+   "items": [
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIVmWsaEXEM8dh_bt8xvpB-onltmaXrAAIeJwAC2zXQVJtLpPwNaKwSPQQ",
+     "tile": 19
+    }
+   ],
+   "move": "",
+   "auto_move": "compare",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "जो अपना स्टैंड रखता है, वही लंबे खेल में जीतता है।",
+   "start": 44.46,
+   "end": 47.53,
+   "items": [
+    {
+     "type": "video",
+     "src": "pixabay video ✓",
+     "credit": "Pixabay – klimkin (https://pixabay.com/videos/id-4852/)",
+     "tg_file_id": "BQACAgUAAxkDAAIVmmsaEXLcKP8VY-2RGV2c2pBEvRanAAIfJwAC2zXQVAf6IXOecM9mPQQ",
+     "url": "https://cdn.pixabay.com/video/2016/08/30/4852-180847599_large.mp4",
+     "tile": 20
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "ऐसी ही सच्ची कहानियों के लिए फॉलो कीजिए।",
+   "start": 47.53,
+   "end": 49.97,
+   "items": [],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  }
+ ],
+ "sfx_auto": [
+  {
+   "t": 2.35,
+   "cat": "riser",
+   "gain": 0.378
+  },
+  {
+   "t": 2.37,
+   "cat": "boom",
+   "gain": 0.405
+  },
+  {
+   "t": 9.26,
+   "cat": "drone",
+   "gain": 0.22
+  },
+  {
+   "t": 3.85,
+   "cat": "whoosh",
+   "gain": 0.891
+  },
+  {
+   "t": 8.04,
+   "cat": "pop",
+   "gain": 0.272
+  },
+  {
+   "t": 16.86,
+   "cat": "paper",
+   "gain": 0.323
+  },
+  {
+   "t": 31.09,
+   "cat": "whoosh",
+   "gain": 0.891
+  },
+  {
+   "t": 38.29,
+   "cat": "whoosh",
+   "gain": 0.891
+  },
+  {
+   "t": 0.08,
+   "cat": "whoosh",
+   "gain": 0.357
+  },
+  {
+   "t": 47.53,
+   "cat": "whoosh",
+   "gain": 0.35
+  },
+  {
+   "t": 48.33,
+   "cat": "click",
+   "gain": 0.5
+  },
+  {
+   "t": 13.87,
+   "cat": "ding",
+   "gain": 0.36
+  },
+  {
+   "t": 23.06,
+   "cat": "click",
+   "gain": 0.38
+  },
+  {
+   "t": 35.37,
+   "cat": "ding",
+   "gain": 0.36
+  },
+  {
+   "t": 0.04,
+   "cat": "ding",
+   "gain": 0.34
+  }
+ ],
+ "sfx_edit": null,
+ "audio_add": [],
+ "music_volume": "22",
+ "voice_replace_fid": "",
+ "pid": "ve2612100241c3u7"
+}
