@@ -1,0 +1,464 @@
+{
+ "v": 1,
+ "ts": 1796866870,
+ "mode": "SHORT",
+ "title": "श्रृंख खान का सबसे बड़ा फैसला: हार से वापसी की सचची कहानी",
+ "category": "general",
+ "voice_fid": "BQACAgUAAxkDAAIVdGsaAwxh27Y7-VYbpID0A-kO6ZrxAALZJgAC2zXQVFQ2LyItl37vPQQ",
+ "duration": 51.77,
+ "look": {
+  "world": "dark",
+  "tint": "#1d1512",
+  "palette": "white_red",
+  "tag_style": "clean",
+  "tag_font": "SpecialElite-Regular.ttf",
+  "big_font": "RussoOne-Regular.ttf",
+  "mark": "marker",
+  "grade": "warm_doc",
+  "entry": "push_left",
+  "grain": 6,
+  "vignette": 0.35,
+  "tilt": 2.932196823275765,
+  "cap_font": "Yatra One",
+  "cap_color": "orange",
+  "seed": 95313725,
+  "sig": "dark|white_red|clean|marker|warm_doc|push_left"
+ },
+ "caption": {
+  "font": "Yatra One",
+  "color": "orange",
+  "anim": ""
+ },
+ "sprite_fid": "",
+ "sprite": {
+  "cols": 10,
+  "tw": 144,
+  "th": 256,
+  "n": 16
+ },
+ "score": 78,
+ "weak_lines": [
+  3,
+  14
+ ],
+ "lines": [
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "1993, दिल्ली। श्रृंख खान ने बॉलीवुड में एक्टर बनने का फैसला किया।",
+   "start": 0,
+   "end": 4.51,
+   "items": [
+    {
+     "type": "image",
+     "src": "wikimedia ✓",
+     "credit": "Wikimedia Commons – Steve Jurvetson – CC BY 2.0 (https://commons.wikimedia.org/wiki/File:Bollywood_star_Shah_Rukh_Khan_at_TED2017.jpg)",
+     "tg_file_id": "BQACAgUAAxkDAAIVeGsaAxDnExs-3HY1RzUhwzLvpNUGAALdJgAC2zXQVHolVXo8QU-nPQQ",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/7/7e/Bollywood_star_Shah_Rukh_Khan_at_TED2017.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "tile": 0
+    }
+   ],
+   "move": "",
+   "auto_move": "freeze_frame",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "उस समय फिल्म इंडस्ट्री में नई आवाज़ों को जगह मिलना मुश्किल था।",
+   "start": 4.51,
+   "end": 7.74,
+   "items": [
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIVdmsaAxAx0gzA6OmCLVM6nz_849auAALbJgAC2zXQVNIvB20sC2MwPQQ",
+     "tile": 1
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "श्रृंख खान ने तब तक कई फिल्मों में ऑफर मना किए थे।",
+   "start": 7.74,
+   "end": 10.54,
+   "items": [
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIVd2saAxBVk1BpPkPLSOidIHw4kwYsAALcJgAC2zXQVIFj2MVrFIQNPQQ",
+     "tile": 2
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "फिर 1993 में 'देवदास' की एंट्री ने सब बदल दिया।",
+   "start": 10.54,
+   "end": 14.12,
+   "items": [
+    {
+     "type": "image",
+     "src": "wikimedia ✓",
+     "credit": "Wikimedia Commons – Siebbi – CC BY 3.0 (https://commons.wikimedia.org/wiki/File:Shah_Rukh_Khan_(Berlin_Film_Festival_2008)_4.1.jpg)",
+     "tg_file_id": "BQACAgUAAxkDAAIVdWsaAxCIna4_2W1rvOjXMhi0pvW3AALaJgAC2zXQVKy7aQ_r07CDPQQ",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Shah_Rukh_Khan_%28Berlin_Film_Festival_2008%29_4.1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "tile": 3
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "लेकिन असली टर्निंग पॉइंट 2001 में आया।",
+   "start": 14.12,
+   "end": 16.12,
+   "items": [
+    {
+     "type": "video",
+     "src": "topic B-roll: pixabay video ✓",
+     "credit": "Pixabay – videoplasty (https://pixabay.com/videos/id-63842/)",
+     "tg_file_id": "BQACAgUAAxkDAAIVeWsaAxK3GiWwCAI_pjaVTICRn106AALeJgAC2zXQVI0Rf0QovdvKPQQ",
+     "url": "https://cdn.pixabay.com/video/2021/02/02/63842-508272998_large.mp4",
+     "tile": 4
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "SUPERSTAR",
+   "auto_year": "",
+   "text": "उस साल 'देवदास' की असरदार एंट्री ने उन्हें स्टार बनाया।",
+   "start": 16.12,
+   "end": 19.84,
+   "items": [
+    {
+     "type": "video",
+     "src": "topic B-roll: pixabay video ✓",
+     "credit": "Pixabay – Dukefilmmaker (https://pixabay.com/videos/id-41823/)",
+     "tg_file_id": "BQACAgUAAxkDAAIVfWsaAxWCl36C4cBJ3yxvi6wjjItSAALiJgAC2zXQVOex__9TCfO-PQQ",
+     "url": "https://cdn.pixabay.com/video/2020/06/12/41823-431406517_large.mp4",
+     "tile": 5
+    }
+   ],
+   "move": "",
+   "auto_move": "speed_ramp",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "लेकिन फिर आया 2008 का दौर, जब उनकी फिल्मों ने फ्लॉप खाईं।",
+   "start": 19.84,
+   "end": 23.12,
+   "items": [
+    {
+     "type": "video",
+     "src": "topic B-roll: pixabay video ✓",
+     "credit": "Pixabay – jeremy888 (https://pixabay.com/videos/id-26666/)",
+     "tg_file_id": "BQACAgUAAxkDAAIVe2saAxPBO3HDieFtXPgyOAaKjBvqAALgJgAC2zXQVEa4NF-5O2erPQQ",
+     "url": "https://cdn.pixabay.com/video/2019/09/08/26666-359268463_large.mp4",
+     "tile": 6
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "FINISHED",
+   "auto_year": "",
+   "text": "मीडिया ने उन्हें 'फिनिश' कहना शुरू कर दिया।",
+   "start": 23.12,
+   "end": 25.68,
+   "items": [
+    {
+     "type": "video",
+     "src": "topic B-roll: pixabay video ✓",
+     "credit": "Pixabay – Sang_Soi (https://pixabay.com/videos/id-122233/)",
+     "tg_file_id": "BQACAgUAAxkDAAIVemsaAxO-gNAkhfvn3blE768BI7qhAALfJgAC2zXQVMrw0Ufhga1BPQQ",
+     "url": "https://cdn.pixabay.com/video/2022/06/27/122233-724743712_large.mp4",
+     "tile": 7
+    }
+   ],
+   "move": "",
+   "auto_move": "mark",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "ISOLATION",
+   "auto_year": "",
+   "text": "श्रृंख खान ने तब तक बाहर नहीं निकलने का फैसला किया।",
+   "start": 25.68,
+   "end": 28.76,
+   "items": [
+    {
+     "type": "video",
+     "src": "topic B-roll: pixabay video ✓",
+     "credit": "Pixabay – G3Remote (https://pixabay.com/videos/id-215751/)",
+     "tg_file_id": "BQACAgUAAxkDAAIVfGsaAxNl3UgpLoOE5u--tvlxOCujAALhJgAC2zXQVGAfLx6KT53XPQQ",
+     "url": "https://cdn.pixabay.com/video/2024/06/07/215751_large.mp4",
+     "tile": 8
+    }
+   ],
+   "move": "",
+   "auto_move": "focus_push",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "उन्होंने तब तक सिर्फ काम पर ध्यान दिया, प्रमोशन नहीं।",
+   "start": 28.76,
+   "end": 32.22,
+   "items": [
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIVfmsaAxn9FXGrwtgF3lhlDQt9F7njAALjJgAC2zXQVN1rKB9ESJ-uPQQ",
+     "tile": 9
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "2010 में 'रैब्स' और 'रॉकी और रानी की प्रेम कहानी' ने सब बदल दिया।",
+   "start": 32.22,
+   "end": 36.34,
+   "items": [
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIVf2saAxnNzyOcV9dUyRE8vE14eaPRAALkJgAC2zXQVA8pAXEXKQ1FPQQ",
+     "tile": 10
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "ये दोनों फिल्मों ने बॉक्स ऑफिस पर रिकॉर्ड तोड़े।",
+   "start": 36.34,
+   "end": 38.79,
+   "items": [
+    {
+     "type": "video",
+     "src": "topic B-roll: pixabay video ✓",
+     "credit": "Pixabay – AiVreaSaStii (https://pixabay.com/videos/id-143016/)",
+     "tg_file_id": "BQACAgUAAxkDAAIVgGsaAxmHDmHepKOBjkqylF2ccCm3AALlJgAC2zXQVG79m_A10-QrPQQ",
+     "url": "https://cdn.pixabay.com/video/2022/12/15/143016-781982529_large.mp4",
+     "tile": 11
+    }
+   ],
+   "move": "",
+   "auto_move": "counter",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "2017",
+   "text": "फिर आया 2017, जब 'जब हम दीवाने थे' ने सब बदल दिया।",
+   "start": 38.79,
+   "end": 42.88,
+   "items": [
+    {
+     "type": "video",
+     "src": "archive video",
+     "credit": "Internet Archive – dyavol.x_reel_30_11_2025_08_44_573777157327293198972",
+     "tg_file_id": "BQACAgUAAxkDAAIVgWsaAxmnOa_cf2r-0_jmASmcTu9UAALmJgAC2zXQVF1HOJ9BzWF2PQQ",
+     "url": "https://archive.org/download/dyavol.x_reel_30_11_2025_08_44_573777157327293198972/dyavol.x_reel_30_11_2025_08_44_573777157327293198972.mp4",
+     "tile": 12
+    }
+   ],
+   "move": "",
+   "auto_move": "print",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "ये फिल्म ने उन्हें वापस 'किंग खान' बना दिया।",
+   "start": 42.88,
+   "end": 45.03,
+   "items": [
+    {
+     "type": "video",
+     "src": "pixabay video ✓",
+     "credit": "Pixabay – klimkin (https://pixabay.com/videos/id-4852/)",
+     "tg_file_id": "BQACAgUAAxkDAAIVhGsaAx-MJMzOy4psfQanEExQprnlAALpJgAC2zXQVB7xi6eeslg8PQQ",
+     "url": "https://cdn.pixabay.com/video/2016/08/30/4852-180847599_large.mp4",
+     "tile": 13
+    }
+   ],
+   "move": "",
+   "auto_move": "speed_ramp",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "सच ये है कि असली ताकत हार में नहीं, उठने में है।",
+   "start": 45.03,
+   "end": 49.58,
+   "items": [
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIVgmsaAxrq5Re0rKNHD3SnVO1dbY9rAALnJgAC2zXQVF-sOXQFxnVoPQQ",
+     "tile": 14
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "ऐसी ही सचची कहानियों के लिए फॉलो कीजिए।",
+   "start": 49.58,
+   "end": 51.77,
+   "items": [
+    {
+     "type": "video",
+     "src": "pixabay video ✓",
+     "credit": "Pixabay – PremswaroopKasukurthi (https://pixabay.com/videos/id-99350/)",
+     "tg_file_id": "BQACAgUAAxkDAAIVg2saAx5mjn1x0gM9c8hqk5e4cfIlAALoJgAC2zXQVFTTcnCekKTCPQQ",
+     "url": "https://cdn.pixabay.com/video/2021/11/30/99350-653447896_large.mp4",
+     "tile": 15
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  }
+ ],
+ "sfx_auto": [
+  {
+   "t": 2.35,
+   "cat": "riser",
+   "gain": 0.378
+  },
+  {
+   "t": 2.37,
+   "cat": "boom",
+   "gain": 0.405
+  },
+  {
+   "t": 2.02,
+   "cat": "click",
+   "gain": 0.306
+  },
+  {
+   "t": 13.99,
+   "cat": "whoosh",
+   "gain": 0.891
+  },
+  {
+   "t": 23.12,
+   "cat": "pop",
+   "gain": 0.272
+  },
+  {
+   "t": 32.25,
+   "cat": "whoosh",
+   "gain": 0.891
+  },
+  {
+   "t": 36.22,
+   "cat": "whoosh",
+   "gain": 0.323
+  },
+  {
+   "t": 45.05,
+   "cat": "whoosh",
+   "gain": 0.891
+  },
+  {
+   "t": 49.58,
+   "cat": "whoosh",
+   "gain": 0.35
+  },
+  {
+   "t": 50.38,
+   "cat": "click",
+   "gain": 0.5
+  },
+  {
+   "t": 10.58,
+   "cat": "ding",
+   "gain": 0.36
+  },
+  {
+   "t": 19.88,
+   "cat": "ding",
+   "gain": 0.36
+  },
+  {
+   "t": 0.04,
+   "cat": "ding",
+   "gain": 0.34
+  },
+  {
+   "t": 10.58,
+   "cat": "ding",
+   "gain": 0.34
+  },
+  {
+   "t": 32.26,
+   "cat": "ding",
+   "gain": 0.34
+  },
+  {
+   "t": 38.83,
+   "cat": "ding",
+   "gain": 0.34
+  }
+ ],
+ "sfx_edit": null,
+ "audio_add": [],
+ "music_volume": "22",
+ "voice_replace_fid": "",
+ "pid": "ve2612100141c1gn"
+}
