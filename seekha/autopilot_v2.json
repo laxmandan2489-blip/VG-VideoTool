@@ -104,19 +104,11 @@
  "stats": {
   "day": "2026-12-10",
   "made": 0,
-  "rejected": 4,
+  "rejected": 5,
   "failed": 3,
   "missed": 0
  },
- "job": {
-  "id": "mxgwb805",
-  "started_ms": 1796867157317,
-  "kind": "fact",
-  "mode": "SHORT",
-  "label": "10:30 AM IST",
-  "key": "20261210_1030",
-  "dispatched": true
- },
+ "job": null,
  "v711_legends": true,
  "next_try_ms": 1796860772622,
  "slot_fails": {
@@ -126,7 +118,7 @@
   "20261209_2015": 1,
   "20261209_2145": 2,
   "20261210_0830": 2,
-  "20261210_1030": 5
+  "20261210_1030": 6
  },
  "v83_legends30": true,
  "pause_note_day": "2026-12-10",
