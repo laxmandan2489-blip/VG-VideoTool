@@ -721,17 +721,31 @@ def _judge_backup(keys, rows):
     try:
         import free_ai
         bk = {k: v for k, v in (keys or {}).items() if k in ("GROQ", "OPENROUTER") and v}
-        if not bk:
+        if not bk or STATE.get("backup_judge_dead"):
             return out
+        _t_start = time.time()
+        _fails = 0
         for a in range(0, len(rows), 3):
+            if time.time() - _t_start > 150:
+                log("   ⏱️ Backup vision judge 150s limit – baaki CLIP/local vision pe", show=True)
+                break
             ch = rows[a:a + 3]
             prompt = JUDGE_PROMPT.format(topic=STATE.get("topic") or "see lines") + \
                 "\nThe images are attached in the SAME order as the candidates.\n" + \
                 "\n".join(_row_text(n, r) for n, r in enumerate(ch, 1)) + "\nReply with JSON only."
-            txt, who = free_ai.ask_vision(bk, prompt, [_jpg(r[4]) for r in ch])
+            txt, who = free_ai.ask_vision(bk, prompt, [_jpg(r[4]) for r in ch], timeout=45)
             if txt:
                 from ai import parse_json
-                out.update(_parse_judge(parse_json(txt), ch))
+                _parsed = _parse_judge(parse_json(txt), ch)
+                if _parsed:
+                    out.update(_parsed)
+                    _fails = 0
+                    continue
+            _fails += 1
+            if _fails >= 2:
+                STATE["backup_judge_dead"] = True
+                log("   ⚠️ Backup vision judge 2 baar lagatar fail – aage CLIP/local vision pe ja raha hoon", show=True)
+                break
     except Exception as e:
         log(f"   ⚠️ director backup judge fail: {str(e)[:120]}")
     return out
@@ -747,7 +761,12 @@ def _judge_cf(keys, rows):
     acc = ((keys or {}).get("CF_ACCOUNT_ID") or os.environ.get("CF_ACCOUNT_ID") or os.environ.get("CLOUDFLARE_ACCOUNT_ID")
            or "79108b20de09ead3bfff43e738f1b8b9").strip()
     from ai import parse_json
+    _cf_t0 = time.time()
+    _cf_fails = 0
     for a in range(0, len(rows), 3):
+        if time.time() - _cf_t0 > 120:
+            log("   ⏱️ Cloudflare vision judge 120s limit – baaki CLIP/local vision pe", show=True)
+            break
         ch = rows[a:a + 3]
         content = [{"type": "text", "text": JUDGE_PROMPT.format(topic=STATE.get("topic") or "see lines") +
                     "\nThe images are attached in the SAME order as the candidates.\n" +
@@ -787,6 +806,13 @@ def _judge_cf(keys, rows):
                     break
             if got:
                 out.update(got)
+                _cf_fails = 0
+                break
+        if not got:
+            _cf_fails += 1
+            if _cf_fails >= 2:
+                STATE["cf_judge_dead"] = True
+                log("   ⚠️ Cloudflare vision judge 2 baar lagatar fail – aage CLIP/local vision pe", show=True)
                 break
     return out
 
@@ -1062,7 +1088,7 @@ def judge_and_fill(found, sents, eng, keys, work, W, H, topic="", skip_lines=(),
         time_budget_s = 900   # v5.4.3: 15-min budget for 5-6 min Long videos (no 2nd-half cutoff!)
     user_ai = user_ai or {}
     STATE["judge"] = "none"; STATE["ai_fail"] = 0; STATE["fix"] = None
-    STATE["gemini_fail"] = 0; STATE["gemini_dead"] = False
+    STATE["gemini_fail"] = 0; STATE["gemini_dead"] = False; STATE["backup_judge_dead"] = False
     _st = style or {}
     def _on(k, d="haan"):
         return str(_st.get(k, d)).strip().lower() not in ("nahi", "no", "off", "0", "false", "band")
@@ -1250,6 +1276,7 @@ def judge_and_fill(found, sents, eng, keys, work, W, H, topic="", skip_lines=(),
                 if not _subjs:
                     continue
                 _have_u = {str(x.get("url") or "") for x in (found[i][0] or [])}
+                _subjs = [x_ for x_ in _subjs if x_.strip().lower() not in ("usa", "u.s.a.", "global", "world", "earth", "india", "people", "human", "humans")]
                 for _sj in _subjs[:2]:
                     _rphs = _fetch_real_subject_photos(_sj, keys, max_n=2, cache=_rs_cache)
                     _new_r = [x for x in _rphs if str(x.get("url") or "") not in _have_u]
@@ -1275,7 +1302,8 @@ def judge_and_fill(found, sents, eng, keys, work, W, H, topic="", skip_lines=(),
     rows, cmap = [], {}
     def _prep(i):
         out = []
-        for k, it in enumerate(found[i][0] or []):
+        _max_c = 5 if _on("judge_fast_fallback", "haan") else 20
+        for k, it in enumerate((found[i][0] or [])[:_max_c]):
             if it.get("kind") not in ("video", "image") or not it.get("path"):
                 continue
             im = _frame(it)
