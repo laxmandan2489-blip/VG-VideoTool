@@ -1,0 +1,290 @@
+{
+ "v": 1,
+ "ts": 1796884670,
+ "mode": "SHORT",
+ "title": "पद्मनाभस्वामी मंदिर का वो दरवाजा जिसे कोई नहीं खोल पाया!",
+ "category": "general",
+ "voice_fid": "BQACAgUAAxkDAAIV2msaSLKUamsMrRYHCnF9sZbaff0oAAIjKAAC2zXYVBDM7uXiZrugPQQ",
+ "duration": 46.11,
+ "look": {
+  "world": "desk",
+  "tint": "#7a5234",
+  "palette": "white_red",
+  "tag_style": "clean",
+  "tag_font": "AlfaSlabOne-Regular.ttf",
+  "big_font": "ArchivoBlack-Regular.ttf",
+  "mark": "marker",
+  "grade": "warm_doc",
+  "entry": "none",
+  "grain": 4,
+  "vignette": 0.55,
+  "tilt": 1.3331120646219699,
+  "cap_font": "Mukta ExtraBold",
+  "cap_color": "peela",
+  "seed": 55807660,
+  "sig": "desk|white_red|clean|marker|warm_doc|none"
+ },
+ "caption": {
+  "font": "Mukta ExtraBold",
+  "color": "peela",
+  "anim": ""
+ },
+ "sprite_fid": "BQACAgUAAxkDAAIV4msaSL2aS5yoSBCNabSIIXsK1y89AAIrKAAC2zXYVGPmpWr1EcgWPQQ",
+ "sprite": {
+  "cols": 10,
+  "tw": 144,
+  "th": 256,
+  "n": 10
+ },
+ "score": 72,
+ "weak_lines": [
+  3,
+  4
+ ],
+ "lines": [
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Kerala ke is vishal mandir ke andar ek aisa rahasyamayi darwaza hai jise aaj tak koi nahi khol paya!",
+   "start": 0,
+   "end": 6.57,
+   "items": [
+    {
+     "type": "image",
+     "src": "wikimedia ✓",
+     "credit": "Wikimedia Commons – Psudeep01 at English Wikipedia – Public domain (https://commons.wikimedia.org/wiki/File:Sri_Padmanabhaswamy_Temple.jpg)",
+     "tg_file_id": "BQACAgUAAxkDAAIV3WsaSLdKL4o2P2Am-OUvh6A39EKyAAImKAAC2zXYVBQITofSir80PQQ",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/7/75/Sri_Padmanabhaswamy_Temple.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "tile": 0
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Sree Padmanabhaswamy Mandir ka B-Vault duniya ki sabse khaufnak aur band jagah maana jata hai.",
+   "start": 6.57,
+   "end": 12.68,
+   "items": [
+    {
+     "type": "image",
+     "src": "place: Padmanabhaswamy Temple",
+     "credit": "Thiruvanthapuram Temple.JPG – P.K.Niyogi (Public domain), via Wikimedia Commons",
+     "tg_file_id": "BQACAgUAAxkDAAIV22saSLc0mf4Bamcd_7qR4vGNAAHPYQACJCgAAts12FRgpEWsRgr7-D0E",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Thiruvanthapuram_Temple.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "tile": 1
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Is darwaze par koi tala ya kundi nahi hai, balki do vishal naagon ki tasveerein ukeri gayi hain.",
+   "start": 12.68,
+   "end": 18.69,
+   "items": [
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIV3GsaSLdmYCXjAhjb54himq4sZGWpAAIlKAAC2zXYVNvjT-73KZqhPQQ",
+     "tile": 2
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Manyata hai ki ise sirf kisi siddh mantra ya 'Garuda Mantra' ke uchaaran se hi khola ja sakta hai.",
+   "start": 18.69,
+   "end": 24.08,
+   "items": [
+    {
+     "type": "video",
+     "src": "pixabay video (beat)",
+     "credit": "Pixabay – Coverr-Free-Footage (https://pixabay.com/videos/id-1636/)",
+     "tg_file_id": "BQACAgUAAxkDAAIV3msaSLgcO2rSvpfT9aX6rgajEq4CAAInKAAC2zXYVOfm8tM32r-dPQQ",
+     "url": "https://cdn.pixabay.com/video/2015/12/11/1636-148614403_medium.mp4",
+     "tile": 3
+    }
+   ],
+   "move": "",
+   "auto_move": "mark",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Jab 2011 mein Supreme Court ke aadesh par baaki vaults khole gaye, toh arbon ka khazana mila...",
+   "start": 24.08,
+   "end": 29.03,
+   "items": [
+    {
+     "type": "image",
+     "src": "place: Padmanabhaswamy Temple",
+     "credit": "Aaratu3.jpg – Raji.srinivas at English Wikipedia (CC BY-SA 3.0), via Wikimedia Commons",
+     "tg_file_id": "BQACAgUAAxkDAAIV32saSLlvJHzf-RutNs3QkTOj97KtAAIoKAAC2zXYVATJZl04tKbBPQQ",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/6/69/Aaratu3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "tile": 4
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Lekin jab B-Vault ke paas pahuche, toh andar se samundar ki lehron jaisi bhayanak aawazein aane lagi!",
+   "start": 29.03,
+   "end": 35.46,
+   "items": [
+    {
+     "type": "video",
+     "src": "pixabay video ✓",
+     "credit": "Pixabay – Mario_Krimer (https://pixabay.com/videos/id-230316/)",
+     "url": "https://cdn.pixabay.com/video/2024/09/08/230316_large.mp4",
+     "tile": 5
+    },
+    {
+     "type": "video",
+     "src": "pixabay video ✓",
+     "credit": "Pixabay – Mario_Krimer (https://pixabay.com/videos/id-230316/)",
+     "url": "https://cdn.pixabay.com/video/2024/09/08/230316_large.mp4",
+     "ss": 3.5,
+     "tile": 6
+    },
+    {
+     "type": "video",
+     "src": "pixabay video ✓",
+     "credit": "Pixabay – Mario_Krimer (https://pixabay.com/videos/id-230316/)",
+     "url": "https://cdn.pixabay.com/video/2024/09/08/230316_large.mp4",
+     "ss": 7,
+     "tile": 7
+    }
+   ],
+   "move": "",
+   "auto_move": "speed_ramp",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "PRALAY",
+   "auto_year": "",
+   "text": "Mandir ke pujariyon ke mutabiq, agar yeh darwaza khula toh poori duniya mein pralay aa sakti hai.",
+   "start": 35.46,
+   "end": 40.5,
+   "items": [
+    {
+     "type": "video",
+     "src": "pixabay video ✓",
+     "credit": "Pixabay – MrWashingt0n (https://pixabay.com/videos/id-346228/)",
+     "tg_file_id": "BQACAgUAAxkDAAIV4WsaSLySren-maxJ-vyeNERyXReWAAIqKAAC2zXYVPnstibN2zQVPQQ",
+     "url": "https://cdn.pixabay.com/video/2026/04/14/346228_large.mp4",
+     "tile": 8
+    }
+   ],
+   "move": "",
+   "auto_move": "mark",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Kya sach mein iske peeche koi shrap hai, ya fir insaan ki samajh se pare koi supernatural shakti?",
+   "start": 40.5,
+   "end": 46.11,
+   "items": [
+    {
+     "type": "image",
+     "src": "place: Padmanabhaswamy Temple",
+     "credit": "GKN Padmanabhaswamy Temple Timings DSC 0676.JPG – Pranchiyettan (CC BY-SA 2.5 in), via Wikimedia Commons",
+     "tg_file_id": "BQACAgUAAxkDAAIV4GsaSLwwL_znemFVwYTNXm46wiLPAAIpKAAC2zXYVK7tHF4bDDQOPQQ",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/7/7b/GKN_Padmanabhaswamy_Temple_Timings_DSC_0676.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "tile": 9
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  }
+ ],
+ "sfx_auto": [
+  {
+   "t": 2.35,
+   "cat": "riser",
+   "gain": 0.378
+  },
+  {
+   "t": 2.37,
+   "cat": "boom",
+   "gain": 0.405
+  },
+  {
+   "t": 29.09,
+   "cat": "heartbeat",
+   "gain": 0.55
+  },
+  {
+   "t": 43.31,
+   "cat": "drone",
+   "gain": 0.22
+  },
+  {
+   "t": 6.45,
+   "cat": "whoosh",
+   "gain": 0.891
+  },
+  {
+   "t": 30.9,
+   "cat": "click",
+   "gain": 0.306
+  },
+  {
+   "t": 35.46,
+   "cat": "pop",
+   "gain": 0.272
+  },
+  {
+   "t": 0.08,
+   "cat": "whoosh",
+   "gain": 0.357
+  },
+  {
+   "t": 24.12,
+   "cat": "ding",
+   "gain": 0.36
+  },
+  {
+   "t": 35.5,
+   "cat": "click",
+   "gain": 0.38
+  },
+  {
+   "t": 24.12,
+   "cat": "ding",
+   "gain": 0.34
+  }
+ ],
+ "sfx_edit": null,
+ "audio_add": [],
+ "music_volume": "22",
+ "voice_replace_fid": "",
+ "pid": "ve2612100637k78v"
+}
