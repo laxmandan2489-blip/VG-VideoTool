@@ -1,0 +1,442 @@
+{
+ "v": 1,
+ "ts": 1796879065,
+ "mode": "SHORT",
+ "title": "महिला आरक्षण बिल: 27 साल का इंतज़ार और वो 33% का सच!",
+ "category": "general",
+ "voice_fid": "BQACAgUAAxkDAAIVrWsaMqd954XtfpOFjbc9vsa37SiZAALXJwAC2zXYVMKS00wKVBvlPQQ",
+ "duration": 57.06,
+ "look": {
+  "world": "paper",
+  "tint": "#ddd3bd",
+  "palette": "red_white",
+  "tag_style": "clean",
+  "tag_font": "Bangers-Regular.ttf",
+  "big_font": "Poppins-Black.ttf",
+  "mark": "marker",
+  "grade": "bw_accent",
+  "entry": "blur_in",
+  "grain": 8,
+  "vignette": 0.35,
+  "tilt": 4.271158404002329,
+  "cap_font": "Rozha One",
+  "cap_color": "laal",
+  "seed": 12533769,
+  "sig": "paper|red_white|clean|marker|bw_accent|blur_in"
+ },
+ "caption": {
+  "font": "Rozha One",
+  "color": "laal",
+  "anim": ""
+ },
+ "sprite_fid": "BQACAgUAAxkDAAIVv2saMthjexbFsq2v4YJs4w7kq7ZtAALpJwAC2zXYVOuYQZezdqzKPQQ",
+ "sprite": {
+  "cols": 10,
+  "tw": 144,
+  "th": 256,
+  "n": 21
+ },
+ "score": 80,
+ "weak_lines": [
+  6,
+  8,
+  9,
+  12,
+  13
+ ],
+ "lines": [
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "18 सितंबर 2023 को संसद का विशेष सत्र बुलाया गया।",
+   "start": 0,
+   "end": 3.7,
+   "items": [
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIVrmsaMqoTcJ6NQUgNTA42wkhVD5RnAALYJwAC2zXYVISbfg-XH-lWPQQ",
+     "tile": 0
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "इस सत्र का सबसे बड़ा एजेंडा महिला आरक्षण बिल था।",
+   "start": 3.7,
+   "end": 7.44,
+   "items": [
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIVsGsaMqsocTaBCwXFWcYOwinw2jS2AALaJwAC2zXYVGe2JyBHY5YhPQQ",
+     "tile": 1
+    },
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIVsWsaMqtZmMyStnS3WEOA4gZGs8zUAALbJwAC2zXYVIYczm0246OMPQQ",
+     "tile": 2
+    }
+   ],
+   "move": "",
+   "auto_move": "focus_push",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "देश की आधी आबादी को राजनीति में हक देने की बात थी।",
+   "start": 7.44,
+   "end": 11.2,
+   "items": [
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIVr2saMqvl2VGxNzj_2QGYpFnyaUbUAALZJwAC2zXYVNdroTtoT7gNPQQ",
+     "tile": 3
+    },
+    {
+     "type": "image",
+     "src": "pixabay photo (beat)",
+     "credit": "Pixabay – Ketansinhchauhan (https://pixabay.com/photos/woman-india-culture-7891817/)",
+     "tg_file_id": "BQACAgUAAxkDAAIVsmsaMqzX3XjacJpzW0A5KFa9OXEEAALcJwAC2zXYVIkCBpvPFjH-PQQ",
+     "url": "https://pixabay.com/get/g5cf85d4ea6180e1d873bbec480f3f1f8b3346fe311b147fcdad913bd41c8dc46df2aca4d13143ea9566caf7a9fa3200a29c2089ed440a69c6090dc11eb360b07_1280.jpg",
+     "tile": 4
+    }
+   ],
+   "move": "",
+   "auto_move": "print",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "THE STRUGGLE",
+   "auto_year": "",
+   "text": "लेकिन इस बिल के पास होने का सफर आसान नहीं था।",
+   "start": 11.2,
+   "end": 13.56,
+   "items": [
+    {
+     "type": "image",
+     "src": "pixabay photo (beat)",
+     "credit": "Pixabay – Ralf1403 (https://pixabay.com/photos/hiking-mountains-nature-europe-10374972/)",
+     "tg_file_id": "BQACAgUAAxkDAAIVtGsaMq8bkWbNZJeFrIyMoGcCJbzaAALeJwAC2zXYVD2mKEmtHa3LPQQ",
+     "url": "https://pixabay.com/get/g2805522f72e83aea642605320b8ec336038d8006e0cce756548f3fdc18a692011d27e49f035d72e80104c763aa115963c227133d3fbee7efb2a333207e4286b8_1280.jpg",
+     "tile": 5
+    },
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIVtWsaMq-dPSnsBMef0ViZ8tJC5B4YAALfJwAC2zXYVBg_G3nG_PbjPQQ",
+     "tile": 6
+    }
+   ],
+   "move": "",
+   "auto_move": "mark",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "H. D. DEVE GOWDA",
+   "auto_year": "",
+   "text": "साल 1996 में एचडी देवेगौड़ा सरकार ने पहली बार यह बिल पेश किया था।",
+   "start": 13.56,
+   "end": 19.12,
+   "items": [
+    {
+     "type": "image",
+     "src": "wikipedia real photo ✓",
+     "credit": "Wikipedia – Deve Gowda ministry (https://en.wikipedia.org/wiki/Deve_Gowda_ministry)",
+     "tg_file_id": "BQACAgUAAxkDAAIVs2saMq9IIaD6xPExTQQRi_daoH17AALdJwAC2zXYVB2KNFgffONOPQQ",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/6/60/Bruh_Doddegowda.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+     "tile": 7
+    },
+    {
+     "type": "image",
+     "src": "wikipedia real photo ✓",
+     "credit": "Wikipedia – H. D. Deve Gowda (https://en.wikipedia.org/wiki/H._D._Deve_Gowda)",
+     "tg_file_id": "BQACAgUAAxkDAAIVtmsaMq_GSSouZdaxAezA9TyxDuuJAALgJwAC2zXYVMie6-wYLMUVPQQ",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/2/2f/H._D._Deve_Gowda.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+     "tile": 8
+    },
+    {
+     "type": "image",
+     "src": "wikipedia real photo ✓",
+     "credit": "Wikimedia Commons – H. D. Deve Gowda BNC.jpg",
+     "tg_file_id": "BQACAgUAAxkDAAIVumsaMrap1fGmYNEfogfHXorzfnUgAALkJwAC2zXYVEri4hL4z9CVPQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/H._D._Deve_Gowda_BNC.jpg/1280px-H._D._Deve_Gowda_BNC.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 9
+    }
+   ],
+   "move": "",
+   "auto_move": "focus_push",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "लेकिन राजनीतिक विरोध के चलते यह लोकसभा में ही गिर गया।",
+   "start": 19.12,
+   "end": 22.26,
+   "items": [
+    {
+     "type": "image",
+     "src": "real photo (wiki/pinterest)",
+     "credit": "Wikimedia Commons – Inside view of Lok Sabha chamber in New Parliament building.jpg",
+     "tg_file_id": "BQACAgUAAxkDAAIVt2saMrHn34k7kj95gBwfZ0zUzxFOAALhJwAC2zXYVOP94ywCQKJ_PQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Inside_view_of_Lok_Sabha_chamber_in_New_Parliament_building.jpg/1280px-Inside_view_of_Lok_Sabha_chamber_in_New_Parliament_building.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 10
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "इसके बाद 27 सालों तक यह बिल फाइलों में ही अटका रहा।",
+   "start": 22.26,
+   "end": 25.38,
+   "items": [
+    {
+     "type": "image",
+     "src": "pixabay photo ✓",
+     "credit": "Pixabay – Tomasz_Mikolajczyk (https://pixabay.com/photos/files-papers-documents-folders-1639264/)",
+     "tg_file_id": "BQACAgUAAxkDAAIVuGsaMrbyYFM0BWYYdT1L3b3VCBp8AALiJwAC2zXYVHIKKCWetOqFPQQ",
+     "url": "https://pixabay.com/get/gae74c5818717a1cd2020a9f31a00f31e2b974b66d76e66c966a4cf52f3f3fd239083cb60b7833d9e4a0e169533ab6b24d9371a1b93ccd49b2a549073b24879da_1280.jpg",
+     "tile": 11
+    },
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIVuWsaMranBCeWrfQ1WDBgreHGFD8QAALjJwAC2zXYVKxKqR84TxoLPQQ",
+     "tile": 12
+    }
+   ],
+   "move": "",
+   "auto_move": "print",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "हर राजनीतिक दल ने समर्थन का वादा किया लेकिन आम सहमति नहीं बनी।",
+   "start": 25.38,
+   "end": 30.68,
+   "items": [
+    {
+     "type": "image",
+     "src": "real photo (wiki/pinterest)",
+     "credit": "Wikipedia – New Delhi (https://en.wikipedia.org/wiki/New_Delhi)",
+     "tg_file_id": "BQACAgUAAxkDAAIVu2saMrZh28NT5jK08zpaJTJtEk0aAALlJwAC2zXYVOSOlXn9JxhoPQQ",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Forecourt%2C_Rashtrapati_Bhavan_-_1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+     "tile": 13
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "साल 2023 में सरकार ने संविधान संशोधन बिल 128वां पेश किया।",
+   "start": 30.68,
+   "end": 35.78,
+   "items": [
+    {
+     "type": "image",
+     "src": "pixabay photo ✓",
+     "credit": "Pixabay – congerdesign (https://pixabay.com/photos/book-read-book-pages-literature-3964050/)",
+     "tg_file_id": "BQACAgUAAxkDAAIVvGsaMrfNdpct-3uWtp1R-0cUQlLyAALmJwAC2zXYVATHsPDZycVbPQQ",
+     "url": "https://pixabay.com/get/gb4d1132969ab4446fd03b789e4f0277e8e492356daf07c0bf3fcb9c4988c2bbe5b2cebc87fbaf5fd04b2ddf9419d2e69473242bf0ea26e1f88dcf97dc1bd85c1_1280.jpg",
+     "tile": 14
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "लोकसभा और राज्यसभा दोनों सदनों में इस पर लंबी बहस हुई।",
+   "start": 35.78,
+   "end": 39.43,
+   "items": [
+    {
+     "type": "image",
+     "src": "real photo (wiki/pinterest)",
+     "credit": "Wikipedia – 18th Lok Sabha (https://en.wikipedia.org/wiki/18th_Lok_Sabha)",
+     "tg_file_id": "BQACAgUAAxkDAAIVvWsaMrsfBMjfyUO0TknkOGqFsX9XAALnJwAC2zXYVNX_t4cltr1ZPQQ",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/d/db/View_of_Lok_Sabha_chamber_in_the_New_Parliament_building%2C_New_Delhi.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+     "tile": 15
+    },
+    {
+     "type": "image",
+     "src": "brand: Parliament of India",
+     "credit": "Rahul hd.jpg – Mrhitmam (CC BY-SA 4.0), via Wikimedia Commons",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Rahul_hd.jpg/1920px-Rahul_hd.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 16
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "आखिरकार भारी बहुमत से नारी शक्ति वंदन अधिनियम पास हो गया।",
+   "start": 39.43,
+   "end": 43.54,
+   "items": [
+    {
+     "type": "image",
+     "src": "thing: Women's Reservation Bill",
+     "credit": "Wikimedia Commons – The Prime Minister Dr. Manmohan Singh at a consultative meting with th",
+     "tg_file_id": "BQACAgUAAxkDAAIVvmsaMrtYHRrHwm_si9ZPXT4elPDrAALoJwAC2zXYVJhbXKIBTdgJPQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/The_Prime_Minister_Dr._Manmohan_Singh_at_a_consultative_meting_with_the_leaders_of_political_parties_in_regard_to_Women_Reservation_Bill%2C_in_New_Delhi_on_August_24%2C_2005.jpg/1280px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 17
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "इस कानून के तहत लोकसभा और विधानसभाओं में 33 प्रतिशत सीटें महिलाओं के लिए आरक्षित होंगी।",
+   "start": 43.54,
+   "end": 49.24,
+   "items": [],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "यह बदलाव देश की चुनावी राजनीति की दिशा हमेशा के लिए बदल देगा।",
+   "start": 49.24,
+   "end": 53.5,
+   "items": [],
+   "move": "",
+   "auto_move": "mark",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "ऐसे ही गहरे और तथ्यात्मक वीडियो के लिए अभी सब्सक्राइब करें।",
+   "start": 53.5,
+   "end": 57.06,
+   "items": [],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  }
+ ],
+ "sfx_auto": [
+  {
+   "t": 2.35,
+   "cat": "riser",
+   "gain": 0.378
+  },
+  {
+   "t": 2.37,
+   "cat": "boom",
+   "gain": 0.405
+  },
+  {
+   "t": 12.5,
+   "cat": "pop",
+   "gain": 0.272
+  },
+  {
+   "t": 18.99,
+   "cat": "whoosh",
+   "gain": 0.891
+  },
+  {
+   "t": 52.66,
+   "cat": "click",
+   "gain": 0.255
+  },
+  {
+   "t": 0.08,
+   "cat": "whoosh",
+   "gain": 0.357
+  },
+  {
+   "t": 53.5,
+   "cat": "whoosh",
+   "gain": 0.35
+  },
+  {
+   "t": 54.3,
+   "cat": "click",
+   "gain": 0.5
+  },
+  {
+   "t": 3.76,
+   "cat": "boom",
+   "gain": 0.44
+  },
+  {
+   "t": 13.6,
+   "cat": "ding",
+   "gain": 0.36
+  },
+  {
+   "t": 22.31,
+   "cat": "paper",
+   "gain": 0.4
+  },
+  {
+   "t": 30.72,
+   "cat": "ding",
+   "gain": 0.36
+  },
+  {
+   "t": 0.04,
+   "cat": "ding",
+   "gain": 0.34
+  },
+  {
+   "t": 13.6,
+   "cat": "ding",
+   "gain": 0.34
+  }
+ ],
+ "sfx_edit": null,
+ "audio_add": [],
+ "music_volume": "22",
+ "voice_replace_fid": "",
+ "pid": "ve2612100504iug8"
+}
