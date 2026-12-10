@@ -1,0 +1,291 @@
+{
+ "v": 1,
+ "ts": 1796917070,
+ "mode": "SHORT",
+ "title": "बरमूडा ट्रायंगल: 100 साल में 75 प्लेन गायब होने का सच!",
+ "category": "general",
+ "voice_fid": "BQACAgUAAxkDAAIV_Wsaxz2HOTB4kq63GSgzkxpvmKpwAAIFKgAC2zXYVM4SPCvTdXSXPQQ",
+ "duration": 37.84,
+ "look": {
+  "world": "paper",
+  "tint": "#ddd3bd",
+  "palette": "yellow_red",
+  "tag_style": "clean",
+  "tag_font": "PermanentMarker-Regular.ttf",
+  "big_font": "AlfaSlabOne-Regular.ttf",
+  "mark": "marker",
+  "grade": "bw_accent",
+  "entry": "whip",
+  "grain": 8,
+  "vignette": 0.25,
+  "tilt": 2.648537708851792,
+  "cap_font": "Rozha One",
+  "cap_color": "peela",
+  "seed": 79646730,
+  "sig": "paper|yellow_red|clean|marker|bw_accent|whip"
+ },
+ "caption": {
+  "font": "Rozha One",
+  "color": "peela",
+  "anim": ""
+ },
+ "sprite_fid": "BQACAgUAAxkDAAIWC2sax06AUVUn5tOn97r343Ncuhm_AAIUKgAC2zXYVKh_o0yIogHHPQQ",
+ "sprite": {
+  "cols": 10,
+  "tw": 144,
+  "th": 256,
+  "n": 13
+ },
+ "score": 72,
+ "weak_lines": [
+  2,
+  6
+ ],
+ "lines": [
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Kya aapko pata hai ki samundar ki ek aisi jagah hai jahan se gujarne wale jahaz aur plane achanak gayab ho jaate hain?",
+   "start": 0,
+   "end": 5.9,
+   "items": [
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIV_2sax0APO1ij314Xe0JAhvRyWEVNAAIHKgAC2zXYVC8HB9jD8_iCPQQ",
+     "tile": 0
+    },
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIV_msax0BcXWeMgtCouKFky7q052jeAAIGKgAC2zXYVCdnUkXic_sMPQQ",
+     "tile": 1
+    },
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIWAAFrGsdAYg2M33mkxPbtwegXjOdRYQACCCoAAts12FS7194e6BNqRD0E",
+     "tile": 2
+    }
+   ],
+   "move": "",
+   "auto_move": "mark",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Hum baat kar rahe hain badnaam Bermuda Triangle ki, jise Devil's Triangle bhi kaha jata hai.",
+   "start": 5.9,
+   "end": 10.54,
+   "items": [
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIWAWsax0C9tYlaVDZCK6ZJacSWE2_GAAIJKgAC2zXYVLv3MTfBbmOmPQQ",
+     "tile": 3
+    },
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIWAmsax0H-d1Rau42LbbzXQ9bONVw1AAILKgAC2zXYVEP66zWfsb8pPQQ",
+     "tile": 4
+    },
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIWBGsax0bvll1RQgErN4kAAdiuJuZrBQACDSoAAts12FSYNW7ZjPs-Iz0E",
+     "tile": 5
+    }
+   ],
+   "move": "",
+   "auto_move": "mark",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Pichhle 100 saalon mein yahan 75 se zyada aircraft aur 50 se zyada ships bina kisi trace ke gayab ho chuke hain.",
+   "start": 10.54,
+   "end": 17.37,
+   "items": [
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIWA2sax0ZyadcsvgrPTigRVUVdcKYjAAIMKgAC2zXYVDpEyb91jIvdPQQ",
+     "tile": 6
+    },
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIWBWsax0azWYiM9qPVWwJg_hNg1oFsAAIOKgAC2zXYVEFqi5QNcXQfPQQ",
+     "tile": 7
+    },
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIWBmsax0Z0lxQkozy-utysHDvZOlM-AAIPKgAC2zXYVMVIdQhGHokJPQQ",
+     "tile": 8
+    }
+   ],
+   "move": "",
+   "auto_move": "focus_push",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Kuch scientists ka manna hai ki samundar ke niche methane gas ke massive pockets phatne se yeh sab hota hai.",
+   "start": 17.37,
+   "end": 22.18,
+   "items": [
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIWB2sax0c1bPn3lbatlvSdU9jvmItCAAIQKgAC2zXYVN5awFzXw010PQQ",
+     "tile": 9
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Jabki kuch log ise alien activity ya ek powerful magnetic anomaly se jodkar dekhte hain.",
+   "start": 22.18,
+   "end": 27.22,
+   "items": [
+    {
+     "type": "image",
+     "src": "place: Bermuda Triangle",
+     "credit": "Exumas Island, The Bahamas - panoramio (1).jpg – David Broad (CC BY 3.0), via Wikimedia Commons",
+     "tg_file_id": "BQACAgUAAxkDAAIWCWsax0x4v-d-n5emG0lJJHgDGP2hAAISKgAC2zXYVJllhRwr80OjPQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Exumas_Island%2C_The_Bahamas_-_panoramio_%281%29.jpg/1920px-Exumas_Island%2C_The_Bahamas_-_panoramio_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 10
+    }
+   ],
+   "move": "",
+   "auto_move": "compare",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Lekin sabse hairani ki baat yeh hai ki aaj tak kisi bhi gayab hue plane ka malba tak nahi mila!",
+   "start": 27.22,
+   "end": 32.54,
+   "items": [
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIWCGsax0tOvp3tZ26Sy3oVLhIpuh4pAAIRKgAC2zXYVAWD4zED_bVJPQQ",
+     "tile": 11
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Kya Bermuda Triangle sach mein koi supernatural portal hai ya phir yeh sirf ek unsolved natural mystery hai?",
+   "start": 32.54,
+   "end": 37.84,
+   "items": [
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIWCmsax0wIjFHMZ8-3p9yl-fqJ89VjAAITKgAC2zXYVOrjNip4rCQIPQQ",
+     "tile": 12
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  }
+ ],
+ "sfx_auto": [
+  {
+   "t": 2.35,
+   "cat": "riser",
+   "gain": 0.378
+  },
+  {
+   "t": 2.37,
+   "cat": "boom",
+   "gain": 0.405
+  },
+  {
+   "t": 17.43,
+   "cat": "heartbeat",
+   "gain": 0.55
+  },
+  {
+   "t": 35.19,
+   "cat": "drone",
+   "gain": 0.22
+  },
+  {
+   "t": 2.28,
+   "cat": "click",
+   "gain": 0.255
+  },
+  {
+   "t": 5.92,
+   "cat": "whoosh",
+   "gain": 0.891
+  },
+  {
+   "t": 0.08,
+   "cat": "whoosh",
+   "gain": 0.357
+  },
+  {
+   "t": 5.94,
+   "cat": "click",
+   "gain": 0.38
+  },
+  {
+   "t": 10.58,
+   "cat": "ding",
+   "gain": 0.36
+  },
+  {
+   "t": 17.41,
+   "cat": "click",
+   "gain": 0.38
+  },
+  {
+   "t": 27.26,
+   "cat": "click",
+   "gain": 0.38
+  }
+ ],
+ "sfx_edit": null,
+ "audio_add": [],
+ "music_volume": "22",
+ "voice_replace_fid": "",
+ "pid": "ve2612101537dzw8"
+}
