@@ -1,3 +1,6 @@
+=== v9.19 (2026-12-10) ===
+- cloudflare_worker.js (/vg-hermes-push): Fixed enqueueOrStart(env, [{ script, mode, title }]) call signature (previously passed chatId as 2nd arg so Hermes scripts never dispatched to GitHub Actions), and added clear started/queued/error status in Telegram & JSON response.
+
 v9.18 (2026-12-10)
 - app/director.py (_judge_backup, _judge_cf, judge_and_fill): 22-min hang fix — 150s/120s time budget + 2 lagatar fail pe turant CLIP/local-vision fallback, generic 'USA'/'Global' entity skip, aur max 5 candidates/line (switch: judge_fast_fallback = haan).
 

@@ -310,13 +310,18 @@ export default {
           return new Response(JSON.stringify({ error: "script too short" }), { status: 400, headers: { "Content-Type": "application/json" } });
         }
         const cid = primaryChatId(env);
+        const qRes = await enqueueOrStart(env, [{ script: sc, mode: md, title: tt }]);
         if (cid) {
-          await tgReply(env.TG_TOKEN, cid, `🧠 *Hermes Deep-Research Script Queue Me Lagi!*
+          const stTxt = (qRes && qRes.started)
+            ? "▶️ Video abhi GitHub par start ho gayi! Review card bante hi yahin aayega."
+            : ((qRes && qRes.queued)
+              ? `⏳ Queue me lagi (position: ${qRes.queueLen || 1}) — current video ke baad apne aap chalegi.`
+              : `⚠️ Dispatch/Queue fail (${LAST_GH_DISPATCH_ERR || "check GitHub/queue"}).`);
+          await tgReply(env.TG_TOKEN, cid, `🧠 *Hermes Deep-Research Script Aayi!*
 🎬 ${tt} (${md})
-Review card video bante hi yahin aayega.`, true);
-          await enqueueOrStart(env, cid, { script: sc, mode: md, title: tt });
+${stTxt}`, true);
         }
-        return new Response(JSON.stringify({ ok: true, mode: md, title: tt }), { status: 200, headers: { "Content-Type": "application/json" } });
+        return new Response(JSON.stringify({ ok: true, mode: md, title: tt, started: !!(qRes && qRes.started), queued: (qRes && qRes.queued) || 0 }), { status: 200, headers: { "Content-Type": "application/json" } });
       } catch (e) {
         return new Response(JSON.stringify({ error: String(e).slice(0, 120) }), { status: 500, headers: { "Content-Type": "application/json" } });
       }
