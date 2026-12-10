@@ -108,7 +108,15 @@
   "failed": 3,
   "missed": 0
  },
- "job": null,
+ "job": {
+  "id": "mxgwb805",
+  "started_ms": 1796867157317,
+  "kind": "fact",
+  "mode": "SHORT",
+  "label": "10:30 AM IST",
+  "key": "20261210_1030",
+  "dispatched": false
+ },
  "v711_legends": true,
  "next_try_ms": 1796860772622,
  "slot_fails": {
