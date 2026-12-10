@@ -1,0 +1,288 @@
+{
+ "v": 1,
+ "ts": 1796887186,
+ "mode": "SHORT",
+ "title": "पिरामिड में मिला 100 फीट बड़ा गुप्त कमरा! क्या छुपा है?",
+ "category": "general",
+ "voice_fid": "BQACAgUAAxkDAAIV6WsaUohobl75gg_TLaAaK8fshAABkwACUSgAAts12FSloKVVBANQYz0E",
+ "duration": 47.95,
+ "look": {
+  "world": "studio",
+  "tint": "#3730a3",
+  "palette": "lime_dark",
+  "tag_style": "clean",
+  "tag_font": "Kanit-Black.ttf",
+  "big_font": "Poppins-Black.ttf",
+  "mark": "marker",
+  "grade": "warm_doc",
+  "entry": "spin",
+  "grain": 10,
+  "vignette": 0.25,
+  "tilt": 3.4910390676408136,
+  "cap_font": "Hind",
+  "cap_color": "neela",
+  "seed": 34470652,
+  "sig": "studio|lime_dark|clean|marker|warm_doc|spin"
+ },
+ "caption": {
+  "font": "Hind",
+  "color": "neela",
+  "anim": ""
+ },
+ "sprite_fid": "BQACAgUAAxkDAAIV9GsaUpIyMt-HbSref3ssmgAB5PnubgACXCgAAts12FRbt0cLVSGPlT0E",
+ "sprite": {
+  "cols": 10,
+  "tw": 144,
+  "th": 256,
+  "n": 10
+ },
+ "score": 71,
+ "weak_lines": [
+  2,
+  3,
+  4
+ ],
+ "lines": [
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Kya Giza ke Great Pyramid ke andar ek aisa rahasya chhipa hai jise scientists aaj tak nahi khol paye?",
+   "start": 0,
+   "end": 6.37,
+   "items": [
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIV7WsaUotxSbiOouPlUDk08un2aefQAAJVKAAC2zXYVJFSPdBIcSg3PQQ",
+     "tile": 0
+    },
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIV62saUovP6lprgDchGRrRzuZQx1GyAAJTKAAC2zXYVIGL7AK-gRUVPQQ",
+     "tile": 1
+    },
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIV6msaUouHA4S2ZEhm2ZBWXJH62HigAAJSKAAC2zXYVJh22BjLRIb7PQQ",
+     "tile": 2
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Kuch saal pehle, cosmic ray muons scanning se pyramid ke beechon-beech ek bada 'Hidden Void' yaani gupt chamber mila hai.",
+   "start": 6.37,
+   "end": 13.38,
+   "items": [
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIV7GsaUouB6YJeXy_kfdh11cwwYYuwAAJUKAAC2zXYVEZ5ktLKOoqWPQQ",
+     "tile": 3
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Yeh chamber itna bada hai ki isme poora Boeing 737 airplane aasani se aa sakta hai!",
+   "start": 13.38,
+   "end": 18.96,
+   "items": [
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIV7msaUowHtdoGKiq0wvgAAfy2YVHzIgACVigAAts12FSfX8rQ99yCOj0E",
+     "tile": 4
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Lekin sabse bada sawaal yeh hai ki is gupt raste ka darwaza kahan hai aur ise kiske liye banaya gaya tha?",
+   "start": 18.96,
+   "end": 25.28,
+   "items": [
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIV72saUozDFbOARdUtxgObxRKVjN24AAJXKAAC2zXYVCUL2T5XGn5GPQQ",
+     "tile": 5
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Archaeologists ka manna hai ki yahan faraah Khufu ka asli khazana ya koi ancient technology chhipai gayi hai.",
+   "start": 25.28,
+   "end": 31.19,
+   "items": [
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIV8GsaUoxGuyNdZ6ON4peN7Z9zvdPOAAJYKAAC2zXYVPOU0HiafHf7PQQ",
+     "tile": 6
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Jabki kuch researchers ka kehna hai ki yeh sirf pyramid ka weight balance karne ke liye ek architectural trick hai.",
+   "start": 31.19,
+   "end": 36.18,
+   "items": [
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIV8WsaUpC7nJGGTdZnt8Az91xK3sbHAAJZKAAC2zXYVBs2CPfCrPQAAT0E",
+     "tile": 7
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Magar bina diwar tode iske andar jana impossible maana ja raha hai kyunki koi bhi physical rasta nahi mil raha.",
+   "start": 36.18,
+   "end": 42.14,
+   "items": [
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIV8msaUpA35to-BV4rnr7ubDgMIq69AAJaKAAC2zXYVPwPopHkSxw8PQQ",
+     "tile": 8
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Kya is gupt chamber ke khulte hi ancient Egypt ka sabse bada rahasya duniya ke samne aa jayega?",
+   "start": 42.14,
+   "end": 47.95,
+   "items": [
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIV82saUpC3dH9Z_wlBBSdHlV_Mb7KOAAJbKAAC2zXYVOwlaaax7QpbPQQ",
+     "tile": 9
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  }
+ ],
+ "sfx_auto": [
+  {
+   "t": 2.35,
+   "cat": "riser",
+   "gain": 0.378
+  },
+  {
+   "t": 2.37,
+   "cat": "boom",
+   "gain": 0.405
+  },
+  {
+   "t": 9.88,
+   "cat": "drone",
+   "gain": 0.22
+  },
+  {
+   "t": 36.24,
+   "cat": "heartbeat",
+   "gain": 0.55
+  },
+  {
+   "t": 25.29,
+   "cat": "whoosh",
+   "gain": 0.891
+  },
+  {
+   "t": 36.19,
+   "cat": "whoosh",
+   "gain": 0.891
+  },
+  {
+   "t": 0.08,
+   "cat": "whoosh",
+   "gain": 0.357
+  },
+  {
+   "t": 6.41,
+   "cat": "click",
+   "gain": 0.38
+  },
+  {
+   "t": 13.42,
+   "cat": "click",
+   "gain": 0.38
+  },
+  {
+   "t": 19,
+   "cat": "click",
+   "gain": 0.38
+  },
+  {
+   "t": 25.32,
+   "cat": "click",
+   "gain": 0.38
+  },
+  {
+   "t": 31.23,
+   "cat": "click",
+   "gain": 0.38
+  }
+ ],
+ "sfx_edit": null,
+ "audio_add": [],
+ "music_volume": "22",
+ "voice_replace_fid": "",
+ "pid": "ve2612100719knex"
+}
