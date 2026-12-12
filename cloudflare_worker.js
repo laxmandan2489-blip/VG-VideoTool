@@ -562,7 +562,7 @@ ${stTxt}`, true);
           isPrivate: meta.isPrivate !== undefined ? meta.isPrivate : true,
           enableGpu: true,
           enableInternet: true,
-          accelerator: "NvidiaTeslaT4x2",
+          accelerator: "NvidiaTeslaP100",
         };
         const pushRes = await fetch("https://www.kaggle.com/api/v1/kernels/push", {
           method: "POST",
@@ -570,7 +570,7 @@ ${stTxt}`, true);
           body: JSON.stringify(pushBody),
         });
         if (pushRes.ok) {
-          await tgReply(env.TG_TOKEN, chatId, `🚀 *Kaggle Dual-GPU Start Ho Gaya!*\nKernel: \`${kUser}/${kName}\`\n3–5 minute mein *Ready* message yahan aa jayega.`, true);
+          await tgReply(env.TG_TOKEN, chatId, `🚀 *Kaggle P100 GPU Start Ho Gaya!*\nKernel: \`${kUser}/${kName}\`\n3–5 minute mein *Ready* message yahan aa jayega.`, true);
         } else {
           const errTxt = (await pushRes.text()).slice(0, 180);
           await tgReply(env.TG_TOKEN, chatId, `❌ Kaggle start fail (${pushRes.status}): ${errTxt}`, true);

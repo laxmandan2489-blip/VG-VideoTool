@@ -1,3 +1,6 @@
+=== v9.20 (2026-12-12) ===
+- cloudflare_worker.js (/startgpu): Switched Kaggle GPU accelerator from NvidiaTeslaT4x2 to NvidiaTeslaP100 for much faster queue allocation.
+
 === v9.19 (2026-12-10) ===
 - cloudflare_worker.js (/vg-hermes-push): Fixed enqueueOrStart(env, [{ script, mode, title }]) call signature (previously passed chatId as 2nd arg so Hermes scripts never dispatched to GitHub Actions), and added clear started/queued/error status in Telegram & JSON response.
 
