@@ -1,10 +1,1 @@
-[
- {
-  "workflowFile": "make_video.yml",
-  "inputs": {
-   "script": "AI tools ne duniya badal di || https://images.pexels.com/photos/8386440/pexels-photo-8386440.jpeg",
-   "mode": "SHORT"
-  },
-  "added_at": 1797189402901
- }
-]
+[]
