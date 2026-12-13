@@ -303,11 +303,14 @@ export default {
       }
       try {
         const body = await request.json();
-        const sc = String(body.script || "").trim();
+        let sc = String(body.script || "").trim();
         const md = String(body.mode || "SHORT").toUpperCase() === "LONG" ? "LONG" : "SHORT";
         const tt = String(body.title || sc.split("\n")[0] || "Hermes Viral Topic").trim().slice(0, 90);
         if (!sc || sc.length < 15) {
           return new Response(JSON.stringify({ error: "script too short" }), { status: 400, headers: { "Content-Type": "application/json" } });
+        }
+        if (body.visuals && (Array.isArray(body.visuals) ? body.visuals.length > 0 : Object.keys(body.visuals).length > 0)) {
+          sc = sc + "\n[VG_HERMES_VISUALS]" + JSON.stringify(body.visuals) + "[/VG_HERMES_VISUALS]";
         }
         const cid = primaryChatId(env);
         const qRes = await enqueueOrStart(env, [{ script: sc, mode: md, title: tt }]);

@@ -1,0 +1,20 @@
+VG-VideoTool v9.22  (base v9.21)  —  Hermes Visual Bridge (Video-First + Pinterest HD)
+========================================================================================
+
+1) Hermes Curated Visual Bridge (script + line-wise visuals)
+   - /vg-hermes-push (cloudflare_worker.js) ab optional `visuals` JSON (array/map) bhi accept karta hai,
+     aur script me inline `[VISUAL: https://...]`, `[CLIP: https://...]`, `[PINTEREST: https://...]`
+     tags bhi support hain — ye TTS awaaz aur subtitles me KABHI nahi bolenge.
+   - Naya module: app/hermes_visual_bridge.py
+     * Real Video URL (MP4 / YouTube / Pexels / Pixabay) -> Priority #1
+     * Pinterest Pin / i.pinimg.com HD Image -> Priority #2
+     * Agar line par video nahi mila aur acchi image nahi hai -> Pinterest HD auto-fallback
+       (`hermes_pinterest_first = haan`, AI image sirf aakhri fallback).
+   - Bug fix in app/make_video.py: pehle `[VISUAL: ...]` tag galti se `|| AI:` ban jaata tha;
+     ab `[VISUAL: ...]` real video/Pinterest search ya direct URL ke roop me chalta hai.
+   - Switches (style.txt):
+       hermes_visual_bridge = haan (default) | nahi
+       hermes_pinterest_first = haan (default) | nahi
+
+Locked files: koi nahi chhui (.github/workflows/*, sources.py, beat_search.py, face_check.py,
+viral_clip_maker.py, social_visuals.py, yt_clips.py – sab same).

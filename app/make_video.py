@@ -104,6 +104,7 @@ def _vplan_on():
 
 
 USER_AI_HINT = {}  # v3.58: line -> explicit "|| AI: ..." cinematic AI scene prompt
+HERMES_VISUALS = {}  # v9.22: line -> {"url": ..., "query": ...} curated by Hermes AI
 _NEWS_N = {"n": 0, "last": -9}   # v9.1: poori video ka ek hi akhbaar-card hisaab
 USER_REAL = set()  # v9.1: '|| REAL: ...' lines – stock (Pixabay) nahi, sirf asli (Wikimedia/YouTube/news/logo)
 
@@ -160,7 +161,14 @@ def part_cut_time(sent, eng_line, st, en):
 def read_script(path):
     raw = path.read_text(encoding="utf-8-sig", errors="replace")
     title = None; topic_kw = []; lines = []; hints = []
-    SECTIONS.clear(); FORMAT["v"] = None; MARKS.clear(); FX.clear(); CONTENT_MODE["v"] = None
+    SECTIONS.clear(); FORMAT["v"] = None; MARKS.clear(); FX.clear(); CONTENT_MODE["v"] = None; HERMES_VISUALS.clear()
+    try:
+        import hermes_visual_bridge as _hvb
+        raw, _hv_map = _hvb.extract_hermes_visuals(raw)
+        if _hv_map:
+            HERMES_VISUALS.update(_hv_map)
+    except Exception:
+        pass
     import fx
     # v4.25: Pre-join accidental mid-sentence Hindi line breaks (e.g. "हजारों\nलीटर पानी... || hint")
     _raw_lines = [ln.strip() for ln in raw.splitlines()]
@@ -215,9 +223,20 @@ def read_script(path):
             s = s[_mpre.end():].strip()
         # v9.0: "[AI: photorealistic ...] Hindi line" – [AI:] tag pehle bolne/likhne me aa jaata tha. Ab ye
         # '|| AI: ...' hint ban jaata hai (wahi AI photo prompt), Hindi line saaf rehti hai.
-        _ai_tags = re.findall(r"\[\s*(?:AI|AI\s*IMAGE|AI\s*PHOTO|IMAGE|VISUAL)\s*:\s*([^\]]+)\]", s, re.I)
+        try:
+            import hermes_visual_bridge as _hvb_ln
+            s, _hv_tags = _hvb_ln.extract_inline_visual_tags(s)
+            if _hv_tags:
+                _t0 = _hv_tags[0]
+                if _t0.get("url"):
+                    HERMES_VISUALS.setdefault(len(lines), _t0)
+                elif _t0.get("query") and "||" not in s:
+                    s = f"{s} || {_t0['query']}".strip()
+        except Exception:
+            pass
+        _ai_tags = re.findall(r"\[\s*(?:AI|AI\s*IMAGE|AI\s*PHOTO|IMAGE)\s*:\s*([^\]]+)\]", s, re.I)
         if _ai_tags:
-            s = re.sub(r"\s*\[\s*(?:AI|AI\s*IMAGE|AI\s*PHOTO|IMAGE|VISUAL)\s*:\s*[^\]]+\]\s*", " ", s, flags=re.I).strip()
+            s = re.sub(r"\s*\[\s*(?:AI|AI\s*IMAGE|AI\s*PHOTO|IMAGE)\s*:\s*[^\]]+\]\s*", " ", s, flags=re.I).strip()
             if "||" not in s and not re.search(r"//\s*AI\s*:", s, re.I):
                 s = f"{s} || AI: {_ai_tags[0].strip()}".strip()   # sirf tag wali line -> agli line ka hint
         up = s.upper()
@@ -1103,6 +1122,22 @@ def main():
         with _TL: _TIMES[k] = _TIMES.get(k, 0.0) + v
 
     def job(i):
+        _hv_spec = HERMES_VISUALS.get(i)
+        if _hv_spec and _hv_spec.get("url"):
+            try:
+                import hermes_visual_bridge as _hvb_j
+                _hv_item = _hvb_j.fetch_hermes_visual(_hv_spec, i, work, style=style)
+                if _hv_item:
+                    log(f"   line {i+1}: 🎯 Hermes curated {_hv_item['kind']} ({_hv_item['src']})", show=False)
+                    done_n[0] += 1
+                    log(f"   visuals: {min(done_n[0], len(sents))}/{len(sents)} lines ✓")
+                    return [_hv_item], ""
+            except Exception as _hve:
+                log(f"   (hermes visual skip line {i+1}: {str(_hve)[:80]})", show=False)
+        if _hv_spec and (str(_hv_spec.get("kind") or "").lower() == "ai" or _hv_spec.get("ai")) and not USER_AI_HINT.get(i):
+            USER_AI_HINT[i] = str(_hv_spec.get("ai") or _hv_spec.get("prompt") or _hv_spec.get("query") or eng[i]).strip()
+        elif _hv_spec and _hv_spec.get("query") and not USER_HINT.get(i):
+            USER_HINT[i] = _hv_spec["query"]
         if USER_AI_HINT.get(i) and yes(style.get("ai_visual_auto", "haan")):
             # v3.58: Explicit "|| AI: ..." hint -> skip slow stock search, route straight to cinematic AI scene!
             log(f"   line {i+1}: ✨ direct AI scene hint -> {USER_AI_HINT[i][:55]}", show=False)
@@ -1179,6 +1214,19 @@ def main():
             r = sources.find_visuals(i, eng[i], topic_kw, spans[i][2], keys, extra_queries=extra,
                                      line=sents[i].get("script") or sents[i]["text"], light=False)
             _tadd("3 backup poori khoj", time.time() - _t_c)
+        try:
+            import hermes_visual_bridge as _hvb_pf
+            _cands = r[0] if isinstance(r, tuple) and isinstance(r[0], list) else []
+            _has_vid = any((c_.get("kind") == "video" and c_.get("path")) for c_ in _cands)
+            _has_good_img = any((c_.get("kind") == "image" and c_.get("path") and float(c_.get("score") or 0) >= 0.24) for c_ in _cands)
+            if not _has_vid and not _has_good_img and _hvb_pf.pinterest_first_enabled(style):
+                _pq = USER_HINT.get(i) or (extra[0] if extra else "") or (eng[i] if i < len(eng) else "")
+                _pin = _hvb_pf.pinterest_fallback_search(_pq, i, work, style=style)
+                if _pin:
+                    r = ([_pin] + list(_cands), r[1] if isinstance(r, tuple) and len(r) > 1 else "")
+                    log(f"   line {i+1}: 📌 Pinterest HD fallback added", show=False)
+        except Exception:
+            pass
         done_n[0] += 1
         log(f"   visuals: {min(done_n[0], len(sents))}/{len(sents)} lines ✓")      # v2.6: progress, taaki ruka hua na lage
         return r
