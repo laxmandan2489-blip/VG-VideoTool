@@ -517,6 +517,24 @@ def build(i, sent, st, en, W, H, keys, work, bg_path=None, fps=30, style=None):
     if out.exists() and out.stat().st_size > 20000:
         return str(out)
     steps = [dict(s) for s in spec["steps"]]
+    # v9.21: VS / versus block sirf asli tulna wali line pe (style.txt: vs_sirf_tulna = haan | nahi)
+    try:
+        import pro_composer as _pcv
+        if not _pcv._is_compare_line(sent, style or {}):
+            _ns = []
+            for s_ in steps:
+                if s_.get("type") == "versus":
+                    _its = [dict(s_[k]) for k in ("left", "right") if isinstance(s_.get(k), dict) and s_[k].get("q")]
+                    if len(_its) >= 2:
+                        _ns.append({"type": "cards", "items": _its, "at": s_.get("at")})
+                        log(f"   line {i + 1}: VS card hataya (line me tulna nahi) -> cards", show=False)
+                    continue
+                _ns.append(s_)
+            steps = _ns or steps
+            if not steps or all(s_.get("type") == "versus" for s_ in steps):
+                return None
+    except Exception as _ve:
+        log(f"   (VS gate skip: {str(_ve)[:60]})", show=False)
     ts = _timeline(sent, steps, st, en)
     assets, used = [], set()
     u = round(min(W, H) * (0.086 if W < H else 0.060), 2)

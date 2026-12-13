@@ -278,6 +278,7 @@ def topic_broll(i, sents, keys, style, scenes=None, avoid_paths=None):
         txt = " ".join((s.get("script") or s["text"]) for s in sents)
         doms = IL._domains(txt + " " + (sents[i].get("script") or sents[i]["text"]))
         qs = []
+        sc = {}                                   # v9.21: neeche line-match check ke liye
         try:
             lk = sources.LOCK_REF.get("v") or {}
             sc = (lk.get("scenes") or [])[i] if i < len(lk.get("scenes") or []) else {}
@@ -313,10 +314,65 @@ def topic_broll(i, sents, keys, style, scenes=None, avoid_paths=None):
                 its = _clean
             except Exception as _fbe:
                 log(f"   (topic B-roll strict filter skip: {str(_fbe)[:60]})", show=False)
+        if its and yes((style or {}).get("broll_line_aankh", "haan")):
+            # v9.21 GALAT FOOTAGE FIX: topic B-roll sirf "vishay" (space / history) se aata tha, line se nahi ->
+            # kabhi bilkul alag clip. Ab har candidate ko AI aankh (CLIP) line ke English matlab se milati hai;
+            # koi bhi na mile to B-roll NAHI (aage AI photo / kinetic card – line pe hi). style.txt: broll_line_aankh = nahi -> purana
+            its = _line_match_filter(i, its, sc if isinstance(sc, dict) else {}, style)
         return dict(its[0], src=f"topic B-roll: {its[0].get('src', '')}") if its else None
     except Exception as e:
         log(f"   (topic B-roll skip line {i+1}: {e})", show=False)
         return None
+
+
+def _frame_bytes(item):
+    """Candidate ka ek frame (jpg bytes): thumb URL > local photo > local video ka 1 sec wala frame."""
+    try:
+        if item.get("thumb"):
+            import sources
+            b = sources._thumb_bytes(item["thumb"])
+            if b:
+                return b
+        p = Path(str(item.get("path") or ""))
+        if not p.exists():
+            return None
+        if item.get("kind") == "image":
+            return p.read_bytes()
+        import subprocess
+        r = subprocess.run(["ffmpeg", "-v", "error", "-ss", "1", "-i", str(p), "-frames:v", "1", "-vf", "scale=384:-2",
+                            "-f", "image2", "-c:v", "mjpeg", "-"], capture_output=True, timeout=40)
+        return r.stdout if r.returncode == 0 and len(r.stdout) > 1500 else None
+    except Exception:
+        return None
+
+
+def _line_match_filter(i, its, sc, style):
+    """v9.21: CLIP se line ke English matlab (lock scene: show / subject / verify) se na milne wale B-roll hatao.
+    Aankh na chale ya English matlab na ho to kuch nahi hatata (purana behaviour)."""
+    eng = " ".join(str(sc.get(k) or "") for k in ("show", "subject")).strip() or str(sc.get("verify") or "").strip()
+    if not eng:
+        return its
+    try:
+        import aankh
+        if not aankh.ready():
+            return its
+    except Exception:
+        return its
+    floor = float(num(style, "broll_aankh_min", 0.10, 0.35)) if (style or {}).get("broll_aankh_min") else 0.205
+    keep = []
+    for x in its[:6]:
+        b = _frame_bytes(x)
+        if not b:
+            continue
+        sc_ = aankh.match(b, eng)
+        if sc_ is None:
+            return its                       # aankh beech me fail – purana tareeka
+        if sc_ >= floor:
+            keep.append((sc_, x))
+        else:
+            log(f"   line {i+1}: topic B-roll hataya – line se match nahi ({sc_:.3f} < {floor}) '{eng[:40]}'", show=False)
+    keep.sort(key=lambda t: -t[0])
+    return [x for _, x in keep]
 
 
 def _neighbour(found, i, images=False):

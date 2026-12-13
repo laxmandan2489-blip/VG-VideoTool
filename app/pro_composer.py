@@ -25,6 +25,31 @@ from common import ASSETS, log, run, yes
 # --------------------------------------------------------------------------- Regex extractors (Hindi + English)
 _DEVANAGARI_RE = re.compile(r"[\u0900-\u097F]")
 
+
+# --------------------------------------------------------------------------- v9.21 VS / compare gate
+# compare_split (BEFORE vs NOW pills) pehle har us line pe aa jaata tha jisme 2 number hon
+# ("20,000 log, 85 meter gehra" -> galat VS). Ab sirf tab, jab line SACH me tulna kare.
+# style.txt: vs_sirf_tulna = haan (default) | nahi (purana tareeka)
+_CMP_RE = re.compile(
+    r"(बनाम|\bvs\.?\b|\bversus\b|मुकाबल|तुलना|फ़र्क|फर्क|अंतर|(?:पहले|था|थी|थे)[\s,।].*(?:अब|आज)\s|\b(?:pehle|tha|thi|the)\b.*\b(?:ab|aaj)\b|\bse\s+(?:\S+\s+){0,3}(?:zyada|jyada|kam|bada|badi|chhota|behtar)\b|\bguna\b|से\s+(?:\S+\s+){0,3}(?:ज़्यादा|ज्यादा|कम|बड़ा|बड़ी|बड़े|छोटा|छोटी|"
+    r"बेहतर|तेज़|तेज|महंगा|सस्ता)|गुना|बढ़कर|बढ़ कर|घटकर|घट कर|बढ़ा|घटा|बढ़ गया|बढ़ गई|घट गया|घट गई|"
+    r"\bcompared?\b|\bthan\b|\bbefore\b|\bafter\b|\bincrease[ds]?\b|\bdecrease[ds]?\b|\bdropp?ed\b|\brose\b|\bfell\b|\bfrom\s+\S+\s+to\b|\bx\d|\d+\s*x\b)",
+    re.I,
+)
+
+
+def _is_compare_line(txt, style=None):
+    """True = line me asli tulna hai (VS / before-after card theek). Switch band ho to purana (hamesha True)."""
+    if not yes((style or {}).get("vs_sirf_tulna", "haan")):
+        return True
+    try:
+        import entity_rules as _er
+        if _er.has_versus(txt):
+            return True
+    except Exception:
+        pass
+    return bool(_CMP_RE.search(str(txt or "")))
+
 _MONTH_HI = (
     r"जनवरी|फरवरी|मार्च|अप्रैल|मई|जून|जुलाई|अगस्त|सितंबर|सितम्बर|अक्टूबर|अक्तूबर|नवंबर|नवम्बर|दिसंबर|दिसम्बर|"
     r"jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?"
@@ -277,7 +302,7 @@ def plan_story_composition(sents, found, style, long_mode=False, title=""):
             audio_cues.append((t_start, "evidence_board", {"line": i}))
 
         # 2) BEFORE / AFTER STAT COMPARISON SPLIT (2 distinct numbers/stats in one line!)
-        elif len(stats) >= 2 and last_mode != "compare_split":
+        elif len(stats) >= 2 and last_mode != "compare_split" and _is_compare_line(txt, style):   # v9.21
             hdr = place_name or person_name or (title[:24] if title else "DATA REPORT")
             comp = {
                 "mode": "compare_split",

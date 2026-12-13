@@ -1,0 +1,31 @@
+VG-VideoTool v9.21  (base v9.20)  —  2 fix, 4 files, sab add-only
+=====================================================================
+
+1) VS / BEFORE-NOW card sirf asli tulna wali line pe
+   - Pehle: jis line me 2 number hote (jaise "20,000 log, 85 meter gehra"), us pe "BEFORE vs NOW RESULT"
+     wala split card (compare_split) aa jaata tha -> galat VS.
+   - Ab: card tabhi aata hai jab line sach me tulna kare: बनाम / vs / versus / मुकाबला / तुलना / फर्क / अंतर /
+     "पहले ... अब" / "था ... अब" / "X से ... कम/ज़्यादा/बड़ा" / गुना / बढ़कर / घटकर / compared / than / before / after ...
+   - Scene Composer (agar chalu ho) ka "versus" block bhi isi rule se: tulna nahi -> VS ki jagah normal "cards".
+   - Files: app/pro_composer.py (naya _is_compare_line, compare_split ki ek shart),
+            app/cine/scene_composer.py (build() me VS gate)
+   - Switch:  vs_sirf_tulna = haan   (default)  |  nahi = purana tareeka
+
+2) Galat footage (topic B-roll) fix
+   - Pehle: line ki sahi footage na mile to "topic B-roll" sirf vishay (space / history / cricket) ke generic
+     search se aata tha -> kabhi line se bilkul alag clip.
+   - Ab: har B-roll candidate ka frame AI aankh (CLIP) se line ke English matlab (lock scene: show / subject) se
+     milaya jaata hai. Score 0.205 se kam = hataya. Koi na mile to B-roll nahi -> aage line ki AI photo / kinetic
+     card (line pe hi). Aankh na chale ya English matlab na ho to purana behaviour (kuch nahi hatata).
+   - File: app/fallback_visuals.py (topic_broll ke end me filter + 2 naye helper)
+   - Switch:  broll_line_aankh = haan (default) | nahi        Seema:  broll_aankh_min = 0.205 (0.10–0.35)
+
+Locked files: koi nahi chhui (.github/workflows, sources.py, beat_search.py, face_check.py,
+viral_clip_maker.py, social_visuals.py, yt_clips.py, cloudflare_worker.js – sab same).
+
+Jaanch: py_compile 4/4 OK · node --check cloudflare_worker.js OK · v89_selftest 32/32 PASS · v90_selftest 32/32 PASS
+        + naye unit test: tulna-detector 10/10 Hindi/Hinglish lines, scene VS gate, B-roll filter (3 case).
+
+Lagana:   ZIP Telegram par Bot #1 ko bhejo, caption: update
+Pasand na aaye:   Bot #1 me /purana  -> "Haan, Rollback Karo"  (v9.20 wapas, ~30 sec)
+Sirf ek fix band karna ho:  style.txt me  vs_sirf_tulna = nahi   ya   broll_line_aankh = nahi
