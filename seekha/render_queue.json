@@ -1,1 +1,10 @@
-[]
+[
+ {
+  "workflowFile": "make_video.yml",
+  "inputs": {
+   "script": "Kya ChatGPT ka raaj ab khatam hone wala hai? || https://images.pexels.com/photos/8386440/pexels-photo-8386440.jpeg\nChina ke DeepSeek R1 AI ne pure tech world mein hungama macha diya hai. || https://images.pexels.com/photos/546819/pexels-photo-546819.jpeg\nYe AI model reasoning aur coding mein OpenAI o1 ko takkar de raha hai. || https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg\nSabse hairani ki baat ye hai ki DeepSeek open-source aur 100% free hai. || https://images.pexels.com/photos/3183150/pexels-photo-3183150.jpeg\nJahan OpenAI ne billions kharch kiye, wahin DeepSeek bahut saste mein bana. || https://images.pexels.com/photos/3184325/pexels-photo-3184325.jpeg\nIska matlab ab high-end AI intelligence har kisi ke paas free mein hogi. || https://images.pexels.com/photos/6953867/pexels-photo-6953867.jpeg\nDeepSeek R1 complex math aur coding bug seconds mein solve karta hai. || https://images.pexels.com/photos/2510428/pexels-photo-2510428.jpeg\nAap isko apne laptop par bhi locally run kar sakte hain. || https://images.pexels.com/photos/3184360/pexels-photo-3184360.jpeg\nGoogle aur Microsoft ke stocks bhi is khabar se hill gaye hain. || https://images.pexels.com/photos/3184465/pexels-photo-3184465.jpeg\nTech experts isko AI ka sabse bada game changer bata rahe hain. || https://images.pexels.com/photos/3183197/pexels-photo-3183197.jpeg\nKya aapne DeepSeek R1 try kiya? Comment mein batao. || https://images.pexels.com/photos/3184292/pexels-photo-3184292.jpeg\nAise hi trending tech updates ke liye video ko like karein. || https://images.pexels.com/photos/8386434/pexels-photo-8386434.jpeg\nThe Viral Gyaan ko subscribe karein AI secrets ke liye! || https://images.pexels.com/photos/3183186/pexels-photo-3183186.jpeg\nFollow karo taaki koi bada tech update miss na ho! || https://images.pexels.com/photos/3184306/pexels-photo-3184306.jpeg",
+   "mode": "SHORT"
+  },
+  "added_at": 1797193693530
+ }
+]
