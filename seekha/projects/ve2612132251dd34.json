@@ -1,0 +1,562 @@
+{
+ "v": 1,
+ "ts": 1797202310,
+ "mode": "LONG",
+ "title": "Cyber Fraud: 300% बढ़े ऑनलाइन स्कैम, 1930 नंबर तुरंत नोट करें!",
+ "category": "general",
+ "voice_fid": "BQACAgUAAxkDAAIW7WsfIUmlDQn_8_Hp08qb-RcNonDzAALgLQAC5nf5VFTyUfKljZ9oPQQ",
+ "duration": 62.75,
+ "look": {
+  "world": "chalk",
+  "tint": "#23302a",
+  "palette": "yellow_red",
+  "tag_style": "clean",
+  "tag_font": "ArchivoBlack-Regular.ttf",
+  "big_font": "Anton-Regular.ttf",
+  "mark": "marker",
+  "grade": "cold_doc",
+  "entry": "slide",
+  "grain": 8,
+  "vignette": 0.55,
+  "tilt": 1.3732456284263157,
+  "cap_font": "Yatra One",
+  "cap_color": "laal",
+  "seed": 58501220,
+  "sig": "chalk|yellow_red|clean|marker|cold_doc|slide"
+ },
+ "caption": {
+  "font": "Yatra One",
+  "color": "laal",
+  "anim": ""
+ },
+ "sprite_fid": "BQACAgUAAxkDAAIXBGsfIYVFrgABk0OyYeypal_XKuF91QAC9y0AAuZ3-VSmg1cHok0lvT0E",
+ "sprite": {
+  "cols": 10,
+  "tw": 144,
+  "th": 80,
+  "n": 26
+ },
+ "score": 77,
+ "weak_lines": [],
+ "lines": [
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Aaj kal har dusre din kisi na kisi ka bank account khali hone ki khabar aati hai.",
+   "start": 0,
+   "end": 3.95,
+   "items": [
+    {
+     "type": "image",
+     "src": "aapka link",
+     "credit": "Link: https://images.pexels.com/photos/607812/pexels-photo-607812.jpeg",
+     "tg_file_id": "BQACAgUAAxkDAAIW72sfIU_gDTp3SETvgEu9T1qbG2woAALiLQAC5nf5VAYqFdq9ZbKQPQQ",
+     "url": "https://images.pexels.com/photos/607812/pexels-photo-607812.jpeg",
+     "tile": 0
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Digital India mein transactions aasan hue, wahin cyber scams bhi 300% badh gaye.",
+   "start": 3.95,
+   "end": 9,
+   "items": [
+    {
+     "type": "image",
+     "src": "aapka link",
+     "credit": "Link: https://images.pexels.com/photos/404280/pexels-photo-404280.jpeg",
+     "tg_file_id": "BQACAgUAAxkDAAIW7msfIU47eBPLwkMGCsiy3V94HNSUAALhLQAC5nf5VJ74BhBwFjBKPQQ",
+     "url": "https://images.pexels.com/photos/404280/pexels-photo-404280.jpeg",
+     "tile": 1
+    },
+    {
+     "type": "video",
+     "src": "pixabay video ✓",
+     "credit": "Pixabay – Natures_Embrace (https://pixabay.com/videos/id-202987/)",
+     "tg_file_id": "BQACAgUAAxkDAAIW8WsfIU-4U4vrg4962LisF5NvWaHAAALkLQAC5nf5VHFQorEjULAhPQQ",
+     "url": "https://cdn.pixabay.com/video/2024/03/04/202987-919379330_large.mp4",
+     "tile": 2
+    }
+   ],
+   "move": "",
+   "auto_move": "focus_push",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Aaj jaanenge hackers data kaise churate hain aur account safe kaise rakhein.",
+   "start": 9,
+   "end": 12.98,
+   "items": [
+    {
+     "type": "image",
+     "src": "aapka link",
+     "credit": "Link: https://images.pexels.com/photos/1092671/pexels-photo-1092671.jpeg",
+     "tg_file_id": "BQACAgUAAxkDAAIW8GsfIU9v2nGsIbKiZuCre8Fm0sexAALjLQAC5nf5VDwkLxBYDTf3PQQ",
+     "url": "https://images.pexels.com/photos/1092671/pexels-photo-1092671.jpeg",
+     "tile": 3
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Sabse common scam hai APK File scam.",
+   "start": 12.98,
+   "end": 15.7,
+   "items": [
+    {
+     "type": "image",
+     "src": "aapka link",
+     "credit": "Link: https://images.pexels.com/photos/887751/pexels-photo-887751.jpeg",
+     "tg_file_id": "BQACAgUAAxkDAAIW8msfIVDircdzrLUEamThUbxR8rMDAALlLQAC5nf5VFwrl9QMmpKmPQQ",
+     "url": "https://images.pexels.com/photos/887751/pexels-photo-887751.jpeg",
+     "tile": 4
+    },
+    {
+     "type": "video",
+     "src": "pixabay video ✓",
+     "credit": "Pixabay – u_l60ths3fo3 (https://pixabay.com/videos/id-214736/)",
+     "tg_file_id": "BQACAgUAAxkDAAIW82sfIVRgBEFNcw2ARCxbihnMImu1AALmLQAC5nf5VNRA7B24sjkXPQQ",
+     "url": "https://cdn.pixabay.com/video/2024/05/31/214736_large.mp4",
+     "tile": 5
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "WhatsApp par Electricity Bill ya Bank Update ke naam par APK bheji jaati hai.",
+   "start": 15.7,
+   "end": 19.92,
+   "items": [
+    {
+     "type": "image",
+     "src": "aapka link",
+     "credit": "Link: https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg",
+     "tg_file_id": "BQACAgUAAxkDAAIW9GsfIVVkkM3CAcgYJcAEY6keFYC3AALnLQAC5nf5VGB4O0bv9o5TPQQ",
+     "url": "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg",
+     "tile": 6
+    },
+    {
+     "type": "image",
+     "src": "real photo (wiki/pinterest)",
+     "credit": "Wikimedia Commons – Bienvenidos a WhatsApp.jpg",
+     "tg_file_id": "BQACAgUAAxkDAAIW9WsfIVXu9GJeyfhnO8AyqpGSl4SmAALoLQAC5nf5VORgv4uqoa3zPQQ",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Bienvenidos_a_WhatsApp.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "tile": 7
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Jaise hi APK install hoti hai, hacker ko OTP aur SMS ka access mil jata hai.",
+   "start": 19.92,
+   "end": 23.84,
+   "items": [
+    {
+     "type": "image",
+     "src": "aapka link",
+     "credit": "Link: https://images.pexels.com/photos/3183150/pexels-photo-3183150.jpeg",
+     "tg_file_id": "BQACAgUAAxkDAAIW9msfIVWufO4w9Cw_rlhV1-VqW5upAALpLQAC5nf5VIjb2Tek-rLkPQQ",
+     "url": "https://images.pexels.com/photos/3183150/pexels-photo-3183150.jpeg",
+     "tile": 8
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Dusra scam hai Digital Arrest Scam.",
+   "start": 23.84,
+   "end": 26.52,
+   "items": [
+    {
+     "type": "image",
+     "src": "aapka link",
+     "credit": "Link: https://images.pexels.com/photos/546819/pexels-photo-546819.jpeg",
+     "tg_file_id": "BQACAgUAAxkDAAIW92sfIVayYD19f_DMk0-x3CsgkZqiAALqLQAC5nf5VHu1zEYkrVsYPQQ",
+     "url": "https://images.pexels.com/photos/546819/pexels-photo-546819.jpeg",
+     "tile": 9
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Police ya CBI ke naam par video call karke lakhon rupe transfer karwaye jaate hain.",
+   "start": 26.52,
+   "end": 30.99,
+   "items": [
+    {
+     "type": "image",
+     "src": "aapka link",
+     "credit": "Link: https://images.pexels.com/photos/8386440/pexels-photo-8386440.jpeg",
+     "tg_file_id": "BQACAgUAAxkDAAIW-WsfIVrG-R2d24PV13qst-lfBhTvAALsLQAC5nf5VCcaIIunp1gZPQQ",
+     "url": "https://images.pexels.com/photos/8386440/pexels-photo-8386440.jpeg",
+     "tile": 10
+    },
+    {
+     "type": "image",
+     "src": "real photo (wiki/pinterest)",
+     "credit": "Wikipedia – Criminal Investigation Bureau (https://en.wikipedia.org/wiki/Criminal_Investigation_Bureau)",
+     "tg_file_id": "BQACAgUAAxkDAAIW-msfIVrbYFJ1GnQBgzoXcW0LTxaLAALtLQAC5nf5VPH54pMY138gPQQ",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/9/99/ROC-MOI-NPA_Criminal_Investigation_Bureau_20160723.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+     "tile": 11
+    },
+    {
+     "type": "image",
+     "src": "real photo (wiki/pinterest)",
+     "credit": "Wikimedia Commons – The Union Home Secretary, Shri Madhukar Gupta delivering the inaugural",
+     "tg_file_id": "BQACAgUAAxkDAAIW-GsfIVobLQPeJqKLnJxasNL2LSLRAALrLQAC5nf5VKaNK9aStAsXPQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/The_Union_Home_Secretary%2C_Shri_Madhukar_Gupta_delivering_the_inaugural_address_at_a_seminar_on_%E2%80%9COrganised_Crime_and_Human_Trafficking%E2%80%9D%2C_organised_by_the_Central_Bureau_of_Investigation_%28CBI%29%2C_in_New_Delhi_on_May_11%2C_2009.jpg/1280px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 12
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Koi asli government agency video call par paise nahi maangti - ye yaad rakhein.",
+   "start": 30.99,
+   "end": 34.59,
+   "items": [
+    {
+     "type": "image",
+     "src": "aapka link",
+     "credit": "Link: https://images.pexels.com/photos/6953867/pexels-photo-6953867.jpeg",
+     "tg_file_id": "BQACAgUAAxkDAAIW-2sfIVoEIAHUpEmraqEZrULO8B4KAALuLQAC5nf5VOnD-5IdKyGzPQQ",
+     "url": "https://images.pexels.com/photos/6953867/pexels-photo-6953867.jpeg",
+     "tile": 13
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Teesra scam hai SIM Swap aur Public Wi-Fi Hacking.",
+   "start": 34.59,
+   "end": 37.2,
+   "items": [
+    {
+     "type": "image",
+     "src": "aapka link",
+     "credit": "Link: https://images.pexels.com/photos/2510428/pexels-photo-2510428.jpeg",
+     "tg_file_id": "BQACAgUAAxkDAAIW_GsfIVxPuPvZfa26rj5ZQmHrw7eUAALvLQAC5nf5VDNZQjvctgTePQQ",
+     "url": "https://images.pexels.com/photos/2510428/pexels-photo-2510428.jpeg",
+     "tile": 14
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Public Wi-Fi par kabhi bhi Banking ya UPI transaction na karein.",
+   "start": 37.2,
+   "end": 41.42,
+   "items": [
+    {
+     "type": "image",
+     "src": "aapka link",
+     "credit": "Link: https://images.pexels.com/photos/3184360/pexels-photo-3184360.jpeg",
+     "tg_file_id": "BQACAgUAAxkDAAIW_WsfIWCq3cIKly4FjdllaoADAAEISwAC8C0AAuZ3-VTvcSo2YJAgtT0E",
+     "url": "https://images.pexels.com/photos/3184360/pexels-photo-3184360.jpeg",
+     "tile": 15
+    },
+    {
+     "type": "video",
+     "src": "pixabay video ✓",
+     "credit": "Pixabay – u_l60ths3fo3 (https://pixabay.com/videos/id-214734/)",
+     "tg_file_id": "BQACAgUAAxkDAAIW_msfIWBhmLS-imK8WC5AHBv57ds1AALxLQAC5nf5VEQasuB8MwZ4PQQ",
+     "url": "https://cdn.pixabay.com/video/2024/05/31/214734_large.mp4",
+     "tile": 16
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Apne bank account mein hamesha Two-Factor Authentication enable rakhein.",
+   "start": 41.42,
+   "end": 44.75,
+   "items": [
+    {
+     "type": "image",
+     "src": "aapka link",
+     "credit": "Link: https://images.pexels.com/photos/3184465/pexels-photo-3184465.jpeg",
+     "tg_file_id": "BQACAgUAAxkDAAIW_2sfIWGQp2uUkiuyMcMAATjzQhwO6AAC8i0AAuZ3-VSwvcteLfslRj0E",
+     "url": "https://images.pexels.com/photos/3184465/pexels-photo-3184465.jpeg",
+     "tile": 17
+    },
+    {
+     "type": "video",
+     "src": "pixabay video ✓",
+     "credit": "Pixabay – Natures_Embrace (https://pixabay.com/videos/id-202987/)",
+     "url": "https://cdn.pixabay.com/video/2024/03/04/202987-919379330_large.mp4",
+     "tile": 18
+    }
+   ],
+   "move": "",
+   "auto_move": "mark",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Kisi anjaan link par click karke UPI PIN enter na karein.",
+   "start": 44.75,
+   "end": 48.01,
+   "items": [
+    {
+     "type": "image",
+     "src": "aapka link",
+     "credit": "Link: https://images.pexels.com/photos/3183197/pexels-photo-3183197.jpeg",
+     "url": "https://images.pexels.com/photos/3183197/pexels-photo-3183197.jpeg",
+     "tile": 19
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "HELPLINE 1930",
+   "auto_year": "",
+   "text": "Agar fraud ho jaye toh turant 1930 Helpline par call karein.",
+   "start": 48.01,
+   "end": 51.82,
+   "items": [
+    {
+     "type": "image",
+     "src": "aapka link",
+     "credit": "Link: https://images.pexels.com/photos/3184292/pexels-photo-3184292.jpeg",
+     "url": "https://images.pexels.com/photos/3184292/pexels-photo-3184292.jpeg",
+     "tile": 20
+    },
+    {
+     "type": "video",
+     "src": "pixabay video ✓",
+     "credit": "Pixabay – Amorn_mimi (https://pixabay.com/videos/id-174003/)",
+     "url": "https://cdn.pixabay.com/video/2023/07/31/174003-850361299_large.mp4",
+     "tile": 21
+    }
+   ],
+   "move": "",
+   "auto_move": "focus_push",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Pehle 2 ghante mein complaint par paise freeze hone ki ummeed hoti hai.",
+   "start": 51.82,
+   "end": 55.18,
+   "items": [
+    {
+     "type": "image",
+     "src": "aapka link",
+     "credit": "Link: https://images.pexels.com/photos/8386434/pexels-photo-8386434.jpeg",
+     "tg_file_id": "BQACAgUAAxkDAAIXA2sfIYQmQZVPGE0v61b1Fvo_5K3uAAL2LQAC5nf5VH34VY0jvzQrPQQ",
+     "url": "https://images.pexels.com/photos/8386434/pexels-photo-8386434.jpeg",
+     "tile": 22
+    },
+    {
+     "type": "video",
+     "src": "pixabay video ✓",
+     "credit": "Pixabay – maraexsoft (https://pixabay.com/videos/id-15604/)",
+     "tg_file_id": "BQACAgUAAxkDAAIXAAFrHyGC7Q85KZMyQSwH0yJkL7I6AQAC8y0AAuZ3-VRiNkkEOLrHez0E",
+     "url": "https://cdn.pixabay.com/video/2018/04/15/15604-265015199_large.mp4",
+     "tile": 23
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Ye video apne family members ke saath zaroor share karein.",
+   "start": 55.18,
+   "end": 57.54,
+   "items": [
+    {
+     "type": "image",
+     "src": "aapka link",
+     "credit": "Link: https://images.pexels.com/photos/3183186/pexels-photo-3183186.jpeg",
+     "tg_file_id": "BQACAgUAAxkDAAIXAWsfIYII_DewnJI_pyTRDyeADvgIAAL0LQAC5nf5VKl1fQJPeOKNPQQ",
+     "url": "https://images.pexels.com/photos/3183186/pexels-photo-3183186.jpeg",
+     "tile": 24
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Cyber safety awareness hi sabse bada bachaav hai.",
+   "start": 57.54,
+   "end": 59.5,
+   "items": [
+    {
+     "type": "image",
+     "src": "aapka link",
+     "credit": "Link: https://images.pexels.com/photos/3184306/pexels-photo-3184306.jpeg",
+     "tg_file_id": "BQACAgUAAxkDAAIXAmsfIYKo-FWQNolHRAaiNklZ_OWJAAL1LQAC5nf5VNrnAAHSOmcVyD0E",
+     "url": "https://images.pexels.com/photos/3184306/pexels-photo-3184306.jpeg",
+     "tile": 25
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "The Viral Gyaan ko subscribe karein life-saving tech guides ke liye!",
+   "start": 59.5,
+   "end": 62.75,
+   "items": [],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  }
+ ],
+ "sfx_auto": [
+  {
+   "t": 2.35,
+   "cat": "riser",
+   "gain": 0.378
+  },
+  {
+   "t": 2.37,
+   "cat": "boom",
+   "gain": 0.405
+  },
+  {
+   "t": 43.16,
+   "cat": "click",
+   "gain": 0.255
+  },
+  {
+   "t": 50.5,
+   "cat": "pop",
+   "gain": 0.272
+  },
+  {
+   "t": 0.08,
+   "cat": "boom",
+   "gain": 0.357
+  },
+  {
+   "t": 59.5,
+   "cat": "whoosh",
+   "gain": 0.35
+  },
+  {
+   "t": 60.3,
+   "cat": "click",
+   "gain": 0.5
+  },
+  {
+   "t": 3.99,
+   "cat": "ding",
+   "gain": 0.36
+  },
+  {
+   "t": 9.05,
+   "cat": "paper",
+   "gain": 0.4
+  },
+  {
+   "t": 13.04,
+   "cat": "boom",
+   "gain": 0.44
+  },
+  {
+   "t": 23.9,
+   "cat": "boom",
+   "gain": 0.44
+  },
+  {
+   "t": 41.46,
+   "cat": "ding",
+   "gain": 0.36
+  },
+  {
+   "t": 51.86,
+   "cat": "click",
+   "gain": 0.38
+  },
+  {
+   "t": 57.58,
+   "cat": "click",
+   "gain": 0.38
+  },
+  {
+   "t": 48.05,
+   "cat": "ding",
+   "gain": 0.34
+  }
+ ],
+ "sfx_edit": null,
+ "audio_add": [],
+ "music_volume": "22",
+ "voice_replace_fid": "",
+ "pid": "ve2612132251dd34"
+}
