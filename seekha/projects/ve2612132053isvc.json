@@ -1,0 +1,594 @@
+{
+ "v": 1,
+ "ts": 1797195190,
+ "mode": "SHORT",
+ "title": "ChatGPT भूल जाओ! DeepSeek R1 AI ने मचाया असली गदर!",
+ "category": "general",
+ "voice_fid": "BQACAgUAAxkDAAIWfGsfBWX4myD92aW1VvlqkcB7fy5rAAJ5LQAC5nf5VLvchnGu1OXEPQQ",
+ "duration": 47.16,
+ "look": {
+  "world": "paper",
+  "tint": "#d9ccb0",
+  "palette": "cream_maroon",
+  "tag_style": "clean",
+  "tag_font": "BebasNeue-Regular.ttf",
+  "big_font": "Poppins-Black.ttf",
+  "mark": "marker",
+  "grade": "bw_accent",
+  "entry": "slide",
+  "grain": 4,
+  "vignette": 0.45,
+  "tilt": 1.5261571322441745,
+  "cap_font": "Hind",
+  "cap_color": "peela",
+  "seed": 88160421,
+  "sig": "paper|cream_maroon|clean|marker|bw_accent|slide"
+ },
+ "caption": {
+  "font": "Hind",
+  "color": "peela",
+  "anim": ""
+ },
+ "sprite_fid": "BQACAgUAAxkDAAIWnWsfBbXsZvorLet61Z5kOlZXuc76AAKaLQAC5nf5VFjYF660N2c6PQQ",
+ "sprite": {
+  "cols": 10,
+  "tw": 144,
+  "th": 256,
+  "n": 36
+ },
+ "score": 70,
+ "weak_lines": [],
+ "lines": [
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Kya ChatGPT ka raaj ab khatam hone wala hai?",
+   "start": 0,
+   "end": 2.87,
+   "items": [
+    {
+     "type": "image",
+     "src": "aapka link",
+     "credit": "Link: https://images.pexels.com/photos/8386440/pexels-photo-8386440.jpeg",
+     "tg_file_id": "BQACAgUAAxkDAAIWgGsfBWva1faqFV41P27JX_3O1foxAAJ9LQAC5nf5VCnjhQABBXFFNz0E",
+     "url": "https://images.pexels.com/photos/8386440/pexels-photo-8386440.jpeg",
+     "tile": 0
+    },
+    {
+     "type": "video",
+     "src": "pixabay video ✓",
+     "credit": "Pixabay – voltamax (https://pixabay.com/videos/id-182819/)",
+     "tg_file_id": "BQACAgUAAxkDAAIWf2sfBWsXwgrb4MEGnUQocxIcE_ArAAJ8LQAC5nf5VKTzj52zCNgTPQQ",
+     "url": "https://cdn.pixabay.com/video/2023/09/29/182819-869766843_large.mp4",
+     "tile": 1
+    },
+    {
+     "type": "image",
+     "src": "entity (brand)",
+     "credit": "Pioneer Building, San Francisco (2019) -1.jpg – HaeB (CC BY-SA 4.0), via Wikimedia Commons",
+     "tg_file_id": "BQACAgUAAxkDAAIWfmsfBWthA9s1lCxHtu13eC5aV3G6AAJ7LQAC5nf5VJ5ITRZpCzRgPQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Pioneer_Building%2C_San_Francisco_%282019%29_-1.jpg/1920px-Pioneer_Building%2C_San_Francisco_%282019%29_-1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 2
+    }
+   ],
+   "move": "",
+   "auto_move": "mark",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "China ke DeepSeek R1 AI ne pure tech world mein hungama macha diya hai.",
+   "start": 2.87,
+   "end": 7.32,
+   "items": [
+    {
+     "type": "image",
+     "src": "aapka link",
+     "credit": "Link: https://images.pexels.com/photos/546819/pexels-photo-546819.jpeg",
+     "tg_file_id": "BQACAgUAAxkDAAIWfWsfBWuLrustfzInFXaTxQ3ASv3hAAJ6LQAC5nf5VKSzpgTdA4NePQQ",
+     "url": "https://images.pexels.com/photos/546819/pexels-photo-546819.jpeg",
+     "tile": 3
+    },
+    {
+     "type": "video",
+     "src": "pixabay video ✓",
+     "credit": "Pixabay – olenchic (https://pixabay.com/videos/id-203986/)",
+     "tg_file_id": "BQACAgUAAxkDAAIWgWsfBW24FpkknNfuMx98jI-Wt8X8AAJ-LQAC5nf5VC8VdXWy-A75PQQ",
+     "url": "https://cdn.pixabay.com/video/2024/03/12/203986-923133871_large.mp4",
+     "tile": 4
+    },
+    {
+     "type": "video",
+     "src": "pixabay video ✓",
+     "credit": "Pixabay – cipnt (https://pixabay.com/videos/id-14900/)",
+     "tg_file_id": "BQACAgUAAxkDAAIWhGsfBXJNgxXtFnWcLj5skUuboO0oAAKBLQAC5nf5VIbSd1eC--n8PQQ",
+     "url": "https://cdn.pixabay.com/video/2018/03/09/14900-259623335_large.mp4",
+     "tile": 5
+    }
+   ],
+   "move": "",
+   "auto_move": "focus_push",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Ye AI model reasoning aur coding mein OpenAI o1 ko takkar de raha hai.",
+   "start": 7.32,
+   "end": 11.42,
+   "items": [
+    {
+     "type": "image",
+     "src": "aapka link",
+     "credit": "Link: https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg",
+     "tg_file_id": "BQACAgUAAxkDAAIWg2sfBXKxR-7IOzfw2Ma4hWtdrHplAAKALQAC5nf5VCaF6bZqBphpPQQ",
+     "url": "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg",
+     "tile": 6
+    },
+    {
+     "type": "video",
+     "src": "pinterest (yt-dlp)",
+     "credit": "Pinterest: After Effects Tutorials (https://www.pinterest.com/pin/1087689747482395880/)",
+     "tg_file_id": "BQACAgUAAxkDAAIWgmsfBXEKXOgCRnFTl81EdpfpcsTYAAJ_LQAC5nf5VA-hPb2Qpp-dPQQ",
+     "url": "https://www.pinterest.com/pin/1087689747482395880/",
+     "tile": 7
+    },
+    {
+     "type": "video",
+     "src": "pixabay video ✓",
+     "credit": "Pixabay – u_57bfjyo2nd (https://pixabay.com/videos/id-341476/)",
+     "tg_file_id": "BQACAgUAAxkDAAIWhWsfBXOvTO1vkUR8AAEBG8NWlIQ78QACgi0AAuZ3-VSkk-eeu5gmbD0E",
+     "url": "https://cdn.pixabay.com/video/2026/03/21/341476_large.mp4",
+     "tile": 8
+    }
+   ],
+   "move": "",
+   "auto_move": "focus_push",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Sabse hairani ki baat ye hai ki DeepSeek open-source aur 100% free hai.",
+   "start": 11.42,
+   "end": 15.96,
+   "items": [
+    {
+     "type": "image",
+     "src": "aapka link",
+     "credit": "Link: https://images.pexels.com/photos/3183150/pexels-photo-3183150.jpeg",
+     "tg_file_id": "BQACAgUAAxkDAAIWhmsfBXNvcXm6cyt38EqyFukrOkCAAAKDLQAC5nf5VCb9l_O-ld62PQQ",
+     "url": "https://images.pexels.com/photos/3183150/pexels-photo-3183150.jpeg",
+     "tile": 9
+    },
+    {
+     "type": "video",
+     "src": "pinterest (yt-dlp)",
+     "credit": "Pinterest: Jayson Lim (https://www.pinterest.com/pin/12666442693767394/)",
+     "tg_file_id": "BQACAgUAAxkDAAIWh2sfBXYOxpp0QzuQsU34NZSvzTpAAAKELQAC5nf5VNKeIHV_E2RAPQQ",
+     "url": "https://www.pinterest.com/pin/12666442693767394/",
+     "tile": 10
+    },
+    {
+     "type": "image",
+     "src": "entity (brand)",
+     "credit": "CGDS.png – Freedoxm (Public domain), via Wikimedia Commons",
+     "tg_file_id": "BQACAgUAAxkDAAIWiGsfBXZKaVs221QXykm1F6Pe9o-0AAKFLQAC5nf5VCIMgu8gttG2PQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/CGDS.png/1920px-CGDS.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 11
+    }
+   ],
+   "move": "",
+   "auto_move": "mark",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Jahan OpenAI ne billions kharch kiye, wahin DeepSeek bahut saste mein bana.",
+   "start": 15.96,
+   "end": 20.02,
+   "items": [
+    {
+     "type": "image",
+     "src": "aapka link",
+     "credit": "Link: https://images.pexels.com/photos/3184325/pexels-photo-3184325.jpeg",
+     "tg_file_id": "BQACAgUAAxkDAAIWiWsfBXb6UFs-N-M0SV2eKmJUTYTDAAKGLQAC5nf5VGeFFTTZvt3dPQQ",
+     "url": "https://images.pexels.com/photos/3184325/pexels-photo-3184325.jpeg",
+     "tile": 12
+    },
+    {
+     "type": "video",
+     "src": "pixabay video ✓",
+     "credit": "Pixabay – MotionVision (https://pixabay.com/videos/id-45961/)",
+     "tg_file_id": "BQACAgUAAxkDAAIWimsfBXez0HuWcAGsgnIUS-_ZVFeBAAKHLQAC5nf5VEl6c847aJ6JPQQ",
+     "url": "https://cdn.pixabay.com/video/2020/07/30/45961-447087612_large.mp4",
+     "tile": 13
+    },
+    {
+     "type": "image",
+     "src": "pixabay photo ✓",
+     "credit": "Pixabay – LoboStudioHamburg (https://pixabay.com/photos/network-connection-pc-web-address-197303/)",
+     "tg_file_id": "BQACAgUAAxkDAAIWi2sfBXggAUSjWlwQjQbJRqA1TuZIAAKILQAC5nf5VM0ZypFEeuoJPQQ",
+     "url": "https://pixabay.com/get/g1c57ecef267a385fc8d9f488d77820fabe300f7c814b38059ccadd5ef981dd2dd878d7560902526192b94ca6fd70933faaad2180869deeb55de832f2d9e06e2f_1280.jpg",
+     "tile": 14
+    }
+   ],
+   "move": "",
+   "auto_move": "focus_push",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Iska matlab ab high-end AI intelligence har kisi ke paas free mein hogi.",
+   "start": 20.02,
+   "end": 23.72,
+   "items": [
+    {
+     "type": "image",
+     "src": "aapka link",
+     "credit": "Link: https://images.pexels.com/photos/6953867/pexels-photo-6953867.jpeg",
+     "tg_file_id": "BQACAgUAAxkDAAIWjWsfBX9ejNI3om6W8jve7m8Lu659AAKKLQAC5nf5VNS02cUTyJPjPQQ",
+     "url": "https://images.pexels.com/photos/6953867/pexels-photo-6953867.jpeg",
+     "tile": 15
+    },
+    {
+     "type": "image",
+     "src": "pixabay photo ✓",
+     "credit": "Pixabay – Surprising_Media (https://pixabay.com/photos/woman-casual-sitting-outdoor-9098975/)",
+     "tg_file_id": "BQACAgUAAxkDAAIWjGsfBX49dT263LBDw-PQ49DDeXE4AAKJLQAC5nf5VBQw5kpHBabbPQQ",
+     "url": "https://pixabay.com/get/gd722176284c2767af4f6bcf55c2f81e63ba8126b71ab03d37de8af3c1c112bd8c200636d9443aeec647961e8e51c43f893dedc064fc6635fc50d4fed2c2f364e_1280.jpg",
+     "tile": 16
+    }
+   ],
+   "move": "",
+   "auto_move": "mark",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "DeepSeek R1 complex math aur coding bug seconds mein solve karta hai.",
+   "start": 23.72,
+   "end": 27.36,
+   "items": [
+    {
+     "type": "image",
+     "src": "pinterest_hd_fallback",
+     "credit": "Pinterest – math equations on monitor",
+     "tg_file_id": "BQACAgUAAxkDAAIWjmsfBX8uCdXZsX7GuT93MB7FwLFEAAKLLQAC5nf5VAqri-0Su69gPQQ",
+     "tile": 17
+    },
+    {
+     "type": "image",
+     "src": "aapka link",
+     "credit": "Link: https://images.pexels.com/photos/2510428/pexels-photo-2510428.jpeg",
+     "tg_file_id": "BQACAgUAAxkDAAIWj2sfBX_WDS_bII2fYlAfcbvX75NEAAKMLQAC5nf5VBODzZQrnlynPQQ",
+     "url": "https://images.pexels.com/photos/2510428/pexels-photo-2510428.jpeg",
+     "tile": 18
+    },
+    {
+     "type": "image",
+     "src": "entity (brand)",
+     "credit": "CGDS.png – Freedoxm (Public domain), via Wikimedia Commons",
+     "tg_file_id": "BQACAgUAAxkDAAIWkGsfBX9n76KYS7N9FZi6Km2Z2h4aAAKNLQAC5nf5VDLLP1pRBj9oPQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/CGDS.png/1920px-CGDS.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 19
+    }
+   ],
+   "move": "",
+   "auto_move": "print",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Aap isko apne laptop par bhi locally run kar sakte hain.",
+   "start": 27.36,
+   "end": 30.36,
+   "items": [
+    {
+     "type": "image",
+     "src": "aapka link",
+     "credit": "Link: https://images.pexels.com/photos/3184360/pexels-photo-3184360.jpeg",
+     "url": "https://images.pexels.com/photos/3184360/pexels-photo-3184360.jpeg",
+     "tile": 20
+    },
+    {
+     "type": "video",
+     "src": "pixabay video ✓",
+     "credit": "Pixabay – Coverr-Free-Footage (https://pixabay.com/videos/id-117/)",
+     "url": "https://cdn.pixabay.com/video/2015/08/08/117-135736418_large.mp4",
+     "tile": 21
+    }
+   ],
+   "move": "",
+   "auto_move": "spotlight",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Google aur Microsoft ke stocks bhi is khabar se hill gaye hain.",
+   "start": 30.36,
+   "end": 33.22,
+   "items": [
+    {
+     "type": "image",
+     "src": "aapka link",
+     "credit": "Link: https://images.pexels.com/photos/3184465/pexels-photo-3184465.jpeg",
+     "url": "https://images.pexels.com/photos/3184465/pexels-photo-3184465.jpeg",
+     "tile": 22
+    },
+    {
+     "type": "video",
+     "src": "pixabay video ✓",
+     "credit": "Pixabay – Gam-Ol (https://pixabay.com/videos/id-33805/)",
+     "url": "https://cdn.pixabay.com/video/2020/03/16/33805-398257065_large.mp4",
+     "tile": 23
+    },
+    {
+     "type": "image",
+     "src": "entity (person)",
+     "credit": "MS-Exec-Nadella-Satya-2017-08-31-22 (cropped).jpg – Brian Smale and Microsoft (CC BY-SA 4.0), via Wikimedia Commons",
+     "tg_file_id": "BQACAgUAAxkDAAIWkWsfBajfBB-PdQABO2GWV8eKwqSwgwACji0AAuZ3-VTHqwhaTbRT9D0E",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/MS-Exec-Nadella-Satya-2017-08-31-22_%28cropped%29.jpg/1920px-MS-Exec-Nadella-Satya-2017-08-31-22_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 24
+    }
+   ],
+   "move": "",
+   "auto_move": "speed_ramp",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Tech experts isko AI ka sabse bada game changer bata rahe hain.",
+   "start": 33.22,
+   "end": 36.32,
+   "items": [
+    {
+     "type": "image",
+     "src": "aapka link",
+     "credit": "Link: https://images.pexels.com/photos/3183197/pexels-photo-3183197.jpeg",
+     "tg_file_id": "BQACAgUAAxkDAAIWkmsfBagija9o-Du8EU-yUhq3wdlMAAKPLQAC5nf5VGMPcSzl7bOXPQQ",
+     "url": "https://images.pexels.com/photos/3183197/pexels-photo-3183197.jpeg",
+     "tile": 25
+    },
+    {
+     "type": "video",
+     "src": "pixabay video ✓",
+     "credit": "Pixabay – olenchic (https://pixabay.com/videos/id-203986/)",
+     "tg_file_id": "BQACAgUAAxkDAAIWk2sfBaiuEitIfegcT74FMKy8RUmtAAKQLQAC5nf5VJCkeG_tENblPQQ",
+     "url": "https://cdn.pixabay.com/video/2024/03/12/203986-923133871_large.mp4",
+     "tile": 26
+    }
+   ],
+   "move": "",
+   "auto_move": "print",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Kya aapne DeepSeek R1 try kiya? Comment mein batao.",
+   "start": 36.32,
+   "end": 39.32,
+   "items": [
+    {
+     "type": "image",
+     "src": "aapka link",
+     "credit": "Link: https://images.pexels.com/photos/3184292/pexels-photo-3184292.jpeg",
+     "tg_file_id": "BQACAgUAAxkDAAIWlGsfBanUGOIdL5a2K7MNhZY1zunXAAKRLQAC5nf5VJ-b3HIMlu_lPQQ",
+     "url": "https://images.pexels.com/photos/3184292/pexels-photo-3184292.jpeg",
+     "tile": 27
+    },
+    {
+     "type": "video",
+     "src": "pixabay video ✓",
+     "credit": "Pixabay – Amorn_mimi (https://pixabay.com/videos/id-174003/)",
+     "tg_file_id": "BQACAgUAAxkDAAIWlmsfBa3WFYkau1R31MLK7bejEhYlAAKTLQAC5nf5VAphQyF5gnemPQQ",
+     "url": "https://cdn.pixabay.com/video/2023/07/31/174003-850361299_large.mp4",
+     "tile": 28
+    },
+    {
+     "type": "image",
+     "src": "entity (brand)",
+     "credit": "CGDS.png – Freedoxm (Public domain), via Wikimedia Commons",
+     "tg_file_id": "BQACAgUAAxkDAAIWlWsfBanMzaw7n-Tl5rSz7jDOiceRAAKSLQAC5nf5VPM8I0q7esgxPQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/CGDS.png/1920px-CGDS.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 29
+    }
+   ],
+   "move": "",
+   "auto_move": "speed_ramp",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Aise hi trending tech updates ke liye video ko like karein.",
+   "start": 39.32,
+   "end": 42.11,
+   "items": [
+    {
+     "type": "image",
+     "src": "aapka link",
+     "credit": "Link: https://images.pexels.com/photos/8386434/pexels-photo-8386434.jpeg",
+     "tg_file_id": "BQACAgUAAxkDAAIWl2sfBa79zUrw-VbSQPgL8k6HJQx2AAKULQAC5nf5VDOIPJrdleP8PQQ",
+     "url": "https://images.pexels.com/photos/8386434/pexels-photo-8386434.jpeg",
+     "tile": 30
+    },
+    {
+     "type": "image",
+     "src": "pixabay photo ✓",
+     "credit": "Pixabay – geralt (https://pixabay.com/photos/thumb-success-successful-fan-fist-328420/)",
+     "tg_file_id": "BQACAgUAAxkDAAIWmGsfBa6R3Xl_M0-F45CbXffAWr7HAAKVLQAC5nf5VHAp0z5XDGwaPQQ",
+     "url": "https://pixabay.com/get/g93b5a25bc21296addebc2c69e5bf69bb4c89bed9a57779f75df5a681e6dece7a248a30da22e11d911772d35f829db74b6c065366e79f29897272739864aeacbf_1280.jpg",
+     "tile": 31
+    }
+   ],
+   "move": "",
+   "auto_move": "focus_push",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "The Viral Gyaan ko subscribe karein AI secrets ke liye!",
+   "start": 42.11,
+   "end": 44.74,
+   "items": [
+    {
+     "type": "image",
+     "src": "pinterest_hd_fallback",
+     "credit": "Pinterest – clicking subscribe button",
+     "tg_file_id": "BQACAgUAAxkDAAIWmWsfBa4GfqCh8veatZO8rrL6XG_PAAKWLQAC5nf5VGQ5LYMy5Nb5PQQ",
+     "tile": 32
+    },
+    {
+     "type": "image",
+     "src": "aapka link",
+     "credit": "Link: https://images.pexels.com/photos/3183186/pexels-photo-3183186.jpeg",
+     "tg_file_id": "BQACAgUAAxkDAAIWmmsfBa-n6jq6Fa9qugtnGbu79a8tAAKXLQAC5nf5VJXee5poH8jKPQQ",
+     "url": "https://images.pexels.com/photos/3183186/pexels-photo-3183186.jpeg",
+     "tile": 33
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Follow karo taaki koi bada tech update miss na ho!",
+   "start": 44.74,
+   "end": 47.16,
+   "items": [
+    {
+     "type": "video",
+     "src": "pixabay video (beat)",
+     "credit": "Pixabay – Coverr-Free-Footage (https://pixabay.com/videos/id-103/)",
+     "tg_file_id": "BQACAgUAAxkDAAIWm2sfBbPnvcRv_BDw1LD2vsU6lo7yAAKYLQAC5nf5VFdQLP0OxvTQPQQ",
+     "url": "https://cdn.pixabay.com/video/2015/08/08/103-135735608_large.mp4",
+     "tile": 34
+    },
+    {
+     "type": "video",
+     "src": "pixabay video (beat)",
+     "credit": "Pixabay – AMIMI_Galaxy (https://pixabay.com/videos/id-270323/)",
+     "tg_file_id": "BQACAgUAAxkDAAIWnGsfBbQ6BsD7MVFOOjLJe7hbfdJOAAKZLQAC5nf5VBpcSffhQePUPQQ",
+     "url": "https://cdn.pixabay.com/video/2025/04/07/270323_large.mp4",
+     "tile": 35
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  }
+ ],
+ "sfx_auto": [
+  {
+   "t": 2.35,
+   "cat": "riser",
+   "gain": 0.378
+  },
+  {
+   "t": 2.37,
+   "cat": "boom",
+   "gain": 0.405
+  },
+  {
+   "t": 1.56,
+   "cat": "click",
+   "gain": 0.255
+  },
+  {
+   "t": 2.75,
+   "cat": "whoosh",
+   "gain": 0.891
+  },
+  {
+   "t": 12.76,
+   "cat": "click",
+   "gain": 0.255
+  },
+  {
+   "t": 19.89,
+   "cat": "whoosh",
+   "gain": 0.891
+  },
+  {
+   "t": 30.25,
+   "cat": "whoosh",
+   "gain": 0.891
+  },
+  {
+   "t": 0.08,
+   "cat": "whoosh",
+   "gain": 0.357
+  },
+  {
+   "t": 44.74,
+   "cat": "whoosh",
+   "gain": 0.35
+  },
+  {
+   "t": 45.54,
+   "cat": "click",
+   "gain": 0.5
+  },
+  {
+   "t": 11.46,
+   "cat": "ding",
+   "gain": 0.36
+  },
+  {
+   "t": 16,
+   "cat": "click",
+   "gain": 0.38
+  },
+  {
+   "t": 20.06,
+   "cat": "click",
+   "gain": 0.38
+  },
+  {
+   "t": 23.76,
+   "cat": "click",
+   "gain": 0.38
+  },
+  {
+   "t": 33.26,
+   "cat": "click",
+   "gain": 0.38
+  },
+  {
+   "t": 39.36,
+   "cat": "click",
+   "gain": 0.38
+  }
+ ],
+ "sfx_edit": null,
+ "audio_add": [],
+ "music_volume": "22",
+ "voice_replace_fid": "",
+ "pid": "ve2612132053isvc"
+}
