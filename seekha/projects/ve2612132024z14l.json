@@ -1,0 +1,474 @@
+{
+ "v": 1,
+ "ts": 1797193445,
+ "mode": "SHORT",
+ "title": "ऑफिस का 90% काम चुटकियों में करेंगे ये 5 AI Tools!",
+ "category": "general",
+ "voice_fid": "BQACAgUAAxkDAAIWYGse_sSmLjentHW32XMibN2AoqZKAAJgLQAC5nf5VMaZA3S8cOKSPQQ",
+ "duration": 52.25,
+ "look": {
+  "world": "desk",
+  "tint": "#7a5234",
+  "palette": "black_yellow",
+  "tag_style": "clean",
+  "tag_font": "Kanit-Black.ttf",
+  "big_font": "BebasNeue-Regular.ttf",
+  "mark": "marker",
+  "grade": "faded_film",
+  "entry": "slide",
+  "grain": 4,
+  "vignette": 0.45,
+  "tilt": 1.5743705326510176,
+  "cap_font": "Rozha One",
+  "cap_color": "hara",
+  "seed": 47436586,
+  "sig": "desk|black_yellow|clean|marker|faded_film|slide"
+ },
+ "caption": {
+  "font": "Rozha One",
+  "color": "hara",
+  "anim": ""
+ },
+ "sprite_fid": "BQACAgUAAxkDAAIWdmse_uR01znub2uopxqS2TQ9M8iSAAJ2LQAC5nf5VAaZF07Qe8cuPQQ",
+ "sprite": {
+  "cols": 10,
+  "tw": 144,
+  "th": 256,
+  "n": 21
+ },
+ "score": 72,
+ "weak_lines": [],
+ "lines": [
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Kya aap abhi bhi ghanton tak wahi purana office work kar rahe hain?",
+   "start": 0,
+   "end": 22.86,
+   "items": [
+    {
+     "type": "image",
+     "src": "aapka link",
+     "credit": "Link: https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg",
+     "tg_file_id": "BQACAgUAAxkDAAIWY2se_smGgB4N40gYYKXxdZcDB8ZrAAJjLQAC5nf5VMmsMtIFsyFmPQQ",
+     "url": "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg",
+     "tile": 0
+    },
+    {
+     "type": "image",
+     "src": "pixabay photo ✓",
+     "credit": "Pixabay – Pexels (https://pixabay.com/photos/adult-annoyed-blur-burnout-1850268/)",
+     "tg_file_id": "BQACAgUAAxkDAAIWYWse_snIvwf0aGog3ZwHstPkR9MiAAJhLQAC5nf5VGDQSwtCYTlDPQQ",
+     "url": "https://pixabay.com/get/g4b99a4a598a28e5484f2dd426570204d1822c26e28c69a32bbafc8708577b003ed97569e316c5622c2857bf4092a8e664827ceeceaffe3d445c96d054127ebcc_1280.jpg",
+     "tile": 1
+    }
+   ],
+   "move": "",
+   "auto_move": "mark",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Ye 5 AI tools aapka 90% kaam minutes mein khatam kar denge.",
+   "start": 22.86,
+   "end": 23.9,
+   "items": [
+    {
+     "type": "image",
+     "src": "aapka link",
+     "credit": "Link: https://images.pexels.com/photos/8386440/pexels-photo-8386440.jpeg",
+     "tg_file_id": "BQACAgUAAxkDAAIWZGse_snzsVSvWDAWo1pZiIW69IHuAAJkLQAC5nf5VJZYq9rIhmNKPQQ",
+     "url": "https://images.pexels.com/photos/8386440/pexels-photo-8386440.jpeg",
+     "tile": 2
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Pehla tool hai Perplexity AI - ye Google se fast aur accurate research karta hai.",
+   "start": 23.9,
+   "end": 25.18,
+   "items": [
+    {
+     "type": "image",
+     "src": "aapka link",
+     "credit": "Link: https://images.pexels.com/photos/546819/pexels-photo-546819.jpeg",
+     "tg_file_id": "BQACAgUAAxkDAAIWYmse_sn6DX65h3hUQxtI1jkZVir6AAJiLQAC5nf5VHRHwa8dZ6mbPQQ",
+     "url": "https://images.pexels.com/photos/546819/pexels-photo-546819.jpeg",
+     "tile": 3
+    },
+    {
+     "type": "image",
+     "src": "real photo (wiki/pinterest)",
+     "credit": "Wikimedia Commons – Screenshot of Perplexity - What is Vilnius (2024).png",
+     "tg_file_id": "BQACAgUAAxkDAAIWZmse_s5zxeqtDGKZfA7J_JFfeZxcAAJmLQAC5nf5VPOq1t81bMmLPQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Screenshot_of_Perplexity_-_What_is_Vilnius_%282024%29.png/1280px-Screenshot_of_Perplexity_-_What_is_Vilnius_%282024%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 4
+    },
+    {
+     "type": "image",
+     "src": "real photo (wiki/pinterest)",
+     "credit": "Wikimedia Commons – Perplexity AI Homepage.png",
+     "tg_file_id": "BQACAgUAAxkDAAIWZWse_srzHOGmVV5zj9IXsIngKFRhAAJlLQAC5nf5VAsdmWmOLwrQPQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Perplexity_AI_Homepage.png/1280px-Perplexity_AI_Homepage.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 5
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Dusra tool hai Gamma App - 1 minute mein investor-ready presentation tayar.",
+   "start": 25.18,
+   "end": 26.99,
+   "items": [
+    {
+     "type": "image",
+     "src": "aapka link",
+     "credit": "Link: https://images.pexels.com/photos/3183150/pexels-photo-3183150.jpeg",
+     "tg_file_id": "BQACAgUAAxkDAAIWZ2se_s7RDP-HbNvZBnJd6Ls5-TEzAAJnLQAC5nf5VBea2ZYkaOlyPQQ",
+     "url": "https://images.pexels.com/photos/3183150/pexels-photo-3183150.jpeg",
+     "tile": 6
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Teesra tool hai ElevenLabs - realistic human voiceovers seconds mein generate karein.",
+   "start": 26.99,
+   "end": 27.96,
+   "items": [
+    {
+     "type": "image",
+     "src": "aapka link",
+     "credit": "Link: https://images.pexels.com/photos/6953867/pexels-photo-6953867.jpeg",
+     "tg_file_id": "BQACAgUAAxkDAAIWaGse_s6PmEEj5LNBlwOX_yLwI-OiAAJoLQAC5nf5VHBGtOifIu1pPQQ",
+     "url": "https://images.pexels.com/photos/6953867/pexels-photo-6953867.jpeg",
+     "tile": 7
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Chautha tool hai Notion AI - notes, planning aur summarize sab auto-organize.",
+   "start": 27.96,
+   "end": 29.27,
+   "items": [
+    {
+     "type": "image",
+     "src": "aapka link",
+     "credit": "Link: https://images.pexels.com/photos/3184325/pexels-photo-3184325.jpeg",
+     "tg_file_id": "BQACAgUAAxkDAAIWaWse_s9Xo5E-kjRgTiQZ27DXLVvFAAJpLQAC5nf5VOZKkJx6jDQ6PQQ",
+     "url": "https://images.pexels.com/photos/3184325/pexels-photo-3184325.jpeg",
+     "tile": 8
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Panchwa tool hai Runway Gen-3 - bina camera ke Hollywood style videos banao.",
+   "start": 29.27,
+   "end": 32,
+   "items": [
+    {
+     "type": "image",
+     "src": "aapka link",
+     "credit": "Link: https://images.pexels.com/photos/2510428/pexels-photo-2510428.jpeg",
+     "tg_file_id": "BQACAgUAAxkDAAIWamse_tAxnP1ntKJg5wABKFcF-LmqBQACai0AAuZ3-VQr6sshmoiEnD0E",
+     "url": "https://images.pexels.com/photos/2510428/pexels-photo-2510428.jpeg",
+     "tile": 9
+    },
+    {
+     "type": "image",
+     "src": "real photo (wiki/pinterest)",
+     "credit": "Wikimedia Commons – Paris and Hollywood (Volume 2, Number 12; March 1927).djvu",
+     "tg_file_id": "BQACAgUAAxkDAAIWa2se_tfYy9IedTvo_oeqmHqn5dGeAAJrLQAC5nf5VLIzBMDGV34XPQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Paris_and_Hollywood_%28Volume_2%2C_Number_12%3B_March_1927%29.djvu/page1-960px-Paris_and_Hollywood_%28Volume_2%2C_Number_12%3B_March_1927%29.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 10
+    },
+    {
+     "type": "image",
+     "src": "real photo (wiki/pinterest)",
+     "credit": "Wikimedia Commons – Apollo Media Center - fmr Apollo Theatre - Buffalo, New York - 2022040",
+     "tg_file_id": "BQACAgUAAxkDAAIWbGse_teWvgcLPAkECoD2Iu6qa7VrAAJsLQAC5nf5VLwiFQKlizlgPQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Apollo_Media_Center_-_fmr_Apollo_Theatre_-_Buffalo%2C_New_York_-_20220402.jpg/1280px-Apollo_Media_Center_-_fmr_Apollo_Theatre_-_Buffalo%2C_New_York_-_20220402.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 11
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "EARNINGS",
+   "auto_year": "",
+   "text": "In tools ka use karke log mahine ke lakhon rupe kamaye rahe hain.",
+   "start": 32,
+   "end": 35.22,
+   "items": [
+    {
+     "type": "image",
+     "src": "aapka link",
+     "credit": "Link: https://images.pexels.com/photos/3184360/pexels-photo-3184360.jpeg",
+     "tg_file_id": "BQACAgUAAxkDAAIWbWse_tdnkTfMZ0zQU1w_5UYgKYoIAAJtLQAC5nf5VH2v0hqoe4SqPQQ",
+     "url": "https://images.pexels.com/photos/3184360/pexels-photo-3184360.jpeg",
+     "tile": 12
+    },
+    {
+     "type": "image",
+     "src": "pixabay photo ✓",
+     "credit": "Pixabay – Leroy_Skalstad (https://pixabay.com/photos/girl-african-portrait-black-girl-1139277/)",
+     "tg_file_id": "BQACAgUAAxkDAAIWbmse_tf8LjuZU_DEiGyb4OU8w7MjAAJuLQAC5nf5VNjgfmVNWHz5PQQ",
+     "url": "https://pixabay.com/get/gb55d3217e42a241ec575d2473d097125337c9ab67aa00a2c818b2fadbf6a151e1658df69d6fff5ba56d354cad876e80e33264eed4a1c3952cd698d2ea51d5f3c_1280.jpg",
+     "tile": 13
+    }
+   ],
+   "move": "",
+   "auto_move": "focus_push",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Sabse achhi baat - ye sabhi tools free trial offer karte hain.",
+   "start": 35.22,
+   "end": 38.68,
+   "items": [
+    {
+     "type": "image",
+     "src": "aapka link",
+     "credit": "Link: https://images.pexels.com/photos/3184465/pexels-photo-3184465.jpeg",
+     "tg_file_id": "BQACAgUAAxkDAAIWb2se_tjGsgnqZckBMjxuXoWDWEwfAAJvLQAC5nf5VGsEBLFeTXkiPQQ",
+     "url": "https://images.pexels.com/photos/3184465/pexels-photo-3184465.jpeg",
+     "tile": 14
+    }
+   ],
+   "move": "",
+   "auto_move": "print",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Aapko sirf in par account banana hai aur prompts dene hain.",
+   "start": 38.68,
+   "end": 41.34,
+   "items": [
+    {
+     "type": "image",
+     "src": "aapka link",
+     "credit": "Link: https://images.pexels.com/photos/3183197/pexels-photo-3183197.jpeg",
+     "tg_file_id": "BQACAgUAAxkDAAIWcGse_tzQlqCgJ5jnG8Ii3dmFWQIUAAJwLQAC5nf5VJs3M8sEuhzoPQQ",
+     "url": "https://images.pexels.com/photos/3183197/pexels-photo-3183197.jpeg",
+     "tile": 15
+    },
+    {
+     "type": "video",
+     "src": "pixabay video ✓",
+     "credit": "Pixabay – olenchic (https://pixabay.com/videos/id-203986/)",
+     "tg_file_id": "BQACAgUAAxkDAAIWcmse_t2gfxeQkN6aVXHaiWec-My1AAJyLQAC5nf5VOkXSI8z5Xw_PQQ",
+     "url": "https://cdn.pixabay.com/video/2024/03/12/203986-923133871_large.mp4",
+     "tile": 16
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Agar aap tech mein aage rehna chahte hain toh inhein aaj hi try karein.",
+   "start": 41.34,
+   "end": 44.69,
+   "items": [
+    {
+     "type": "image",
+     "src": "aapka link",
+     "credit": "Link: https://images.pexels.com/photos/3184292/pexels-photo-3184292.jpeg",
+     "tg_file_id": "BQACAgUAAxkDAAIWcWse_t2H79Bz8qsDHgEbC7CbpLsQAAJxLQAC5nf5VNjtJ_z-3cWUPQQ",
+     "url": "https://images.pexels.com/photos/3184292/pexels-photo-3184292.jpeg",
+     "tile": 17
+    }
+   ],
+   "move": "",
+   "auto_move": "mark",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "AI Revolution se darna nahi, iska fayda uthana seekho.",
+   "start": 44.69,
+   "end": 48.07,
+   "items": [
+    {
+     "type": "image",
+     "src": "aapka link",
+     "credit": "Link: https://images.pexels.com/photos/8386434/pexels-photo-8386434.jpeg",
+     "tg_file_id": "BQACAgUAAxkDAAIWc2se_t50etWFjg_8x5U7tOxrkSrzAAJzLQAC5nf5VIv-UmWD_K-APQQ",
+     "url": "https://images.pexels.com/photos/8386434/pexels-photo-8386434.jpeg",
+     "tile": 18
+    },
+    {
+     "type": "video",
+     "src": "pixabay video ✓",
+     "credit": "Pixabay – JawadAliKhan (https://pixabay.com/videos/id-172156/)",
+     "tg_file_id": "BQACAgUAAxkDAAIWdGse_t4nRGaHUCoAAR9fcPj4I4MuRAACdC0AAuZ3-VRSZycf3Qy8Oj0E",
+     "url": "https://cdn.pixabay.com/video/2023/07/19/172156-846731269_large.mp4",
+     "tile": 19
+    }
+   ],
+   "move": "",
+   "auto_move": "speed_ramp",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Link bio aur description mein mil jayega.",
+   "start": 48.07,
+   "end": 49.7,
+   "items": [
+    {
+     "type": "image",
+     "src": "aapka link",
+     "credit": "Link: https://images.pexels.com/photos/3183186/pexels-photo-3183186.jpeg",
+     "tg_file_id": "BQACAgUAAxkDAAIWdWse_uKM6nmU5ExQiP14mah8pghVAAJ1LQAC5nf5VDEyj1twCFt_PQQ",
+     "url": "https://images.pexels.com/photos/3183186/pexels-photo-3183186.jpeg",
+     "tile": 20
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Aise hi viral tech hacks ke liye The Viral Gyaan ko follow karein!",
+   "start": 49.7,
+   "end": 52.25,
+   "items": [],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  }
+ ],
+ "sfx_auto": [
+  {
+   "t": 2.35,
+   "cat": "riser",
+   "gain": 0.378
+  },
+  {
+   "t": 2.37,
+   "cat": "boom",
+   "gain": 0.405
+  },
+  {
+   "t": 2.26,
+   "cat": "click",
+   "gain": 0.255
+  },
+  {
+   "t": 5.97,
+   "cat": "click",
+   "gain": 0.255
+  },
+  {
+   "t": 22.06,
+   "cat": "click",
+   "gain": 0.255
+  },
+  {
+   "t": 22.89,
+   "cat": "whoosh",
+   "gain": 0.891
+  },
+  {
+   "t": 32.02,
+   "cat": "whoosh",
+   "gain": 0.891
+  },
+  {
+   "t": 41.22,
+   "cat": "whoosh",
+   "gain": 0.891
+  },
+  {
+   "t": 0.08,
+   "cat": "whoosh",
+   "gain": 0.357
+  },
+  {
+   "t": 49.7,
+   "cat": "whoosh",
+   "gain": 0.35
+  },
+  {
+   "t": 50.5,
+   "cat": "click",
+   "gain": 0.5
+  },
+  {
+   "t": 22.9,
+   "cat": "ding",
+   "gain": 0.36
+  },
+  {
+   "t": 27.03,
+   "cat": "click",
+   "gain": 0.38
+  },
+  {
+   "t": 38.72,
+   "cat": "click",
+   "gain": 0.38
+  },
+  {
+   "t": 44.73,
+   "cat": "click",
+   "gain": 0.38
+  }
+ ],
+ "sfx_edit": null,
+ "audio_add": [],
+ "music_volume": "22",
+ "voice_replace_fid": "",
+ "pid": "ve2612132024z14l"
+}
