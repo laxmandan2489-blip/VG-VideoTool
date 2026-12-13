@@ -1,0 +1,86 @@
+{
+ "v": 1,
+ "ts": 1797190841,
+ "mode": "SHORT",
+ "title": "इन 5 नए AI टूल्स ने बदल दी पूरी दुनिया, सच जानकर चौंकेंगे!",
+ "category": "general",
+ "voice_fid": "BQACAgUAAxkDAAIWUmse9LP1oSx9jcM_X2NEDZB9tq44AAJYLQAC5nf5VOUxUcBy1XqpPQQ",
+ "duration": 1.77,
+ "look": {
+  "world": "blueprint",
+  "tint": "#12304f",
+  "palette": "cream_maroon",
+  "tag_style": "clean",
+  "tag_font": "PermanentMarker-Regular.ttf",
+  "big_font": "Poppins-Black.ttf",
+  "mark": "marker",
+  "grade": "teal_orange",
+  "entry": "luma_fade",
+  "grain": 10,
+  "vignette": 0.55,
+  "tilt": 3.1789995961404873,
+  "cap_font": "Sarpanch Black",
+  "cap_color": "hara",
+  "seed": 73143880,
+  "sig": "blueprint|cream_maroon|clean|marker|teal_orange|luma_fade"
+ },
+ "caption": {
+  "font": "Sarpanch Black",
+  "color": "hara",
+  "anim": ""
+ },
+ "sprite_fid": "BQACAgUAAxkDAAIWVGse9LgiShZS310kUGCZvCbn25oLAAJaLQAC5nf5VBjxz7TLeh6DPQQ",
+ "sprite": {
+  "cols": 10,
+  "tw": 144,
+  "th": 256,
+  "n": 1
+ },
+ "score": 100,
+ "weak_lines": [],
+ "lines": [
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "AI tools ne duniya badal di",
+   "start": 0,
+   "end": 1.77,
+   "items": [
+    {
+     "type": "image",
+     "src": "aapka link",
+     "credit": "Link: https://images.pexels.com/photos/8386440/pexels-photo-8386440.jpeg",
+     "tg_file_id": "BQACAgUAAxkDAAIWU2se9LeGAXGpT8TfMaDsdaanjNYsAAJZLQAC5nf5VDqXIHaazQnCPQQ",
+     "url": "https://images.pexels.com/photos/8386440/pexels-photo-8386440.jpeg",
+     "tile": 0
+    }
+   ],
+   "move": "",
+   "auto_move": "spotlight",
+   "changed": false
+  }
+ ],
+ "sfx_auto": [
+  {
+   "t": 1.67,
+   "cat": "riser",
+   "gain": 0.378
+  },
+  {
+   "t": 1.69,
+   "cat": "boom",
+   "gain": 0.405
+  },
+  {
+   "t": 0.08,
+   "cat": "whoosh",
+   "gain": 0.357
+  }
+ ],
+ "sfx_edit": null,
+ "audio_add": [],
+ "music_volume": "22",
+ "voice_replace_fid": "",
+ "pid": "ve2612131940ecrs"
+}
