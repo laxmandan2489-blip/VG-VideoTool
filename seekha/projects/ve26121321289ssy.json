@@ -1,0 +1,512 @@
+{
+ "v": 1,
+ "ts": 1797197289,
+ "mode": "SHORT",
+ "title": "आपका Phone सब सुन रहा है? अभी बदलें 5 Privacy Settings!",
+ "category": "general",
+ "voice_fid": "BQACAgUAAxkDAAIWo2sfDaCMUQABL8FomDvwzqY-78gOvwACny0AAuZ3-VSpKNvy_lBG8z0E",
+ "duration": 57.28,
+ "look": {
+  "world": "studio",
+  "tint": "#c2410c",
+  "palette": "white_red",
+  "tag_style": "clean",
+  "tag_font": "Poppins-Black.ttf",
+  "big_font": "Anton-Regular.ttf",
+  "mark": "marker",
+  "grade": "punchy",
+  "entry": "none",
+  "grain": 6,
+  "vignette": 0.55,
+  "tilt": 2.818188646367572,
+  "cap_font": "Sarpanch Black",
+  "cap_color": "hara",
+  "seed": 13862867,
+  "sig": "studio|white_red|clean|marker|punchy|none"
+ },
+ "caption": {
+  "font": "Sarpanch Black",
+  "color": "hara",
+  "anim": ""
+ },
+ "sprite_fid": "BQACAgUAAxkDAAIWvWsfDej4Ynt8xIm4BzSyxE7lVi1CAAK5LQAC5nf5VM5DKyYrO38aPQQ",
+ "sprite": {
+  "cols": 10,
+  "tw": 144,
+  "th": 256,
+  "n": 28
+ },
+ "score": 87,
+ "weak_lines": [],
+ "lines": [
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Aapka smartphone aapki secret baatein sun raha hai?",
+   "start": 0,
+   "end": 3,
+   "items": [
+    {
+     "type": "image",
+     "src": "aapka link",
+     "credit": "Link: https://images.pexels.com/photos/404280/pexels-photo-404280.jpeg",
+     "tg_file_id": "BQACAgUAAxkDAAIWpGsfDaartLEEIU6vWNmZHpDcquuSAAKgLQAC5nf5VNSJIES8vQU8PQQ",
+     "url": "https://images.pexels.com/photos/404280/pexels-photo-404280.jpeg",
+     "tile": 0
+    },
+    {
+     "type": "video",
+     "src": "pixabay video ✓",
+     "credit": "Pixabay – SYG_Anime (https://pixabay.com/videos/id-83866/)",
+     "tg_file_id": "BQACAgUAAxkDAAIWp2sfDaalOyVs959ogBd0MZx8MjNmAAKjLQAC5nf5VFAjF4a4Jmu_PQQ",
+     "url": "https://cdn.pixabay.com/video/2021/08/04/83866-584870618_large.mp4",
+     "tile": 1
+    }
+   ],
+   "move": "",
+   "auto_move": "speed_ramp",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Abhi ye 5 privacy settings change kar lo warna pachhtaoge.",
+   "start": 3,
+   "end": 6.96,
+   "items": [
+    {
+     "type": "image",
+     "src": "aapka link",
+     "credit": "Link: https://images.pexels.com/photos/607812/pexels-photo-607812.jpeg",
+     "tg_file_id": "BQACAgUAAxkDAAIWpmsfDaYmYKENEPW3MOHLUHszfuA5AAKiLQAC5nf5VGrBn7MYGHZ1PQQ",
+     "url": "https://images.pexels.com/photos/607812/pexels-photo-607812.jpeg",
+     "tile": 2
+    }
+   ],
+   "move": "",
+   "auto_move": "collage",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Pehli setting - Settings mein jaakar Personalized Ads ko turn off karo.",
+   "start": 6.96,
+   "end": 10.82,
+   "items": [
+    {
+     "type": "image",
+     "src": "aapka link",
+     "credit": "Link: https://images.pexels.com/photos/1092671/pexels-photo-1092671.jpeg",
+     "tg_file_id": "BQACAgUAAxkDAAIWpWsfDabTy4urenE6M5VV5leJTeJiAAKhLQAC5nf5VMRayYBIPFrQPQQ",
+     "url": "https://images.pexels.com/photos/1092671/pexels-photo-1092671.jpeg",
+     "tile": 3
+    },
+    {
+     "type": "video",
+     "src": "pixabay video ✓",
+     "credit": "Pixabay – elchao (https://pixabay.com/videos/id-736/)",
+     "tg_file_id": "BQACAgUAAxkDAAIWqGsfDaiWW9e7mPMmzLmyvER1Yx1-AAKkLQAC5nf5VD4dO21vcyFbPQQ",
+     "url": "https://cdn.pixabay.com/video/2015/09/09/736-138808023_large.mp4",
+     "tile": 4
+    }
+   ],
+   "move": "",
+   "auto_move": "focus_push",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Dusri setting - Unnecessary apps ka Background Data disable kar do.",
+   "start": 10.82,
+   "end": 15,
+   "items": [
+    {
+     "type": "image",
+     "src": "aapka link",
+     "credit": "Link: https://images.pexels.com/photos/887751/pexels-photo-887751.jpeg",
+     "tg_file_id": "BQACAgUAAxkDAAIWqWsfDawfoXSKrFWMPN9itgMc4vIvAAKlLQAC5nf5VANyOIr9ZCygPQQ",
+     "url": "https://images.pexels.com/photos/887751/pexels-photo-887751.jpeg",
+     "tile": 5
+    },
+    {
+     "type": "video",
+     "src": "pixabay video ✓",
+     "credit": "Pixabay – Coverr-Free-Footage (https://pixabay.com/videos/id-103/)",
+     "tg_file_id": "BQACAgUAAxkDAAIWqmsfDaxuVqF6H5pBLlpxcvXEXyV6AAKmLQAC5nf5VMsIfcEJgFdVPQQ",
+     "url": "https://cdn.pixabay.com/video/2015/08/08/103-135735608_large.mp4",
+     "tile": 6
+    },
+    {
+     "type": "video",
+     "src": "pixabay video ✓",
+     "credit": "Pixabay – Coverr-Free-Footage (https://pixabay.com/videos/id-90/)",
+     "tg_file_id": "BQACAgUAAxkDAAIWq2sfDawNw2JngURvrS56bNSqPvtzAAKnLQAC5nf5VB-xSZEl6CedPQQ",
+     "url": "https://cdn.pixabay.com/video/2015/08/08/90-135735293_large.mp4",
+     "tile": 7
+    }
+   ],
+   "move": "",
+   "auto_move": "mark",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Isse aapki battery aur data dono 50% tak bachega.",
+   "start": 15,
+   "end": 18.44,
+   "items": [
+    {
+     "type": "image",
+     "src": "aapka link",
+     "credit": "Link: https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg",
+     "tg_file_id": "BQACAgUAAxkDAAIWrGsfDa0-yyo1f_nS6w0rQDHGH-puAAKoLQAC5nf5VBsTgl5f1ZxzPQQ",
+     "url": "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg",
+     "tile": 8
+    }
+   ],
+   "move": "",
+   "auto_move": "focus_push",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Teesri setting - Google Location History ko Auto-Delete par set karo.",
+   "start": 18.44,
+   "end": 22.52,
+   "items": [
+    {
+     "type": "image",
+     "src": "aapka link",
+     "credit": "Link: https://images.pexels.com/photos/3183150/pexels-photo-3183150.jpeg",
+     "tg_file_id": "BQACAgUAAxkDAAIWrWsfDa40kr6ezaH3WE-TiwRvWtwXAAKpLQAC5nf5VF-AoKOJZ_0nPQQ",
+     "url": "https://images.pexels.com/photos/3183150/pexels-photo-3183150.jpeg",
+     "tile": 9
+    },
+    {
+     "type": "video",
+     "src": "pixabay video ✓",
+     "credit": "Pixabay – Natures_Embrace (https://pixabay.com/videos/id-202987/)",
+     "tg_file_id": "BQACAgUAAxkDAAIWrmsfDbGsjzTrW-QoeFjbOVvgfoMsAAKqLQAC5nf5VDLmMghVdMtpPQQ",
+     "url": "https://cdn.pixabay.com/video/2024/03/04/202987-919379330_large.mp4",
+     "tile": 10
+    }
+   ],
+   "move": "",
+   "auto_move": "focus_push",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Chautha hack - Developer Options mein Animation Scale 0.5x kar do.",
+   "start": 22.52,
+   "end": 27.06,
+   "items": [
+    {
+     "type": "image",
+     "src": "aapka link",
+     "credit": "Link: https://images.pexels.com/photos/546819/pexels-photo-546819.jpeg",
+     "tg_file_id": "BQACAgUAAxkDAAIWr2sfDbJSNhg1hNxPnmp-qY8VRd8WAAKrLQAC5nf5VDu6v3_awGPpPQQ",
+     "url": "https://images.pexels.com/photos/546819/pexels-photo-546819.jpeg",
+     "tile": 11
+    }
+   ],
+   "move": "",
+   "auto_move": "mark",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Aapka phone super fast feel hone lagega.",
+   "start": 27.06,
+   "end": 29.58,
+   "items": [
+    {
+     "type": "image",
+     "src": "aapka link",
+     "credit": "Link: https://images.pexels.com/photos/8386440/pexels-photo-8386440.jpeg",
+     "tg_file_id": "BQACAgUAAxkDAAIWsGsfDbIcaOrfWT-7rffRiNL5C9vRAAKsLQAC5nf5VB5gDyge7DCgPQQ",
+     "url": "https://images.pexels.com/photos/8386440/pexels-photo-8386440.jpeg",
+     "tile": 12
+    },
+    {
+     "type": "image",
+     "src": "pixabay photo ✓",
+     "credit": "Pixabay – geralt (https://pixabay.com/photos/screen-smartphone-mobile-phone-569515/)",
+     "tg_file_id": "BQACAgUAAxkDAAIWsWsfDbJlDHMgrDPxoMk60lezQScMAAKtLQAC5nf5VA5T9yaDWeKhPQQ",
+     "url": "https://pixabay.com/get/ga902f213b33928fcdc31c9fdf4c2ed21f38ed0e0339273e9e429b3f7b133055b9ce5253fc3260bd0cf2a0fa0aba1b1e38581670b54ef1f61555984a28edd6781_1280.jpg",
+     "tile": 13
+    }
+   ],
+   "move": "",
+   "auto_move": "spotlight",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Panchwi setting - Microphone aur Camera access sirf jab zaroorat ho tabhi do.",
+   "start": 29.58,
+   "end": 34.23,
+   "items": [
+    {
+     "type": "image",
+     "src": "aapka link",
+     "credit": "Link: https://images.pexels.com/photos/6953867/pexels-photo-6953867.jpeg",
+     "tg_file_id": "BQACAgUAAxkDAAIWtGsfDbcDUTC9qzIiS-P2XtfxbRMFAAKwLQAC5nf5VEMH1TXuu7GWPQQ",
+     "url": "https://images.pexels.com/photos/6953867/pexels-photo-6953867.jpeg",
+     "tile": 14
+    },
+    {
+     "type": "image",
+     "src": "wikimedia ✓",
+     "credit": "Wikimedia Commons – Burkhard Mücke – CC BY 4.0 (https://commons.wikimedia.org/wiki/File:Macro_and_wide_lens_f%C3%BCr_smartphone_6.jpg)",
+     "tg_file_id": "BQACAgUAAxkDAAIWsmsfDbQp4r-xpscNzjV1sdpzPeyrAAKuLQAC5nf5VIgrR8WcPnzNPQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Macro_and_wide_lens_f%C3%BCr_smartphone_6.jpg/1920px-Macro_and_wide_lens_f%C3%BCr_smartphone_6.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 15
+    },
+    {
+     "type": "video",
+     "src": "pixabay video ✓",
+     "credit": "Pixabay – u_l60ths3fo3 (https://pixabay.com/videos/id-214736/)",
+     "tg_file_id": "BQACAgUAAxkDAAIWtWsfDbcQwZSEPHMfkShXoy4uHoMFAAKxLQAC5nf5VHlZyDzqFJ0cPQQ",
+     "url": "https://cdn.pixabay.com/video/2024/05/31/214736_large.mp4",
+     "tile": 16
+    }
+   ],
+   "move": "",
+   "auto_move": "print",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Ye settings aapke phone ko secure aur snappy banayengi.",
+   "start": 34.23,
+   "end": 44.65,
+   "items": [
+    {
+     "type": "image",
+     "src": "aapka link",
+     "credit": "Link: https://images.pexels.com/photos/2510428/pexels-photo-2510428.jpeg",
+     "tg_file_id": "BQACAgUAAxkDAAIWs2sfDbeDO3n4hLuLi0Ak-1PkChqmAAKvLQAC5nf5VDnjvMi9-nP4PQQ",
+     "url": "https://images.pexels.com/photos/2510428/pexels-photo-2510428.jpeg",
+     "tile": 17
+    },
+    {
+     "type": "video",
+     "src": "pixabay video ✓",
+     "credit": "Pixabay – Yasir1120 (https://pixabay.com/videos/id-233390/)",
+     "tg_file_id": "BQACAgUAAxkDAAIWtmsfDbgHlVun-NDYVAABLWPX0fXbMwACsi0AAuZ3-VRhdlx9I-ienD0E",
+     "url": "https://cdn.pixabay.com/video/2024/09/26/233390_large.mp4",
+     "tile": 18
+    },
+    {
+     "type": "video",
+     "src": "pixabay video ✓",
+     "credit": "Pixabay – bhumitt (https://pixabay.com/videos/id-47023/)",
+     "tg_file_id": "BQACAgUAAxkDAAIWt2sfDbq6NnpjeK3gt2Uz6G9Fm0WHAAKzLQAC5nf5VM5ZzAyoChMnPQQ",
+     "url": "https://cdn.pixabay.com/video/2020/08/12/47023-450094883_large.mp4",
+     "tile": 19
+    }
+   ],
+   "move": "",
+   "auto_move": "speed_ramp",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Dosto ke saath ye reel zaroor share karein.",
+   "start": 44.65,
+   "end": 48.12,
+   "items": [
+    {
+     "type": "image",
+     "src": "aapka link",
+     "credit": "Link: https://images.pexels.com/photos/3184360/pexels-photo-3184360.jpeg",
+     "tg_file_id": "BQACAgUAAxkDAAIWuGsfDb5vE6MYTq1XFsPGYOB0gd3lAAK0LQAC5nf5VAxzX7C3bKYtPQQ",
+     "url": "https://images.pexels.com/photos/3184360/pexels-photo-3184360.jpeg",
+     "tile": 20
+    },
+    {
+     "type": "video",
+     "src": "pixabay video ✓",
+     "credit": "Pixabay – SYG_Anime (https://pixabay.com/videos/id-129426/)",
+     "tg_file_id": "BQACAgUAAxkDAAIWuWsfDb92Y8ZYlndzrOqhGbhwDYvuAAK1LQAC5nf5VHmasa7zoafUPQQ",
+     "url": "https://cdn.pixabay.com/video/2022/08/28/129426-744370614_large.mp4",
+     "tile": 21
+    }
+   ],
+   "move": "",
+   "auto_move": "mark",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Video ko save kar lo taaki setting bhool na jao.",
+   "start": 48.12,
+   "end": 50.75,
+   "items": [
+    {
+     "type": "image",
+     "src": "aapka link",
+     "credit": "Link: https://images.pexels.com/photos/3184465/pexels-photo-3184465.jpeg",
+     "tg_file_id": "BQACAgUAAxkDAAIWumsfDb8vCbVUNl9IYnrwF7ldzEFVAAK2LQAC5nf5VFzTIlHXLF8bPQQ",
+     "url": "https://images.pexels.com/photos/3184465/pexels-photo-3184465.jpeg",
+     "tile": 22
+    },
+    {
+     "type": "image",
+     "src": "pixabay photo ✓",
+     "credit": "Pixabay – geralt (https://pixabay.com/photos/screen-smartphone-mobile-phone-569515/)",
+     "tg_file_id": "BQACAgUAAxkDAAIWu2sfDb8Y8XdexBMSyAABNxv9cEW11wACty0AAuZ3-VTg4rLas0BCzj0E",
+     "url": "https://pixabay.com/get/g775457f93a0abf60bfbf0ce4e59ca4183c78abde44a036dfb26963a347a67729ebf32a8e1bb7408aa99544e7628341885b8e7491aad103c0ca12e5e8d59a5aaa_1280.jpg",
+     "tile": 23
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "More tech tricks ke liye The Viral Gyaan follow karein!",
+   "start": 50.75,
+   "end": 53.87,
+   "items": [
+    {
+     "type": "image",
+     "src": "aapka link",
+     "credit": "Link: https://images.pexels.com/photos/3184306/pexels-photo-3184306.jpeg",
+     "url": "https://images.pexels.com/photos/3184306/pexels-photo-3184306.jpeg",
+     "tile": 24
+    },
+    {
+     "type": "video",
+     "src": "pixabay video ✓",
+     "credit": "Pixabay – SamuelFJohanns (https://pixabay.com/videos/id-42408/)",
+     "url": "https://cdn.pixabay.com/video/2020/06/17/42408-431511624_large.mp4",
+     "tile": 25
+    }
+   ],
+   "move": "",
+   "auto_move": "freeze_frame",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Share karo unhe jinhe privacy ki sabse zyada zaroorat hai!",
+   "start": 53.87,
+   "end": 57.28,
+   "items": [
+    {
+     "type": "image",
+     "src": "pinterest_hd_fallback",
+     "credit": "Pinterest – forwarding message smartphone",
+     "tg_file_id": "BQACAgUAAxkDAAIWvGsfDcCAktV8lCAH4q5URHDg6JCeAAK4LQAC5nf5VNyK8jUzquJxPQQ",
+     "tile": 26
+    },
+    {
+     "type": "image",
+     "src": "aapka link",
+     "credit": "Link: https://images.pexels.com/photos/3183186/pexels-photo-3183186.jpeg",
+     "url": "https://images.pexels.com/photos/3183186/pexels-photo-3183186.jpeg",
+     "tile": 27
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  }
+ ],
+ "sfx_auto": [
+  {
+   "t": 2.35,
+   "cat": "riser",
+   "gain": 0.378
+  },
+  {
+   "t": 2.37,
+   "cat": "boom",
+   "gain": 0.405
+  },
+  {
+   "t": 2.89,
+   "cat": "whoosh",
+   "gain": 0.891
+  },
+  {
+   "t": 12.96,
+   "cat": "click",
+   "gain": 0.255
+  },
+  {
+   "t": 22.39,
+   "cat": "whoosh",
+   "gain": 0.891
+  },
+  {
+   "t": 28.44,
+   "cat": "click",
+   "gain": 0.255
+  },
+  {
+   "t": 29.59,
+   "cat": "whoosh",
+   "gain": 0.891
+  },
+  {
+   "t": 46.5,
+   "cat": "click",
+   "gain": 0.255
+  },
+  {
+   "t": 52.43,
+   "cat": "click",
+   "gain": 0.306
+  },
+  {
+   "t": 0.08,
+   "cat": "whoosh",
+   "gain": 0.357
+  },
+  {
+   "t": 10.87,
+   "cat": "paper",
+   "gain": 0.4
+  },
+  {
+   "t": 15.05,
+   "cat": "paper",
+   "gain": 0.4
+  }
+ ],
+ "sfx_edit": null,
+ "audio_add": [],
+ "music_volume": "22",
+ "voice_replace_fid": "",
+ "pid": "ve26121321289ssy"
+}
