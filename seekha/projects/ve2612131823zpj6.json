@@ -1,0 +1,94 @@
+{
+ "v": 1,
+ "ts": 1797186238,
+ "mode": "SHORT",
+ "title": "ब्लैक होल का ये काला सच आपको हैरान कर देगा!",
+ "category": "general",
+ "voice_fid": "BQACAgUAAxkDAAIWKGse4roVo-8ccO9Tc4IiP_Ch1CQyAAIwLQAC5nf5VOsIUG6h4gx5PQQ",
+ "duration": 1.56,
+ "look": {
+  "world": "dark",
+  "tint": "#121212",
+  "palette": "orange_dark",
+  "tag_style": "clean",
+  "tag_font": "Poppins-Black.ttf",
+  "big_font": "AbrilFatface-Regular.ttf",
+  "mark": "marker",
+  "grade": "bw_accent",
+  "entry": "glitch_in",
+  "grain": 10,
+  "vignette": 0.55,
+  "tilt": 2.918689739087295,
+  "cap_font": "Sarpanch Black",
+  "cap_color": "peela",
+  "seed": 64009184,
+  "sig": "dark|orange_dark|clean|marker|bw_accent|glitch_in"
+ },
+ "caption": {
+  "font": "Sarpanch Black",
+  "color": "peela",
+  "anim": ""
+ },
+ "sprite_fid": "BQACAgUAAxkDAAIWK2se4r7YvZzC1RvXsBfilyYaF9JFAAIzLQAC5nf5VHrhvbDnAajDPQQ",
+ "sprite": {
+  "cols": 10,
+  "tw": 144,
+  "th": 256,
+  "n": 2
+ },
+ "score": 65,
+ "weak_lines": [
+  1
+ ],
+ "lines": [
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Test SHORT video",
+   "start": 0,
+   "end": 1.56,
+   "items": [
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIWKmse4r3S3NpPug2EkgtNzwRz3gKiAAIyLQAC5nf5VCfdYvf5ZYJPPQQ",
+     "tile": 0
+    },
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIWKWse4ryn7archyaJkoY_jceXmmZdAAIxLQAC5nf5VHthERPg4sfmPQQ",
+     "tile": 1
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  }
+ ],
+ "sfx_auto": [
+  {
+   "t": 1.46,
+   "cat": "riser",
+   "gain": 0.378
+  },
+  {
+   "t": 1.48,
+   "cat": "boom",
+   "gain": 0.405
+  },
+  {
+   "t": 0.08,
+   "cat": "whoosh",
+   "gain": 0.357
+  }
+ ],
+ "sfx_edit": null,
+ "audio_add": [],
+ "music_volume": "22",
+ "voice_replace_fid": "",
+ "pid": "ve2612131823zpj6"
+}
