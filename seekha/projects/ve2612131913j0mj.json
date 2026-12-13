@@ -1,0 +1,373 @@
+{
+ "v": 1,
+ "ts": 1797189214,
+ "mode": "SHORT",
+ "title": "AI टूल्स से 10 घंटे का काम 10 मिनट में! देखिए कैसे",
+ "category": "general",
+ "voice_fid": "BQACAgUAAxkDAAIWO2se7jJedBqjc2MC7cqjIaQ5vzZVAAJCLQAC5nf5VIT34wSmpxJ3PQQ",
+ "duration": 39.77,
+ "look": {
+  "world": "chalk",
+  "tint": "#2a2f26",
+  "palette": "red_white",
+  "tag_style": "clean",
+  "tag_font": "BlackOpsOne-Regular.ttf",
+  "big_font": "AbrilFatface-Regular.ttf",
+  "mark": "marker",
+  "grade": "faded_film",
+  "entry": "iris",
+  "grain": 10,
+  "vignette": 0.35,
+  "tilt": 1.6182749965864418,
+  "cap_font": "Sarpanch Black",
+  "cap_color": "peela",
+  "seed": 7026307,
+  "sig": "chalk|red_white|clean|marker|faded_film|iris"
+ },
+ "caption": {
+  "font": "Sarpanch Black",
+  "color": "peela",
+  "anim": ""
+ },
+ "sprite_fid": "BQACAgUAAxkDAAIWTGse7l38U7OHTBv_u2beR8y7R8uKAAJTLQAC5nf5VC9UrZvl8h3-PQQ",
+ "sprite": {
+  "cols": 10,
+  "tw": 144,
+  "th": 256,
+  "n": 17
+ },
+ "score": 74,
+ "weak_lines": [
+  1,
+  3,
+  7,
+  9,
+  11
+ ],
+ "lines": [
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "AI tools ne 10 ghante ka kaam 10 minute mein kar diya",
+   "start": 0,
+   "end": 1.27,
+   "items": [
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIWPmse7jaWVTKQzJ9RpMbcXEo2c1k_AAJFLQAC5nf5VBsaVXvLfE3ePQQ",
+     "tile": 0
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "ChatGPT se code likho, design banao, email likho - sab ek saath",
+   "start": 1.27,
+   "end": 5.11,
+   "items": [
+    {
+     "type": "video",
+     "src": "pixabay video ✓",
+     "credit": "Pixabay – ninosouza (https://pixabay.com/videos/id-23355/)",
+     "tg_file_id": "BQACAgUAAxkDAAIWP2se7jYoZW0r4PXEkxiOVZsNRoc8AAJGLQAC5nf5VILOgwoowRY6PQQ",
+     "url": "https://cdn.pixabay.com/video/2019/05/06/23355-334950213_large.mp4",
+     "tile": 1
+    },
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIWPGse7jbAcdRaiZE_02q6R6T9OufdAAJDLQAC5nf5VG6THx1z3o-7PQQ",
+     "tile": 2
+    }
+   ],
+   "move": "",
+   "auto_move": "mark",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Midjourney se professional logo, banner, ad creative 30 second mein",
+   "start": 5.11,
+   "end": 9.41,
+   "items": [
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIWPWse7jYsuFIdjc79KU0JXaGXn3MHAAJELQAC5nf5VHw2JokkZV7JPQQ",
+     "tile": 3
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "ElevenLabs ne kisi bhi awaz mein perfect voiceover de diya",
+   "start": 9.41,
+   "end": 13.1,
+   "items": [
+    {
+     "type": "image",
+     "src": "pixabay photo (beat)",
+     "credit": "Pixabay – 18368956 (https://pixabay.com/photos/microphone-speaker-computer-music-5583565/)",
+     "tg_file_id": "BQACAgUAAxkDAAIWQGse7jfLr2DP77gmUJz0n0xKeBmOAAJHLQAC5nf5VE9kX2Ohxa5hPQQ",
+     "url": "https://pixabay.com/get/g0737a72ea93756d4620296d0706190a71a15d7acdab4432bc6264f76d6f7c7dc181d23713cbb412abcc94d0b89c8ece073bbf81c17a0dcc3ed6b59aa0e19eb80_1280.jpg",
+     "tile": 4
+    },
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIWQWse7jsvnlCIeatlL6c9hW0XSHEGAAJILQAC5nf5VD4GUe7A-d-3PQQ",
+     "tile": 5
+    }
+   ],
+   "move": "",
+   "auto_move": "print",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Runway Gen-3 se cinema quality video banao bina camera ke",
+   "start": 13.1,
+   "end": 16.8,
+   "items": [
+    {
+     "type": "video",
+     "src": "pixabay video (beat)",
+     "credit": "Pixabay – tommyvideo (https://pixabay.com/videos/id-5129/)",
+     "tg_file_id": "BQACAgUAAxkDAAIWQmse7juHqANiqj05SCpLKsEiXElLAAJJLQAC5nf5VHX0r3A7YM0oPQQ",
+     "url": "https://cdn.pixabay.com/video/2016/09/13/5129-183300007_large.mp4",
+     "tile": 6
+    }
+   ],
+   "move": "",
+   "auto_move": "focus_push",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Perplexity ne research ka kaam minutes mein nipata diya",
+   "start": 16.8,
+   "end": 20.34,
+   "items": [
+    {
+     "type": "video",
+     "src": "pixabay video ✓",
+     "credit": "Pixabay – Kashif_Hussain (https://pixabay.com/videos/id-144763/)",
+     "tg_file_id": "BQACAgUAAxkDAAIWQ2se7jxQelkMaRsYvVBG4GRJ-l0rAAJKLQAC5nf5VMfHQuHhNhj2PQQ",
+     "url": "https://cdn.pixabay.com/video/2022/12/30/144763-785265042_large.mp4",
+     "tile": 7
+    },
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIWRGse7jxDUWDSFwLMtIJ6Iusz1VdQAAJLLQAC5nf5VFsr-Pu8-xT6PQQ",
+     "tile": 8
+    }
+   ],
+   "move": "",
+   "auto_move": "focus_push",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Notion AI se notes, summary, action items - sab auto-organize",
+   "start": 20.34,
+   "end": 24.18,
+   "items": [
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIWRWse7j1ZtgfpQOC5rlKJypLiItP2AAJMLQAC5nf5VAUBruCZAAHlqz0E",
+     "tile": 9
+    },
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIWRmse7kHbIOKUgSkyCj2WybAJusqhAAJNLQAC5nf5VC3S_q2jLOPLPQQ",
+     "tile": 10
+    }
+   ],
+   "move": "",
+   "auto_move": "print",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Gamma.app ne 1 minute mein investor-ready presentation bana di",
+   "start": 24.18,
+   "end": 28.32,
+   "items": [
+    {
+     "type": "video",
+     "src": "pixabay video ✓",
+     "credit": "Pixabay – Media_Hopper_Studio (https://pixabay.com/videos/id-369818/)",
+     "tg_file_id": "BQACAgUAAxkDAAIWSWse7kJc30qS_DgextbxQxfNFzFNAAJQLQAC5nf5VMY19sp75mNwPQQ",
+     "url": "https://cdn.pixabay.com/video/2026/08/10/369818_large.mp4",
+     "tile": 11
+    }
+   ],
+   "move": "",
+   "auto_move": "counter",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Zapier + AI se poora workflow automate ho gaya bina code ke",
+   "start": 28.32,
+   "end": 32.04,
+   "items": [
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIWR2se7kGDi6HBdPcMGvJSO8r_f-i6AAJOLQAC5nf5VCMIoP0DmBcRPQQ",
+     "tile": 12
+    },
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIWSGse7kE-r2t0A-X1AgPqOUarC4ppAAJPLQAC5nf5VDkVmqNx56ijPQQ",
+     "tile": 13
+    }
+   ],
+   "move": "",
+   "auto_move": "mark",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Ye tools free trial dete hain - aaj hi shuru karo",
+   "start": 32.04,
+   "end": 34.54,
+   "items": [
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIWSmse7kIs0-oWTmMCr24IQxpNak8NAAJRLQAC5nf5VCb-wGciHoNUPQQ",
+     "tile": 14
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Link description mein hai - click karo aur bachao apna time",
+   "start": 34.54,
+   "end": 36.98,
+   "items": [
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIWS2se7kck-bGKvJ4LCo5HB3gWM06VAAJSLQAC5nf5VLmRXlycQG2xPQQ",
+     "tile": 16
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Subscribe The Viral Gyaan for more AI secrets",
+   "start": 36.98,
+   "end": 39.77,
+   "items": [],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  }
+ ],
+ "sfx_auto": [
+  {
+   "t": 1.17,
+   "cat": "riser",
+   "gain": 0.378
+  },
+  {
+   "t": 1.19,
+   "cat": "boom",
+   "gain": 0.405
+  },
+  {
+   "t": 1.39,
+   "cat": "click",
+   "gain": 0.255
+  },
+  {
+   "t": 5.12,
+   "cat": "whoosh",
+   "gain": 0.891
+  },
+  {
+   "t": 30.38,
+   "cat": "click",
+   "gain": 0.255
+  },
+  {
+   "t": 0.08,
+   "cat": "whoosh",
+   "gain": 0.357
+  },
+  {
+   "t": 36.98,
+   "cat": "whoosh",
+   "gain": 0.35
+  },
+  {
+   "t": 37.78,
+   "cat": "click",
+   "gain": 0.5
+  },
+  {
+   "t": 34.58,
+   "cat": "click",
+   "gain": 0.38
+  }
+ ],
+ "sfx_edit": null,
+ "audio_add": [],
+ "music_volume": "22",
+ "voice_replace_fid": "",
+ "pid": "ve2612131913j0mj"
+}
