@@ -1,0 +1,603 @@
+{
+ "v": 1,
+ "ts": 1797200002,
+ "mode": "LONG",
+ "title": "2026 में AI इन 5 नौकरियों को खत्म कर देगा? जानिए सच!",
+ "category": "general",
+ "voice_fid": "BQACAgUAAxkDAAIWymsfGEtceaDBcDbz9dD132tpTqfaAAK_LQAC5nf5VD_ioyeunI6xPQQ",
+ "duration": 77.02,
+ "look": {
+  "world": "dark",
+  "tint": "#1b1714",
+  "palette": "orange_dark",
+  "tag_style": "clean",
+  "tag_font": "BlackOpsOne-Regular.ttf",
+  "big_font": "BebasNeue-Regular.ttf",
+  "mark": "marker",
+  "grade": "punchy",
+  "entry": "zoom_punch",
+  "grain": 4,
+  "vignette": 0.25,
+  "tilt": 1.3362106959145215,
+  "cap_font": "Khand",
+  "cap_color": "neela",
+  "seed": 23438807,
+  "sig": "dark|orange_dark|clean|marker|punchy|zoom_punch"
+ },
+ "caption": {
+  "font": "Khand",
+  "color": "neela",
+  "anim": ""
+ },
+ "sprite_fid": "BQACAgUAAxkDAAIW52sfGIGQUmgnFr_wi3Xv2WpXuQ4eAALcLQAC5nf5VG6bzZYpaxirPQQ",
+ "sprite": {
+  "cols": 10,
+  "tw": 144,
+  "th": 80,
+  "n": 28
+ },
+ "score": 68,
+ "weak_lines": [],
+ "lines": [
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "2026",
+   "text": "Saal 2026 tak Artificial Intelligence har industry mein enter kar chuka hai.",
+   "start": 0,
+   "end": 5.36,
+   "items": [
+    {
+     "type": "image",
+     "src": "aapka link",
+     "credit": "Link: https://images.pexels.com/photos/8386440/pexels-photo-8386440.jpeg",
+     "tg_file_id": "BQACAgUAAxkDAAIWzWsfGFJ1g6sc2bMX4YzlnJ4dijrEAALCLQAC5nf5VANojKiMRGhaPQQ",
+     "url": "https://images.pexels.com/photos/8386440/pexels-photo-8386440.jpeg",
+     "tile": 0
+    }
+   ],
+   "move": "",
+   "auto_move": "print",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Lekin sabse bada sawal ye hai - kya aapki job AI se safe hai?",
+   "start": 5.36,
+   "end": 9.31,
+   "items": [
+    {
+     "type": "image",
+     "src": "aapka link",
+     "credit": "Link: https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg",
+     "tg_file_id": "BQACAgUAAxkDAAIWzmsfGFJiWJyzYnk3DRd54TjB8GlKAALDLQAC5nf5VJe3axOm5qyTPQQ",
+     "url": "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg",
+     "tile": 1
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Aaj hum deep analysis karenge kaunsi jobs khatre mein hain aur kaise survive karein.",
+   "start": 9.31,
+   "end": 14.34,
+   "items": [
+    {
+     "type": "image",
+     "src": "aapka link",
+     "credit": "Link: https://images.pexels.com/photos/3183150/pexels-photo-3183150.jpeg",
+     "tg_file_id": "BQACAgUAAxkDAAIWy2sfGFGCMX3JohoMfr002ylD8JjEAALALQAC5nf5VM3TyJf8yEzLPQQ",
+     "url": "https://images.pexels.com/photos/3183150/pexels-photo-3183150.jpeg",
+     "tile": 2
+    },
+    {
+     "type": "video",
+     "src": "pixabay video ✓",
+     "credit": "Pixabay – Gam-Ol (https://pixabay.com/videos/id-33805/)",
+     "tg_file_id": "BQACAgUAAxkDAAIWzGsfGFJTa1bxTLDUvC8AAaa7IAv6DAACwS0AAuZ3-VRosdKIvC5mHj0E",
+     "url": "https://cdn.pixabay.com/video/2020/03/16/33805-398257065_large.mp4",
+     "tile": 3
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Sabse pehle baat karte hain Data Entry aur Customer Support jobs ki.",
+   "start": 14.34,
+   "end": 17.95,
+   "items": [
+    {
+     "type": "image",
+     "src": "aapka link",
+     "credit": "Link: https://images.pexels.com/photos/3184325/pexels-photo-3184325.jpeg",
+     "tg_file_id": "BQACAgUAAxkDAAIWz2sfGFNbRIIbhNM3iv279jAsodYmAALELQAC5nf5VFNRI8m3ZIVMPQQ",
+     "url": "https://images.pexels.com/photos/3184325/pexels-photo-3184325.jpeg",
+     "tile": 4
+    },
+    {
+     "type": "video",
+     "src": "pixabay video ✓",
+     "credit": "Pixabay – Darioguzben (https://pixabay.com/videos/id-232538/)",
+     "tg_file_id": "BQACAgUAAxkDAAIW0GsfGFf45_08ob2j65TDjcY_tnQqAALFLQAC5nf5VOFWaXbF9QfOPQQ",
+     "url": "https://cdn.pixabay.com/video/2024/09/21/232538_large.mp4",
+     "tile": 5
+    }
+   ],
+   "move": "",
+   "auto_move": "mark",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "AI Chatbots 90% repetitive customer queries solve kar rahe hain.",
+   "start": 17.95,
+   "end": 22.23,
+   "items": [
+    {
+     "type": "image",
+     "src": "aapka link",
+     "credit": "Link: https://images.pexels.com/photos/546819/pexels-photo-546819.jpeg",
+     "tg_file_id": "BQACAgUAAxkDAAIW0WsfGFhaX-PjTXAog_DYUBTlmkgdAALGLQAC5nf5VBygNnT6-umVPQQ",
+     "url": "https://images.pexels.com/photos/546819/pexels-photo-546819.jpeg",
+     "tile": 6
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Dusra sector hai Graphic Design aur Basic Content Writing.",
+   "start": 22.23,
+   "end": 25.36,
+   "items": [
+    {
+     "type": "image",
+     "src": "aapka link",
+     "credit": "Link: https://images.pexels.com/photos/6953867/pexels-photo-6953867.jpeg",
+     "tg_file_id": "BQACAgUAAxkDAAIW0msfGFjRPBuGH5hDHoSFKLNqQt6_AALHLQAC5nf5VNrURvq0vqxvPQQ",
+     "url": "https://images.pexels.com/photos/6953867/pexels-photo-6953867.jpeg",
+     "tile": 7
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Midjourney aur ChatGPT minutes mein logo aur articles bana rahe hain.",
+   "start": 25.36,
+   "end": 29.24,
+   "items": [
+    {
+     "type": "image",
+     "src": "aapka link",
+     "credit": "Link: https://images.pexels.com/photos/2510428/pexels-photo-2510428.jpeg",
+     "tg_file_id": "BQACAgUAAxkDAAIW02sfGFg_WPqo6RwTrRkbe65d7QmXAALILQAC5nf5VKN11nFj8KaoPQQ",
+     "url": "https://images.pexels.com/photos/2510428/pexels-photo-2510428.jpeg",
+     "tile": 8
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Teesra sector hai Junior Software Developers ka.",
+   "start": 29.24,
+   "end": 31.92,
+   "items": [
+    {
+     "type": "image",
+     "src": "aapka link",
+     "credit": "Link: https://images.pexels.com/photos/3184360/pexels-photo-3184360.jpeg",
+     "tg_file_id": "BQACAgUAAxkDAAIW1WsfGFwAAXJ9WaUudzviGnpOHHvThAACyi0AAuZ3-VQ2Fk5ZQvUHcD0E",
+     "url": "https://images.pexels.com/photos/3184360/pexels-photo-3184360.jpeg",
+     "tile": 9
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Copilot aur Claude Code basic coding aur debugging auto-complete kar rahe hain.",
+   "start": 31.92,
+   "end": 35.89,
+   "items": [
+    {
+     "type": "image",
+     "src": "aapka link",
+     "credit": "Link: https://images.pexels.com/photos/3184465/pexels-photo-3184465.jpeg",
+     "tg_file_id": "BQACAgUAAxkDAAIW1msfGFyDIpQ0Bi8SzKl-HR8GkTGXAALLLQAC5nf5VMlTk1Jz3ZJxPQQ",
+     "url": "https://images.pexels.com/photos/3184465/pexels-photo-3184465.jpeg",
+     "tile": 10
+    },
+    {
+     "type": "image",
+     "src": "wikipedia real photo ✓",
+     "credit": "Wikimedia Commons – GitHub Codespaces side by side terminal.webp",
+     "tg_file_id": "BQACAgUAAxkDAAIW1GsfGFl5OFkDa_95kd6i6vny301BAALJLQAC5nf5VJ9oODLPgJsSPQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/GitHub_Codespaces_side_by_side_terminal.webp/1280px-GitHub_Codespaces_side_by_side_terminal.webp?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 11
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Lekin ghabrane ki zaroorat nahi, AI naye opportunities bhi bana raha hai.",
+   "start": 35.89,
+   "end": 39.92,
+   "items": [
+    {
+     "type": "image",
+     "src": "aapka link",
+     "credit": "Link: https://images.pexels.com/photos/3183197/pexels-photo-3183197.jpeg",
+     "tg_file_id": "BQACAgUAAxkDAAIW12sfGFy0JyiDGvdPIAAB_VR_L0kh2wACzC0AAuZ3-VQ55E1C2kiSgz0E",
+     "url": "https://images.pexels.com/photos/3183197/pexels-photo-3183197.jpeg",
+     "tile": 12
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Toh AI ke daur mein survive karne ke liye aapko kya karna hoga?",
+   "start": 39.92,
+   "end": 43.07,
+   "items": [
+    {
+     "type": "image",
+     "src": "aapka link",
+     "credit": "Link: https://images.pexels.com/photos/3184292/pexels-photo-3184292.jpeg",
+     "tg_file_id": "BQACAgUAAxkDAAIW2GsfGF3TdCVVA4w8Xdf2niSoOpBmAALNLQAC5nf5VNsSGOJntZNfPQQ",
+     "url": "https://images.pexels.com/photos/3184292/pexels-photo-3184292.jpeg",
+     "tile": 13
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Pehla rule - AI tools ko apna dushman nahi, apna assistant banao.",
+   "start": 43.07,
+   "end": 47.39,
+   "items": [
+    {
+     "type": "image",
+     "src": "aapka link",
+     "credit": "Link: https://images.pexels.com/photos/8386434/pexels-photo-8386434.jpeg",
+     "tg_file_id": "BQACAgUAAxkDAAIW2WsfGF76KIw_-TeGElYK18L2lVmxAALOLQAC5nf5VPxUfiOvuyZUPQQ",
+     "url": "https://images.pexels.com/photos/8386434/pexels-photo-8386434.jpeg",
+     "tile": 14
+    },
+    {
+     "type": "video",
+     "src": "pixabay video ✓",
+     "credit": "Pixabay – riaz-baloch (https://pixabay.com/videos/id-168485/)",
+     "tg_file_id": "BQACAgUAAxkDAAIW2msfGGErSz3nQU10CjIEe9iZiKB3AALPLQAC5nf5VOzERxgG79hIPQQ",
+     "url": "https://cdn.pixabay.com/video/2023/06/23/168485-839220701_large.mp4",
+     "tile": 15
+    }
+   ],
+   "move": "",
+   "auto_move": "focus_push",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Jo developer AI coding tools chalana seekhta hai, wo 10x fast kaam karta hai.",
+   "start": 47.39,
+   "end": 51.34,
+   "items": [
+    {
+     "type": "image",
+     "src": "aapka link",
+     "credit": "Link: https://images.pexels.com/photos/3183186/pexels-photo-3183186.jpeg",
+     "tg_file_id": "BQACAgUAAxkDAAIW3GsfGHUNZ1TdCY8UnZUd9xPJEi2IAALRLQAC5nf5VGMLUBjfKMCuPQQ",
+     "url": "https://images.pexels.com/photos/3183186/pexels-photo-3183186.jpeg",
+     "tile": 16
+    },
+    {
+     "type": "video",
+     "src": "pixabay video ✓",
+     "credit": "Pixabay – Coverr-Free-Footage (https://pixabay.com/videos/id-3188/)",
+     "tg_file_id": "BQACAgUAAxkDAAIW3WsfGHW5X9NwXHOf-a1_rSrM1WM7AALSLQAC5nf5VHxh_3076bBxPQQ",
+     "url": "https://cdn.pixabay.com/video/2016/05/12/3188-166339073_large.mp4",
+     "tile": 17
+    }
+   ],
+   "move": "",
+   "auto_move": "mark",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Dusra rule - Prompt Engineering aur Critical Thinking par focus karo.",
+   "start": 51.34,
+   "end": 55.84,
+   "items": [
+    {
+     "type": "image",
+     "src": "aapka link",
+     "credit": "Link: https://images.pexels.com/photos/3184306/pexels-photo-3184306.jpeg",
+     "tg_file_id": "BQACAgUAAxkDAAIW22sfGHXT1575ymGHNgHCBJaCT-aqAALQLQAC5nf5VCJdXF6teSyyPQQ",
+     "url": "https://images.pexels.com/photos/3184306/pexels-photo-3184306.jpeg",
+     "tile": 18
+    },
+    {
+     "type": "video",
+     "src": "pixabay video ✓",
+     "credit": "Pixabay – riaz-baloch (https://pixabay.com/videos/id-168312/)",
+     "tg_file_id": "BQACAgUAAxkDAAIW3msfGHbKgc1Pti8QnwNZ2FjZSC5qAALTLQAC5nf5VOigt5uC0z16PQQ",
+     "url": "https://cdn.pixabay.com/video/2023/06/22/168312-838884100_large.mp4",
+     "tile": 19
+    }
+   ],
+   "move": "",
+   "auto_move": "focus_push",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "AI ko sahi direction dena aur output verify karna human ka kaam hai.",
+   "start": 55.84,
+   "end": 60.14,
+   "items": [
+    {
+     "type": "image",
+     "src": "aapka link",
+     "credit": "Link: https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg",
+     "tg_file_id": "BQACAgUAAxkDAAIW32sfGHfhXIAgeJX0lBEI_Ne75YV7AALULQAC5nf5VOiWqEe-GKw3PQQ",
+     "url": "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg",
+     "tile": 20
+    }
+   ],
+   "move": "",
+   "auto_move": "print",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Teesra rule - Domain Expertise build karo.",
+   "start": 60.14,
+   "end": 62.68,
+   "items": [
+    {
+     "type": "image",
+     "src": "aapka link",
+     "credit": "Link: https://images.pexels.com/photos/8386440/pexels-photo-8386440.jpeg",
+     "tg_file_id": "BQACAgUAAxkDAAIW4GsfGHrST6glfJ_7CAnFKS8CA4NsAALVLQAC5nf5VNEvxZrYCwcwPQQ",
+     "url": "https://images.pexels.com/photos/8386440/pexels-photo-8386440.jpeg",
+     "tile": 21
+    },
+    {
+     "type": "image",
+     "src": "real photo (wiki/pinterest)",
+     "credit": "Wikimedia Commons – Boardroom Toronto-Dominion Centre.jpg",
+     "tg_file_id": "BQACAgUAAxkDAAIW4WsfGHpCEk6ns8cOXQQSO-dWN3GhAALWLQAC5nf5VPFaQw0ul-dTPQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Boardroom_Toronto-Dominion_Centre.jpg/1280px-Boardroom_Toronto-Dominion_Centre.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 22
+    },
+    {
+     "type": "image",
+     "src": "real photo (wiki/pinterest)",
+     "credit": "Wikimedia Commons – La Misericordia Boardroom.png",
+     "tg_file_id": "BQACAgUAAxkDAAIW4msfGHrFG_MzSNfSalqYjDw1ZEAIAALXLQAC5nf5VKgsYqPfj0IDPQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/La_Misericordia_Boardroom.png/1280px-La_Misericordia_Boardroom.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 23
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Deep industry knowledge aur strategic decision-making AI replace nahi kar sakta.",
+   "start": 62.68,
+   "end": 67.14,
+   "items": [
+    {
+     "type": "image",
+     "src": "aapka link",
+     "credit": "Link: https://images.pexels.com/photos/546819/pexels-photo-546819.jpeg",
+     "tg_file_id": "BQACAgUAAxkDAAIW42sfGHunmUG4JaML8b_kPL_tz5JNAALYLQAC5nf5VOcQ7QPP8HIXPQQ",
+     "url": "https://images.pexels.com/photos/546819/pexels-photo-546819.jpeg",
+     "tile": 24
+    },
+    {
+     "type": "video",
+     "src": "pixabay video ✓",
+     "credit": "Pixabay – olenchic (https://pixabay.com/videos/id-203987/)",
+     "tg_file_id": "BQACAgUAAxkDAAIW5WsfGIALZkLty_4g3t7S0ZsmUsOGAALaLQAC5nf5VDjXC2lcgN7PPQQ",
+     "url": "https://cdn.pixabay.com/video/2024/03/12/203987-923133879_large.mp4",
+     "tile": 25
+    }
+   ],
+   "move": "",
+   "auto_move": "mark",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Agar future-proof banna chahte hain toh continuous learning ko habit banao.",
+   "start": 67.14,
+   "end": 70.43,
+   "items": [
+    {
+     "type": "image",
+     "src": "aapka link",
+     "credit": "Link: https://images.pexels.com/photos/3183150/pexels-photo-3183150.jpeg",
+     "tg_file_id": "BQACAgUAAxkDAAIW5GsfGHyHyOj05xUVF9JLToVoCQtFAALZLQAC5nf5VBhL7PIZeUO8PQQ",
+     "url": "https://images.pexels.com/photos/3183150/pexels-photo-3183150.jpeg",
+     "tile": 26
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Ye video un dosto ke saath share karein jo career progression chahte hain.",
+   "start": 70.43,
+   "end": 74.15,
+   "items": [
+    {
+     "type": "image",
+     "src": "aapka link",
+     "credit": "Link: https://images.pexels.com/photos/3184325/pexels-photo-3184325.jpeg",
+     "tg_file_id": "BQACAgUAAxkDAAIW5msfGIAyXs5bpYwAAVeK_Zcn_O8l8AAC2y0AAuZ3-VQ-eX84YzUPGj0E",
+     "url": "https://images.pexels.com/photos/3184325/pexels-photo-3184325.jpeg",
+     "tile": 27
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Channel ko subscribe karna mat bhoolna, milte hain agle video mein!",
+   "start": 74.15,
+   "end": 77.02,
+   "items": [],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  }
+ ],
+ "sfx_auto": [
+  {
+   "t": 2.35,
+   "cat": "riser",
+   "gain": 0.378
+  },
+  {
+   "t": 2.37,
+   "cat": "boom",
+   "gain": 0.405
+  },
+  {
+   "t": 7.33,
+   "cat": "drone",
+   "gain": 0.22
+  },
+  {
+   "t": 16.12,
+   "cat": "click",
+   "gain": 0.255
+  },
+  {
+   "t": 50.1,
+   "cat": "click",
+   "gain": 0.255
+  },
+  {
+   "t": 65.01,
+   "cat": "click",
+   "gain": 0.255
+  },
+  {
+   "t": 0.08,
+   "cat": "boom",
+   "gain": 0.357
+  },
+  {
+   "t": 74.15,
+   "cat": "whoosh",
+   "gain": 0.35
+  },
+  {
+   "t": 74.95,
+   "cat": "click",
+   "gain": 0.5
+  },
+  {
+   "t": 14.39,
+   "cat": "paper",
+   "gain": 0.4
+  },
+  {
+   "t": 17.99,
+   "cat": "ding",
+   "gain": 0.36
+  },
+  {
+   "t": 47.43,
+   "cat": "ding",
+   "gain": 0.36
+  },
+  {
+   "t": 67.19,
+   "cat": "paper",
+   "gain": 0.4
+  },
+  {
+   "t": 0.04,
+   "cat": "ding",
+   "gain": 0.34
+  }
+ ],
+ "sfx_edit": null,
+ "audio_add": [],
+ "music_volume": "22",
+ "voice_replace_fid": "",
+ "pid": "ve2612132213y0ct"
+}
