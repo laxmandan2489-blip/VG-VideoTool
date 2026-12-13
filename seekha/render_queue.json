@@ -1,1 +1,10 @@
-[]
+[
+ {
+  "workflowFile": "make_video.yml",
+  "inputs": {
+   "script": "Kya aap abhi bhi ghanton tak wahi purana office work kar rahe hain? || https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg\nYe 5 AI tools aapka 90% kaam minutes mein khatam kar denge. || https://images.pexels.com/photos/8386440/pexels-photo-8386440.jpeg\nPehla tool hai Perplexity AI - ye Google se fast aur accurate research karta hai. || https://images.pexels.com/photos/546819/pexels-photo-546819.jpeg\nDusra tool hai Gamma App - 1 minute mein investor-ready presentation tayar. || https://images.pexels.com/photos/3183150/pexels-photo-3183150.jpeg\nTeesra tool hai ElevenLabs - realistic human voiceovers seconds mein generate karein. || https://images.pexels.com/photos/6953867/pexels-photo-6953867.jpeg\nChautha tool hai Notion AI - notes, planning aur summarize sab auto-organize. || https://images.pexels.com/photos/3184325/pexels-photo-3184325.jpeg\nPanchwa tool hai Runway Gen-3 - bina camera ke Hollywood style videos banao. || https://images.pexels.com/photos/2510428/pexels-photo-2510428.jpeg\nIn tools ka use karke log mahine ke lakhon rupe kamaye rahe hain. || https://images.pexels.com/photos/3184360/pexels-photo-3184360.jpeg\nSabse achhi baat - ye sabhi tools free trial offer karte hain. || https://images.pexels.com/photos/3184465/pexels-photo-3184465.jpeg\nAapko sirf in par account banana hai aur prompts dene hain. || https://images.pexels.com/photos/3183197/pexels-photo-3183197.jpeg\nAgar aap tech mein aage rehna chahte hain toh inhein aaj hi try karein. || https://images.pexels.com/photos/3184292/pexels-photo-3184292.jpeg\nAI Revolution se darna nahi, iska fayda uthana seekho. || https://images.pexels.com/photos/8386434/pexels-photo-8386434.jpeg\nLink bio aur description mein mil jayega. || https://images.pexels.com/photos/3183186/pexels-photo-3183186.jpeg\nAise hi viral tech hacks ke liye The Viral Gyaan ko follow karein! || https://images.pexels.com/photos/3184306/pexels-photo-3184306.jpeg",
+   "mode": "SHORT"
+  },
+  "added_at": 1797191163984
+ }
+]
