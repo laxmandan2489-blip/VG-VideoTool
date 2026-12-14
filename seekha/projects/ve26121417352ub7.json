@@ -1,0 +1,553 @@
+{
+ "v": 1,
+ "ts": 1797269716,
+ "mode": "SHORT",
+ "title": "मंदिर के नीचे 7 मंजिला शहर! सच जानें",
+ "category": "general",
+ "voice_fid": "BQACAgUAAxkDAAIXCWsgKI-fm63nP4sth3pBH7z0_0sHAALfIQACGucAAVWEG4uCmRSMgz0E",
+ "duration": 46.78,
+ "look": {
+  "world": "blueprint",
+  "tint": "#173a63",
+  "palette": "orange_dark",
+  "tag_style": "clean",
+  "tag_font": "BlackOpsOne-Regular.ttf",
+  "big_font": "AlfaSlabOne-Regular.ttf",
+  "mark": "marker",
+  "grade": "punchy",
+  "entry": "whip",
+  "grain": 6,
+  "vignette": 0.35,
+  "tilt": 2.1193954843910467,
+  "cap_font": "Khand",
+  "cap_color": "laal",
+  "seed": 4362163,
+  "sig": "blueprint|orange_dark|clean|marker|punchy|whip"
+ },
+ "caption": {
+  "font": "Khand",
+  "color": "laal",
+  "anim": ""
+ },
+ "sprite_fid": "BQACAgUAAxkDAAIXJ2sgKNO07qSeQ64IgCWj1gkkA29LAAL9IQACGucAAVUapEJI6CuFBD0E",
+ "sprite": {
+  "cols": 10,
+  "tw": 144,
+  "th": 256,
+  "n": 34
+ },
+ "score": 88,
+ "weak_lines": [],
+ "lines": [
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "क्या आप जानते हैं भारत के प्राचीन मंदिरों के नीचे छिपे हैं पूरे शहर?",
+   "start": 0,
+   "end": 4.44,
+   "items": [
+    {
+     "type": "image",
+     "src": "aapka link",
+     "credit": "Link: https://images.pexels.com/photos/247431/pexels-photo-247431.jpeg",
+     "tg_file_id": "BQACAgUAAxkDAAIXC2sgKJd9wj-NoxuZHvGFW-6BHLiBAALhIQACGucAAVVvvQmbHbPWIT0E",
+     "url": "https://images.pexels.com/photos/247431/pexels-photo-247431.jpeg",
+     "tile": 0
+    },
+    {
+     "type": "video",
+     "src": "pixabay video ✓",
+     "credit": "Pixabay – Ancrr (https://pixabay.com/videos/id-107195/)",
+     "tg_file_id": "BQACAgUAAxkDAAIXDGsgKJcl-fFeV_3Afbv5Kgbs5LJuAALiIQACGucAAVU5FvGFdvd09T0E",
+     "url": "https://cdn.pixabay.com/video/2022/02/09/107195-678157265_large.mp4",
+     "tile": 1
+    },
+    {
+     "type": "video",
+     "src": "pixabay video ✓",
+     "credit": "Pixabay – 素君 (https://pixabay.com/videos/id-212404/)",
+     "tg_file_id": "BQACAgUAAxkDAAIXDWsgKJjcfVNkxH3RwhMO2JXmtwNpAALjIQACGucAAVUESdJ_mEBCHj0E",
+     "url": "https://cdn.pixabay.com/video/2024/05/18/212404_large.mp4",
+     "tile": 2
+    }
+   ],
+   "move": "",
+   "auto_move": "focus_push",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "SHRI RANGAM TEMPLE",
+   "auto_year": "",
+   "text": "तमिलनाडु के श्रीरंगम मंदिर के नीचे 7 मंजिला भूमिगत नेटवर्क मिला है।",
+   "start": 4.44,
+   "end": 8.92,
+   "items": [
+    {
+     "type": "image",
+     "src": "aapka link",
+     "credit": "Link: https://images.pexels.com/photos/1105766/pexels-photo-1105766.jpeg",
+     "tg_file_id": "BQACAgUAAxkDAAIXCmsgKJdnnH9ZmdOt7RF9veDB-VdDAALgIQACGucAAVXeh-0GvRvEaD0E",
+     "url": "https://images.pexels.com/photos/1105766/pexels-photo-1105766.jpeg",
+     "tile": 3
+    },
+    {
+     "type": "image",
+     "src": "wikipedia real photo ✓",
+     "credit": "Wikipedia – Srirangam (https://en.wikipedia.org/wiki/Srirangam)",
+     "tg_file_id": "BQACAgUAAxkDAAIXD2sgKJ3-2GbZU2Om4J17_yjEIkPzAALlIQACGucAAVWwiHrImjhbDz0E",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/c/cf/Aerial_view_of_Sri_Rangam_temple_near_Tiruchirapalli_1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+     "tile": 4
+    },
+    {
+     "type": "image",
+     "src": "wikipedia real photo ✓",
+     "credit": "Wikimedia Commons – The Collected Works of Mahatma Gandhi, vol. 30.djvu",
+     "tg_file_id": "BQACAgUAAxkDAAIXDmsgKJkYgwFvVODO0YjbMS8tCt_0AALkIQACGucAAVX8wioawq4G2j0E",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/The_Collected_Works_of_Mahatma_Gandhi%2C_vol._30.djvu/page1-1280px-The_Collected_Works_of_Mahatma_Gandhi%2C_vol._30.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 5
+    }
+   ],
+   "move": "",
+   "auto_move": "focus_push",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "पुरातत्वविदों को 2023 में यह चौंकाने वाली खोज हुई।",
+   "start": 8.92,
+   "end": 12.53,
+   "items": [
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIXEmsgKJ7BDFzy8VpUEyrC8T2X2ClBAALoIQACGucAAVXUjkmaaFR5ej0E",
+     "tile": 6
+    },
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIXEGsgKJ0WDRaPFMs-eSAq6_1W9cmFAALmIQACGucAAVVeaY_ZI3_dsT0E",
+     "tile": 7
+    }
+   ],
+   "move": "",
+   "auto_move": "spotlight",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "ये सुरंगें 1000 साल पुरानी हैं और पूरी तरह सुरक्षित हैं।",
+   "start": 12.53,
+   "end": 16.73,
+   "items": [
+    {
+     "type": "image",
+     "src": "aapka link",
+     "credit": "Link: https://images.pexels.com/photos/3225517/pexels-photo-3225517.jpeg",
+     "tg_file_id": "BQACAgUAAxkDAAIXEWsgKJ0L4T_OG_ibEzwydyzP3PfQAALnIQACGucAAVW_aip73PaSAj0E",
+     "url": "https://images.pexels.com/photos/3225517/pexels-photo-3225517.jpeg",
+     "tile": 8
+    },
+    {
+     "type": "video",
+     "src": "pixabay video ✓",
+     "credit": "Pixabay – doktorkleinmusic (https://pixabay.com/videos/id-323480/)",
+     "tg_file_id": "BQACAgUAAxkDAAIXFWsgKKNU2Zvh6HfQy3qj8Pv3zXd3AALrIQACGucAAVUuQ4s0Tah7LD0E",
+     "url": "https://cdn.pixabay.com/video/2025/12/21/323480_large.mp4",
+     "tile": 9
+    },
+    {
+     "type": "video",
+     "src": "pixabay video ✓",
+     "credit": "Pixabay – doktorkleinmusic (https://pixabay.com/videos/id-316480/)",
+     "tg_file_id": "BQACAgUAAxkDAAIXFmsgKKV2ixB8wG_PNZliDrLfemxOAALsIQACGucAAVVCK31VUg8LBj0E",
+     "url": "https://cdn.pixabay.com/video/2025/11/17/316480_large.mp4",
+     "tile": 10
+    }
+   ],
+   "move": "",
+   "auto_move": "mark",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "मंदिर के पुजारी कहते हैं - यह देवताओं का गुप्त मार्ग था।",
+   "start": 16.73,
+   "end": 19.85,
+   "items": [
+    {
+     "type": "image",
+     "src": "aapka link",
+     "credit": "Link: https://images.pexels.com/photos/236381/pexels-photo-236381.jpeg",
+     "tg_file_id": "BQACAgUAAxkDAAIXE2sgKJ-lrpOiZWponTARIo5zKZKNAALpIQACGucAAVVF1lOkQkNbJD0E",
+     "url": "https://images.pexels.com/photos/236381/pexels-photo-236381.jpeg",
+     "tile": 11
+    },
+    {
+     "type": "image",
+     "src": "wikimedia ✓",
+     "credit": "Wikimedia Commons – Hanni21 – CC0 (https://commons.wikimedia.org/wiki/File:Inauguration_Paranitya_Narasimha_Temple_with_indian_priests,_Elmira,_NY.jpg)",
+     "tg_file_id": "BQACAgUAAxkDAAIXFGsgKKMXZhmK2x_0zXI19JokYnkxAALqIQACGucAAVWxP20c77vYoj0E",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/6/64/Inauguration_Paranitya_Narasimha_Temple_with_indian_priests%2C_Elmira%2C_NY.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "tile": 12
+    },
+    {
+     "type": "image",
+     "src": "real photo (wiki/pinterest)",
+     "credit": "Wikimedia Commons – Altria Theater interior.jpg",
+     "tg_file_id": "BQACAgUAAxkDAAIXF2sgKKiccceVvqhMEM30nEuT9hmxAALtIQACGucAAVVGZDem-JJ7vz0E",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Altria_Theater_interior.jpg/1280px-Altria_Theater_interior.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 13
+    }
+   ],
+   "move": "",
+   "auto_move": "focus_push",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "कुछ मानते हैं यहाँ राजा युद्ध के समय प्रजा को छुपाते थे।",
+   "start": 19.85,
+   "end": 23.36,
+   "items": [
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIXGGsgKKiwHRkoa7gUK5y1UE3BLnSiAALuIQACGucAAVUlSfOj8doaaj0E",
+     "tile": 14
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "BHANGARH FORT",
+   "auto_year": "",
+   "text": "राजस्थान के भानगढ़ किले के नीचे भी ऐसी ही सुरंगें मिली हैं।",
+   "start": 23.36,
+   "end": 26.81,
+   "items": [
+    {
+     "type": "image",
+     "src": "aapka link",
+     "credit": "Link: https://images.pexels.com/photos/1591447/pexels-photo-1591447.jpeg",
+     "tg_file_id": "BQACAgUAAxkDAAIXGWsgKKgQBxMp-KPA6oE2lyjYUnUIAALvIQACGucAAVWggWSQUBkcgT0E",
+     "url": "https://images.pexels.com/photos/1591447/pexels-photo-1591447.jpeg",
+     "tile": 15
+    },
+    {
+     "type": "image",
+     "src": "wikipedia real photo ✓",
+     "credit": "Wikipedia – Bhangarh Fort (https://en.wikipedia.org/wiki/Bhangarh_Fort)",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Bhangarh_Fort_-_Royal_Palace_Bhangarh_%28July_2022%29_-_img_16.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+     "tile": 16
+    },
+    {
+     "type": "image",
+     "src": "real photo (wiki/pinterest)",
+     "credit": "Wikipedia – Amber Fort (https://en.wikipedia.org/wiki/Amber_Fort)",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/f/fb/20191219_Fort_Amber%2C_Amer%2C_Jaipur_0955_9481.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+     "tile": 17
+    }
+   ],
+   "move": "",
+   "auto_move": "print",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "तुर्की के देरिंकुयू में तो 18 मंजिला भूमिगत शहर है!",
+   "start": 26.81,
+   "end": 29.5,
+   "items": [
+    {
+     "type": "image",
+     "src": "aapka link",
+     "credit": "Link: https://images.pexels.com/photos/236380/pexels-photo-236380.jpeg",
+     "tg_file_id": "BQACAgUAAxkDAAIXG2sgKKnI5TnP54GyL4pDCIcTEFVPAALxIQACGucAAVWDUcZ_VfGo3j0E",
+     "url": "https://images.pexels.com/photos/236380/pexels-photo-236380.jpeg",
+     "tile": 18
+    },
+    {
+     "type": "video",
+     "src": "pixabay video ✓",
+     "credit": "Pixabay – Engin_Akyurt (https://pixabay.com/videos/id-153029/)",
+     "url": "https://cdn.pixabay.com/video/2023/03/03/153029-804514606_large.mp4",
+     "tile": 19
+    },
+    {
+     "type": "image",
+     "src": "real photo (wiki/pinterest)",
+     "credit": "Wikimedia Commons – Çakırağa Mansion.jpg",
+     "tg_file_id": "BQACAgUAAxkDAAIXGmsgKKkCzjuwP2Yq8twgtrLJAn_7AALwIQACGucAAVU6zGvvJ5Pjxj0E",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/5/59/%C3%87ak%C4%B1ra%C4%9Fa_Mansion.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "tile": 20
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "वहाँ 20,000 लोग महीनों तक छुपकर रह सकते थे।",
+   "start": 29.5,
+   "end": 32.86,
+   "items": [
+    {
+     "type": "image",
+     "src": "aapka link",
+     "credit": "Link: https://images.pexels.com/photos/3225521/pexels-photo-3225521.jpeg",
+     "url": "https://images.pexels.com/photos/3225521/pexels-photo-3225521.jpeg",
+     "tile": 21
+    },
+    {
+     "type": "video",
+     "src": "pixabay video ✓",
+     "credit": "Pixabay – Joker911 (https://pixabay.com/videos/id-36510/)",
+     "url": "https://cdn.pixabay.com/video/2020/04/18/36510-411342239_large.mp4",
+     "tile": 22
+    },
+    {
+     "type": "image",
+     "src": "real photo (wiki/pinterest)",
+     "credit": "Wikimedia Commons – Çakırağa Mansion.jpg",
+     "tg_file_id": "BQACAgUAAxkDAAIXHGsgKMZMP1SNYU90O19Mc7XBAoEFAALyIQACGucAAVWb_TybrbwVjz0E",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/5/59/%C3%87ak%C4%B1ra%C4%9Fa_Mansion.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "tile": 23
+    }
+   ],
+   "move": "",
+   "auto_move": "focus_push",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "भारत में ऐसी 50+ जगहें हैं जहाँ खुदाई बाकी है।",
+   "start": 32.86,
+   "end": 35.5,
+   "items": [
+    {
+     "type": "video",
+     "src": "pixabay video ✓",
+     "credit": "Pixabay – caelan (https://pixabay.com/videos/id-30091/)",
+     "tg_file_id": "BQACAgUAAxkDAAIXHmsgKMZasmvLy-56RdmUgDGijHjUAAL0IQACGucAAVXA3_mLYx-cuT0E",
+     "url": "https://cdn.pixabay.com/video/2019/12/11/30091-379047792_large.mp4",
+     "tile": 24
+    },
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIXH2sgKMcSCfYsdJ8eh3uPf_dGYd_MAAL1IQACGucAAVWYh6ML66JHOD0E",
+     "tile": 25
+    }
+   ],
+   "move": "",
+   "auto_move": "spotlight",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "पुरातत्व विभाग अब GPR तकनीक से इन्हें ढूंढ रहा है।",
+   "start": 35.5,
+   "end": 39.22,
+   "items": [
+    {
+     "type": "image",
+     "src": "pinterest_hd_fallback",
+     "credit": "Pinterest – GPR scanning archaeology",
+     "tg_file_id": "BQACAgUAAxkDAAIXHWsgKMb6GurCpHp1XVp7ldTV4bb4AALzIQACGucAAVVqquqywwtHZD0E",
+     "tile": 26
+    },
+    {
+     "type": "image",
+     "src": "aapka link",
+     "credit": "Link: https://images.pexels.com/photos/4161629/pexels-photo-4161629.jpeg",
+     "tg_file_id": "BQACAgUAAxkDAAIXJGsgKMpLrIh3Znd6VSs27vbGmFE9AAL6IQACGucAAVWq-4kwOutebz0E",
+     "url": "https://images.pexels.com/photos/4161629/pexels-photo-4161629.jpeg",
+     "tile": 27
+    },
+    {
+     "type": "image",
+     "src": "real photo (wiki/pinterest)",
+     "credit": "Wikimedia Commons – 1936 Survey of India map of Highlands of Tibet and Surrounding Regions",
+     "tg_file_id": "BQACAgUAAxkDAAIXIGsgKMhnYGYuoUq3l1E2MGjAW4qoAAL2IQACGucAAVUk5Emk5MWVJD0E",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/1936_Survey_of_India_map_of_Highlands_of_Tibet_and_Surrounding_Regions.jpg/1280px-1936_Survey_of_India_map_of_Highlands_of_Tibet_and_Surrounding_Regions.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 28
+    }
+   ],
+   "move": "",
+   "auto_move": "focus_push",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "क्या इनके नीचे और भी रहस्य दबे हैं?",
+   "start": 39.22,
+   "end": 41.63,
+   "items": [
+    {
+     "type": "image",
+     "src": "aapka link",
+     "credit": "Link: https://images.pexels.com/photos/3225519/pexels-photo-3225519.jpeg",
+     "tg_file_id": "BQACAgUAAxkDAAIXIWsgKMlJI8Z5BnxmiMtKMqdeNQODAAL3IQACGucAAVXI8MxS6C-Ejj0E",
+     "url": "https://images.pexels.com/photos/3225519/pexels-photo-3225519.jpeg",
+     "tile": 29
+    },
+    {
+     "type": "image",
+     "src": "wikipedia real photo ✓",
+     "credit": "Wikimedia Commons – Akayama Underground Tunnels 1.jpg",
+     "tg_file_id": "BQACAgUAAxkDAAIXImsgKMmQAAE3STl8_8rcYcYZTzgGkAAC-CEAAhrnAAFV-sJSM6PEvKU9BA",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Akayama_Underground_Tunnels_1.jpg/1280px-Akayama_Underground_Tunnels_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 30
+    },
+    {
+     "type": "image",
+     "src": "real photo (wiki/pinterest)",
+     "credit": "Wikimedia Commons – Old tracks and new landmarks.djvu",
+     "tg_file_id": "BQACAgUAAxkDAAIXI2sgKMnTGY2IkUvMoitJ6nVpX6coAAL5IQACGucAAVVUQ8PNHTMKzz0E",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Old_tracks_and_new_landmarks.djvu/page1-1280px-Old_tracks_and_new_landmarks.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 31
+    }
+   ],
+   "move": "",
+   "auto_move": "print",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "कमेंट में बताएं - कौन सा मंदिर आपके शहर में है?",
+   "start": 41.63,
+   "end": 44.44,
+   "items": [
+    {
+     "type": "image",
+     "src": "aapka link",
+     "credit": "Link: https://images.pexels.com/photos/236379/pexels-photo-236379.jpeg",
+     "tg_file_id": "BQACAgUAAxkDAAIXJWsgKM4sAAE28zEYUNugTIGBuEUFdwAC-yEAAhrnAAFVjQ97mvLURvw9BA",
+     "url": "https://images.pexels.com/photos/236379/pexels-photo-236379.jpeg",
+     "tile": 32
+    },
+    {
+     "type": "video",
+     "src": "pixabay video ✓",
+     "credit": "Pixabay – ninosouza (https://pixabay.com/videos/id-26774/)",
+     "tg_file_id": "BQACAgUAAxkDAAIXJmsgKM7SLbwZGCESZnwvSbUne8wCAAL8IQACGucAAVWhz5po6m0KWj0E",
+     "url": "https://cdn.pixabay.com/video/2019/09/11/26774-361091997_large.mp4",
+     "tile": 33
+    }
+   ],
+   "move": "",
+   "auto_move": "spotlight",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "ऐतिहासिक रहस्यों के लिए The Viral Gyaan को फॉलो करें!",
+   "start": 44.44,
+   "end": 46.78,
+   "items": [],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  }
+ ],
+ "sfx_auto": [
+  {
+   "t": 2.35,
+   "cat": "riser",
+   "gain": 0.378
+  },
+  {
+   "t": 2.37,
+   "cat": "boom",
+   "gain": 0.405
+  },
+  {
+   "t": 6.68,
+   "cat": "drone",
+   "gain": 0.22
+  },
+  {
+   "t": 14.3,
+   "cat": "click",
+   "gain": 0.255
+  },
+  {
+   "t": 25.43,
+   "cat": "pop",
+   "gain": 0.272
+  },
+  {
+   "t": 34.47,
+   "cat": "click",
+   "gain": 0.255
+  },
+  {
+   "t": 0.08,
+   "cat": "whoosh",
+   "gain": 0.357
+  },
+  {
+   "t": 44.44,
+   "cat": "whoosh",
+   "gain": 0.35
+  },
+  {
+   "t": 45.24,
+   "cat": "click",
+   "gain": 0.5
+  },
+  {
+   "t": 8.96,
+   "cat": "ding",
+   "gain": 0.36
+  },
+  {
+   "t": 19.91,
+   "cat": "boom",
+   "gain": 0.44
+  },
+  {
+   "t": 26.85,
+   "cat": "ding",
+   "gain": 0.36
+  }
+ ],
+ "sfx_edit": null,
+ "audio_add": [],
+ "music_volume": "22",
+ "voice_replace_fid": "",
+ "pid": "ve26121417352ub7"
+}
