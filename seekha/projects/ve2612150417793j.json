@@ -1,0 +1,298 @@
+{
+ "v": 1,
+ "ts": 1797308255,
+ "mode": "SHORT",
+ "title": "गीज़ा के पिरामिड में मिला 4500 साल पुराना गुप्त रास्ता!",
+ "category": "general",
+ "voice_fid": "BQACAgUAAxkDAAIXU2sgv0jxpzTHcOgWBqNS8vZ3XsEzAALCIgACGucAAVVKIRCsrY0zQz0E",
+ "duration": 37.5,
+ "look": {
+  "world": "news",
+  "tint": "#d6d2c8",
+  "palette": "red_white",
+  "tag_style": "clean",
+  "tag_font": "Anton-Regular.ttf",
+  "big_font": "AbrilFatface-Regular.ttf",
+  "mark": "marker",
+  "grade": "cold_doc",
+  "entry": "iris",
+  "grain": 4,
+  "vignette": 0.55,
+  "tilt": 2.31084598789253,
+  "cap_font": "Khand",
+  "cap_color": "hara",
+  "seed": 84930391,
+  "sig": "news|red_white|clean|marker|cold_doc|iris"
+ },
+ "caption": {
+  "font": "Khand",
+  "color": "hara",
+  "anim": ""
+ },
+ "sprite_fid": "BQACAgUAAxkDAAIXYGsgv16-BPfcRs4oOkolQAcEVNR2AALRIgACGucAAVViNR3plSeEpz0E",
+ "sprite": {
+  "cols": 10,
+  "tw": 144,
+  "th": 256,
+  "n": 12
+ },
+ "score": 72,
+ "weak_lines": [
+  2,
+  4
+ ],
+ "lines": [
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "4,500 साल पुराना गीज़ा का महान पिरामिड आज भी दुनिया का इकलौता जीवित अजूबा है।",
+   "start": 0,
+   "end": 5.4,
+   "items": [
+    {
+     "type": "image",
+     "src": "place: Great Pyramid of Giza",
+     "credit": "+146,6 Meter hoch war ursprünglich die Cheopspyramide. 01.jpg – Holger Uwe Schmitt (CC BY-SA 4.0), via Wikimedia Commons",
+     "tg_file_id": "BQACAgUAAxkDAAIXVmsgv02VW3Rrg8_AtNcx6RcmKindAALFIgACGucAAVVA4EENLskVtD0E",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/%2B146%2C6_Meter_hoch_war_urspr%C3%BCnglich_die_Cheopspyramide._01.jpg/1920px-%2B146%2C6_Meter_hoch_war_urspr%C3%BCnglich_die_Cheopspyramide._01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 0
+    }
+   ],
+   "move": "",
+   "auto_move": "mark",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "लेकिन इसके अंदर एक 30 मीटर लंबा खाली स्थान मिला, जो ऊपर से नीचे तक कहीं नहीं दिखता।",
+   "start": 5.4,
+   "end": 10.04,
+   "items": [
+    {
+     "type": "image",
+     "src": "entity (place)",
+     "credit": "Great Pyramid of Giza - Pyramid of Khufu.jpg – Douwe C. van der Zee (CC BY-SA 4.0), via Wikimedia Commons",
+     "tg_file_id": "BQACAgUAAxkDAAIXVWsgv03AR78-YLZva-5QkzqgkyfuAALEIgACGucAAVVUavhjx7W2TD0E",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Great_Pyramid_of_Giza_-_Pyramid_of_Khufu.jpg/1920px-Great_Pyramid_of_Giza_-_Pyramid_of_Khufu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 1
+    },
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIXVGsgv0xN-MLgSsEqOsmFQa8We-XCAALDIgACGucAAVXrXmfobifIgj0E",
+     "tile": 2
+    }
+   ],
+   "move": "",
+   "auto_move": "print",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "2017",
+   "text": "इसे कहते हैं ScanPyramids Big Void — 2017 में Cosmic Ray से खोजा गया।",
+   "start": 10.04,
+   "end": 15.49,
+   "items": [
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIXV2sgv00d5iHNdgftlektXvdKcAheAALGIgACGucAAVVyU9N6DKFfHz0E",
+     "tile": 3
+    },
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIXWGsgv07CPnicLI_H3mpkI9kysEEoAALHIgACGucAAVWOa7ZamYeaaT0E",
+     "tile": 4
+    },
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIXWWsgv1RiTN1EYu-TAqFYxLnvMjMQAALJIgACGucAAVUOb1hYgGo3eD0E",
+     "tile": 5
+    }
+   ],
+   "move": "",
+   "auto_move": "focus_push",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "2023 में प्रवेश के ठीक पीछे 9 मीटर लंबा छिपा corridor पहली बार देखा गया।",
+   "start": 15.49,
+   "end": 20.18,
+   "items": [
+    {
+     "type": "image",
+     "src": "entity (person)",
+     "credit": "Dr. Zahi Hawass at the British Museum - Neil MacGregor Speech.jpg – Ann Wuyts (CC BY 2.0), via Wikimedia Commons",
+     "tg_file_id": "BQACAgUAAxkDAAIXWmsgv1X6Yvb8UiIthw2hmCwYrPvZAALKIgACGucAAVW9Cde7DpfKgj0E",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Dr._Zahi_Hawass_at_the_British_Museum_-_Neil_MacGregor_Speech.jpg/1920px-Dr._Zahi_Hawass_at_the_British_Museum_-_Neil_MacGregor_Speech.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 6
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "9 मीटर लंबे इस corridor की छत V-shape वाली है — वजन बाँटने के लिए बनाई गई।",
+   "start": 20.18,
+   "end": 24.77,
+   "items": [
+    {
+     "type": "image",
+     "src": "place: Great Pyramid of Giza",
+     "credit": "Great Pyramid of Giza - Pyramid of Khufu.jpg – Douwe C. van der Zee (CC BY-SA 4.0), via Wikimedia Commons",
+     "tg_file_id": "BQACAgUAAxkDAAIXW2sgv1U17jKLuvGh87t4i_R1qYw-AALLIgACGucAAVVytElKD8Qkjz0E",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Great_Pyramid_of_Giza_-_Pyramid_of_Khufu.jpg/1920px-Great_Pyramid_of_Giza_-_Pyramid_of_Khufu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 7
+    }
+   ],
+   "move": "",
+   "auto_move": "mark",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "एक रोबोट ने 60 मीटर चढ़कर बंद कमरे में रंगीन निशान खोजे, जो 4,500 साल से unseen थे।",
+   "start": 24.77,
+   "end": 30.84,
+   "items": [
+    {
+     "type": "image",
+     "src": "place: Great Pyramid of Giza",
+     "credit": "+146,6 Meter hoch war ursprünglich die Cheopspyramide. 02.jpg – Holger Uwe Schmitt (CC BY-SA 4.0), via Wikimedia Commons",
+     "tg_file_id": "BQACAgUAAxkDAAIXXGsgv1XLQlGQlf3vtz-gOfXTXRtoAALMIgACGucAAVVGlk9AAAF2ybs9BA",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/%2B146%2C6_Meter_hoch_war_urspr%C3%BCnglich_die_Cheopspyramide._02.jpg/1920px-%2B146%2C6_Meter_hoch_war_urspr%C3%BCnglich_die_Cheopspyramide._02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 8
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "उस छिपे कमरे का असली मकसद आज भी वैज्ञानिक नहीं बता पाए।",
+   "start": 30.84,
+   "end": 34.56,
+   "items": [
+    {
+     "type": "image",
+     "src": "place: Great Pyramid of Giza",
+     "credit": "1 Khufu pyramid.jpg – Hossam4477 (CC BY-SA 4.0), via Wikimedia Commons",
+     "tg_file_id": "BQACAgUAAxkDAAIXXWsgv1bha3JotRTC6V6EYGx-0mUPAALNIgACGucAAVUdwcKOH_XiFz0E",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/1_Khufu_pyramid.jpg/1920px-1_Khufu_pyramid.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 9
+    },
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIXXmsgv1wl_QUhAaBDL92Ac4cRCm50AALPIgACGucAAVUjFiEiUEwxUT0E",
+     "tile": 10
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "4500 साल से बंद ये गलियारे — अंदर और क्या छिपा होगा?",
+   "start": 34.56,
+   "end": 37.5,
+   "items": [
+    {
+     "type": "image",
+     "src": "place: Great Pyramid of Giza",
+     "credit": "+146,6 Meter hoch war ursprünglich die Cheopspyramide. 03.jpg – Holger Uwe Schmitt (CC BY-SA 4.0), via Wikimedia Commons",
+     "tg_file_id": "BQACAgUAAxkDAAIXX2sgv128KVj6FDSRLMGLxnsJkVAQAALQIgACGucAAVV64p9rG9TrND0E",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/%2B146%2C6_Meter_hoch_war_urspr%C3%BCnglich_die_Cheopspyramide._03.jpg/1920px-%2B146%2C6_Meter_hoch_war_urspr%C3%BCnglich_die_Cheopspyramide._03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 11
+    }
+   ],
+   "move": "",
+   "auto_move": "compare",
+   "changed": false
+  }
+ ],
+ "sfx_auto": [
+  {
+   "t": 2.35,
+   "cat": "riser",
+   "gain": 0.378
+  },
+  {
+   "t": 2.37,
+   "cat": "boom",
+   "gain": 0.405
+  },
+  {
+   "t": 36.03,
+   "cat": "drone",
+   "gain": 0.22
+  },
+  {
+   "t": 2.2,
+   "cat": "click",
+   "gain": 0.255
+  },
+  {
+   "t": 15.35,
+   "cat": "whoosh",
+   "gain": 0.891
+  },
+  {
+   "t": 21.84,
+   "cat": "click",
+   "gain": 0.255
+  },
+  {
+   "t": 0.08,
+   "cat": "whoosh",
+   "gain": 0.357
+  },
+  {
+   "t": 5.44,
+   "cat": "ding",
+   "gain": 0.36
+  },
+  {
+   "t": 15.53,
+   "cat": "ding",
+   "gain": 0.36
+  },
+  {
+   "t": 10.08,
+   "cat": "ding",
+   "gain": 0.34
+  }
+ ],
+ "sfx_edit": null,
+ "audio_add": [],
+ "music_volume": "22",
+ "voice_replace_fid": "",
+ "pid": "ve2612150417793j"
+}
