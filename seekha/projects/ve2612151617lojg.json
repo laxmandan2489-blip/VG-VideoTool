@@ -1,0 +1,286 @@
+{
+ "v": 1,
+ "ts": 1797351471,
+ "mode": "SHORT",
+ "title": "साइकल से चला ISRO! 1963 का असली शॉकिंग सच",
+ "category": "general",
+ "voice_fid": "BQACAgUAAxkDAAIXh2shaB4h8QnYoDItF6OeSH-CaezWAAICKQACGucIVSlPa_BhVL3jPQQ",
+ "duration": 31.88,
+ "look": {
+  "world": "blueprint",
+  "tint": "#1b3f57",
+  "palette": "lime_dark",
+  "tag_style": "clean",
+  "tag_font": "Bangers-Regular.ttf",
+  "big_font": "RussoOne-Regular.ttf",
+  "mark": "marker",
+  "grade": "teal_orange",
+  "entry": "tear",
+  "grain": 6,
+  "vignette": 0.55,
+  "tilt": 4.426012307199597,
+  "cap_font": "Hind",
+  "cap_color": "peela",
+  "seed": 22510,
+  "sig": "blueprint|lime_dark|clean|marker|teal_orange|tear"
+ },
+ "caption": {
+  "font": "Hind",
+  "color": "peela",
+  "anim": ""
+ },
+ "sprite_fid": "BQACAgUAAxkDAAIXk2shaC59wgTqTK7K9ca72BkUdUkGAAIOKQACGucIVdriNNjJBu48PQQ",
+ "sprite": {
+  "cols": 10,
+  "tw": 144,
+  "th": 256,
+  "n": 11
+ },
+ "score": 84,
+ "weak_lines": [],
+ "lines": [
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "1963",
+   "text": "1963 में भारत का पहला रॉकेट साइकिल और बैलगाड़ी पर launchpad तक गया।",
+   "start": 0,
+   "end": 4.88,
+   "items": [
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIXi2shaCLq4cJHxI_-0haKGmHXQo7fAAIGKQACGucIVdWuskSNgK4SPQQ",
+     "tile": 0
+    },
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIXiWshaCLIt8toEMaVb8vfJZcnMroUAAIEKQACGucIVUFX21KP1olnPQQ",
+     "tile": 1
+    }
+   ],
+   "move": "",
+   "auto_move": "print",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Mission control एक पुराना church था, scientists वहीं rocket assemble करते थे।",
+   "start": 4.88,
+   "end": 9.38,
+   "items": [
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIXiGshaCK2pBWdeGKHyZs-Qg1sTFfpAAIDKQACGucIVU4gBEpOtcDZPQQ",
+     "tile": 2
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "SARABHAI",
+   "auto_year": "",
+   "text": "Dr. Vikram Sarabhai ने कहा — गरीब देश होकर भी हम space में जाएँगे।",
+   "start": 9.38,
+   "end": 14.02,
+   "items": [
+    {
+     "type": "image",
+     "src": "photo: Dr. Vikram Sarabhai",
+     "credit": "Wikimedia Commons – NASA – Public domain (https://commons.wikimedia.org/wiki/File:Dr._Vikram_Sarabhai_and_Dr._Paine_Sign_a_Satellite_Agreement_-_GPN-2002-000081",
+     "tg_file_id": "BQACAgUAAxkDAAIXimshaCK_G0S3UdV2U1JJGF1M_u7cAAIFKQACGucIVdXzsCyX_2DgPQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Dr._Vikram_Sarabhai_and_Dr._Paine_Sign_a_Satellite_Agreement_-_GPN-2002-000081.jpg/1920px-Dr._Vikram_Sarabhai_and_Dr._Paine_Sign_a_Satellite_Agreement_-_GPN-2002-000081.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 3
+    },
+    {
+     "type": "image",
+     "src": "photo: Dr. Vikram Sarabhai",
+     "credit": "Wikimedia Commons – Nathan Hughes Hamilton – CC BY 2.0 (https://commons.wikimedia.org/wiki/File:Sitting_fourth_from_left_is_Vikram_Sarabhai._Baroda,_1950.jpg)",
+     "tg_file_id": "BQACAgUAAxkDAAIXjGshaCQd0vNNd1lLUddAB0g4o_smAAIHKQACGucIVWJU5l0bE57zPQQ",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/1/1f/Sitting_fourth_from_left_is_Vikram_Sarabhai._Baroda%2C_1950.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "tile": 4
+    }
+   ],
+   "move": "",
+   "auto_move": "focus_push",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "LAUNCH",
+   "auto_year": "",
+   "text": "21 November 1963, शाम 6:25 बजे Nike-Apache rocket आसमान में उड़ा।",
+   "start": 14.02,
+   "end": 18.53,
+   "items": [
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIXjWshaCcaYGBgeelmNgq4NbXJCmITAAIIKQACGucIVXzaoM67zzvAPQQ",
+     "tile": 5
+    },
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIXjmshaCckPmVkyyBcZDTVuPtgqTY1AAIJKQACGucIVR1BCtmL7rbYPQQ",
+     "tile": 6
+    },
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIXj2shaCeqi4aTvMlCtqVwSj8pVJy_AAIKKQACGucIVawB4M7qfIIRPQQ",
+     "tile": 7
+    }
+   ],
+   "move": "",
+   "auto_move": "print",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "208 km ऊपर जाकर उसने नारंगी sodium vapour cloud छोड़ा — पूरा Kerala देखता रह गया।",
+   "start": 18.53,
+   "end": 25.25,
+   "items": [
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIXkGshaCdd2oXG-UKonxViohkd_lI_AAILKQACGucIVSMhnAbmdnxhPQQ",
+     "tile": 8
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "उसके बाद ISRO बना, और वही cycle वाला देश आज Moon पर पहुँच गया।",
+   "start": 25.25,
+   "end": 28.86,
+   "items": [
+    {
+     "type": "image",
+     "src": "real photo (wiki/pinterest)",
+     "credit": "Wikimedia Commons – Isro headquarters.jpg",
+     "tg_file_id": "BQACAgUAAxkDAAIXkWshaCkMQOsNjkqClEfDx6gLnuLlAAIMKQACGucIVWnOS6Ccc-u7PQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Isro_headquarters.jpg/1280px-Isro_headquarters.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 9
+    },
+    {
+     "type": "image",
+     "src": "real photo (wiki/pinterest)",
+     "credit": "Wikimedia Commons – ISRO Headquarters.jpg",
+     "tg_file_id": "BQACAgUAAxkDAAIXkmshaC1Y_-vbSbhdj_1Avue1OcfOAAINKQACGucIVYhEgctBfyZ5PQQ",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/b/bb/ISRO_Headquarters.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "tile": 10
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "ऐसे ही सच्चे historical facts के लिए subscribe करो।",
+   "start": 28.86,
+   "end": 31.88,
+   "items": [],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  }
+ ],
+ "sfx_auto": [
+  {
+   "t": 2.35,
+   "cat": "riser",
+   "gain": 0.378
+  },
+  {
+   "t": 2.37,
+   "cat": "boom",
+   "gain": 0.405
+  },
+  {
+   "t": 4.89,
+   "cat": "whoosh",
+   "gain": 0.891
+  },
+  {
+   "t": 12.48,
+   "cat": "pop",
+   "gain": 0.272
+  },
+  {
+   "t": 17.36,
+   "cat": "pop",
+   "gain": 0.272
+  },
+  {
+   "t": 25.12,
+   "cat": "whoosh",
+   "gain": 0.891
+  },
+  {
+   "t": 0.08,
+   "cat": "whoosh",
+   "gain": 0.357
+  },
+  {
+   "t": 28.86,
+   "cat": "whoosh",
+   "gain": 0.35
+  },
+  {
+   "t": 29.66,
+   "cat": "click",
+   "gain": 0.5
+  },
+  {
+   "t": 9.42,
+   "cat": "click",
+   "gain": 0.38
+  },
+  {
+   "t": 14.06,
+   "cat": "ding",
+   "gain": 0.36
+  },
+  {
+   "t": 0.04,
+   "cat": "ding",
+   "gain": 0.34
+  },
+  {
+   "t": 14.06,
+   "cat": "ding",
+   "gain": 0.34
+  }
+ ],
+ "sfx_edit": null,
+ "audio_add": [],
+ "music_volume": "22",
+ "voice_replace_fid": "",
+ "pid": "ve2612151617lojg"
+}
