@@ -1,0 +1,423 @@
+{
+ "v": 1,
+ "ts": 1797304393,
+ "mode": "SHORT",
+ "title": "एक ही पत्थर का विशाल मंदिर: 100 साल की झूठी कहानी",
+ "category": "general",
+ "voice_fid": "BQACAgUAAxkDAAIXPGsgsBf_fOn_naRsuAsye-7HWLVqAAKUIgACGucAAVXpJzPgrtfT3z0E",
+ "duration": 60.6,
+ "look": {
+  "world": "studio",
+  "tint": "#7c2d12",
+  "palette": "black_yellow",
+  "tag_style": "clean",
+  "tag_font": "PermanentMarker-Regular.ttf",
+  "big_font": "BlackOpsOne-Regular.ttf",
+  "mark": "marker",
+  "grade": "warm_doc",
+  "entry": "flash",
+  "grain": 8,
+  "vignette": 0.55,
+  "tilt": 2.894163551762482,
+  "cap_font": "Yatra One",
+  "cap_color": "peela",
+  "seed": 12255348,
+  "sig": "studio|black_yellow|clean|marker|warm_doc|flash"
+ },
+ "caption": {
+  "font": "Yatra One",
+  "color": "peela",
+  "anim": ""
+ },
+ "sprite_fid": "BQACAgUAAxkDAAIXTmsgsEhNowY8xzHZ6NlCk2XxJcdDAAKnIgACGucAAVXncEyQbBuFWj0E",
+ "sprite": {
+  "cols": 10,
+  "tw": 144,
+  "th": 256,
+  "n": 21
+ },
+ "score": 76,
+ "weak_lines": [
+  2,
+  3,
+  8
+ ],
+ "lines": [
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "क्या आप जानते हैं दुनिया का सबसे विशाल एकल चट्टान से बनाया गया मंदिर है?",
+   "start": 0,
+   "end": 4.3,
+   "items": [
+    {
+     "type": "video",
+     "src": "social clip",
+     "credit": "Twitter/X: The Ancient Scientist (https://x.com/ancscientist/status/2107502533325246786)",
+     "tg_file_id": "BQACAgUAAxkDAAIXP2sgsBxsmFQhiFDHnn1oDvyhuK4mAAKXIgACGucAAVWFNXfZDpPwYz0E",
+     "url": "https://x.com/ancscientist/status/2107502533325246786",
+     "tile": 0
+    },
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIXPmsgsBwv5jb1gA1oxia137ziMpbFAAKWIgACGucAAVUvpBPwlDddLT0E",
+     "tile": 1
+    },
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIXPWsgsBv08zaBOd522dc_HZdR1PTyAAKVIgACGucAAVVvMG_7haqO_T0E",
+     "tile": 2
+    }
+   ],
+   "move": "",
+   "auto_move": "focus_push",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "यह मंदिर एक ही विशाल चट्टान को काटकर बनाया गया है, 8वीं शताब्दी में बनाया गया।",
+   "start": 4.3,
+   "end": 10.27,
+   "items": [
+    {
+     "type": "video",
+     "src": "pinterest (yt-dlp)",
+     "credit": "Pinterest: The Holiday Hub (https://www.pinterest.com/pin/781515341628503311/)",
+     "tg_file_id": "BQACAgUAAxkDAAIXQGsgsBwlUBAugbkDmHhq2z4MIunoAAKYIgACGucAAVUBNSdybHM-Uz0E",
+     "url": "https://www.pinterest.com/pin/781515341628503311/",
+     "tile": 3
+    },
+    {
+     "type": "image",
+     "src": "wikipedia real photo ✓",
+     "credit": "Wikipedia – Krishna I (https://en.wikipedia.org/wiki/Krishna_I)",
+     "tg_file_id": "BQACAgUAAxkDAAIXQWsgsB2BNGxjp1D3CsMDpqn-yc4RAAKZIgACGucAAVUok0dBLNH2GT0E",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/8/83/Akalavarsha_Shubhatunga_Shri_Krishna_I_%E2%80%93_Rashtrakuta_Emperor.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+     "tile": 4
+    }
+   ],
+   "move": "",
+   "auto_move": "print",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "पहले माना जाता था कि इसे 100 साल में बनाया गया, लेकिन सचाई इससे अलग है।",
+   "start": 10.27,
+   "end": 14.03,
+   "items": [
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIXQmsgsCJRQNfq2CJUT4t_bx64Ch6DAAKaIgACGucAAVUof5fcmQT0CD0E",
+     "tile": 5
+    },
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIXRWsgsCKSRiLgmlJsf3PHzeOPsBZWAAKdIgACGucAAVXdgN2_bZeJxD0E",
+     "tile": 6
+    }
+   ],
+   "move": "",
+   "auto_move": "compare",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "एक ही पत्थर से पूरा मंदिर बनाना एक अभूतपूर्व इंजीनियरिंग करिश्मा है।",
+   "start": 14.03,
+   "end": 18.48,
+   "items": [
+    {
+     "type": "image",
+     "src": "wikipedia real photo ✓",
+     "credit": "Wikimedia Commons – Ellora Caves, India, Kailasanatha Temple 2.jpg",
+     "tg_file_id": "BQACAgUAAxkDAAIXQ2sgsCKqORyyeSHa-SgpJLLc17fDAAKbIgACGucAAVVoZbUhME6cRD0E",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Ellora_Caves%2C_India%2C_Kailasanatha_Temple_2.jpg/1280px-Ellora_Caves%2C_India%2C_Kailasanatha_Temple_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 7
+    }
+   ],
+   "move": "",
+   "auto_move": "print",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "मंदिर के गरबगृह में शिवलिंग स्थापित है, जिसे पहली बार 8वीं शताब्दी में स्थापित किया गया।",
+   "start": 18.48,
+   "end": 23.94,
+   "items": [
+    {
+     "type": "image",
+     "src": "subject: Kailasa Temple",
+     "credit": "Wikimedia Commons – Ellora Caves, India, Kailasa Temple.jpg",
+     "tg_file_id": "BQACAgUAAxkDAAIXRGsgsCJyAAHUeQvtxJkIfjGemqiKLAACnCIAAhrnAAFVPAzueQ7iCgY9BA",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Ellora_Caves%2C_India%2C_Kailasa_Temple.jpg/1280px-Ellora_Caves%2C_India%2C_Kailasa_Temple.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 8
+    }
+   ],
+   "move": "",
+   "auto_move": "mark",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "मंदिर की ऊंचाई 100 फीट से भी अधिक है और इसे एक ही चट्टान से निकाला गया है।",
+   "start": 23.94,
+   "end": 28.68,
+   "items": [
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIXRmsgsCODzeV9PuF2M2scu_N4IWwpAAKeIgACGucAAVWa-zAjNXAnjz0E",
+     "tile": 9
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "मंदिर के बाहरी हिस्से पर रामायण और महाभारत के 1000 से अधिक नक्काशीदार पैनल बने हुए हैं।",
+   "start": 28.68,
+   "end": 34.02,
+   "items": [
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIXSGsgsCfhyf7hMxB_Wu6ztdUvq0xvAAKgIgACGucAAVUn-63RnL1rYj0E",
+     "tile": 10
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "इतिहासकारों का मानना है कि इस मंदिर का निर्माण एक ही राजा ने कराया था।",
+   "start": 34.02,
+   "end": 38.11,
+   "items": [
+    {
+     "type": "image",
+     "src": "photo: Kailasa Temple",
+     "credit": "Wikimedia Commons – Hiroki Ogawa – CC BY 3.0 (https://commons.wikimedia.org/wiki/File:Kailasa_Temple_Cave_16_Hindu_Cave_Ellora_Caves_India_-_panoramio_(5).jpg)",
+     "tg_file_id": "BQACAgUAAxkDAAIXSWsgsCcmWDqtKPHzjs-81YMP8GQ_AAKhIgACGucAAVVrcaTZ40xs2D0E",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/4/47/Kailasa_Temple_Cave_16_Hindu_Cave_Ellora_Caves_India_-_panoramio_%285%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "tile": 11
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "कुछ लोग कहते हैं कि मंदिर के नीचे भूमिगत सुरंगें जाती हैं, लेकिन अब तक यह सिद्ध नहीं हो सका है।",
+   "start": 38.11,
+   "end": 43.5,
+   "items": [
+    {
+     "type": "image",
+     "src": "real photo (wiki/pinterest)",
+     "credit": "Wikimedia Commons – Courtyard and Mahabharata Reliefs at the Kailasa Temple, Ellora 01.jpg",
+     "tg_file_id": "BQACAgUAAxkDAAIXR2sgsCeLPcXpQhZO0zMCssz3GH-TAAKfIgACGucAAVU4_-1ClPwpRz0E",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Courtyard_and_Mahabharata_Reliefs_at_the_Kailasa_Temple%2C_Ellora_01.jpg/1280px-Courtyard_and_Mahabharata_Reliefs_at_the_Kailasa_Temple%2C_Ellora_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 12
+    },
+    {
+     "type": "image",
+     "src": "wikipedia real photo ✓",
+     "credit": "Wikimedia Commons – Ellora Caves, India, Pillars at Kailasa Temple.jpg",
+     "tg_file_id": "BQACAgUAAxkDAAIXSmsgsCf2DJuHE8b9N_IekNkfHmH5AAKiIgACGucAAVUz3u-d9WyskD0E",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Ellora_Caves%2C_India%2C_Pillars_at_Kailasa_Temple.jpg/1280px-Ellora_Caves%2C_India%2C_Pillars_at_Kailasa_Temple.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 13
+    },
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIXS2sgsClDqvpglEqXkwtc_g-GeT7oAAKjIgACGucAAVVMlT7Ze4lyuj0E",
+     "tile": 14
+    }
+   ],
+   "move": "",
+   "auto_move": "spotlight",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "मंदिर निर्माण के दौरान चट्टान से निकाली गई मिट्टी कहाँ गई, आज तक इसका कोई जवाब नहीं है।",
+   "start": 43.5,
+   "end": 49.18,
+   "items": [
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIXTGsgsCzirEuuvvK4KdDAvg-UBq4-AAKkIgACGucAAVUgtVBa8LR-4T0E",
+     "tile": 15
+    },
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIXTWsgsC0JClFPaDQ6QdoFwb8xHeu7AAKlIgACGucAAVVWSTnolOyOTD0E",
+     "tile": 16
+    }
+   ],
+   "move": "",
+   "auto_move": "mark",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "विश्व धरोहर स्थल में शामिल यह मंदिर आज भी पूरी दुनिया को हैरान करता है।",
+   "start": 49.18,
+   "end": 53.58,
+   "items": [
+    {
+     "type": "image",
+     "src": "subject: Kailasa Temple",
+     "credit": "Wikimedia Commons – Kailasa Ellora.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Kailasa_Ellora.jpg/1280px-Kailasa_Ellora.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 18
+    }
+   ],
+   "move": "",
+   "auto_move": "print",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "लाखों पर्यटक हर साल इस अद्भुत मंदिर को देखने आते हैं।",
+   "start": 53.58,
+   "end": 57.42,
+   "items": [
+    {
+     "type": "image",
+     "src": "wikipedia real photo ✓",
+     "credit": "Wikimedia Commons – Ellora Caves, India, Kailasa Temple.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Ellora_Caves%2C_India%2C_Kailasa_Temple.jpg/1280px-Ellora_Caves%2C_India%2C_Kailasa_Temple.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 19
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "क्या इस मंदिर के रहस्य और भी हैं जो हम जानते ही नहीं?",
+   "start": 57.42,
+   "end": 60.6,
+   "items": [],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  }
+ ],
+ "sfx_auto": [
+  {
+   "t": 2.35,
+   "cat": "riser",
+   "gain": 0.378
+  },
+  {
+   "t": 2.37,
+   "cat": "boom",
+   "gain": 0.405
+  },
+  {
+   "t": 59.01,
+   "cat": "drone",
+   "gain": 0.22
+  },
+  {
+   "t": 4.32,
+   "cat": "flash",
+   "gain": 0.323
+  },
+  {
+   "t": 13.92,
+   "cat": "whoosh",
+   "gain": 0.891
+  },
+  {
+   "t": 20.74,
+   "cat": "click",
+   "gain": 0.255
+  },
+  {
+   "t": 23.95,
+   "cat": "whoosh",
+   "gain": 0.891
+  },
+  {
+   "t": 45.66,
+   "cat": "click",
+   "gain": 0.255
+  },
+  {
+   "t": 0.08,
+   "cat": "whoosh",
+   "gain": 0.357
+  },
+  {
+   "t": 10.31,
+   "cat": "ding",
+   "gain": 0.36
+  },
+  {
+   "t": 18.52,
+   "cat": "ding",
+   "gain": 0.36
+  },
+  {
+   "t": 34.07,
+   "cat": "paper",
+   "gain": 0.4
+  }
+ ],
+ "sfx_edit": null,
+ "audio_add": [],
+ "music_volume": "22",
+ "voice_replace_fid": "",
+ "pid": "ve26121503132r72"
+}
