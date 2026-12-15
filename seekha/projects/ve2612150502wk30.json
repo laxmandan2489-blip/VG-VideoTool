@@ -1,0 +1,326 @@
+{
+ "v": 1,
+ "ts": 1797310957,
+ "mode": "SHORT",
+ "title": "1971 युद्ध: 3 मिसाइल बोट्स ने कराची को 7 दिन कैसे जलाया?",
+ "category": "general",
+ "voice_fid": "BQACAgUAAxkDAAIXaGsgydbOdiZxu-tVyOtISs4bEQVuAALwIgACGucAAVWN90utTYfsVz0E",
+ "duration": 39.98,
+ "look": {
+  "world": "desk",
+  "tint": "#6b4428",
+  "palette": "white_red",
+  "tag_style": "clean",
+  "tag_font": "RussoOne-Regular.ttf",
+  "big_font": "RussoOne-Regular.ttf",
+  "mark": "marker",
+  "grade": "faded_film",
+  "entry": "glitch_in",
+  "grain": 10,
+  "vignette": 0.25,
+  "tilt": 3.401169983046609,
+  "cap_font": "Hind",
+  "cap_color": "hara",
+  "seed": 21253156,
+  "sig": "desk|white_red|clean|marker|faded_film|glitch_in"
+ },
+ "caption": {
+  "font": "Hind",
+  "color": "hara",
+  "anim": ""
+ },
+ "sprite_fid": "BQACAgUAAxkDAAIXeGsgyexOr3pUARN4cEU8tqxR16yLAAICIwACGucAAVUahcm7EnZh_j0E",
+ "sprite": {
+  "cols": 10,
+  "tw": 144,
+  "th": 256,
+  "n": 15
+ },
+ "score": 82,
+ "weak_lines": [
+  9
+ ],
+ "lines": [
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "रात के अँधेरे में भारतीय नौसेना की तीन छोटी missile boats Karachi की तरफ बढ़ीं।",
+   "start": 0,
+   "end": 4.92,
+   "items": [
+    {
+     "type": "image",
+     "src": "thing: Indian Navy",
+     "credit": "Arihant Class Submarine of Indian Navy.png – Hawkeye190305 (CC BY-SA 4.0), via Wikimedia Commons",
+     "tg_file_id": "BQACAgUAAxkDAAIXa2sgydpRELf_QRtq1RutxGBS7MyXAALzIgACGucAAVVjrpO1OTJj1z0E",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/a/a0/Arihant_Class_Submarine_of_Indian_Navy.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "tile": 0
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "इन boats ने पहली बार South Asia में anti-ship missile दाग़ी।",
+   "start": 4.92,
+   "end": 9.98,
+   "items": [
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIXaWsgydpEh2w_6z37OfBEuaxJ5m_CAALxIgACGucAAVWrPw3TuEnP6z0E",
+     "tile": 1
+    },
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIXbGsgydrbcFt_-8wI4Lsqfn9rtlblAAL0IgACGucAAVV1d9Y1TygJBD0E",
+     "tile": 2
+    },
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIXamsgydqz7A7Q0sYr3ECXSnVTW8GkAALyIgACGucAAVUFEmpaAfPE3D0E",
+     "tile": 3
+    }
+   ],
+   "move": "",
+   "auto_move": "mark",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "पहली missile ने Pakistani destroyer PNS Khaibar को डुबो दिया।",
+   "start": 9.98,
+   "end": 14.02,
+   "items": [
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIXbWsgydu_bHHHcF5B_f6Z6xG8WChTAAL1IgACGucAAVXJ_RF5yJMpwz0E",
+     "tile": 4
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "दूसरी missile ने Karachi की ओर बढ़ते दुश्मन जहाज़ में आग लगा दी।",
+   "start": 14.02,
+   "end": 18.18,
+   "items": [
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIXbmsgyeBXiNwz1RZz0d0qXon-JzicAAL2IgACGucAAVWv9aHKrtJV9T0E",
+     "tile": 5
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "Karachi port के तेल tanks में लगी आग 7 दिन तक जलती रही।",
+   "start": 18.18,
+   "end": 22.3,
+   "items": [
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIXcGsgyeBPL2ducO2DuESsNbECAAFSlwAC-CIAAhrnAAFVDC7z5vxDf5A9BA",
+     "tile": 6
+    },
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIXb2sgyeAGoLQ3C4J2K-Oyp9chE0QuAAL3IgACGucAAVVNsDQo01t_yD0E",
+     "tile": 7
+    },
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIXcWsgyeCHYs6CJhILdzOac677VkXjAAL5IgACGucAAVXkiBfwo2UNAj0E",
+     "tile": 8
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "पूरी रात समुद्र में धमाके गूंजते रहे, सुबह तक आसमान लाल हो गया।",
+   "start": 22.3,
+   "end": 27.42,
+   "items": [
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIXcmsgyeElaprtqq4WU3ZlB3Z6pVw6AAL6IgACGucAAVWElXXt42YGJz0E",
+     "tile": 9
+    },
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIXc2sgyebEQl0YLd6D7Qfbtsmo3_AEAAL7IgACGucAAVWqJqleC5M99j0E",
+     "tile": 10
+    },
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIXdWsgyea0iCXozIZ7K92vPjePptNvAAL9IgACGucAAVWrkoygejg1bj0E",
+     "tile": 11
+    }
+   ],
+   "move": "",
+   "auto_move": "focus_push",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "एक भी भारतीय नाविक नहीं खोया, पूरे mission में एक बड़ा नुकसान भी नहीं।",
+   "start": 27.42,
+   "end": 32.86,
+   "items": [
+    {
+     "type": "image",
+     "src": "cloud flux (director) (paas wali line)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIXdGsgyeZJy66U3HxYQdNBl9dkfSZ_AAL8IgACGucAAVW6kOCawX7qMj0E",
+     "tile": 12
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "4 December को हर साल Navy Day इसी जीत की याद में मनाया जाता है।",
+   "start": 32.86,
+   "end": 37.32,
+   "items": [
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIXdmsgyeZB9ytY96Z5IOsZhWZYY9qIAAL-IgACGucAAVUTaqnoxSiq2D0E",
+     "tile": 13
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "ऐसे ही सच्चे historical facts के लिए subscribe करो।",
+   "start": 37.32,
+   "end": 39.98,
+   "items": [
+    {
+     "type": "image",
+     "src": "wikimedia photo (beat)",
+     "credit": "Wikimedia Commons – U.S. Navy photo by Mass Communication Specialist 2rd Class Adam K. Thomas – Public domain (https://commons.wikimedia.org/wiki/File:HMAS_Darw",
+     "tg_file_id": "BQACAgUAAxkDAAIXd2sgyeftDJ9XGnHvBHBf93j1hI6lAAMjAAIa5wABVXRFhPZjxYERPQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/HMAS_Darwin_July_2011.jpg/1920px-HMAS_Darwin_July_2011.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 14
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  }
+ ],
+ "sfx_auto": [
+  {
+   "t": 2.35,
+   "cat": "riser",
+   "gain": 0.378
+  },
+  {
+   "t": 2.37,
+   "cat": "boom",
+   "gain": 0.405
+  },
+  {
+   "t": 4.95,
+   "cat": "whoosh",
+   "gain": 0.891
+  },
+  {
+   "t": 14.05,
+   "cat": "whoosh",
+   "gain": 0.891
+  },
+  {
+   "t": 25.91,
+   "cat": "click",
+   "gain": 0.255
+  },
+  {
+   "t": 0.08,
+   "cat": "whoosh",
+   "gain": 0.357
+  },
+  {
+   "t": 37.32,
+   "cat": "whoosh",
+   "gain": 0.35
+  },
+  {
+   "t": 38.12,
+   "cat": "click",
+   "gain": 0.5
+  },
+  {
+   "t": 4.96,
+   "cat": "ding",
+   "gain": 0.36
+  },
+  {
+   "t": 14.06,
+   "cat": "ding",
+   "gain": 0.36
+  }
+ ],
+ "sfx_edit": null,
+ "audio_add": [],
+ "music_volume": "22",
+ "voice_replace_fid": "",
+ "pid": "ve2612150502wk30"
+}
