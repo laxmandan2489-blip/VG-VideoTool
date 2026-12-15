@@ -1,0 +1,4 @@
+VG-VideoTool v9.23 (15 Dec 2026)
+- app/hermes_visual_bridge.py: yt-dlp now uses cookie_jar.yt_args() (player_client=tv,mweb,web + cookies + proxy) with fallback format so Hermes YouTube clips don't fail on cloud IP.
+- app/cine/editbrain/__init__.py: vs_sirf_tulna gate enforced on editbrain compare/VS split-screen (no fake VS on non-comparison lines).
+- app/cine/editbrain/__init__.py: hook_no_overlap suppresses top label on line 1 / first 3.2s so location label never overlaps the yellow hook title.

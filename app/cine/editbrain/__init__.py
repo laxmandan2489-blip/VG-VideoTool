@@ -437,7 +437,8 @@ class Session:
                 lab = ""
         except Exception:
             pass
-        if lab and li not in self.label_done and len(self.label_done) < _max_tags and mv not in ("year", "counter", "compare"):
+        _hook_block = (li == 0 or t0 < 3.2) and _yes(self.style.get("hook_no_overlap", "haan"))
+        if lab and not _hook_block and li not in self.label_done and len(self.label_done) < _max_tags and mv not in ("year", "counter", "compare"):
             spec["label"] = lab
             self.label_done.add(li)
             try:
@@ -462,8 +463,18 @@ class Session:
         if mv == "year" and not spec.get("year"):
             spec["move"] = mv = "print"
         if mv == "compare":
-            spec["stack"] = [self._prev_image(li, n)]
-            spec["vs"] = lp.get("type") == "compare"
+            _real_cmp = lp.get("type") == "compare"
+            if _yes(self.style.get("vs_sirf_tulna", "haan")):
+                try:
+                    import pro_composer as _pcv
+                    _real_cmp = bool(_pcv._is_compare_line(txt, self.style))
+                except Exception:
+                    pass
+            if _real_cmp:
+                spec["stack"] = [self._prev_image(li, n)]
+                spec["vs"] = True
+            else:
+                spec["move"] = mv = "push"
         if mv == "collage":
             prev = [self.assigned.get(("path", x)) for x in shots if x < n]
             spec["stack"] = [p for p in prev if p]

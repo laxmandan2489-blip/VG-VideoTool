@@ -197,20 +197,32 @@ def _download_file(url, dest_base, timeout=20):
 def _download_yt_clip(url, dest_base):
     out_mp4 = Path(f"{dest_base}.mp4")
     out_mp4.parent.mkdir(parents=True, exist_ok=True)
-    cmd = [
-        "yt-dlp", "--no-playlist", "--quiet", "--no-warnings",
-        "-f", "bestvideo[height<=1080][ext=mp4]+bestaudio[ext=m4a]/best[height<=1080][ext=mp4]/best",
-        "--merge-output-format", "mp4",
-        "--download-sections", "*0-12",
-        "-o", str(out_mp4),
-        url,
-    ]
+    _extra = []
     try:
-        r = subprocess.run(cmd, capture_output=True, text=True, timeout=45)
-        if r.returncode == 0 and _is_valid_video(out_mp4):
-            return out_mp4
+        import cookie_jar as _cj
+        _extra = list(_cj.yt_args(url) or [])
     except Exception:
-        pass
+        _extra = ["--extractor-args", "youtube:player_client=tv,mweb,web"]
+    fmts = [
+        "bestvideo[height<=1080][ext=mp4]+bestaudio[ext=m4a]/best[height<=1080][ext=mp4]/best",
+        "best[ext=mp4]/best",
+    ]
+    for _fmt in fmts:
+        cmd = [
+            "yt-dlp", "--no-playlist", "--quiet", "--no-warnings",
+            *_extra,
+            "-f", _fmt,
+            "--merge-output-format", "mp4",
+            "--download-sections", "*0-12",
+            "-o", str(out_mp4),
+            url,
+        ]
+        try:
+            r = subprocess.run(cmd, capture_output=True, text=True, timeout=45)
+            if r.returncode == 0 and _is_valid_video(out_mp4):
+                return out_mp4
+        except Exception:
+            pass
     return None
 
 
