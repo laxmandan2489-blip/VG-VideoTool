@@ -114,13 +114,20 @@ def extract_inline_visual_tags(line_text):
 
 
 def _resolve_pinterest_pin(url, timeout=12):
-    """If url is a pinterest.com/pin/... page, extract the HD i.pinimg.com image URL."""
+    """If url is a pinterest.com/pin/... page, extract HD video (.mp4) first, else HD i.pinimg.com image."""
     if not re.search(r"pinterest\.[a-z.]+/pin/", url, re.I):
         return url
     try:
         req = urllib.request.Request(url, headers={"User-Agent": _UA})
         with urllib.request.urlopen(req, timeout=timeout) as resp:
-            html = resp.read(300_000).decode("utf-8", "ignore")
+            html = resp.read(350_000).decode("utf-8", "ignore")
+        for vpat in (
+            r'(https://v\d*\.pinimg\.com/videos/[^"\'\s<>]+\.mp4)',
+            r'<meta[^>]+property=["\']og:video(?::secure_url)?["\'][^>]+content=["\'](https://[^"\']+\.mp4[^"\']*)["\']',
+        ):
+            vm = re.search(vpat, html, re.I)
+            if vm:
+                return vm.group(1)
         for pat in (
             r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\'](https://i\.pinimg\.com/[^"\']+)["\']',
             r'<meta[^>]+content=["\'](https://i\.pinimg\.com/[^"\']+)["\'][^>]+property=["\']og:image["\']',
@@ -239,7 +246,7 @@ def fetch_hermes_visual(spec, line_idx, work_dir, style=None):
     dest_base = media_dir / f"line_{line_idx:03d}"
 
     # 1. Video platforms (YouTube / Shorts / Vimeo / etc.) via yt-dlp
-    if re.search(r"(youtube\.com|youtu\.be|vimeo\.com|pexels\.com/video|pixabay\.com/videos)", url, re.I):
+    if re.search(r"(youtube\.com|youtu\.be|vimeo\.com|pexels\.com/video|pixabay\.com/videos|x\.com/[^/]+/status|twitter\.com/[^/]+/status)", url, re.I):
         vid = _download_yt_clip(url, dest_base)
         if vid:
             return {

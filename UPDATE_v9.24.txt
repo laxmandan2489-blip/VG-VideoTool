@@ -1,0 +1,2 @@
+VG-VideoTool v9.24 (16 Dec 2026)
+- app/hermes_visual_bridge.py: Zero-cookie Pinterest HD video (.mp4) & image pin resolution + X/Twitter video status support via yt-dlp.
