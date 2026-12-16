@@ -1,0 +1,375 @@
+{
+ "v": 1,
+ "ts": 1797440403,
+ "mode": "SHORT",
+ "title": "PAK Army Major! RAW's Black Tiger का अंतिम राज़",
+ "category": "general",
+ "voice_fid": "BQACAgUAAxkDAAIXrGsiw3v1LJJtECnmpEMcsu04oChgAAJlKAACF0EZVTorgjChi6W2PQQ",
+ "duration": 38.88,
+ "look": {
+  "world": "dark",
+  "tint": "#121212",
+  "palette": "black_yellow",
+  "tag_style": "clean",
+  "tag_font": "Poppins-Black.ttf",
+  "big_font": "AlfaSlabOne-Regular.ttf",
+  "mark": "marker",
+  "grade": "warm_doc",
+  "entry": "flash",
+  "grain": 8,
+  "vignette": 0.25,
+  "tilt": 1.746796289375011,
+  "cap_font": "Sarpanch Black",
+  "cap_color": "hara",
+  "seed": 99626802,
+  "sig": "dark|black_yellow|clean|marker|warm_doc|flash"
+ },
+ "caption": {
+  "font": "Sarpanch Black",
+  "color": "hara",
+  "anim": ""
+ },
+ "sprite_fid": "BQACAgUAAxkDAAIXvGsiw5K5Ef0skmoKwlT1N95LKeoPAAJ1KAACF0EZVdBD3QABMfFtZT0E",
+ "sprite": {
+  "cols": 10,
+  "tw": 144,
+  "th": 256,
+  "n": 15
+ },
+ "score": 83,
+ "weak_lines": [
+  10
+ ],
+ "lines": [
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "एक जासूस जिसने पाकिस्तान की सेना में मेजर बना दिया।",
+   "start": 0,
+   "end": 2.84,
+   "items": [
+    {
+     "type": "video",
+     "src": "pixabay video (beat)",
+     "credit": "Pixabay – SabbirShowBiz (https://pixabay.com/videos/id-184510/)",
+     "tg_file_id": "BQACAgUAAxkDAAIXsGsiw3-b4dUViAzaXq9Az3rOx_IvAAJpKAACF0EZVdzlc3K6cQLpPQQ",
+     "url": "https://cdn.pixabay.com/video/2023/10/11/184510-873463500_large.mp4",
+     "tile": 0
+    },
+    {
+     "type": "image",
+     "src": "pixabay photo (beat)",
+     "credit": "Pixabay – irfanhaider51214 (https://pixabay.com/photos/man-smoke-model-cigarette-portrait-4734436/)",
+     "tg_file_id": "BQACAgUAAxkDAAIXrWsiw36ILUM-_aThZqtsg1GbjtQUAAJmKAACF0EZVRl_gc7oaanCPQQ",
+     "url": "https://pixabay.com/get/ga8a28203c7f829f6003296d26082ea3f3945e2d93d92b48a1a9eff45cde57e7284cea7d910a9faee0565fcdee4f6ff1ee3e489dcd733f4c7261ba1f257a48dd5_1280.jpg",
+     "tile": 1
+    }
+   ],
+   "move": "",
+   "auto_move": "speed_ramp",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "रवींद्र कौशिक, RAW का \"ब्लैक टाइगर\"।",
+   "start": 2.84,
+   "end": 5.56,
+   "items": [
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIXrmsiw39Dvfz5nkMjbsBYHZexHa5FAAJnKAACF0EZVWyOEm6lmcZmPQQ",
+     "tile": 2
+    },
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIXr2siw38_eNHzyhW7JKj8tD2Aj0I_AAJoKAACF0EZVVweaQVyMiiPPQQ",
+     "tile": 3
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "1952, श्रीगंगानगर — सीमा के पास, पंजाबी जबान।",
+   "start": 5.56,
+   "end": 9.68,
+   "items": [
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIXsWsiw4DfQswD_m-ucJWHz4AQVldIAAJqKAACF0EZVfplnUiv4wABgT0E",
+     "tile": 4
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "23 साल की उम्र में रॉ ने चुना, 2 साल कड़ी ट्रेनिंग।",
+   "start": 9.68,
+   "end": 12.75,
+   "items": [
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIXsmsiw4ccriej2zE9cag0_hJqnoGQAAJrKAACF0EZVXHhrQgkc6uqPQQ",
+     "tile": 5
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "खतना, उर्दू, इस्लाम — नया नाम: नबी अहमद शकीर।",
+   "start": 12.75,
+   "end": 16.58,
+   "items": [
+    {
+     "type": "image",
+     "src": "pixabay photo ✓",
+     "credit": "Pixabay – 29458918 (https://pixabay.com/photos/uniform-army-war-republic-day-7406028/)",
+     "tg_file_id": "BQACAgUAAxkDAAIXs2siw4du0TQckYFIt_Cr-4q6uzFTAAJsKAACF0EZVQk8KvaTkxcQPQQ",
+     "url": "https://pixabay.com/get/gce7fd3efc5698c76bb69c5dda1b92b153e2f00212855341f3fcf164899553ab30c5348283a93ab21df74e6f80c58bca450f82c5c46d18ef90122f7268a8ba4d3_1280.jpg",
+     "tile": 6
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "1975 में पाकिस्तान घुसा, कराची यूनिवर्सिटी से LLB।",
+   "start": 16.58,
+   "end": 20.32,
+   "items": [
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIXtGsiw4f1w3eK-aTlUcl8cXXcRrQ4AAJtKAACF0EZVQ8JFOJsKOBlPQQ",
+     "tile": 7
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "पाक सेना में क्लर्क बना, फिर मेजर तक पहुंचा।",
+   "start": 20.32,
+   "end": 22.66,
+   "items": [
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIXtWsiw4cAATl8FWBFYo0lPwoh01IWcgACbigAAhdBGVUg3him3koX7D0E",
+     "tile": 8
+    },
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIXtmsiw4jZThV2ZiMzOEFq1fvpfD6bAAJvKAACF0EZVRwkt2Kri6kBPQQ",
+     "tile": 9
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "1979-83: काहूटा न्यूक्लियर, टुकड़ियों की हर चाल भारत को बताई।",
+   "start": 22.66,
+   "end": 27.62,
+   "items": [
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIXt2siw4yQVG3KAAH3OwlpAAFHXDbMiGUAAnAoAAIXQRlVNcI-2RTReY89BA",
+     "tile": 10
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "BETRAYAL 1983",
+   "auto_year": "",
+   "text": "इंदिरा गांधी ने खुद कहा: \"यह मेरा ब्लैक टाइगर है।\" 1983 में रॉ के ही दूसरे जासूस ने राज़ खोल दिया।",
+   "start": 27.62,
+   "end": 34.08,
+   "items": [
+    {
+     "type": "image",
+     "src": "wikipedia real photo ✓",
+     "credit": "Wikipedia – Indira Gandhi (https://en.wikipedia.org/wiki/Indira_Gandhi)",
+     "tg_file_id": "BQACAgUAAxkDAAIXuWsiw4w_ntf4NNBu6n6GAvQbQIwnAAJyKAACF0EZVUupkIMZXuuGPQQ",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Indira_Gandhi_official_portrait.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+     "tile": 11
+    },
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIXuGsiw4x9RlP3QSKzldXQKu1G9Ba7AAJxKAACF0EZVRsqBJAOUHvZPQQ",
+     "tile": 12
+    }
+   ],
+   "move": "",
+   "auto_move": "spotlight",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "16 साल पाकिस्तानी जेलों में सड़ाया — टीबी से मौत।",
+   "start": 34.08,
+   "end": 36.7,
+   "items": [
+    {
+     "type": "image",
+     "src": "pixabay photo (beat)",
+     "credit": "Pixabay – Haris27 (https://pixabay.com/photos/man-portrait-face-smile-life-7112557/)",
+     "tg_file_id": "BQACAgUAAxkDAAIXumsiw424aTXmiicAAXP3DkPv6A6C9AACcygAAhdBGVVohG0NaQwdKj0E",
+     "url": "https://pixabay.com/get/g1bc0f477f75fb8a7858052288c606be8a5498ef61d1830ef636a20f4c6c40a35c1d498958613c3d908dce54076d840c355011396433e0aeede00ac691813c434_1280.jpg",
+     "tile": 13
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "आज तक भारत ने उसे शहीद नहीं माना।",
+   "start": 36.7,
+   "end": 38.88,
+   "items": [
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIXu2siw42ltP6_cxqmCeSiWAQGcm_aAAJ0KAACF0EZVUbAg3I-Ml_mPQQ",
+     "tile": 14
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  }
+ ],
+ "sfx_auto": [
+  {
+   "t": 2.35,
+   "cat": "riser",
+   "gain": 0.378
+  },
+  {
+   "t": 2.37,
+   "cat": "boom",
+   "gain": 0.405
+  },
+  {
+   "t": 30.85,
+   "cat": "drone",
+   "gain": 0.22
+  },
+  {
+   "t": 34.14,
+   "cat": "heartbeat",
+   "gain": 0.55
+  },
+  {
+   "t": 0.02,
+   "cat": "flash",
+   "gain": 0.323
+  },
+  {
+   "t": 9.69,
+   "cat": "whoosh",
+   "gain": 0.891
+  },
+  {
+   "t": 22.69,
+   "cat": "whoosh",
+   "gain": 0.891
+  },
+  {
+   "t": 29.51,
+   "cat": "pop",
+   "gain": 0.272
+  },
+  {
+   "t": 0.08,
+   "cat": "whoosh",
+   "gain": 0.357
+  },
+  {
+   "t": 5.6,
+   "cat": "ding",
+   "gain": 0.36
+  },
+  {
+   "t": 16.62,
+   "cat": "ding",
+   "gain": 0.36
+  },
+  {
+   "t": 5.6,
+   "cat": "ding",
+   "gain": 0.34
+  },
+  {
+   "t": 16.62,
+   "cat": "ding",
+   "gain": 0.34
+  },
+  {
+   "t": 22.7,
+   "cat": "ding",
+   "gain": 0.34
+  }
+ ],
+ "sfx_edit": null,
+ "audio_add": [],
+ "music_volume": "22",
+ "voice_replace_fid": "",
+ "pid": "ve2612161700yzzs"
+}
