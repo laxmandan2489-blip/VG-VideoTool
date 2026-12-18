@@ -3067,7 +3067,7 @@ def main():
         lst.write_text("".join(f"file 'shots/{f.name}'\n" for f in files), encoding="utf-8")
         joined = work / "joined.mp4"
         _cam_ok = False
-        if yes(style.get("continuous_camera", "nahi")) and len(files) >= 2:
+        if yes(style.get("continuous_camera", style.get("ae_3d_camera", "haan"))) and len(files) >= 2:
             try:
                 from cine import continuous_cam as _ccam
                 _cam_ok = _ccam.join_continuous(files, joined, work, style, fps=render.FPS)

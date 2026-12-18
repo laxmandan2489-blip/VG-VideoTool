@@ -12,9 +12,11 @@ from common import duration, log
 
 # Tasteful documentary camera moves (no cheesy star-wipes)
 CAM_MOVES = ("slideleft", "zoomin", "slideright", "smoothup", "dissolve")
+# v9.25 smoother AE-style documentary transitions
+CAM_MOVES_AE = ("smoothleft", "zoomin", "smoothright", "smoothup", "smoothdown")
 
 
-def _xfade_batch(clips, out_path, td=0.26, start_idx=0, fps=30):
+def _xfade_batch(clips, out_path, td=0.26, start_idx=0, fps=30, moves=None):
     """Join 2..6 clips with smooth xfade continuous-camera transitions."""
     if len(clips) == 1:
         subprocess.run(
@@ -39,7 +41,8 @@ def _xfade_batch(clips, out_path, td=0.26, start_idx=0, fps=30):
         eff_td = min(td, cur_dur * 0.35, durs[i] * 0.35)
         eff_td = max(0.12, round(eff_td, 3))
         offset = max(0.05, round(cur_dur - eff_td, 3))
-        tr = CAM_MOVES[(start_idx + i - 1) % len(CAM_MOVES)]
+        _mv = moves or CAM_MOVES
+        tr = _mv[(start_idx + i - 1) % len(_mv)]
         nxt = f"x{i}"
         fc.append(f"[{cur_label}][v{i}]xfade=transition={tr}:duration={eff_td}:offset={offset}[{nxt}]")
         cur_label = nxt
@@ -70,10 +73,12 @@ def join_continuous(shot_paths, out_mp4, work_dir, style=None, fps=30):
     td = max(0.14, min(0.45, td))
     work_dir = Path(work_dir)
     batch_size = 5  # Safe for 8GB RAM CPU!
+    _ae_on = str(style.get("ae_3d_camera", "haan")).strip().lower() not in ("nahi", "no", "false", "0", "off")
+    _moves = CAM_MOVES_AE if _ae_on else CAM_MOVES
 
     try:
         if len(shots) <= batch_size:
-            _xfade_batch(shots, out_mp4, td=td, start_idx=0, fps=fps)
+            _xfade_batch(shots, out_mp4, td=td, start_idx=0, fps=fps, moves=_moves)
             log(f"   🎥 Continuous Camera: {len(shots)} shots smooth camera-pan/zoom se jude ✓")
             return True
 
@@ -82,7 +87,7 @@ def join_continuous(shot_paths, out_mp4, work_dir, style=None, fps=30):
         for gi, start in enumerate(range(0, len(shots), batch_size)):
             chunk = shots[start:start + batch_size]
             g_out = work_dir / f"cam_group_{gi:02d}.mp4"
-            _xfade_batch(chunk, g_out, td=td, start_idx=start, fps=fps)
+            _xfade_batch(chunk, g_out, td=td, start_idx=start, fps=fps, moves=_moves)
             groups.append(g_out)
 
         # Join groups seamlessly
@@ -91,11 +96,11 @@ def join_continuous(shot_paths, out_mp4, work_dir, style=None, fps=30):
             for gi, start in enumerate(range(0, len(groups), batch_size)):
                 chunk = groups[start:start + batch_size]
                 g_out = work_dir / f"cam_merge_{len(groups)}_{gi:02d}.mp4"
-                _xfade_batch(chunk, g_out, td=td, start_idx=gi, fps=fps)
+                _xfade_batch(chunk, g_out, td=td, start_idx=gi, fps=fps, moves=_moves)
                 nxt_groups.append(g_out)
             groups = nxt_groups
 
-        _xfade_batch(groups, out_mp4, td=td, start_idx=len(shots), fps=fps)
+        _xfade_batch(groups, out_mp4, td=td, start_idx=len(shots), fps=fps, moves=_moves)
         log(f"   🎥 Continuous Camera: {len(shots)} shots smooth camera-pan/zoom se jude ✓")
         return True
     except Exception as e:

@@ -305,6 +305,19 @@ def _photo_3d(item, dur, frames, W, H, style, out, first):
     """v3.10: photo POORI SCREEN pe 3D camera move (depth parallax / pan / pull) – hero engine se.
     Pehle yahan photo blur background ke beech CHHOTE CARD me aati thi (15 Nov Yash video, Review: 'chhota frame').
     style.txt  photo_card = haan  likho to purana card."""
+    # v9.25 AE-STYLE 3D MOVING CAMERA (both 16:9 LONG & 9:16 Shorts; zero linear slideshow zoom)
+    if yes(style.get("ae_3d_camera", "haan")) and not yes(style.get("photo_card", "nahi")):
+        try:
+            from cine import ae_3d_camera as _ae3d
+            _P3D_N[0] += 1
+            _ae_out = _ae3d.render_ae_3d_shot(
+                item["path"], out, dur, W, H, style=style, shot_idx=_P3D_N[0],
+                fps=FPS, grade_vf_fn=grade_vf, enc_args_fn=enc_args, run_fn=run,
+            )
+            if _ae_out:
+                return out
+        except Exception as _ae_e:
+            log(f"   (ae_3d_camera fallback: {str(_ae_e)[:90]})", show=True)
     if not yes(style.get("photo_card", "nahi")) and (W < H or item.get("fullbleed")):
         try:
             import hero

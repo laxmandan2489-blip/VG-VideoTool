@@ -1,3 +1,16 @@
+v9.26 (12-Move Documentary Image-Only Camera Engine + Square Explainer 17 SFX Kit):
+- app/cine/ae_3d_camera.py (UPGRADED, switch: ae_3d_camera = haan): 12 alag-alag non-repeating documentary camera moves (dolly_in_focus, dolly_out_reveal, crash_punch_zoom, slow_tilt_up, diagonal_drift, handheld_drift, orbit_3d_swing, z_push_depth, focus_rack, polaroid_drop, evidence_spot, split_wipe_in). SIRF image aur AI image par (real video clips bilkul untouched).
+- app/render.py (_photo_3d): Add-only ae_3d_camera branch (fallback intact, log on failure).
+- app/cine/continuous_cam.py: Added CAM_MOVES_AE (smoothleft/zoomin/smoothright/smoothup/smoothdown).
+- app/make_video.py: continuous_camera default ab ae_3d_camera ke saath 'haan' (override: continuous_camera = nahi).
+- assets/sfx_square_kit/*.wav (NEW): 17 real Square Explainer / Earshot-style 48kHz stereo SFX files.
+
+v9.25 (AE-Style 3D Moving Camera Parallax Engine):
+- app/cine/ae_3d_camera.py (NEW, switch: ae_3d_camera = haan): Har photo / still visual (16:9 LONG + 9:16 Shorts) par 2-layer Z-axis parallax, cubic ease-out (F9 Speed Graph feel), 4 rotating camera moves, opening focus-pull blur aur vignette.
+- app/render.py (_photo_3d): Add-only ae_3d_camera branch (fallback intact, log on failure).
+- app/cine/continuous_cam.py: Added CAM_MOVES_AE (smoothleft/zoomin/smoothright/smoothup/smoothdown).
+- app/make_video.py: continuous_camera default ab ae_3d_camera ke saath 'haan' (override: continuous_camera = nahi).
+
 === v9.20 (2026-12-12) ===
 - cloudflare_worker.js (/startgpu): Switched Kaggle GPU accelerator from NvidiaTeslaT4x2 to NvidiaTeslaP100 for much faster queue allocation.
 
