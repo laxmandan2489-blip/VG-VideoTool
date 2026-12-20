@@ -1,40 +1,42 @@
 {
  "items": [
   {
-   "id": "MHgASn7S1yA",
-   "title": "महिला आरक्षण पर बिहार का फैसला! #shorts #bihar #youtubeshorts by Dr. #arvindarora",
-   "channel": "A2 Motivation by Arvind Arora",
-   "handle": "@A2Motivation",
+   "id": "-VAQWSjFC_Q",
+   "title": "Shah Rukh Khan vs 4 Deadly Villains in King! 🔥 #kingmovieupdate #srkking",
+   "channel": "Cinema tv",
+   "handle": "",
+   "subs": 73200,
+   "baseline": 32940,
    "catKey": "legends",
    "fmt": "SHORT",
-   "views": 21131,
-   "dur": 93,
-   "ageDays": 11,
-   "velScore": 183.56869230778577,
-   "url": "https://www.youtube.com/watch?v=MHgASn7S1yA",
-   "outlierMult": 1.2,
-   "viralRating": 6.6,
-   "score": 5.572576742689682
+   "views": 2715334,
+   "dur": 39,
+   "ageDays": 16,
+   "outlierMult": 82.4,
+   "viralRating": 9.9,
+   "score": 653.7743287496492,
+   "url": "https://www.youtube.com/watch?v=-VAQWSjFC_Q"
   },
   {
-   "id": "6sxKRKxKFww",
-   "title": "सफलता का चरित्र से क्या संबंध है ? | Harshvarrdhan Jain",
-   "channel": "Harshvarrdhan Jain",
-   "handle": "@HarshvardhanJain",
+   "id": "Wv3jDeHruDg",
+   "title": "SRK at 61: The Insane Business Behind KING Movie! 👑🔥",
+   "channel": "Abhay Xaom",
+   "handle": "",
+   "subs": 91000,
+   "baseline": 40950,
    "catKey": "legends",
    "fmt": "SHORT",
-   "views": 10606,
-   "dur": 52,
-   "ageDays": 10,
-   "velScore": 99.4984853360326,
-   "url": "https://www.youtube.com/watch?v=6sxKRKxKFww",
-   "outlierMult": 0.7,
-   "viralRating": 5.7,
-   "score": 2.3217299221987306
+   "views": 273879,
+   "dur": 72,
+   "ageDays": 4,
+   "outlierMult": 6.7,
+   "viralRating": 9.9,
+   "score": 194.17286339015814,
+   "url": "https://www.youtube.com/watch?v=Wv3jDeHruDg"
   },
   {
-   "id": "seed:Steve Jobs ko apni hi company Apple se nikala gaya – phir wapsi",
-   "title": "Steve Jobs ko apni hi company Apple se nikala gaya – phir wapsi",
+   "id": "seed:Sachin Tendulkar ka 1999 World Cup ke beech pita ki maut ke baad century",
+   "title": "Sachin Tendulkar ka 1999 World Cup ke beech pita ki maut ke baad century",
    "channel": "📌 Pakka topic (evergreen)",
    "handle": "seed",
    "catKey": "legends",
@@ -50,8 +52,8 @@
    "score": 0.01
   },
   {
-   "id": "seed:Kunal Shah aur CRED ka ajeeb faisla",
-   "title": "Kunal Shah aur CRED ka ajeeb faisla",
+   "id": "seed:Anand Mahindra aur Ford ki 1999 wali beizzati",
+   "title": "Anand Mahindra aur Ford ki 1999 wali beizzati",
    "channel": "📌 Pakka topic (evergreen)",
    "handle": "seed",
    "catKey": "legends",
@@ -67,8 +69,8 @@
    "score": 0.01
   },
   {
-   "id": "seed:Elon Musk ne aakhri paisa Tesla aur SpaceX me lagaya",
-   "title": "Elon Musk ne aakhri paisa Tesla aur SpaceX me lagaya",
+   "id": "seed:Falguni Nayar ne 50 saal ki umar me naukri chhod kar Nykaa banaya",
+   "title": "Falguni Nayar ne 50 saal ki umar me naukri chhod kar Nykaa banaya",
    "channel": "📌 Pakka topic (evergreen)",
    "handle": "seed",
    "catKey": "legends",
@@ -448,8 +450,13 @@
    "6sxKRKxKFww",
    "seed:Steve Jobs ko apni hi company Apple se nikala gaya – phir wapsi",
    "seed:Kunal Shah aur CRED ka ajeeb faisla",
-   "seed:Elon Musk ne aakhri paisa Tesla aur SpaceX me lagaya"
+   "seed:Elon Musk ne aakhri paisa Tesla aur SpaceX me lagaya",
+   "-VAQWSjFC_Q",
+   "Wv3jDeHruDg",
+   "seed:Sachin Tendulkar ka 1999 World Cup ke beech pita ki maut ke baad century",
+   "seed:Anand Mahindra aur Ford ki 1999 wali beizzati",
+   "seed:Falguni Nayar ne 50 saal ki umar me naukri chhod kar Nykaa banaya"
   ]
  },
- "ts": 1797744559795
+ "ts": 1797744572630
 }
