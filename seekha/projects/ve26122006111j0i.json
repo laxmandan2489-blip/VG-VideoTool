@@ -1,0 +1,495 @@
+{
+ "v": 1,
+ "ts": 1797747061,
+ "mode": "SHORT",
+ "title": "PNS Gazi का रहस्य: 93 नौसैनिकों की मौत की सच्ची वजह?",
+ "category": "general",
+ "voice_fid": "BQACAgUAAxkDAAIXzmsncT8mgihbNt_LIasv3bMWDZUcAAL-IgACTrJBVSQ8uhrR97UpPQQ",
+ "duration": 60.34,
+ "look": {
+  "world": "studio",
+  "tint": "#c2410c",
+  "palette": "orange_dark",
+  "tag_style": "clean",
+  "tag_font": "RussoOne-Regular.ttf",
+  "big_font": "AlfaSlabOne-Regular.ttf",
+  "mark": "marker",
+  "grade": "warm_doc",
+  "entry": "spin",
+  "grain": 6,
+  "vignette": 0.55,
+  "tilt": 2.2658435659281904,
+  "cap_font": "Sarpanch Black",
+  "cap_color": "peela",
+  "seed": 41185857,
+  "sig": "studio|orange_dark|clean|marker|warm_doc|spin"
+ },
+ "caption": {
+  "font": "Sarpanch Black",
+  "color": "peela",
+  "anim": ""
+ },
+ "sprite_fid": "BQACAgUAAxkDAAIX5msncXRRpC00Um2TKXb34OnbFbz5AAIXIwACTrJBVQ-7RTzlReGIPQQ",
+ "sprite": {
+  "cols": 10,
+  "tw": 144,
+  "th": 256,
+  "n": 24
+ },
+ "score": 82,
+ "weak_lines": [
+  6,
+  12,
+  13
+ ],
+ "lines": [
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "1971",
+   "text": "3 दिसंबर 1971 की रात, बंगाल की खाड़ी का समंदर।",
+   "start": 0,
+   "end": 4.19,
+   "items": [
+    {
+     "type": "video",
+     "src": "pixabay video ✓",
+     "credit": "Pixabay – Macb3t (https://pixabay.com/videos/id-16160/)",
+     "tg_file_id": "BQACAgUAAxkDAAIX0msncUQyOhJTZV5Lig4SZYxHtAYnAAICIwACTrJBVY7ILjp2hO4UPQQ",
+     "url": "https://cdn.pixabay.com/video/2018/05/11/16160-269534741_large.mp4",
+     "tile": 0
+    },
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIX0GsncURcfMx6OmRn7Lck_RMMpxDLAAMjAAJOskFV0_b-6vxdgpQ9BA",
+     "tile": 1
+    },
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIX0WsncURP2BF7hPgnxGKtj-9nQfOKAAIBIwACTrJBVaccFq4zjBKaPQQ",
+     "tile": 2
+    }
+   ],
+   "move": "",
+   "auto_move": "print",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "पाकिस्तानी नेवी की सबसे खतरनाक पनडुब्बी, PNS गाजी।",
+   "start": 4.19,
+   "end": 8.63,
+   "items": [
+    {
+     "type": "image",
+     "src": "pixabay photo ✓",
+     "credit": "Pixabay – miguelgrafico (https://pixabay.com/photos/sea-submarine-boat-3723885/)",
+     "tg_file_id": "BQACAgUAAxkDAAIXz2sncUQhAr2jnUdX09DxH-GLRJZiAAL_IgACTrJBVV7UvRrdIV3XPQQ",
+     "url": "https://pixabay.com/get/g06af16bd3ea815468c4208da7e7d14f1b128f02035572b56bd5aa78ebce83532bfd270edefc8cf44f564f4798d140aa15db9e4976c9e01832d0eb2fa53a177d4_1280.jpg",
+     "tile": 3
+    },
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIX02sncUUnxRW3Zfd4sPmDgCL74yDrAAIDIwACTrJBVe6ETkVZklAdPQQ",
+     "tile": 4
+    },
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIX1GsncUkt9cJJEavUJd-Sw5vQhKptAAIEIwACTrJBVSKXuGBnPaT7PQQ",
+     "tile": 5
+    }
+   ],
+   "move": "",
+   "auto_move": "focus_push",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "इसका मिशन भारतीय विमानवाहक पोत INS विक्रांत को ढूंढकर डुबाना था।",
+   "start": 8.63,
+   "end": 13.41,
+   "items": [
+    {
+     "type": "image",
+     "src": "pixabay photo ✓",
+     "credit": "Pixabay – 12019 (https://pixabay.com/photos/ship-aircraft-carrier-planes-85582/)",
+     "tg_file_id": "BQACAgUAAxkDAAIX1WsncUpVZwORNCx0QZIWxF5M8ovtAAIFIwACTrJBVaTcqCvTqQl-PQQ",
+     "url": "https://pixabay.com/get/g2365dd18673072de4ea4c1dbae48a9484e5db9bf4f8ce640f6f7880259f9512b9510c743095ec8f90f791161c2d08822_1280.jpg",
+     "tile": 6
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "लेकिन भारतीय नेवी ने इस खतरे को भांप लिया था।",
+   "start": 13.41,
+   "end": 16.2,
+   "items": [
+    {
+     "type": "video",
+     "src": "pixabay video ✓",
+     "credit": "Pixabay – Matthias_Groeneveld (https://pixabay.com/videos/id-241939/)",
+     "tg_file_id": "BQACAgUAAxkDAAIX12sncUpHR9LVtMoZLvb47Itfrp5SAAIHIwACTrJBVWa3zbc3PGggPQQ",
+     "url": "https://cdn.pixabay.com/video/2024/11/17/241939_large.mp4",
+     "tile": 7
+    },
+    {
+     "type": "video",
+     "src": "pixabay video (beat)",
+     "credit": "Pixabay – MozoMozo (https://pixabay.com/videos/id-171185/)",
+     "tg_file_id": "BQACAgUAAxkDAAIX1msncUpWOI04Sa8sk5hOYVXuu4lDAAIGIwACTrJBVY2ZmhIJ20CCPQQ",
+     "url": "https://cdn.pixabay.com/video/2023/07/12/171185-844787983_large.mp4",
+     "tile": 8
+    }
+   ],
+   "move": "",
+   "auto_move": "mark",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "INS विक्रांत को सुरक्षित रखकर, भारतीय नेवी ने एक चाल चली।",
+   "start": 16.2,
+   "end": 19.86,
+   "items": [
+    {
+     "type": "image",
+     "src": "thing: PNS Ghazi",
+     "credit": "PNS Ghazi 134 DN-SC-92-03633.JPEG – Mate 3rd class Steven A. Ortiz, US Navy (Public domain), via Wikimedia Commons",
+     "tg_file_id": "BQACAgUAAxkDAAIX2GsncUsTEjAzXdXYDy85ouO3I0ZAAAIIIwACTrJBVSxH5z4uXgfgPQQ",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/PNS_Ghazi_134_DN-SC-92-03633.JPEG/1920px-PNS_Ghazi_134_DN-SC-92-03633.JPEG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 9
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "VISHAKHAPATNAM",
+   "auto_year": "",
+   "text": "उन्होंने दुश्मन को भटकाने के लिए विशाखापत्तनम तट पर एक पुराना जहाज तैनात किया।",
+   "start": 19.86,
+   "end": 25.08,
+   "items": [
+    {
+     "type": "video",
+     "src": "pixabay video (beat)",
+     "credit": "Pixabay – Valentin_Aleksandrov (https://pixabay.com/videos/id-237249/)",
+     "tg_file_id": "BQACAgUAAxkDAAIX2WsncVFMz0Os-3gFM8JC-fVqjMweAAIJIwACTrJBVbWU4uASOU53PQQ",
+     "url": "https://cdn.pixabay.com/video/2024/10/20/237249_large.mp4",
+     "tile": 10
+    }
+   ],
+   "move": "",
+   "auto_move": "focus_push",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "गाजी पनडुब्बी इस जांबाज धोखे में फंस गई और वहीं रुक गई।",
+   "start": 25.08,
+   "end": 28.48,
+   "items": [
+    {
+     "type": "image",
+     "src": "thing: PNS Ghazi",
+     "credit": "PNS Ghazi 134 DN-SC-92-03633.JPEG – Mate 3rd class Steven A. Ortiz, US Navy (Public domain), via Wikimedia Commons",
+     "tg_file_id": "BQACAgUAAxkDAAIX2msncVKM0I6m0RPxlqP5B3bMAAEVegACCiMAAk6yQVUxxzipdoG8yz0E",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/PNS_Ghazi_134_DN-SC-92-03633.JPEG/1920px-PNS_Ghazi_134_DN-SC-92-03633.JPEG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tile": 11
+    }
+   ],
+   "move": "",
+   "auto_move": "spotlight",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "EXPLOSION",
+   "auto_year": "",
+   "text": "तभी आधी रात को विशाखापत्तनम के समुद्र में एक जोरदार धमाका हुआ।",
+   "start": 28.48,
+   "end": 32.12,
+   "items": [
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIX3GsncVLDxhQbh0CsE5Jxi7bEQ6fLAAIMIwACTrJBVautKnmnaqzpPQQ",
+     "tile": 12
+    },
+    {
+     "type": "image",
+     "src": "pixabay photo (beat)",
+     "credit": "Pixabay – 12019 (https://pixabay.com/photos/battleship-us-navy-broadside-firing-79519/)",
+     "tg_file_id": "BQACAgUAAxkDAAIX22sncVIPRRpoF11T5OMGnsWfNGVVAAILIwACTrJBVcDqzbLcdFnZPQQ",
+     "url": "https://pixabay.com/get/g5e233b193c315381bfba519560bc992255669efc769b64be6186a1c60bd59bc16b5259b327d13f089297c73be4f31a61_1280.jpg",
+     "tile": 13
+    }
+   ],
+   "move": "",
+   "auto_move": "mark",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "SHOCKWAVE",
+   "auto_year": "",
+   "text": "विस्फोट इतना भयानक था कि इसका असर तट पर खड़े लोगों ने भी महसूस किया।",
+   "start": 32.12,
+   "end": 37.04,
+   "items": [
+    {
+     "type": "image",
+     "src": "pixabay photo ✓",
+     "credit": "Pixabay – kirahoffmann (https://pixabay.com/photos/glass-pane-glass-broken-splintered-1497233/)",
+     "tg_file_id": "BQACAgUAAxkDAAIX3WsncVNWTvtCQmPWgA0KgNTlPZFrAAINIwACTrJBVc90E_1STlCDPQQ",
+     "url": "https://pixabay.com/get/g4c5f15cf10e21b5791bc5fc1b24047a5e26b1f2d27568075671c3248832a17ce41c216339259d3b2ae860798eb22634ee546afe29fc96719592d157f7c9bf72a_1280.jpg",
+     "tile": 14
+    },
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIX3msncVi6bWtS0OmYz3kS124r6ep8AAIOIwACTrJBVb0v7RrJ3079PQQ",
+     "tile": 15
+    }
+   ],
+   "move": "",
+   "auto_move": "spotlight",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "सुबह होते ही समंदर की सतह पर तेल और मलबा तैरता हुआ मिला।",
+   "start": 37.04,
+   "end": 40.86,
+   "items": [
+    {
+     "type": "image",
+     "src": "entity (thing)",
+     "credit": "Arihant Class Submarine of Indian Navy.png – Hawkeye190305 (CC BY-SA 4.0), via Wikimedia Commons",
+     "tg_file_id": "BQACAgUAAxkDAAIX32sncViJQTyJpRIAAcbS622lGaqoPQACDyMAAk6yQVU8ruJqYYiDQj0E",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/a/a0/Arihant_Class_Submarine_of_Indian_Navy.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "tile": 16
+    }
+   ],
+   "move": "",
+   "auto_move": "print",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "PNS गाजी अपने ही बिछाए माइंस की चपेट में आकर फट चुकी थी।",
+   "start": 40.86,
+   "end": 44.42,
+   "items": [
+    {
+     "type": "video",
+     "src": "ai explainer",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIX4GsncWwcgota2ciZNO8Ipu7s38g7AAIRIwACTrJBVfT8ofPhoQ5APQQ",
+     "tile": 18
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "अंदर मौजूद सभी 93 पाकिस्तानी नौसैनिकों की मौके पर ही मौत हो गई।",
+   "start": 44.42,
+   "end": 48.61,
+   "items": [
+    {
+     "type": "video",
+     "src": "pixabay video ✓",
+     "credit": "Pixabay – AdisResic (https://pixabay.com/videos/id-216826/)",
+     "tg_file_id": "BQACAgUAAxkDAAIX4msncW2tFFdOC01MlPZC_af-CJwxAAITIwACTrJBVdGl5MoL3wRMPQQ",
+     "url": "https://cdn.pixabay.com/video/2024/06/15/216826_large.mp4",
+     "tile": 19
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "यह भारतीय नौसेना की रणनीति और सूझबूझ का सबसे बड़ा उदाहरण था।",
+   "start": 48.61,
+   "end": 53.13,
+   "items": [
+    {
+     "type": "image",
+     "src": "cloud flux (director)",
+     "credit": "",
+     "tg_file_id": "BQACAgUAAxkDAAIX4WsncW1uvFjbCPV0kvR8AU7EBXPKAAISIwACTrJBVdAmHxplNQaFPQQ",
+     "tile": 20
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "इतिहास में आज भी इस मिशन को एक बड़ा रणनीतिक रहस्य माना जाता है।",
+   "start": 53.13,
+   "end": 56.87,
+   "items": [
+    {
+     "type": "video",
+     "src": "pixabay video ✓",
+     "credit": "Pixabay – u_8gsy6544ad (https://pixabay.com/videos/id-329307/)",
+     "tg_file_id": "BQACAgUAAxkDAAIX42sncW6szsMrpsYpiL9_m8znP6KWAAIUIwACTrJBVRMrQeZnfBAtPQQ",
+     "url": "https://cdn.pixabay.com/video/2026/01/21/329307_large.mp4",
+     "tile": 21
+    },
+    {
+     "type": "image",
+     "src": "pixabay photo (beat)",
+     "credit": "Pixabay – RonPorter (https://pixabay.com/photos/books-bookcase-old-books-historical-378903/)",
+     "tg_file_id": "BQACAgUAAxkDAAIX5GsncW4l-NqCJXlc1C1qxK4duGrGAAIVIwACTrJBVdqgHVwg5CzVPQQ",
+     "url": "https://pixabay.com/get/g01391fbdb7a888cbfdb648b504cb55051516ed51b9dafbfb11349b43e52f1d88e3664c320f604930ad02d26f3b35f217909643a46f084cc14147f0c16e030392_1280.jpg",
+     "tile": 22
+    }
+   ],
+   "move": "",
+   "auto_move": "focus_push",
+   "changed": false
+  },
+  {
+   "shot": {},
+   "auto_label": "",
+   "auto_year": "",
+   "text": "ऐसी ऐतिहासिक रणनीतियों के बारे में जानने के लिए अभी सब्सक्राइब करें।",
+   "start": 56.87,
+   "end": 60.34,
+   "items": [
+    {
+     "type": "video",
+     "src": "pixabay video (beat)",
+     "credit": "Pixabay – Engin_Akyurt (https://pixabay.com/videos/id-360429/)",
+     "tg_file_id": "BQACAgUAAxkDAAIX5WsncXOd_4s2FBrk_DeaMJ-ESDAFAAIWIwACTrJBVSV-YbCizcndPQQ",
+     "url": "https://cdn.pixabay.com/video/2026/06/24/360429_large.mp4",
+     "tile": 23
+    }
+   ],
+   "move": "",
+   "auto_move": "",
+   "changed": false
+  }
+ ],
+ "sfx_auto": [
+  {
+   "t": 2.35,
+   "cat": "riser",
+   "gain": 0.378
+  },
+  {
+   "t": 2.37,
+   "cat": "boom",
+   "gain": 0.405
+  },
+  {
+   "t": 44.48,
+   "cat": "heartbeat",
+   "gain": 0.55
+  },
+  {
+   "t": 55,
+   "cat": "drone",
+   "gain": 0.22
+  },
+  {
+   "t": 4.22,
+   "cat": "whoosh",
+   "gain": 0.891
+  },
+  {
+   "t": 21.94,
+   "cat": "pop",
+   "gain": 0.272
+  },
+  {
+   "t": 24.95,
+   "cat": "whoosh",
+   "gain": 0.891
+  },
+  {
+   "t": 31.56,
+   "cat": "pop",
+   "gain": 0.272
+  },
+  {
+   "t": 0.08,
+   "cat": "whoosh",
+   "gain": 0.357
+  },
+  {
+   "t": 56.87,
+   "cat": "whoosh",
+   "gain": 0.35
+  },
+  {
+   "t": 57.67,
+   "cat": "click",
+   "gain": 0.5
+  },
+  {
+   "t": 4.25,
+   "cat": "boom",
+   "gain": 0.44
+  },
+  {
+   "t": 53.18,
+   "cat": "paper",
+   "gain": 0.4
+  },
+  {
+   "t": 0.04,
+   "cat": "ding",
+   "gain": 0.34
+  }
+ ],
+ "sfx_edit": null,
+ "audio_add": [],
+ "music_volume": "22",
+ "voice_replace_fid": "",
+ "pid": "ve26122006111j0i"
+}
